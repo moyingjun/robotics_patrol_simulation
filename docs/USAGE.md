@@ -17,7 +17,7 @@ python3 indoor_patrol/warehouse/scripts/fetch_assets.py --check
 python3 indoor_patrol/warehouse/scripts/map_context.py check
 ```
 
-以上两项校验不启动仿真。场景资源来自固定版本，正常公开检出已包含所需资源。若有缺失，从仓库根目录运行 `python3 indoor_patrol/warehouse/scripts/fetch_assets.py` 可按清单补回，脚本拒绝覆盖内容不同的本地文件。机器人网格由 `nav2_minimal_tb3_sim` ROS 包提供。
+以上两项校验不启动仿真。场景资源来自固定版本，正常公开检出已包含所需资源。若有缺失，从仓库根目录运行 `python3 indoor_patrol/warehouse/scripts/fetch_assets.py` 可按清单补回，脚本拒绝覆盖内容不同的本地文件。默认 Gazebo 机器人 SDF 的网格由 `nav2_minimal_tb3_sim` 提供，已核对 SDF 引用。参考的旧派生 URDF 与已安装 Jazzy 包的默认 URDF 都使用旧网格路径，可能影响 RViz 的 RobotModel 渲染。本项目默认 Gazebo 模型和 TF 发布使用各自的入口。
 
 ## 保存地图导航与巡检
 
