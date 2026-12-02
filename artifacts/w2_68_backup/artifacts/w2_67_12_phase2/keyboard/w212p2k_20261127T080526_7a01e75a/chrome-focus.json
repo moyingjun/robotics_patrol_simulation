@@ -1,0 +1,13 @@
+{
+  "version": "158.0.8127.38",
+  "url": "http://127.0.0.1:8872/",
+  "errors": [],
+  "outcomes": [
+    {
+      "regression": "frozen_arbiter_AUTO_and_AI_conflict"
+    },
+    {
+      "regression": "native_window_focus_loss"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W2.57 智能仓储巡检控制台</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="header">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="44" height="44"><rect x="3" y="3" width="42" height="42" rx="6" fill="#087f78"/><path d="M12 30h24M14 30V20h20v10M14 20l3-6h14l3 6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="18" cy="33.5" r="2" fill="#fff"/><circle cx="30" cy="33.5" r="2" fill="#fff"/></svg>
+    </div>
+    <div>
+      <h1>智能仓储巡检控制台</h1>
+      <p>W2.57 · 真实 SLAM 地图 · Nav2 自主巡检 · 16 货位异常库存识别</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <label class="scenario-pick">场景
+      <select id="scenario">
+        <option value="SCN-A" selected>SCN-A 正常库存（10 占用 / 6 空位）</option>
+        <option value="SCN-B">SCN-B 货物错位（BIN-103 移位）</option>
+        <option value="SCN-C">SCN-C 货物缺失（BIN-109 缺货）</option>
+        <option value="SCN-D">SCN-D 货位遮挡（A1 C1 列）</option>
+      </select>
+    </label>
+    <button id="btn-start" class="primary">启动 SCN-A 自主巡检</button>
+    <button id="btn-stop" class="danger" disabled>安全停止</button>
+  </div>
+</header>
+
+<section class="statusbar" aria-label="系统状态栏">
+  <div class="stat"><span>系统运行</span><strong id="st-system" class="chip" data-s="OFF">—</strong></div>
+  <div class="stat"><span>Nav2 导航</span><strong id="st-nav" class="chip" data-s="OFF">—</strong></div>
+  <div class="stat grow"><span>当前巡检任务</span><strong id="st-mission">等待启动</strong>
+    <i class="progress"><b id="st-progress"></b></i></div>
+  <div class="stat"><span>机器人位置 (world)</span><strong id="st-robot">—</strong></div>
+  <div class="conns" id="st-conns"></div>
+</section>
+
+<main class="workspace">
+  <section class="panel map-panel">
+    <div class="section-heading"><h2>仓库地图</h2><span class="small" id="map-meta">真实 SLAM 地图</span></div>
+    <div class="map-live" id="map-live">
+      <img id="map-img" src="/api/map.png" alt="真实 SLAM 地图">
+      <svg id="map-svg" viewBox="0 0 162 122" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g id="g-route"></g><g id="g-trail"></g><g id="g-goal"></g>
+        <g id="g-stations"></g><g id="g-robot"></g>
+      </svg>
+      <div class="map-error" id="map-error" hidden>未找到 SLAM 地图（请先完成 W2.57-A3 建图）</div>
+    </div>
+    <div class="map-caption">
+      <span><i class="dot teal"></i>已走路线 <i class="dot blue"></i>巡检站点 <i class="dot orange"></i>机器人</span>
+      <span id="map-pos">—</span>
+    </div>
+  </section>
+
+  <section class="panel camera-panel">
+    <div class="section-heading"><h2>视觉监控</h2><span id="cam-state" class="chip" data-s="OFF">视觉未连接</span></div>
+    <div class="camera-view">
+      <img id="cam" alt="Gazebo 相机实时画面">
+      <div id="cam-overlay">视觉未连接</div>
+      <div class="camera-caption"><span id="cam-sim">sim —</span><span id="cam-counts">—</span></div>
+    </div>
+    <dl class="facts">
+      <div><dt>观察位</dt><dd id="f-station">—</dd></div>
+      <div><dt>处理状态</dt><dd id="f-vproc">—</dd></div>
+      <div><dt>相机帧</dt><dd id="f-frames">—</dd></div>
+      <div><dt>当前检出</dt><dd id="f-detect">—</dd></div>
+      <div><dt>视觉画面</dt><dd id="f-source">Gazebo 相机 + ArUco 叠加（真实帧）</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel inv-panel">
+    <div class="section-heading"><h2>库存管理</h2>
+      <button id="btn-refresh" class="secondary small-btn">刷新库存</button></div>
+    <div id="inv-counts" class="inv-counts">—</div>
+    <div id="inv-slots" class="slots"><p class="empty">暂无库存数据</p></div>
+    <div id="inv-anomalies" class="anomalies" hidden></div>
+  </section>
+
+  <section class="panel log-panel">
+    <div class="section-heading"><h2>任务日志</h2><span class="small" id="log-run">—</span></div>
+    <div id="log" class="log" aria-live="polite"><p class="empty">等待任务…</p></div>
+  </section>
+
+  <section class="panel run-panel">
+    <div class="section-heading"><h2>运行结果</h2>
+      <button id="btn-last" class="secondary small-btn">查看最近一次</button></div>
+    <div id="last-run" class="last-run">暂无运行记录</div>
+  </section>
+</main>
+
+<div class="modal" id="run-modal" hidden>
+  <div class="modal-body" role="dialog" aria-modal="true" aria-label="运行结果">
+    <button class="modal-close" id="modal-close" aria-label="关闭">×</button>
+    <h2>运行结果</h2>
+    <label class="modal-select">选择运行
+      <select id="run-select"></select>
+    </label>
+    <div id="run-detail"><p class="empty">加载中…</p></div>
+  </div>
+</div>
+
+<div id="notice" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

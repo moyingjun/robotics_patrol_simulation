@@ -1,0 +1,2149 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="w268_bin_108">
+    <static>false</static>
+    <link name="link">
+      <inertial>
+        <mass>1.2</mass>
+        <inertia>
+          <ixx>0.0325</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0425</iyy>
+          <iyz>0</iyz>
+          <izz>0.0505</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.55 0.45 0.35</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.55</mu>
+              <mu2>0.5</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="body">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.55 0.45 0.35</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.5 0.34 0.18 1</ambient>
+          <diffuse>0.5 0.34 0.18 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="rim_x_-1">
+        <pose>0 0.216 -0.168 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.55 0.018 0.014</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.2608 0.1616 1</ambient>
+          <diffuse>0.36 0.2608 0.1616 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="rim_xn_-1">
+        <pose>0 -0.216 -0.168 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.55 0.018 0.014</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.2608 0.1616 1</ambient>
+          <diffuse>0.36 0.2608 0.1616 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="rim_y_-1">
+        <pose>0.266 0 -0.168 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.018 0.414 0.014</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.2608 0.1616 1</ambient>
+          <diffuse>0.36 0.2608 0.1616 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="rim_yn_-1">
+        <pose>-0.266 0 -0.168 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.018 0.414 0.014</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.2608 0.1616 1</ambient>
+          <diffuse>0.36 0.2608 0.1616 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="rim_x_1">
+        <pose>0 0.216 0.168 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.55 0.018 0.014</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.2608 0.1616 1</ambient>
+          <diffuse>0.36 0.2608 0.1616 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="rim_xn_1">
+        <pose>0 -0.216 0.168 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.55 0.018 0.014</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.2608 0.1616 1</ambient>
+          <diffuse>0.36 0.2608 0.1616 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="rim_y_1">
+        <pose>0.266 0 0.168 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.018 0.414 0.014</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.2608 0.1616 1</ambient>
+          <diffuse>0.36 0.2608 0.1616 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="rim_yn_1">
+        <pose>-0.266 0 0.168 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.018 0.414 0.014</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.2608 0.1616 1</ambient>
+          <diffuse>0.36 0.2608 0.1616 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="tape">
+        <pose>0 0 0.176 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.495 0.05 0.002</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.72 0.62 0.42 1</ambient>
+          <diffuse>0.72 0.62 0.42 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="flap_-1">
+        <pose>0 -0.03 0.176 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.53 0.003 0.002</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.175 0.119 0.063 1</ambient>
+          <diffuse>0.175 0.119 0.063 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="flap_1">
+        <pose>0 0.03 0.176 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.53 0.003 0.002</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.175 0.119 0.063 1</ambient>
+          <diffuse>0.175 0.119 0.063 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="carton_edge_-1_-1">
+        <pose>-0.271 -0.221 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.008 0.008 0.35</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.2608 0.1616 1</ambient>
+          <diffuse>0.36 0.2608 0.1616 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="carton_edge_-1_1">
+        <pose>-0.271 0.221 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.008 0.008 0.35</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.2608 0.1616 1</ambient>
+          <diffuse>0.36 0.2608 0.1616 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="carton_edge_1_-1">
+        <pose>0.271 -0.221 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.008 0.008 0.35</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.2608 0.1616 1</ambient>
+          <diffuse>0.36 0.2608 0.1616 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="carton_edge_1_1">
+        <pose>0.271 0.221 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.008 0.008 0.35</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.2608 0.1616 1</ambient>
+          <diffuse>0.36 0.2608 0.1616 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_frame">
+        <pose>-0.276 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.312 0.312</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.03 0.03 0.03 1</ambient>
+          <diffuse>0.03 0.03 0.03 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_base">
+        <pose>-0.28 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.006 0.3 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.95 0.95 1</ambient>
+          <diffuse>0.95 0.95 0.95 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m00">
+        <pose>-0.2845 0.083333 0.083333 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m01">
+        <pose>-0.2845 0.05 0.083333 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m02">
+        <pose>-0.2845 0.016667 0.083333 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m03">
+        <pose>-0.2845 -0.016667 0.083333 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m04">
+        <pose>-0.2845 -0.05 0.083333 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m05">
+        <pose>-0.2845 -0.083333 0.083333 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m10">
+        <pose>-0.2845 0.083333 0.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m12">
+        <pose>-0.2845 0.016667 0.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m14">
+        <pose>-0.2845 -0.05 0.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m15">
+        <pose>-0.2845 -0.083333 0.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m20">
+        <pose>-0.2845 0.083333 0.016667 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m21">
+        <pose>-0.2845 0.05 0.016667 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m23">
+        <pose>-0.2845 -0.016667 0.016667 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m25">
+        <pose>-0.2845 -0.083333 0.016667 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m30">
+        <pose>-0.2845 0.083333 -0.016667 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m31">
+        <pose>-0.2845 0.05 -0.016667 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m33">
+        <pose>-0.2845 -0.016667 -0.016667 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m35">
+        <pose>-0.2845 -0.083333 -0.016667 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m40">
+        <pose>-0.2845 0.083333 -0.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m41">
+        <pose>-0.2845 0.05 -0.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m43">
+        <pose>-0.2845 -0.016667 -0.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m44">
+        <pose>-0.2845 -0.05 -0.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m45">
+        <pose>-0.2845 -0.083333 -0.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m50">
+        <pose>-0.2845 0.083333 -0.083333 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m51">
+        <pose>-0.2845 0.05 -0.083333 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m52">
+        <pose>-0.2845 0.016667 -0.083333 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m53">
+        <pose>-0.2845 -0.016667 -0.083333 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m54">
+        <pose>-0.2845 -0.05 -0.083333 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="marker_m55">
+        <pose>-0.2845 -0.083333 -0.083333 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.033333 0.033333</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_colour">
+        <pose>-0.28800 -0.232 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.075 0.105</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.06 0.77 0.23 1</ambient>
+          <diffuse>0.06 0.77 0.23 1</diffuse>
+          <emissive>0.06 0.77 0.23 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_white">
+        <pose>-0.28700 0.317 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.27 0.27</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.96 0.96 1</ambient>
+          <diffuse>0.96 0.96 0.96 1</diffuse>
+          <emissive>0.96 0.96 0.96 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_4_4">
+        <pose>-0.29000 0.3821724 0.0931034 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0651724 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_4_12">
+        <pose>-0.29000 0.3356207 0.0931034 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_4_14">
+        <pose>-0.29000 0.3076897 0.0931034 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0279310 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_4_18">
+        <pose>-0.29000 0.2518276 0.0931034 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0651724 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_5_4">
+        <pose>-0.29000 0.4101034 0.0837931 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_5_10">
+        <pose>-0.29000 0.3542414 0.0837931 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_5_14">
+        <pose>-0.29000 0.3123448 0.0837931 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_5_18">
+        <pose>-0.29000 0.2797586 0.0837931 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_5_24">
+        <pose>-0.29000 0.2238966 0.0837931 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_6_4">
+        <pose>-0.29000 0.4101034 0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_6_6">
+        <pose>-0.29000 0.3821724 0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0279310 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_6_10">
+        <pose>-0.29000 0.3542414 0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_6_12">
+        <pose>-0.29000 0.3309655 0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_6_15">
+        <pose>-0.29000 0.3076897 0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_6_18">
+        <pose>-0.29000 0.2797586 0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_6_20">
+        <pose>-0.29000 0.2518276 0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0279310 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_6_24">
+        <pose>-0.29000 0.2238966 0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_7_4">
+        <pose>-0.29000 0.4101034 0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_7_6">
+        <pose>-0.29000 0.3821724 0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0279310 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_7_10">
+        <pose>-0.29000 0.3542414 0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_7_12">
+        <pose>-0.29000 0.3309655 0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_7_16">
+        <pose>-0.29000 0.2983793 0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_7_18">
+        <pose>-0.29000 0.2797586 0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_7_20">
+        <pose>-0.29000 0.2518276 0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0279310 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_7_24">
+        <pose>-0.29000 0.2238966 0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_8_4">
+        <pose>-0.29000 0.4101034 0.0558621 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_8_6">
+        <pose>-0.29000 0.3821724 0.0558621 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0279310 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_8_10">
+        <pose>-0.29000 0.3542414 0.0558621 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_8_12">
+        <pose>-0.29000 0.3356207 0.0558621 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_8_15">
+        <pose>-0.29000 0.3076897 0.0558621 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_8_18">
+        <pose>-0.29000 0.2797586 0.0558621 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_8_20">
+        <pose>-0.29000 0.2518276 0.0558621 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0279310 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_8_24">
+        <pose>-0.29000 0.2238966 0.0558621 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_9_4">
+        <pose>-0.29000 0.4101034 0.0465517 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_9_10">
+        <pose>-0.29000 0.3542414 0.0465517 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_9_13">
+        <pose>-0.29000 0.3123448 0.0465517 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0372414 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_9_18">
+        <pose>-0.29000 0.2797586 0.0465517 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_9_24">
+        <pose>-0.29000 0.2238966 0.0465517 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_10_4">
+        <pose>-0.29000 0.3821724 0.0372414 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0651724 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_10_12">
+        <pose>-0.29000 0.3356207 0.0372414 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_10_14">
+        <pose>-0.29000 0.3170000 0.0372414 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_10_16">
+        <pose>-0.29000 0.2983793 0.0372414 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_10_18">
+        <pose>-0.29000 0.2518276 0.0372414 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0651724 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_11_15">
+        <pose>-0.29000 0.3030345 0.0279310 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_12_4">
+        <pose>-0.29000 0.3961379 0.0186207 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0372414 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_12_10">
+        <pose>-0.29000 0.3542414 0.0186207 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_12_12">
+        <pose>-0.29000 0.3123448 0.0186207 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0558621 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_12_20">
+        <pose>-0.29000 0.2518276 0.0186207 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0279310 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_12_24">
+        <pose>-0.29000 0.2238966 0.0186207 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_13_7">
+        <pose>-0.29000 0.3821724 0.0093103 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_13_13">
+        <pose>-0.29000 0.3030345 0.0093103 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0558621 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_13_23">
+        <pose>-0.29000 0.2332069 0.0093103 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_14_4">
+        <pose>-0.29000 0.4101034 0.0000000 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_14_7">
+        <pose>-0.29000 0.3775172 0.0000000 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_14_10">
+        <pose>-0.29000 0.3542414 0.0000000 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_14_13">
+        <pose>-0.29000 0.3170000 0.0000000 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0279310 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_14_21">
+        <pose>-0.29000 0.2518276 0.0000000 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_14_24">
+        <pose>-0.29000 0.2238966 0.0000000 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_15_6">
+        <pose>-0.29000 0.3775172 -0.0093103 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0372414 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_15_12">
+        <pose>-0.29000 0.3309655 -0.0093103 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_15_15">
+        <pose>-0.29000 0.3076897 -0.0093103 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_15_18">
+        <pose>-0.29000 0.2657931 -0.0093103 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0372414 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_15_23">
+        <pose>-0.29000 0.2332069 -0.0093103 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_16_4">
+        <pose>-0.29000 0.4101034 -0.0186207 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_16_6">
+        <pose>-0.29000 0.3635517 -0.0186207 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0651724 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_16_14">
+        <pose>-0.29000 0.3170000 -0.0186207 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_16_16">
+        <pose>-0.29000 0.2983793 -0.0186207 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_16_19">
+        <pose>-0.29000 0.2704483 -0.0186207 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_17_12">
+        <pose>-0.29000 0.3309655 -0.0279310 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_17_15">
+        <pose>-0.29000 0.3076897 -0.0279310 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_17_18">
+        <pose>-0.29000 0.2797586 -0.0279310 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_17_21">
+        <pose>-0.29000 0.2471724 -0.0279310 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_18_4">
+        <pose>-0.29000 0.3821724 -0.0372414 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0651724 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_18_15">
+        <pose>-0.29000 0.3030345 -0.0372414 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_18_19">
+        <pose>-0.29000 0.2704483 -0.0372414 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_18_23">
+        <pose>-0.29000 0.2285517 -0.0372414 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_19_4">
+        <pose>-0.29000 0.4101034 -0.0465517 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_19_10">
+        <pose>-0.29000 0.3542414 -0.0465517 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_19_14">
+        <pose>-0.29000 0.3170000 -0.0465517 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_19_19">
+        <pose>-0.29000 0.2657931 -0.0465517 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_19_22">
+        <pose>-0.29000 0.2332069 -0.0465517 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0279310 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_20_4">
+        <pose>-0.29000 0.4101034 -0.0558621 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_20_6">
+        <pose>-0.29000 0.3821724 -0.0558621 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0279310 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_20_10">
+        <pose>-0.29000 0.3542414 -0.0558621 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_20_13">
+        <pose>-0.29000 0.3216552 -0.0558621 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_20_16">
+        <pose>-0.29000 0.2751034 -0.0558621 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0558621 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_20_24">
+        <pose>-0.29000 0.2238966 -0.0558621 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_21_4">
+        <pose>-0.29000 0.4101034 -0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_21_6">
+        <pose>-0.29000 0.3821724 -0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0279310 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_21_10">
+        <pose>-0.29000 0.3542414 -0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_21_12">
+        <pose>-0.29000 0.3356207 -0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_21_14">
+        <pose>-0.29000 0.3123448 -0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_21_18">
+        <pose>-0.29000 0.2797586 -0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_21_20">
+        <pose>-0.29000 0.2611379 -0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_21_22">
+        <pose>-0.29000 0.2378621 -0.0651724 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_22_4">
+        <pose>-0.29000 0.4101034 -0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_22_6">
+        <pose>-0.29000 0.3821724 -0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0279310 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_22_10">
+        <pose>-0.29000 0.3542414 -0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_22_12">
+        <pose>-0.29000 0.3356207 -0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_22_16">
+        <pose>-0.29000 0.2983793 -0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_22_18">
+        <pose>-0.29000 0.2751034 -0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0186207 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_22_21">
+        <pose>-0.29000 0.2518276 -0.0744828 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_23_4">
+        <pose>-0.29000 0.4101034 -0.0837931 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_23_10">
+        <pose>-0.29000 0.3542414 -0.0837931 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_23_12">
+        <pose>-0.29000 0.3263103 -0.0837931 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0279310 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_23_17">
+        <pose>-0.29000 0.2890690 -0.0837931 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_24_4">
+        <pose>-0.29000 0.3821724 -0.0931034 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0651724 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_24_12">
+        <pose>-0.29000 0.3356207 -0.0931034 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_24_17">
+        <pose>-0.29000 0.2890690 -0.0931034 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+      <visual name="w268_qr_24_23">
+        <pose>-0.29000 0.2332069 -0.0931034 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.002 0.0093103 0.0093103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.009 0.009 0.009 1</ambient>
+          <diffuse>0.009 0.009 0.009 1</diffuse>
+          <emissive>0.009 0.009 0.009 1</emissive>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,41 @@
+{
+  "run_id": "w260_20261126_191835_w210r1",
+  "mission_id": "c0b656cb5fed4e63a910cb058168c914",
+  "plan_hash": "9e193506dd7cecdea5b172bb9f7f50469bb79151e8bfe297c6c53333e3e7a8ef",
+  "confirmation_plan_matches": true,
+  "nominal_length_m": 2.6859999597668835,
+  "path_updates_for_preserved_goal": 17,
+  "paths_clearing_fixture_and_crossing_same_x": 8,
+  "first_detour_length_m": 3.4967,
+  "max_detour_length_m": 3.4967,
+  "fixture_size_m": [
+    0.48,
+    0.48
+  ],
+  "fixture_center_map": [
+    2.92,
+    -0.6
+  ],
+  "insertion_monotonic": 24414.039096065,
+  "inserted_during_goal_lease": true,
+  "corridor_crossing_samples": 8,
+  "sampled_min_center_to_fixture_surface_m": 0.7293274847419366,
+  "lateral_displacement_at_fixture_m": 1.0629,
+  "actual_station_completions": {
+    "obs_A1": 1,
+    "obs_A2": 1,
+    "obs_B1": 1
+  },
+  "terminal": "COMPLETED",
+  "completed_targets": [
+    "A1-L1-C1",
+    "A1-L1-C2",
+    "A2-L1-C1",
+    "A2-L1-C2",
+    "B1-L1-C1",
+    "B1-L1-C2"
+  ],
+  "safe_home": true,
+  "vision_frames": 338,
+  "closed_loop": true
+}

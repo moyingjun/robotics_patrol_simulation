@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "phase": "STOPPED_SETTLED",
+  "active_before": [],
+  "cancels": [
+    {
+      "action": "/navigate_through_poses",
+      "uuid": null,
+      "return_code": 0,
+      "goals_canceling": []
+    },
+    {
+      "action": "/follow_waypoints",
+      "uuid": null,
+      "return_code": 0,
+      "goals_canceling": []
+    },
+    {
+      "action": "/navigate_to_pose",
+      "uuid": null,
+      "return_code": 0,
+      "goals_canceling": []
+    }
+  ],
+  "actions_checked": [
+    "/follow_waypoints",
+    "/navigate_through_poses",
+    "/navigate_to_pose"
+  ],
+  "action_results": {},
+  "action_outcomes": [],
+  "pending": [],
+  "remaining_active": [],
+  "issues": [],
+  "pending_goal_submissions": [],
+  "unverified_motion_risk": false,
+  "quiet": {
+    "window_s": 2.2784818619984435,
+    "gt_max_displacement_m": 0.0,
+    "gt_final_displacement_m": 0.0,
+    "gt_max_yaw_delta_rad": 0.0,
+    "odom_samples": 19,
+    "gt_samples": 6
+  },
+  "cmd_samples": 19,
+  "cmd_vel_publishers": [
+    "collision_monitor"
+  ],
+  "joint_window_s": 2.2272162180015584,
+  "zero_start": 98216.084402638,
+  "zero_end": 98218.311618856
+}

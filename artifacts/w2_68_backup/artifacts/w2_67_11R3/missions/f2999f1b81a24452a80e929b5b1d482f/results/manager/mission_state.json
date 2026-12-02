@@ -1,0 +1,104 @@
+{
+ "schema": "w260.manager.state.v1",
+ "run_id": "results",
+ "updated_at": "2026-11-26T19:16:33.179+00:00",
+ "phase": "STOPPED",
+ "error": null,
+ "resumed": false,
+ "started_sim": 77.286,
+ "sim_now": 105.093,
+ "stations_order": [
+  "vp_A2_0081",
+  "vp_B1_0035"
+ ],
+ "completed": [],
+ "failed": [],
+ "stations": {
+  "vp_A2_0081": {
+   "station": "vp_A2_0081",
+   "index": 0,
+   "state": "CANCELED",
+   "nav_attempts": 1,
+   "obs_attempts": 0,
+   "nav_attempt_log": [
+    {
+     "attempt": 1,
+     "strategy": "SAME_GOAL",
+     "ok": false,
+     "status": null,
+     "paused": false,
+     "stopped": true,
+     "timed_out": false,
+     "rejected": false,
+     "cancel_ack": null,
+     "cancel_return_code": null,
+     "result_pending": false,
+     "duration_s": 5.7699839400011115,
+     "t_sim": 104.982
+    }
+   ],
+   "obs_attempt_log": [],
+   "consecutive_failures_at_start": 0,
+   "last_fault": null,
+   "arrival_pose": null,
+   "settle_sim_s": null,
+   "window": null
+  },
+  "vp_B1_0035": {
+   "station": "vp_B1_0035",
+   "index": 1,
+   "state": "PENDING",
+   "nav_attempts": 0,
+   "obs_attempts": 0,
+   "nav_attempt_log": [],
+   "obs_attempt_log": [],
+   "consecutive_failures_at_start": 0,
+   "last_fault": null,
+   "arrival_pose": null,
+   "settle_sim_s": null,
+   "window": null
+  }
+ },
+ "retries_total": 0,
+ "consecutive_failures": 0,
+ "breaker_tripped": false,
+ "max_consecutive": 3,
+ "faults": [],
+ "recovery": {
+  "state": "NONE",
+  "station": null,
+  "since_sim": 105.063,
+  "note": ""
+ },
+ "vision_restart_requests": 0,
+ "station_restarts": {},
+ "policy": {
+  "nav": {
+   "max_attempts": 3,
+   "replan_from_attempt": 2,
+   "via_home_from_attempt": 3,
+   "backoff_s": [
+    0.5,
+    1.5,
+    3.0
+   ]
+  },
+  "observation": {
+   "max_attempts": 2,
+   "min_frames": 8,
+   "min_raw": 1,
+   "vision_stale_s": 5.0,
+   "vision_recover_wait_s": 30.0,
+   "vision_restart_requests": 1,
+   "vision_restart_total": 6
+  },
+  "faults": {
+   "max_consecutive": 3,
+   "home_max_attempts": 3
+  },
+  "mission": {
+   "poll_s": 0.2
+  }
+ },
+ "home_leg": null
+}

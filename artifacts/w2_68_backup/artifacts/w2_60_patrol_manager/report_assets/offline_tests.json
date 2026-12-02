@@ -1,0 +1,911 @@
+{
+ "schema": "w260.offline.tests.v1",
+ "tests": [
+  {
+   "test": "test_happy_path_completed",
+   "passed": true,
+   "checks": [
+    {
+     "check": "terminal state COMPLETED",
+     "ok": true,
+     "detail": "COMPLETED"
+    },
+    {
+     "check": "4 stations completed",
+     "ok": true,
+     "detail": "['obs_A1', 'obs_A2', 'obs_B1', 'obs_B2']"
+    },
+    {
+     "check": "0 retries",
+     "ok": true,
+     "detail": "0"
+    },
+    {
+     "check": "HOME leg ok",
+     "ok": true,
+     "detail": "{'reason': 'mission_end', 'attempts': 1, 'nav': {'status': 4, 'ok': True, 'timed_out': False, 'rejected': False, 'paused': False, 'stopped': False, 'duration_s': 6.0}, 'final_pose': {'x': 0.0, 'y': 0.0, 'yaw': 0.0}, 'ok': True}"
+    },
+    {
+     "check": "summary keeps console schema w257.run.summary.v1",
+     "ok": true,
+     "detail": "w257.run.summary.v1"
+    },
+    {
+     "check": "station summary carries nav status 4",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_nav_retry_then_success",
+   "passed": true,
+   "checks": [
+    {
+     "check": "state COMPLETED",
+     "ok": true,
+     "detail": "COMPLETED"
+    },
+    {
+     "check": "obs_A2 navigated twice",
+     "ok": true,
+     "detail": "2"
+    },
+    {
+     "check": "obs_A2 eventually completed",
+     "ok": true,
+     "detail": "['obs_A1', 'obs_A2', 'obs_B1', 'obs_B2']"
+    },
+    {
+     "check": "FAULT NAV recorded once",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "attempt 2 logged as a re-plan",
+     "ok": true,
+     "detail": "[{'t_wall': '2026-11-22T02:19:56.616+00:00', 't_sim': 0.0, 'event': 'NAV_ATTEMPT', 'phase': 'RUNNING', 'station': 'obs_A1', 'attempt': 1, 'strategy': 'SAME_GOAL'}, {'t_wall': '2026-11-22T02:19:56.662+00:00', 't_sim': 8.5, 'event': 'NAV_ATTEMPT', 'phase': 'RUNNING', 'station': 'obs_A2', 'attempt': 1, 'strategy': 'SAME_GOAL'}, {'t_wall': '2026-11-22T02:19:56.685+00:00', 't_sim': 12.5, 'event': 'NAV_ATTEMPT', 'phase': 'RUNNING', 'station': 'obs_A2', 'attempt': 2, 'strategy': 'REPLAN'}, {'t_wall': '2026-11-22T02:19:56.742+00:00', 't_sim': 21.0, 'event': 'NAV_ATTEMPT', 'phase': 'RUNNING', 'station': 'obs_B1', 'attempt': 1, 'strategy': 'SAME_GOAL'}, {'t_wall': '2026-11-22T02:19:56.798+00:00', 't_sim': 29.5, 'event': 'NAV_ATTEMPT', 'phase': 'RUNNING', 'station': 'obs_B2', 'attempt': 1, 'strategy': 'SAME_GOAL'}]"
+    },
+    {
+     "check": "retry counter = 1",
+     "ok": true,
+     "detail": "1"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_nav_third_attempt_uses_via_home",
+   "passed": true,
+   "checks": [
+    {
+     "check": "3 attempts",
+     "ok": true,
+     "detail": "3"
+    },
+    {
+     "check": "a HOME transit happened before the last attempt",
+     "ok": true,
+     "detail": "[{'name': 'obs_A1', 'attempt': 1, 'via_home': False, 't': 0.0}, {'name': 'obs_A2', 'attempt': 1, 'via_home': False, 't': 8.5}, {'name': 'obs_B1', 'attempt': 1, 'via_home': False, 't': 17.0}, {'name': 'obs_B1', 'attempt': 2, 'via_home': False, 't': 21.0}, {'name': 'HOME', 'attempt': 1, 'via_home': True, 't': 25.0}, {'name': 'obs_B1', 'attempt': 3, 'via_home': True, 't': 31.0}, {'name': 'obs_B2', 'attempt': 1, 'via_home': False, 't': 39.5}, {'name': 'HOME', 'attempt': 2, 'via_home': False, 't': 48.0}]"
+    },
+    {
+     "check": "transit precedes the final obs_B1 attempt",
+     "ok": true,
+     "detail": "(4, 5)"
+    },
+    {
+     "check": "state COMPLETED",
+     "ok": true,
+     "detail": "COMPLETED"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_nav_exhausted_station_failed_but_patrol_continues",
+   "passed": true,
+   "checks": [
+    {
+     "check": "obs_A2 marked FAILED_NAV",
+     "ok": true,
+     "detail": "FAILED_NAV"
+    },
+    {
+     "check": "obs_A2 not completed",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "other stations completed",
+     "ok": true,
+     "detail": "['obs_A1', 'obs_B1', 'obs_B2']"
+    },
+    {
+     "check": "terminal INCOMPLETE (not COMPLETED)",
+     "ok": true,
+     "detail": "INCOMPLETE"
+    },
+    {
+     "check": "safe HOME reached",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_observation_retry",
+   "passed": true,
+   "checks": [
+    {
+     "check": "state COMPLETED",
+     "ok": true,
+     "detail": "COMPLETED"
+    },
+    {
+     "check": "obs_B1 observed twice",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "OBS fault recorded",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_obs_raw_missing_is_a_fault",
+   "passed": true,
+   "checks": [
+    {
+     "check": "state COMPLETED",
+     "ok": true,
+     "detail": "COMPLETED"
+    },
+    {
+     "check": "obs_A1 observed twice",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_vision_stale_recovery_via_restart",
+   "passed": true,
+   "checks": [
+    {
+     "check": "restart requested at least once",
+     "ok": true,
+     "detail": "[{'station': 'obs_A1', 't': 6.5}]"
+    },
+    {
+     "check": "VISION_RESTART_REQUEST journaled",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "state COMPLETED after recovery",
+     "ok": true,
+     "detail": "COMPLETED"
+    },
+    {
+     "check": "restart requests are bounded (<= 8)",
+     "ok": true,
+     "detail": "1"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_vision_never_recovers_is_bounded",
+   "passed": true,
+   "checks": [
+    {
+     "check": "terminal state",
+     "ok": true,
+     "detail": "ABORTED_SAFE_HOME"
+    },
+    {
+     "check": "not COMPLETED",
+     "ok": true,
+     "detail": "ABORTED_SAFE_HOME"
+    },
+    {
+     "check": "restart requests bounded (<= 6 total)",
+     "ok": true,
+     "detail": "3"
+    },
+    {
+     "check": "no station ever marked DONE",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_pause_resume_no_fault_no_repeat",
+   "passed": true,
+   "checks": [
+    {
+     "check": "PAUSE_ACK journaled",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "RESUME_ACK journaled",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "no NAV fault for the paused attempt",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "state COMPLETED",
+     "ok": true,
+     "detail": "COMPLETED"
+    },
+    {
+     "check": "obs_B1 observed exactly once",
+     "ok": true,
+     "detail": "[{'name': 'obs_A1', 'attempt': 1, 't': 6.5}, {'name': 'obs_A2', 'attempt': 1, 't': 15.0}, {'name': 'obs_B1', 'attempt': 1, 't': 23.502000000000002}, {'name': 'obs_B2', 'attempt': 1, 't': 32.002}]"
+    },
+    {
+     "check": "zero retries",
+     "ok": true,
+     "detail": "0"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_manual_stop_is_stopped_never_completed",
+   "passed": true,
+   "checks": [
+    {
+     "check": "state STOPPED",
+     "ok": true,
+     "detail": "STOPPED"
+    },
+    {
+     "check": "not COMPLETED",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "no HOME leg claimed",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "check": "completed list has only stations finished before the stop",
+     "ok": true,
+     "detail": "['obs_A1', 'obs_A2']"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_stop_during_home_is_stopped",
+   "passed": true,
+   "checks": [
+    {
+     "check": "state STOPPED",
+     "ok": true,
+     "detail": "STOPPED"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_circuit_breaker_aborts_and_returns_home",
+   "passed": true,
+   "checks": [
+    {
+     "check": "state ABORTED_SAFE_HOME",
+     "ok": true,
+     "detail": "ABORTED_SAFE_HOME"
+    },
+    {
+     "check": "CIRCUIT_BREAKER journaled",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "4th station obs_C1 never attempted (patrol aborted)",
+     "ok": true,
+     "detail": "['obs_A1', 'obs_A2', 'obs_A2', 'HOME', 'obs_A2', 'obs_B1', 'obs_B1', 'HOME', 'obs_B1', 'obs_B2', 'obs_B2', 'HOME', 'obs_B2', 'HOME']"
+    },
+    {
+     "check": "obs_C1 left PENDING in the checkpoint",
+     "ok": true,
+     "detail": "PENDING"
+    },
+    {
+     "check": "HOME leg succeeded",
+     "ok": true,
+     "detail": "{'reason': 'circuit_breaker:consecutive_nav_failures', 'attempts': 1, 'nav': {'status': 4, 'ok': True, 'timed_out': False, 'rejected': False, 'paused': False, 'stopped': False, 'duration_s': 6.0}, 'final_pose': {'x': 0.0, 'y': 0.0, 'yaw': 0.0}, 'ok': True}"
+    },
+    {
+     "check": "three stations exhausted their 3 navigation attempts",
+     "ok": true,
+     "detail": "['obs_A1', 'obs_A2', 'obs_A2', 'HOME', 'obs_A2', 'obs_B1', 'obs_B1', 'HOME', 'obs_B1', 'obs_B2', 'obs_B2', 'HOME', 'obs_B2', 'HOME']"
+    },
+    {
+     "check": "breaker tripped flag set",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "breaker fired on the 3rd consecutive station failure",
+     "ok": true,
+     "detail": "3"
+    },
+    {
+     "check": "terminal reason names the breaker",
+     "ok": true,
+     "detail": "circuit_breaker:consecutive_nav_failures"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_home_failure_is_failed",
+   "passed": true,
+   "checks": [
+    {
+     "check": "state FAILED",
+     "ok": true,
+     "detail": "FAILED"
+    },
+    {
+     "check": "home attempts bounded (3)",
+     "ok": true,
+     "detail": "3"
+    },
+    {
+     "check": "safe HOME attempted 3 times",
+     "ok": true,
+     "detail": "[{'name': 'HOME', 'attempt': 4, 'via_home': False, 't': 48.0}, {'name': 'HOME', 'attempt': 5, 'via_home': False, 't': 53.0}, {'name': 'HOME', 'attempt': 6, 'via_home': False, 't': 58.0}]"
+    },
+    {
+     "check": "no station completed",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_resume_skips_completed_stations",
+   "passed": true,
+   "checks": [
+    {
+     "check": "first attempt died mid-run (not terminal)",
+     "ok": true,
+     "detail": "RUNNING"
+    },
+    {
+     "check": "obs_A1 checkpointed complete",
+     "ok": true,
+     "detail": "['obs_A1']"
+    },
+    {
+     "check": "resume state COMPLETED",
+     "ok": true,
+     "detail": "COMPLETED"
+    },
+    {
+     "check": "obs_A1 not navigated again on resume",
+     "ok": true,
+     "detail": "['obs_A2', 'obs_B1', 'obs_B2', 'HOME']"
+    },
+    {
+     "check": "resume ran obs_A2..B2",
+     "ok": true,
+     "detail": "['obs_A2', 'obs_B1', 'obs_B2', 'HOME']"
+    },
+    {
+     "check": "CHECKPOINT_LOADED journaled",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "SKIPPED_DONE state recorded for obs_A1",
+     "ok": true,
+     "detail": "SKIPPED_DONE"
+    },
+    {
+     "check": "completed list has all four stations",
+     "ok": true,
+     "detail": "['obs_A1', 'obs_A2', 'obs_B1', 'obs_B2']"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_resume_from_corrupt_checkpoint_falls_back",
+   "passed": true,
+   "checks": [
+    {
+     "check": "state COMPLETED",
+     "ok": true,
+     "detail": "COMPLETED"
+    },
+    {
+     "check": "CHECKPOINT_UNREADABLE journaled",
+     "ok": true,
+     "detail": "['CHECKPOINT_UNREADABLE', 'CHECKPOINT_LOADED', 'PHASE', 'MISSION_START', 'STATION_SKIPPED_COMPLETED', 'STATION_BEGIN']"
+    },
+    {
+     "check": "fell back to the .bak checkpoint (obs_A1 not repeated)",
+     "ok": true,
+     "detail": "[{'name': 'obs_A2', 'attempt': 1, 'via_home': False, 't': 0.0}, {'name': 'obs_B1', 'attempt': 1, 'via_home': False, 't': 8.5}, {'name': 'obs_B2', 'attempt': 1, 'via_home': False, 't': 17.0}, {'name': 'HOME', 'attempt': 1, 'via_home': False, 't': 25.5}]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_resume_with_both_checkpoints_corrupt_starts_fresh",
+   "passed": true,
+   "checks": [
+    {
+     "check": "state COMPLETED",
+     "ok": true,
+     "detail": "COMPLETED"
+    },
+    {
+     "check": "two CHECKPOINT_UNREADABLE journal entries",
+     "ok": true,
+     "detail": "['CHECKPOINT_UNREADABLE', 'CHECKPOINT_UNREADABLE', 'CHECKPOINT_NONE_FRESH_START', 'PHASE', 'MISSION_START', 'STATION_BEGIN', 'NAV_ATTEMPT', 'OBS_ATTEMPT']"
+    },
+    {
+     "check": "CHECKPOINT_NONE_FRESH_START journaled",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "all four stations executed",
+     "ok": true,
+     "detail": "[{'name': 'obs_A1', 'attempt': 1, 'via_home': False, 't': 0.0}, {'name': 'obs_A2', 'attempt': 1, 'via_home': False, 't': 8.5}, {'name': 'obs_B1', 'attempt': 1, 'via_home': False, 't': 17.0}, {'name': 'obs_B2', 'attempt': 1, 'via_home': False, 't': 25.5}, {'name': 'HOME', 'attempt': 1, 'via_home': False, 't': 34.0}]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_resume_on_terminal_state_does_not_rewrite_history",
+   "passed": true,
+   "checks": [
+    {
+     "check": "state stays STOPPED",
+     "ok": true,
+     "detail": "STOPPED"
+    },
+    {
+     "check": "no navigation happened",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_unknown_never_becomes_empty",
+   "passed": true,
+   "checks": [
+    {
+     "check": "engine source has no 'EMPTY' inventory concept",
+     "ok": true,
+     "detail": "EMPTY"
+    },
+    {
+     "check": "node source has no 'EMPTY' inventory concept",
+     "ok": true,
+     "detail": "EMPTY"
+    },
+    {
+     "check": "engine source has no 'OCCUPIED' inventory concept",
+     "ok": true,
+     "detail": "OCCUPIED"
+    },
+    {
+     "check": "node source has no 'OCCUPIED' inventory concept",
+     "ok": true,
+     "detail": "OCCUPIED"
+    },
+    {
+     "check": "engine source has no 'UNKNOWN_OBJECT' inventory concept",
+     "ok": true,
+     "detail": "UNKNOWN_OBJECT"
+    },
+    {
+     "check": "node source has no 'UNKNOWN_OBJECT' inventory concept",
+     "ok": true,
+     "detail": "UNKNOWN_OBJECT"
+    },
+    {
+     "check": "engine source has no 'unknown_reason' inventory concept",
+     "ok": true,
+     "detail": "unknown_reason"
+    },
+    {
+     "check": "node source has no 'unknown_reason' inventory concept",
+     "ok": true,
+     "detail": "unknown_reason"
+    },
+    {
+     "check": "summary contains no inventory state field",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_checkpoint_atomic_and_journaled",
+   "passed": true,
+   "checks": [
+    {
+     "check": "mission_state.json exists",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "journal exists",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "journal contains MISSION_START",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "journal contains STATION_BEGIN",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "journal contains NAV_ATTEMPT",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "journal contains OBS_ATTEMPT",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "journal contains STATION_DONE",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "journal contains MISSION_END",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "journal contains PHASE",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "state schema",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "state has retries_total",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "no leftover .tmp",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "backup file kept",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_station_progress_is_persisted_mid_run",
+   "passed": true,
+   "checks": [
+    {
+     "check": "run not terminal",
+     "ok": true,
+     "detail": "RUNNING"
+    },
+    {
+     "check": "obs_A1 + obs_A2 completed",
+     "ok": true,
+     "detail": "['obs_A1', 'obs_A2']"
+    },
+    {
+     "check": "obs_B1 not completed",
+     "ok": true,
+     "detail": "OBSERVING"
+    },
+    {
+     "check": "obs_B2 untouched",
+     "ok": true,
+     "detail": "PENDING"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_retry_budget_is_finite_and_reported",
+   "passed": true,
+   "checks": [
+    {
+     "check": "retries_total = 2",
+     "ok": true,
+     "detail": "2"
+    },
+    {
+     "check": "faults list is non-empty",
+     "ok": true,
+     "detail": "[{'kind': 'NAV', 'station': 'obs_A2', 'reason': 'NAV_STATUS_6', 'attempt': 1, 't_sim': 12.5, 'status': 6, 'timed_out': False, 'rejected': False}, {'kind': 'OBSERVATION', 'station': 'obs_B2', 'reason': 'OBS_EVIDENCE_INSUFFICIENT', 'attempt': 1, 't_sim': 38.0, 'frames': 0, 'raw_saved': 0, 'vision_ok': True}]"
+    },
+    {
+     "check": "nav fault reason recorded",
+     "ok": true,
+     "detail": "{('NAV', 'obs_A2', 'NAV_STATUS_6'), ('OBSERVATION', 'obs_B2', 'OBS_EVIDENCE_INSUFFICIENT')}"
+    },
+    {
+     "check": "obs fault reason recorded",
+     "ok": true,
+     "detail": "{('NAV', 'obs_A2', 'NAV_STATUS_6'), ('OBSERVATION', 'obs_B2', 'OBS_EVIDENCE_INSUFFICIENT')}"
+    },
+    {
+     "check": "per-station nav attempt log present",
+     "ok": true,
+     "detail": "[{'attempt': 1, 'strategy': 'SAME_GOAL', 'ok': False, 'status': 6, 'paused': False, 'stopped': False, 'timed_out': False, 'rejected': False, 'duration_s': 6.0, 't_sim': 12.5}, {'attempt': 2, 'strategy': 'REPLAN', 'ok': True, 'status': 4, 'paused': False, 'stopped': False, 'timed_out': False, 'rejected': False, 'duration_s': 6.0, 't_sim': 18.5}]"
+    },
+    {
+     "check": "per-station obs attempt log present",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_policy_limits_are_enforced",
+   "passed": true,
+   "checks": [
+    {
+     "check": "policy loads from YAML",
+     "ok": true,
+     "detail": "3"
+    },
+    {
+     "check": "observation attempts = 2",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "breaker = 3",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "one-attempt policy fails the station immediately",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_stop_flag_precedence_over_retry",
+   "passed": true,
+   "checks": [
+    {
+     "check": "state STOPPED",
+     "ok": true,
+     "detail": "STOPPED"
+    },
+    {
+     "check": "obs_A2 nav attempts == 1",
+     "ok": true,
+     "detail": "[{'name': 'obs_A1', 'attempt': 1, 'via_home': False, 't': 0.0}, {'name': 'obs_A2', 'attempt': 1, 'via_home': False, 't': 8.5}]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_console_reader_compatibility",
+   "passed": true,
+   "checks": [
+    {
+     "check": "events.jsonl exists with depart/nav result",
+     "ok": true,
+     "detail": "['depart', 'nav result', 'observation window', 'depart', 'nav result', 'observation window', 'depart', 'nav result', 'observation window', 'depart', 'nav result', 'observation window', 'mission complete']"
+    },
+    {
+     "check": "every station has a nav result 4",
+     "ok": true,
+     "detail": "[{'t_wall': '2026-11-22T02:20:02.770+00:00', 'event': 'nav result', 'name': 'obs_A1', 'status': 4, 'dur_sim_s': 6.0, 'attempt': 1}, {'t_wall': '2026-11-22T02:20:02.831+00:00', 'event': 'nav result', 'name': 'obs_A2', 'status': 4, 'dur_sim_s': 6.0, 'attempt': 1}, {'t_wall': '2026-11-22T02:20:02.888+00:00', 'event': 'nav result', 'name': 'obs_B1', 'status': 4, 'dur_sim_s': 6.0, 'attempt': 1}, {'t_wall': '2026-11-22T02:20:02.959+00:00', 'event': 'nav result', 'name': 'obs_B2', 'status': 4, 'dur_sim_s': 6.0, 'attempt': 1}]"
+    },
+    {
+     "check": "mission complete written for a COMPLETED run",
+     "ok": true,
+     "detail": "['depart', 'nav result', 'observation window', 'depart', 'nav result', 'observation window', 'depart', 'nav result', 'observation window', 'depart', 'nav result', 'observation window', 'mission complete']"
+    },
+    {
+     "check": "summary station list keeps nav.status",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "manager block present next to legacy fields",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_station_ordering_and_no_repeats_in_summary",
+   "passed": true,
+   "checks": [
+    {
+     "check": "route order preserved",
+     "ok": true,
+     "detail": "['obs_A1', 'obs_A2', 'obs_B1', 'obs_B2']"
+    },
+    {
+     "check": "no duplicate station entries",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "completed list in route order",
+     "ok": true,
+     "detail": "['obs_A1', 'obs_A2', 'obs_B1', 'obs_B2']"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_no_ros_imports_in_engine",
+   "passed": true,
+   "checks": [
+    {
+     "check": "engine has no 'import rclpy'",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "engine has no 'import tf2_ros'",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "engine has no 'from rclpy'",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "engine has no 'import cv2'",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "engine exposes MissionEngine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "terminal state set is explicit",
+     "ok": true,
+     "detail": "{'INCOMPLETE', 'ABORTED_SAFE_HOME', 'FAILED', 'STOPPED', 'COMPLETED'}"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_terminal_state_clears_recovery",
+   "passed": true,
+   "checks": [
+    {
+     "check": "final recovery state is NONE",
+     "ok": true,
+     "detail": "{'state': 'NONE', 'station': None, 'since_sim': 44.0, 'note': ''}"
+    },
+    {
+     "check": "state COMPLETED",
+     "ok": true,
+     "detail": "COMPLETED"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_resumable_flag_for_interrupted_run",
+   "passed": true,
+   "checks": [
+    {
+     "check": "interrupted run loads manager snapshot",
+     "ok": true,
+     "detail": "{'interrupted': True, 'run_id': 'resumable', 'schema': 'w260.manager.state.v1', 'phase': 'RUNNING', 'phase_zh': '巡检中', 'resumed': False, 'stations': [{'station': 'obs_A1', 'index': 0, 'state': 'DONE', 'state_zh': '已完成', 'nav_attempts': 1, 'obs_attempts': 1, 'nav_log': [{'attempt': 1, 'strategy': 'SAME_GOAL', 'ok': True, 'status': 4, 'paused': False, 'stopped': False, 'timed_out': False, 'rejected': False, 'duration_s': 6.0, 't_sim': 6.0}], 'obs_log': [{'attempt': 1, 'ok': True, 'frames': 14, 'raw_saved': 2, 'decidable_slots': 4, 'vision_ok': True, 'paused': False, 'stopped': False, 't_sim': 8.5}], 'last_fault': None, 'completed': True}, {'station': 'obs_A2', 'index': 1, 'state': 'DONE', 'state_zh': '已完成', 'nav_attempts': 1, 'obs_attempts': 1, 'nav_log': [{'attempt': 1, 'strategy': 'SAME_GOAL', 'ok': True, 'status': 4, 'paused': False, 'stopped': False, 'timed_out': False, 'rejected': False, 'duration_s': 6.0, 't_sim': 14.5}], 'obs_log': [{'attempt': 1, 'ok': True, 'frames': 14, 'raw_saved': 2, 'decidable_slots': 4, 'vision_ok': True, 'paused': False, 'stopped': False, 't_sim': 17.0}], 'last_fault': None, 'completed': True}, {'station': 'obs_B1', 'index': 2, 'state': 'PENDING', 'state_zh': '待重做（中断）', 'nav_attempts': 1, 'obs_attempts': 1, 'nav_log': [{'attempt': 1, 'strategy': 'SAME_GOAL', 'ok': True, 'status': 4, 'paused': False, 'stopped': False, 'timed_out': False, 'rejected': False, 'duration_s': 6.0, 't_sim': 23.0}], 'obs_log': [], 'last_fault': None, 'completed': False, 'state_before_interrupt': 'OBSERVING'}, {'station': 'obs_B2', 'index': 3, 'state': 'PENDING', 'state_zh': '待执行', 'nav_attempts': 0, 'obs_attempts': 0, 'nav_log': [], 'obs_log': [], 'last_fault': None, 'completed': False}], 'completed': ['obs_A1', 'obs_A2'], 'failed': [], 'retries_total': 0, 'consecutive_failures': 0, 'max_consecutive': 3, 'breaker_tripped': False, 'vision_restart_requests': 0, 'recovery': {'state': 'NONE', 'station': None, 'since_sim': 23.0, 'note': '', 'state_zh': '正常'}, 'faults': [], 'home_leg': None, 'summary_reason': None, 'summary_reason_zh': '', 'summary_state': None, 'journal_recent': [{'t_wall': '2026-11-22T02:20:03.925+00:00', 't_sim': 0.0, 'event': 'PHASE', 'phase': 'IDLE', 'was': 'IDLE', 'now': 'RUNNING', 'resumed': False, 'completed': 0}, {'t_wall': '2026-11-22T02:20:03.933+00:00', 't_sim': 0.0, 'event': 'STATION_BEGIN', 'phase': 'RUNNING', 'station': 'obs_A1', 'index': 0, 'attempt_nav': 0}, {'t_wall': '2026-11-22T02:20:03.936+00:00', 't_sim': 0.0, 'event': 'NAV_ATTEMPT', 'phase': 'RUNNING', 'station': 'obs_A1', 'attempt': 1, 'strategy': 'SAME_GOAL'}, {'t_wall': '2026-11-22T02:20:03.972+00:00', 't_sim': 6.5, 'event': 'OBS_ATTEMPT', 'phase': 'RUNNING', 'station': 'obs_A1', 'attempt': 1}, {'t_wall': '2026-11-22T02:20:03.995+00:00', 't_sim': 8.5, 'event': 'STATION_DONE', 'phase': 'RUNNING', 'station': 'obs_A1', 'nav_attempts': 1, 'obs_attempts': 1, 'frames': 14}, {'t_wall': '2026-11-22T02:20:03.995+00:00', 't_sim': 8.5, 'event': 'STATION_BEGIN', 'phase': 'RUNNING', 'station': 'obs_A2', 'index': 1, 'attempt_nav': 0}, {'t_wall': '2026-11-22T02:20:03.995+00:00', 't_sim': 8.5, 'event': 'NAV_ATTEMPT', 'phase': 'RUNNING', 'station': 'obs_A2', 'attempt': 1, 'strategy': 'SAME_GOAL'}, {'t_wall': '2026-11-22T02:20:04.027+00:00', 't_sim': 15.0, 'event': 'OBS_ATTEMPT', 'phase': 'RUNNING', 'station': 'obs_A2', 'attempt': 1}, {'t_wall': '2026-11-22T02:20:04.061+00:00', 't_sim': 17.0, 'event': 'STATION_DONE', 'phase': 'RUNNING', 'station': 'obs_A2', 'nav_attempts': 1, 'obs_attempts': 1, 'frames': 14}, {'t_wall': '2026-11-22T02:20:04.068+00:00', 't_sim': 17.0, 'event': 'STATION_BEGIN', 'phase': 'RUNNING', 'station': 'obs_B1', 'index': 2, 'attempt_nav': 0}, {'t_wall': '2026-11-22T02:20:04.074+00:00', 't_sim': 17.0, 'event': 'NAV_ATTEMPT', 'phase': 'RUNNING', 'station': 'obs_B1', 'attempt': 1, 'strategy': 'SAME_GOAL'}, {'t_wall': '2026-11-22T02:20:04.100+00:00', 't_sim': 23.5, 'event': 'OBS_ATTEMPT', 'phase': 'RUNNING', 'station': 'obs_B1', 'attempt': 1}], 'checkpoint_updated_at': '2026-11-22T02:20:04.103+00:00', 'pause_flag': False, 'stop_flag': False, 'resumable': True}"
+    },
+    {
+     "check": "interrupted run is resumable",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "check": "resumable report names the missing stations",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "COMPLETED run is not resumable",
+     "ok": true,
+     "detail": "False"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_scorer_rejects_a_lying_summary",
+   "passed": true,
+   "checks": [
+    {
+     "check": "honest run scores 14/14 and exits 0",
+     "ok": true,
+     "detail": "ted retries \n[PASS] S08 DONE requires a successful navigation attempt \n[PASS] S09 a tripped breaker is followed by a HOME leg \n[PASS] S10 checkpoint completed list agrees with summary \n[PASS] S10b checkpoint phase agrees with summary state \n[PASS] S11 journal has mission boundaries \n[PASS] S12 every fault has station + reason \n[PASS] S13 summary carries no inventory verdicts \n\n14/14 checks passed\n"
+    },
+    {
+     "check": "tampered COMPLETED is rejected (exit != 0)",
+     "ok": true,
+     "detail": "1"
+    },
+    {
+     "check": "scorer names the S03 failure",
+     "ok": true,
+     "detail": "LETED \n[PASS] S05 no station completed twice \n[PASS] S06 nav attempt counts match the attempt log \n[PASS] S07 retries_total equals the sum of counted retries \n[PASS] S08 DONE requires a successful navigation attempt \n[PASS] S09 a tripped breaker is followed by a HOME leg \n[PASS] S10 checkpoint completed list agrees with summary \n[FAIL] S10b checkpoint phase agrees with summary state - {'checkpoint': 'INCOMPLETE', 'summary': 'COMPLETED'}\n[PASS] S11 journal has mission boundaries \n[PASS] S12 every fault has station + reason \n[PASS] S13 summary carries no inventory verdicts \n\n12/14 checks passed\n"
+    }
+   ],
+   "error": null
+  },
+  {
+   "test": "test_scorer_rejects_stop_recorded_as_completed",
+   "passed": true,
+   "checks": [
+    {
+     "check": "stop-as-COMPLETED is rejected",
+     "ok": true,
+     "detail": "1"
+    },
+    {
+     "check": "scorer names the S04 failure",
+     "ok": true,
+     "detail": "or_stop'}\n[PASS] S05 no station completed twice \n[PASS] S06 nav attempt counts match the attempt log \n[PASS] S07 retries_total equals the sum of counted retries \n[PASS] S08 DONE requires a successful navigation attempt \n[PASS] S09 a tripped breaker is followed by a HOME leg \n[PASS] S10 checkpoint completed list agrees with summary \n[FAIL] S10b checkpoint phase agrees with summary state - {'checkpoint': 'STOPPED', 'summary': 'COMPLETED'}\n[PASS] S11 journal has mission boundaries \n[PASS] S12 every fault has station + reason \n[PASS] S13 summary carries no inventory verdicts \n\n11/14 checks passed\n"
+    }
+   ],
+   "error": null
+  }
+ ],
+ "summary": {
+  "tests": 30,
+  "checks": 138,
+  "failed_checks": 0,
+  "failed_tests": 0
+ }
+}

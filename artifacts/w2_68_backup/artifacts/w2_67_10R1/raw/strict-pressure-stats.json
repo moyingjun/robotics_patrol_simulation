@@ -1,0 +1,92 @@
+{
+  "scope": "LIVE_GAZEBO",
+  "run_id": "w260_20261126_191835_w210r1",
+  "interval_monotonic": [
+    24220.760630319,
+    24345.760630319
+  ],
+  "total_snapshot_reads": 11498,
+  "active_lease_reads": 7836,
+  "age_all": {
+    "p50_ms": 0.2598,
+    "p95_ms": 35.0197,
+    "p99_ms": 37.8803,
+    "max_ms": 47.0038
+  },
+  "age_with_lease": {
+    "p50_ms": 0.2904,
+    "p95_ms": 35.6593,
+    "p99_ms": 38.1997,
+    "max_ms": 44.7793
+  },
+  "probe_age_when_read": {
+    "p50_ms": 38.7116,
+    "p95_ms": 78.5793,
+    "p99_ms": 88.096,
+    "max_ms": 102.5309
+  },
+  "expired_reads": 0,
+  "expired_lease_reads": 0,
+  "probe_expired_reads": 0,
+  "rejected_reads": 0,
+  "rejected_lease_reads": 0,
+  "observed_gate_frames": 3750,
+  "gate_versions_regressed": 0,
+  "run_ids": [
+    "w260_20261126_191835_w210r1"
+  ],
+  "producer_epochs": [
+    "3a59dc83d4984feda18cfb2fff5373c1"
+  ],
+  "tick_gap": {
+    "p50_ms": 33.3285,
+    "p95_ms": 37.0312,
+    "p99_ms": 39.5126,
+    "max_ms": 49.2747
+  },
+  "guard_wait": {
+    "p50_ms": 0.001,
+    "p95_ms": 0.002,
+    "p99_ms": 0.0029,
+    "max_ms": 0.1213
+  },
+  "producer_work": {
+    "p50_ms": 0.4877,
+    "p95_ms": 3.1155,
+    "p99_ms": 5.2948,
+    "max_ms": 8.7937
+  },
+  "graph_probe_cost": {
+    "p50_ms": 1.8425,
+    "p95_ms": 4.2477,
+    "p99_ms": 7.5532,
+    "max_ms": 16.0994
+  },
+  "ownership_probe_cost": {
+    "p50_ms": 0.3629,
+    "p95_ms": 2.7533,
+    "p99_ms": 6.8009,
+    "max_ms": 13.1911
+  },
+  "file_mirror": {
+    "snapshot_created_at": 24607.849280047,
+    "snapshot_version": 11932,
+    "run_id": "w260_20261126_191835_w210r1",
+    "producer_epoch": "3a59dc83d4984feda18cfb2fff5373c1",
+    "generation": 10,
+    "probe_version": 7351,
+    "probe_created_at": 24607.835549208,
+    "probe_age": 0.013725438999244943,
+    "audit_write_at": 24607.876127614,
+    "dropped": 0
+  },
+  "load": {
+    "event": "pressure_end",
+    "monotonic": 24345.768935711,
+    "api_reads": 625,
+    "same_run_ok": 625,
+    "mirror_invalid": 0,
+    "mirror_regressed": 0,
+    "run_id": "w260_20261126_191835_w210r1"
+  }
+}

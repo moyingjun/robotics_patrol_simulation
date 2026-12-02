@@ -1,0 +1,676 @@
+{
+ "normal": {
+  "run_id": "w260_20261122_130537_webdbf9",
+  "state": "COMPLETED",
+  "completed": [
+   "obs_A1",
+   "obs_A2",
+   "obs_B1",
+   "obs_B2"
+  ],
+  "failed": [],
+  "retries_total": 0,
+  "breaker": false,
+  "vision_restarts": 0,
+  "home_ok": true,
+  "duration_sim_s": 124.26,
+  "stations": {
+   "obs_A1": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 83
+   },
+   "obs_A2": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 106
+   },
+   "obs_B1": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 92
+   },
+   "obs_B2": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 99
+   }
+  },
+  "score": {
+   "passed": 14,
+   "total": 14,
+   "ok": true
+  },
+  "inventory": {
+   "OCCUPIED": 10,
+   "EMPTY": 6,
+   "UNKNOWN": 0
+  },
+  "eval": {
+   "decided": 16,
+   "abstain": 0,
+   "abstain_as_expected": 0,
+   "states_correct_vs_gt": 16,
+   "state_accuracy_vs_gt": 1.0,
+   "states_correct_vs_gt_core": 16,
+   "state_accuracy_vs_gt_core": 1.0,
+   "core_rows": 16,
+   "expected_abstentions": 0,
+   "identity_correct": 10,
+   "identity_accuracy": 1.0,
+   "expected_correct": 16,
+   "expected_accuracy": 1.0,
+   "false_empty_critical": 0,
+   "false_occupied": 0,
+   "gt_occupied": 10,
+   "gt_empty": 6,
+   "all_slots_decided": true,
+   "anomaly_types_expected": [],
+   "anomaly_types_observed": [],
+   "anomalies_as_expected": true
+  },
+  "amcl": {
+   "xy_m": {
+    "n": 886,
+    "mean": 0.0284,
+    "median": 0.0258,
+    "p95": 0.0672,
+    "max": 0.0672
+   },
+   "yaw_deg": {
+    "n": 886,
+    "mean": 0.4753,
+    "median": 0.5414,
+    "p95": 0.9505,
+    "max": 1.1965
+   },
+   "mean_error_vector": {
+    "dx": 0.0163,
+    "dy": -0.0091
+   },
+   "mean_signed_yaw_deg": -0.271
+  }
+ },
+ "pause": {
+  "run_id": "w260_20261122_132924_web9112",
+  "state": "COMPLETED",
+  "completed": [
+   "obs_A1",
+   "obs_A2",
+   "obs_B1",
+   "obs_B2"
+  ],
+  "failed": [],
+  "retries_total": 0,
+  "breaker": false,
+  "vision_restarts": 0,
+  "home_ok": true,
+  "duration_sim_s": 129.26,
+  "stations": {
+   "obs_A1": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 86
+   },
+   "obs_A2": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 109
+   },
+   "obs_B1": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 87
+   },
+   "obs_B2": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 98
+   }
+  },
+  "score": {
+   "passed": 14,
+   "total": 14,
+   "ok": true
+  },
+  "inventory": {
+   "OCCUPIED": 10,
+   "EMPTY": 6,
+   "UNKNOWN": 0
+  },
+  "eval": {
+   "decided": 16,
+   "abstain": 0,
+   "abstain_as_expected": 0,
+   "states_correct_vs_gt": 16,
+   "state_accuracy_vs_gt": 1.0,
+   "states_correct_vs_gt_core": 16,
+   "state_accuracy_vs_gt_core": 1.0,
+   "core_rows": 16,
+   "expected_abstentions": 0,
+   "identity_correct": 10,
+   "identity_accuracy": 1.0,
+   "expected_correct": 16,
+   "expected_accuracy": 1.0,
+   "false_empty_critical": 0,
+   "false_occupied": 0,
+   "gt_occupied": 10,
+   "gt_empty": 6,
+   "all_slots_decided": true,
+   "anomaly_types_expected": [],
+   "anomaly_types_observed": [],
+   "anomalies_as_expected": true
+  },
+  "amcl": {
+   "xy_m": {
+    "n": 916,
+    "mean": 0.025,
+    "median": 0.0239,
+    "p95": 0.0441,
+    "max": 0.0573
+   },
+   "yaw_deg": {
+    "n": 916,
+    "mean": 0.4123,
+    "median": 0.3352,
+    "p95": 1.0886,
+    "max": 1.2548
+   },
+   "mean_error_vector": {
+    "dx": 0.0052,
+    "dy": -0.013
+   },
+   "mean_signed_yaw_deg": -0.124
+  }
+ },
+ "vision": {
+  "run_id": "w260_20261122_133522_web0136",
+  "state": "COMPLETED",
+  "completed": [
+   "obs_A1",
+   "obs_A2",
+   "obs_B1",
+   "obs_B2"
+  ],
+  "failed": [],
+  "retries_total": 1,
+  "breaker": false,
+  "vision_restarts": 1,
+  "home_ok": true,
+  "duration_sim_s": 131.73,
+  "stations": {
+   "obs_A1": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 87
+   },
+   "obs_A2": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 100
+   },
+   "obs_B1": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 88
+   },
+   "obs_B2": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 87
+   }
+  },
+  "score": {
+   "passed": 14,
+   "total": 14,
+   "ok": true
+  },
+  "inventory": {
+   "OCCUPIED": 10,
+   "EMPTY": 6,
+   "UNKNOWN": 0
+  },
+  "eval": {
+   "decided": 16,
+   "abstain": 0,
+   "abstain_as_expected": 0,
+   "states_correct_vs_gt": 16,
+   "state_accuracy_vs_gt": 1.0,
+   "states_correct_vs_gt_core": 16,
+   "state_accuracy_vs_gt_core": 1.0,
+   "core_rows": 16,
+   "expected_abstentions": 0,
+   "identity_correct": 10,
+   "identity_accuracy": 1.0,
+   "expected_correct": 16,
+   "expected_accuracy": 1.0,
+   "false_empty_critical": 0,
+   "false_occupied": 0,
+   "gt_occupied": 10,
+   "gt_empty": 6,
+   "all_slots_decided": true,
+   "anomaly_types_expected": [],
+   "anomaly_types_observed": [],
+   "anomalies_as_expected": true
+  },
+  "amcl": {
+   "xy_m": {
+    "n": 811,
+    "mean": 0.0236,
+    "median": 0.0208,
+    "p95": 0.0464,
+    "max": 0.0662
+   },
+   "yaw_deg": {
+    "n": 811,
+    "mean": 0.4102,
+    "median": 0.4016,
+    "p95": 0.8643,
+    "max": 1.5825
+   },
+   "mean_error_vector": {
+    "dx": 0.0101,
+    "dy": -0.0052
+   },
+   "mean_signed_yaw_deg": -0.2
+  }
+ },
+ "resume": {
+  "run_id": "w260_20261122_135845_web59af",
+  "state": "COMPLETED",
+  "completed": [
+   "obs_A1",
+   "obs_A2",
+   "obs_B1",
+   "obs_B2"
+  ],
+  "failed": [],
+  "retries_total": 0,
+  "breaker": false,
+  "vision_restarts": 0,
+  "home_ok": true,
+  "duration_sim_s": 72.74,
+  "stations": {
+   "obs_A1": {
+    "state": "SKIPPED_DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 76
+   },
+   "obs_A2": {
+    "state": "SKIPPED_DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 94
+   },
+   "obs_B1": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 82
+   },
+   "obs_B2": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 88
+   }
+  },
+  "score": {
+   "passed": 14,
+   "total": 14,
+   "ok": true
+  },
+  "inventory": {
+   "OCCUPIED": 10,
+   "EMPTY": 6,
+   "UNKNOWN": 0
+  },
+  "eval": {
+   "decided": 16,
+   "abstain": 0,
+   "abstain_as_expected": 0,
+   "states_correct_vs_gt": 16,
+   "state_accuracy_vs_gt": 1.0,
+   "states_correct_vs_gt_core": 16,
+   "state_accuracy_vs_gt_core": 1.0,
+   "core_rows": 16,
+   "expected_abstentions": 0,
+   "identity_correct": 10,
+   "identity_accuracy": 1.0,
+   "expected_correct": 16,
+   "expected_accuracy": 1.0,
+   "false_empty_critical": 0,
+   "false_occupied": 0,
+   "gt_occupied": 10,
+   "gt_empty": 6,
+   "all_slots_decided": true,
+   "anomaly_types_expected": [],
+   "anomaly_types_observed": [],
+   "anomalies_as_expected": true
+  },
+  "amcl": {
+   "xy_m": {
+    "n": 1141,
+    "mean": 1.1478,
+    "median": 0.0417,
+    "p95": 4.0541,
+    "max": 4.0541
+   },
+   "yaw_deg": {
+    "n": 1141,
+    "mean": 45.5478,
+    "median": 0.5735,
+    "p95": 177.822,
+    "max": 179.8747
+   },
+   "mean_error_vector": {
+    "dx": 0.558,
+    "dy": -0.2182
+   },
+   "mean_signed_yaw_deg": 16.651
+  }
+ },
+ "breaker_home_ok": {
+  "run_id": "w260r1_breaker_20261122_142800",
+  "state": "ABORTED_SAFE_HOME",
+  "completed": [],
+  "failed": [
+   "obs_A1",
+   "obs_A2",
+   "obs_B1"
+  ],
+  "retries_total": 6,
+  "breaker": true,
+  "vision_restarts": 0,
+  "home_ok": true,
+  "duration_sim_s": 173.94,
+  "stations": {
+   "obs_A1": {
+    "state": "FAILED_NAV",
+    "nav_attempts": 3,
+    "obs_attempts": 0,
+    "frames": null
+   },
+   "obs_A2": {
+    "state": "FAILED_NAV",
+    "nav_attempts": 3,
+    "obs_attempts": 0,
+    "frames": null
+   },
+   "obs_B1": {
+    "state": "FAILED_NAV",
+    "nav_attempts": 3,
+    "obs_attempts": 0,
+    "frames": null
+   },
+   "obs_B2": {
+    "state": "PENDING",
+    "nav_attempts": 0,
+    "obs_attempts": 0,
+    "frames": null
+   }
+  },
+  "score": {
+   "passed": 14,
+   "total": 14,
+   "ok": true
+  },
+  "inventory": {
+   "OCCUPIED": 3,
+   "EMPTY": 3,
+   "UNKNOWN": 10
+  },
+  "eval": {
+   "decided": 6,
+   "abstain": 10,
+   "abstain_as_expected": 0,
+   "states_correct_vs_gt": 6,
+   "state_accuracy_vs_gt": 0.375,
+   "states_correct_vs_gt_core": 6,
+   "state_accuracy_vs_gt_core": 0.375,
+   "core_rows": 16,
+   "expected_abstentions": 0,
+   "identity_correct": 3,
+   "identity_accuracy": 0.3,
+   "expected_correct": 6,
+   "expected_accuracy": 0.375,
+   "false_empty_critical": 0,
+   "false_occupied": 0,
+   "gt_occupied": 10,
+   "gt_empty": 6,
+   "all_slots_decided": false,
+   "anomaly_types_expected": [],
+   "anomaly_types_observed": [],
+   "anomalies_as_expected": true
+  },
+  "amcl": {
+   "xy_m": {
+    "n": 1254,
+    "mean": 0.0354,
+    "median": 0.0333,
+    "p95": 0.0589,
+    "max": 0.0738
+   },
+   "yaw_deg": {
+    "n": 1254,
+    "mean": 0.513,
+    "median": 0.5174,
+    "p95": 1.2199,
+    "max": 2.5358
+   },
+   "mean_error_vector": {
+    "dx": 0.029,
+    "dy": -0.0103
+   },
+   "mean_signed_yaw_deg": -0.045
+  }
+ },
+ "breaker_home_fail": {
+  "run_id": "w260r1_homefail_20261122_143754",
+  "state": "FAILED",
+  "completed": [],
+  "failed": [
+   "obs_A1",
+   "obs_A2",
+   "obs_B1"
+  ],
+  "retries_total": 8,
+  "breaker": true,
+  "vision_restarts": 0,
+  "home_ok": false,
+  "duration_sim_s": 270.04,
+  "stations": {
+   "obs_A1": {
+    "state": "FAILED_NAV",
+    "nav_attempts": 3,
+    "obs_attempts": 0,
+    "frames": null
+   },
+   "obs_A2": {
+    "state": "FAILED_NAV",
+    "nav_attempts": 3,
+    "obs_attempts": 0,
+    "frames": null
+   },
+   "obs_B1": {
+    "state": "FAILED_NAV",
+    "nav_attempts": 3,
+    "obs_attempts": 0,
+    "frames": null
+   },
+   "obs_B2": {
+    "state": "PENDING",
+    "nav_attempts": 0,
+    "obs_attempts": 0,
+    "frames": null
+   }
+  },
+  "score": {
+   "passed": 14,
+   "total": 14,
+   "ok": true
+  },
+  "inventory": {
+   "OCCUPIED": 4,
+   "EMPTY": 3,
+   "UNKNOWN": 9
+  },
+  "eval": {
+   "decided": 7,
+   "abstain": 9,
+   "abstain_as_expected": 0,
+   "states_correct_vs_gt": 7,
+   "state_accuracy_vs_gt": 0.4375,
+   "states_correct_vs_gt_core": 7,
+   "state_accuracy_vs_gt_core": 0.4375,
+   "core_rows": 16,
+   "expected_abstentions": 0,
+   "identity_correct": 4,
+   "identity_accuracy": 0.4,
+   "expected_correct": 7,
+   "expected_accuracy": 0.4375,
+   "false_empty_critical": 0,
+   "false_occupied": 0,
+   "gt_occupied": 10,
+   "gt_empty": 6,
+   "all_slots_decided": false,
+   "anomaly_types_expected": [],
+   "anomaly_types_observed": [],
+   "anomalies_as_expected": true
+  },
+  "amcl": {
+   "xy_m": {
+    "n": 1955,
+    "mean": 0.036,
+    "median": 0.036,
+    "p95": 0.0583,
+    "max": 0.08
+   },
+   "yaw_deg": {
+    "n": 1955,
+    "mean": 0.5285,
+    "median": 0.4234,
+    "p95": 1.4832,
+    "max": 1.8569
+   },
+   "mean_error_vector": {
+    "dx": 0.0291,
+    "dy": -0.0102
+   },
+   "mean_signed_yaw_deg": 0.249
+  }
+ },
+ "single_station_fail": {
+  "run_id": "w260r1_breaker_20261122_141740",
+  "state": "INCOMPLETE",
+  "completed": [
+   "obs_A1",
+   "obs_A2",
+   "obs_B1"
+  ],
+  "failed": [
+   "obs_B2"
+  ],
+  "retries_total": 2,
+  "breaker": false,
+  "vision_restarts": 0,
+  "home_ok": true,
+  "duration_sim_s": 201.63,
+  "stations": {
+   "obs_A1": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 75
+   },
+   "obs_A2": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 120
+   },
+   "obs_B1": {
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1,
+    "frames": 103
+   },
+   "obs_B2": {
+    "state": "FAILED_NAV",
+    "nav_attempts": 3,
+    "obs_attempts": 0,
+    "frames": null
+   }
+  },
+  "score": {
+   "passed": 14,
+   "total": 14,
+   "ok": true
+  },
+  "inventory": {
+   "OCCUPIED": 10,
+   "EMPTY": 4,
+   "UNKNOWN": 2
+  },
+  "eval": {
+   "decided": 14,
+   "abstain": 2,
+   "abstain_as_expected": 0,
+   "states_correct_vs_gt": 14,
+   "state_accuracy_vs_gt": 0.875,
+   "states_correct_vs_gt_core": 14,
+   "state_accuracy_vs_gt_core": 0.875,
+   "core_rows": 16,
+   "expected_abstentions": 0,
+   "identity_correct": 9,
+   "identity_accuracy": 0.9,
+   "expected_correct": 13,
+   "expected_accuracy": 0.8125,
+   "false_empty_critical": 0,
+   "false_occupied": 0,
+   "gt_occupied": 10,
+   "gt_empty": 6,
+   "all_slots_decided": false,
+   "anomaly_types_expected": [],
+   "anomaly_types_observed": [
+    "MISSING_ITEM",
+    "WRONG_LOCATION"
+   ],
+   "anomalies_as_expected": false
+  },
+  "amcl": {
+   "xy_m": {
+    "n": 1452,
+    "mean": 0.0422,
+    "median": 0.0382,
+    "p95": 0.101,
+    "max": 0.1052
+   },
+   "yaw_deg": {
+    "n": 1452,
+    "mean": 0.7864,
+    "median": 0.6583,
+    "p95": 1.9738,
+    "max": 2.9776
+   },
+   "mean_error_vector": {
+    "dx": -0.0083,
+    "dy": -0.0223
+   },
+   "mean_signed_yaw_deg": -0.145
+  }
+ }
+}

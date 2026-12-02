@@ -1,0 +1,174 @@
+{
+  "ok": true,
+  "reason": "confirmed",
+  "run_id": "w266o_20261127_155842_88054083b0",
+  "monotonic": 98754.004793712,
+  "cancel": {
+    "ok": true,
+    "phase": "STOPPED_SETTLED",
+    "active_before": [],
+    "cancels": [
+      {
+        "action": "/navigate_through_poses",
+        "uuid": null,
+        "return_code": 0,
+        "goals_canceling": []
+      },
+      {
+        "action": "/follow_waypoints",
+        "uuid": null,
+        "return_code": 0,
+        "goals_canceling": []
+      },
+      {
+        "action": "/navigate_to_pose",
+        "uuid": null,
+        "return_code": 0,
+        "goals_canceling": []
+      }
+    ],
+    "actions_checked": [
+      "/follow_waypoints",
+      "/navigate_through_poses",
+      "/navigate_to_pose"
+    ],
+    "action_results": {},
+    "action_outcomes": [],
+    "pending": [],
+    "remaining_active": [],
+    "issues": [],
+    "pending_goal_submissions": [],
+    "unverified_motion_risk": false,
+    "quiet": {
+      "window_s": 2.1311910880031064,
+      "gt_max_displacement_m": 0.0,
+      "gt_final_displacement_m": 0.0,
+      "gt_max_yaw_delta_rad": 0.0,
+      "odom_samples": 10,
+      "gt_samples": 5
+    },
+    "cmd_samples": 10,
+    "cmd_vel_publishers": [
+      "collision_monitor"
+    ],
+    "joint_window_s": 2.03255219499988,
+    "zero_start": 98750.586280028,
+    "zero_end": 98752.618832223
+  },
+  "teardown": {
+    "ok": true,
+    "stages": [
+      {
+        "pid": 868257,
+        "signal": 2
+      },
+      {
+        "pid": 868296,
+        "signal": 2
+      },
+      {
+        "pid": 868297,
+        "signal": 2
+      },
+      {
+        "pid": 868298,
+        "signal": 2
+      },
+      {
+        "pid": 868299,
+        "signal": 2
+      },
+      {
+        "pid": 868441,
+        "signal": 2
+      },
+      {
+        "pid": 868442,
+        "signal": 2
+      },
+      {
+        "pid": 868443,
+        "signal": 2
+      },
+      {
+        "pid": 868560,
+        "signal": 2
+      },
+      {
+        "pid": 868632,
+        "signal": 2
+      },
+      {
+        "pid": 868645,
+        "signal": 2
+      },
+      {
+        "pid": 868646,
+        "signal": 2
+      },
+      {
+        "pid": 868647,
+        "signal": 2
+      },
+      {
+        "pid": 868648,
+        "signal": 2
+      },
+      {
+        "pid": 868657,
+        "signal": 2
+      },
+      {
+        "pid": 868677,
+        "signal": 2
+      },
+      {
+        "pid": 868680,
+        "signal": 2
+      },
+      {
+        "pid": 868684,
+        "signal": 2
+      },
+      {
+        "pid": 868685,
+        "signal": 2
+      },
+      {
+        "pid": 868686,
+        "signal": 2
+      },
+      {
+        "pid": 868687,
+        "signal": 2
+      },
+      {
+        "pid": 868943,
+        "signal": 2
+      },
+      {
+        "pid": 868944,
+        "signal": 2
+      },
+      {
+        "pid": 868945,
+        "signal": 2
+      },
+      {
+        "pid": 874142,
+        "signal": 2
+      },
+      {
+        "pid": 874144,
+        "signal": 2
+      }
+    ],
+    "remaining_token_pids": [],
+    "post_teardown_procs_excluding_status_gateway": 0,
+    "post_teardown_procs": null,
+    "port_8848_free": false,
+    "status_gateway_retained": true,
+    "semaphores_deleted": false,
+    "duration_s": 1.0342
+  }
+}

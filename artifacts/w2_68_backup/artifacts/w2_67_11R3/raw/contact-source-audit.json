@@ -1,0 +1,36 @@
+{
+  "transport_scope": "w260_20261127_032219_w211r3_7654",
+  "contact_topic_matches": [],
+  "xml": [
+    {
+      "source": "artifacts\\w2_57\\world\\w257_scn_a.sdf",
+      "sensors": [],
+      "contact_sensor_count": 0,
+      "plugin_contact_matches": []
+    },
+    {
+      "source": "artifacts\\w2_67_11R3\\runtime-data\\w260_20261127_032219_w211r3_7654\\robot_w211.sdf",
+      "sensors": [
+        {
+          "name": "inspection_rgb",
+          "type": "camera"
+        },
+        {
+          "name": "tb3_imu",
+          "type": "imu"
+        },
+        {
+          "name": "hls_lfcd_lds",
+          "type": "gpu_lidar"
+        },
+        {
+          "name": "intel_realsense_r200_depth",
+          "type": "depth"
+        }
+      ],
+      "contact_sensor_count": 0,
+      "plugin_contact_matches": []
+    }
+  ],
+  "collision_count_status": "NOT VERIFIED"
+}

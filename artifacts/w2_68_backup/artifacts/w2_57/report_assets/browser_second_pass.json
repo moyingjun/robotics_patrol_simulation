@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "js_errors": [],
+  "shots": [
+    "console_w257_anomaly_SCN-B.png",
+    "console_w257_anomaly_SCN-C.png",
+    "console_w257_anomaly_SCN-D.png"
+  ]
+}

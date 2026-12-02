@@ -1,0 +1,21 @@
+{
+  "B1-L2-C2": {
+    "slot_id": "B1-L2-C2",
+    "state": "OCCUPIED",
+    "object_id": "BIN-108",
+    "sku_id": "SKU-H-8001",
+    "marker_id": 27,
+    "unknown_reason": null,
+    "last_seen_sim": 153.375,
+    "last_decidable_sim": 153.375,
+    "evidence": "patrol/vp_B1_0035_a1_dd5dbb.jsonl",
+    "station": "vp_B1_0035",
+    "viewpoint": "vp_B1_0035",
+    "candidate_map": [
+      2.99,
+      1.01
+    ],
+    "candidate_yaw": -1.37936,
+    "attempt": 1
+  }
+}

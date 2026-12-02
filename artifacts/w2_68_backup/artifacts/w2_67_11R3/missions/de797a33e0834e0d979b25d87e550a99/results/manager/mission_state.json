@@ -1,0 +1,235 @@
+{
+ "schema": "w260.manager.state.v1",
+ "run_id": "results",
+ "updated_at": "2026-11-26T19:43:56.911+00:00",
+ "phase": "INCOMPLETE",
+ "error": null,
+ "resumed": false,
+ "started_sim": 85.563,
+ "sim_now": 156.534,
+ "stations_order": [
+  "obs_A2",
+  "obs_B1"
+ ],
+ "completed": [
+  "obs_A2"
+ ],
+ "failed": [
+  "obs_B1"
+ ],
+ "stations": {
+  "obs_A2": {
+   "station": "obs_A2",
+   "index": 0,
+   "state": "DONE",
+   "nav_attempts": 1,
+   "obs_attempts": 1,
+   "nav_attempt_log": [
+    {
+     "attempt": 1,
+     "strategy": "SAME_GOAL",
+     "ok": true,
+     "status": 4,
+     "paused": false,
+     "stopped": false,
+     "timed_out": false,
+     "rejected": false,
+     "cancel_ack": null,
+     "cancel_return_code": null,
+     "result_pending": false,
+     "duration_s": 18.672903052000038,
+     "t_sim": 106.41
+    }
+   ],
+   "obs_attempt_log": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "frames": 142,
+     "raw_saved": 18,
+     "decidable_slots": 0,
+     "vision_ok": true,
+     "paused": false,
+     "stopped": false,
+     "t_sim": 125.451
+    }
+   ],
+   "consecutive_failures_at_start": 0,
+   "last_fault": null,
+   "arrival_pose": {
+    "x": 3.867,
+    "y": -0.4993,
+    "yaw": 1.5077
+   },
+   "settle_sim_s": 0.53,
+   "window": {
+    "t0_sim": 107.109,
+    "t1_sim": 125.118,
+    "frames": 142,
+    "raw_saved": 18,
+    "window_file": "window_obs_A2_a1_9d0e9b.json",
+    "attempt": 1
+   }
+  },
+  "obs_B1": {
+   "station": "obs_B1",
+   "index": 1,
+   "state": "FAILED_NAV",
+   "nav_attempts": 3,
+   "obs_attempts": 0,
+   "nav_attempt_log": [
+    {
+     "attempt": 1,
+     "strategy": "SAME_GOAL",
+     "ok": false,
+     "status": -3,
+     "paused": false,
+     "stopped": false,
+     "timed_out": false,
+     "rejected": true,
+     "cancel_ack": null,
+     "cancel_return_code": null,
+     "result_pending": false,
+     "duration_s": null,
+     "t_sim": 126.573
+    },
+    {
+     "attempt": 2,
+     "strategy": "REPLAN",
+     "ok": false,
+     "status": -3,
+     "paused": false,
+     "stopped": false,
+     "timed_out": false,
+     "rejected": true,
+     "cancel_ack": null,
+     "cancel_return_code": null,
+     "result_pending": false,
+     "duration_s": null,
+     "t_sim": 130.707
+    },
+    {
+     "attempt": 3,
+     "strategy": "VIA_HOME",
+     "ok": false,
+     "status": -3,
+     "paused": false,
+     "stopped": false,
+     "timed_out": false,
+     "rejected": true,
+     "cancel_ack": null,
+     "cancel_return_code": null,
+     "result_pending": false,
+     "duration_s": null,
+     "t_sim": 156.147
+    }
+   ],
+   "obs_attempt_log": [],
+   "consecutive_failures_at_start": 0,
+   "last_fault": {
+    "kind": "NAV",
+    "station": "obs_B1",
+    "reason": "NAV_REJECTED",
+    "attempt": 3,
+    "t_sim": 156.183,
+    "status": -3,
+    "timed_out": false,
+    "rejected": true
+   },
+   "arrival_pose": null,
+   "settle_sim_s": null,
+   "window": null
+  }
+ },
+ "retries_total": 2,
+ "consecutive_failures": 1,
+ "breaker_tripped": false,
+ "max_consecutive": 3,
+ "faults": [
+  {
+   "kind": "NAV",
+   "station": "obs_B1",
+   "reason": "NAV_REJECTED",
+   "attempt": 1,
+   "t_sim": 126.6,
+   "status": -3,
+   "timed_out": false,
+   "rejected": true
+  },
+  {
+   "kind": "NAV",
+   "station": "obs_B1",
+   "reason": "NAV_REJECTED",
+   "attempt": 2,
+   "t_sim": 130.737,
+   "status": -3,
+   "timed_out": false,
+   "rejected": true
+  },
+  {
+   "kind": "NAV",
+   "station": "obs_B1",
+   "reason": "NAV_REJECTED",
+   "attempt": 3,
+   "t_sim": 156.183,
+   "status": -3,
+   "timed_out": false,
+   "rejected": true
+  }
+ ],
+ "recovery": {
+  "state": "NONE",
+  "station": null,
+  "since_sim": 156.513,
+  "note": ""
+ },
+ "vision_restart_requests": 0,
+ "station_restarts": {},
+ "policy": {
+  "nav": {
+   "max_attempts": 3,
+   "replan_from_attempt": 2,
+   "via_home_from_attempt": 3,
+   "backoff_s": [
+    0.5,
+    1.5,
+    3.0
+   ]
+  },
+  "observation": {
+   "max_attempts": 2,
+   "min_frames": 8,
+   "min_raw": 1,
+   "vision_stale_s": 5.0,
+   "vision_recover_wait_s": 30.0,
+   "vision_restart_requests": 1,
+   "vision_restart_total": 6
+  },
+  "faults": {
+   "max_consecutive": 3,
+   "home_max_attempts": 3
+  },
+  "mission": {
+   "poll_s": 0.2
+  }
+ },
+ "home_leg": {
+  "reason": "mission_partial",
+  "attempts": 1,
+  "nav": {
+   "status": 4,
+   "ok": true,
+   "timed_out": false,
+   "rejected": false,
+   "paused": false,
+   "stopped": false,
+   "duration_s": 0.13
+  },
+  "final_pose": {
+   "x": -0.0073,
+   "y": 0.0193,
+   "yaw": -0.0194
+  },
+  "ok": true
+ }
+}

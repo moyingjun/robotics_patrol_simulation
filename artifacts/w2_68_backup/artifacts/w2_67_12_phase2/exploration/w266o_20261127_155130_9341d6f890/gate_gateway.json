@@ -1,0 +1,120 @@
+{
+  "schema": "w266-gateway-check/1",
+  "started_at": "2026-11-27T07:52:01.002856+00:00",
+  "base_url": "http://127.0.0.1:8848",
+  "ok": true,
+  "ended_at": "2026-11-27T07:52:06.063799+00:00",
+  "meta": {
+    "map_id": "sha256:cf6751ff8305afb4",
+    "frame_id": "map",
+    "stamp": {
+      "sec": 24,
+      "nanosec": 600000000
+    },
+    "stamp_ns": 24600000000,
+    "width": 161,
+    "height": 121,
+    "resolution": 0.05000000074505806,
+    "origin": [
+      -1.423413910971088,
+      -3.0236513170165105,
+      0.0
+    ],
+    "encoding": "trinary",
+    "occupancy": {
+      "unknown": -1,
+      "free": 0,
+      "occupied": 100,
+      "lethal_threshold": 100
+    },
+    "display": {
+      "y_flip": "v = height - 1 - j",
+      "cell_center": "map cell (i,j) center -> display (i+0.5, height-j-0.5)"
+    },
+    "schema": "w266-map-gateway/1",
+    "source": "nav_msgs/OccupancyGrid",
+    "navigation_truth": "nav_msgs/OccupancyGrid",
+    "png_role": "display_only",
+    "received_utc": "2026-11-27T07:52:05.941889+00:00",
+    "age_s": 0.11,
+    "stale": false,
+    "update_count": 2,
+    "png_url": "/api/map.png?v=sha256:cf6751ff8305afb4"
+  },
+  "attempts": [
+    {
+      "at_utc": "2026-11-27T07:52:01.002879+00:00",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "at_utc": "2026-11-27T07:52:02.044040+00:00",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "at_utc": "2026-11-27T07:52:03.044692+00:00",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "at_utc": "2026-11-27T07:52:04.045257+00:00",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "at_utc": "2026-11-27T07:52:05.045842+00:00",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "at_utc": "2026-11-27T07:52:06.046583+00:00",
+      "health": {
+        "ok": true,
+        "schema": "w266-map-gateway/1",
+        "service": "w266_map_gateway",
+        "map_ready": true,
+        "map_id": "sha256:cf6751ff8305afb4",
+        "navigation_truth": "nav_msgs/OccupancyGrid",
+        "png_role": "display_only"
+      },
+      "meta": {
+        "map_id": "sha256:cf6751ff8305afb4",
+        "frame_id": "map",
+        "stamp": {
+          "sec": 24,
+          "nanosec": 600000000
+        },
+        "stamp_ns": 24600000000,
+        "width": 161,
+        "height": 121,
+        "resolution": 0.05000000074505806,
+        "origin": [
+          -1.423413910971088,
+          -3.0236513170165105,
+          0.0
+        ],
+        "encoding": "trinary",
+        "occupancy": {
+          "unknown": -1,
+          "free": 0,
+          "occupied": 100,
+          "lethal_threshold": 100
+        },
+        "display": {
+          "y_flip": "v = height - 1 - j",
+          "cell_center": "map cell (i,j) center -> display (i+0.5, height-j-0.5)"
+        },
+        "schema": "w266-map-gateway/1",
+        "source": "nav_msgs/OccupancyGrid",
+        "navigation_truth": "nav_msgs/OccupancyGrid",
+        "png_role": "display_only",
+        "received_utc": "2026-11-27T07:52:05.941889+00:00",
+        "age_s": 0.11,
+        "stale": false,
+        "update_count": 2,
+        "png_url": "/api/map.png?v=sha256:cf6751ff8305afb4"
+      },
+      "problems": []
+    }
+  ],
+  "map_id": "sha256:cf6751ff8305afb4",
+  "width": 161,
+  "height": 121,
+  "resolution": 0.05000000074505806
+}

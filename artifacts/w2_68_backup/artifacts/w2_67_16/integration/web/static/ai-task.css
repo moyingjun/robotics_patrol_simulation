@@ -1,0 +1,255 @@
+/* C5 AI task module — panel + region selection.
+ *
+ * All selectors are namespaced `.c5-*` so the file can be linked next to the C4
+ * workbench style sheet without touching it.  Colours fall back to the C4
+ * palette when its custom properties are absent, so the component also renders
+ * correctly on a bare page.
+ */
+
+.c5-ai {
+  --c5-ink: var(--ink, #172433);
+  --c5-muted: var(--muted, #5b6b7c);
+  --c5-faint: var(--faint, #7d8c9b);
+  --c5-line: var(--line, #d5dee7);
+  --c5-paper: var(--paper, #ffffff);
+  --c5-page: var(--page, #edf2f6);
+  --c5-blue: var(--blue, #245f8f);
+  --c5-blue-soft: var(--blue-soft, #e7eff7);
+  --c5-teal: var(--teal, #0b6f6a);
+  --c5-teal-soft: var(--teal-soft, #e1f1ef);
+  --c5-amber: var(--amber, #9a5b18);
+  --c5-amber-soft: var(--amber-soft, #fbf0dd);
+  --c5-red: var(--red, #a42a3a);
+  --c5-red-soft: var(--red-soft, #fbe9ec);
+  --c5-green: var(--green, #2f6f55);
+  --c5-green-soft: var(--green-soft, #e5f2ea);
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--c5-line);
+  border-radius: 10px;
+  background: var(--c5-paper);
+  color: var(--c5-ink);
+  font: 13px/1.5 "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+}
+
+.c5-ai-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.c5-ai-head h3 { margin: 0; font-size: .95rem; letter-spacing: .01em; }
+
+.c5-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--c5-line);
+  background: var(--c5-page);
+  color: var(--c5-muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.c5-badge[data-state="BUSY"] { background: var(--c5-amber-soft); color: var(--c5-amber); border-color: #e6cfab; }
+.c5-badge[data-state="READY"] { background: var(--c5-blue-soft); color: var(--c5-blue); border-color: #bcd2e6; }
+.c5-badge[data-state="CONFIRMED"] { background: var(--c5-green-soft); color: var(--c5-green); border-color: #bcd9c8; }
+.c5-badge[data-state="MEASURED"] { background: var(--c5-green-soft); color: var(--c5-green); border-color: #bcd9c8; }
+.c5-badge[data-state="REFERENCE"] { background: var(--c5-amber-soft); color: var(--c5-amber); border-color: #e6cfab; }
+
+.c5-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border: 1px solid var(--c5-line);
+  border-radius: 8px;
+  background: #fbfcfd;
+}
+.c5-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--c5-muted);
+  text-transform: uppercase;
+}
+
+.c5-row { display: flex; align-items: center; gap: 6px; }
+.c5-row-wrap { flex-wrap: wrap; }
+
+.c5-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--c5-line);
+  border-radius: 6px;
+  background: var(--c5-paper);
+  color: var(--c5-ink);
+  font: inherit;
+}
+.c5-input:focus-visible { outline: 2px solid #9dc2e0; outline-offset: 1px; }
+.c5-input-num { flex: 0 0 88px; }
+.c5-input::placeholder { color: var(--c5-faint); }
+
+.c5-btn {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--c5-line);
+  border-radius: 6px;
+  background: var(--c5-paper);
+  color: var(--c5-ink);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.c5-btn:hover:not(:disabled) { border-color: var(--c5-line-strong, #b8c6d3); background: #f4f8fb; }
+.c5-btn:disabled { opacity: .5; cursor: not-allowed; }
+.c5-btn-primary {
+  border-color: #bcd2e6;
+  background: var(--c5-blue-soft);
+  color: var(--c5-blue);
+  font-weight: 600;
+}
+.c5-btn-primary:hover:not(:disabled) { background: #d9e7f3; }
+.c5-btn[data-active="true"] {
+  border-color: #93bcd6;
+  background: var(--c5-blue-soft);
+  color: var(--c5-blue);
+  font-weight: 600;
+}
+
+.c5-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.c5-chip {
+  padding: 2px 8px;
+  border: 1px dashed var(--c5-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c5-muted);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.c5-chip:hover { border-style: solid; color: var(--c5-blue); border-color: #bcd2e6; background: #f4f9fd; }
+
+.c5-check { display: inline-flex; align-items: center; gap: 5px; color: var(--c5-muted); white-space: nowrap; }
+
+.c5-meta { margin: 0; color: var(--c5-muted); font-size: 12px; }
+.c5-meta[data-state="EMPTY"] { color: var(--c5-faint); }
+.c5-meta[data-state="READY"] { color: var(--c5-teal); }
+.c5-meta[data-state="INCOMPLETE"] { color: var(--c5-amber); }
+
+.c5-request { display: flex; flex-direction: column; gap: 6px; }
+.c5-req {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 2px 8px;
+  margin: 0;
+  padding: 8px;
+  border-radius: 6px;
+  background: var(--c5-page);
+  font-size: 12.5px;
+}
+.c5-req dt { color: var(--c5-muted); }
+.c5-req dd { margin: 0; color: var(--c5-ink); word-break: break-all; }
+.c5-req-error { margin: 0; color: var(--c5-red); }
+
+.c5-plan { background: var(--c5-paper); }
+.c5-plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.c5-goals {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 2px;
+  font-size: 12.5px;
+  max-height: 168px;
+  overflow: auto;
+}
+
+.c5-picked { overflow: auto; }
+.c5-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.c5-table caption {
+  text-align: left;
+  padding-bottom: 4px;
+  color: var(--c5-muted);
+  font-size: 11.5px;
+}
+.c5-table th, .c5-table td {
+  border-bottom: 1px solid var(--c5-line);
+  padding: 4px 6px;
+  text-align: left;
+  white-space: nowrap;
+}
+.c5-table th { color: var(--c5-muted); font-weight: 600; background: var(--c5-page); }
+
+.c5-legs { font-size: 12px; }
+.c5-legs summary { cursor: pointer; color: var(--c5-blue); }
+.c5-legs-body { display: grid; gap: 6px; padding-top: 6px; }
+.c5-legs-list { margin: 0; padding-left: 18px; display: grid; gap: 2px; color: var(--c5-muted); }
+.c5-evidence {
+  margin: 0;
+  padding: 8px;
+  border-radius: 6px;
+  background: var(--c5-page);
+  color: var(--c5-muted);
+  font: 11px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.c5-notes { margin: 0; padding-left: 16px; display: grid; gap: 2px; color: var(--c5-muted); font-size: 12px; }
+.c5-notes li[data-level="warn"] { color: var(--c5-amber); }
+.c5-warn { margin: 0; color: var(--c5-amber); font-size: 12px; }
+
+.c5-gate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--c5-line);
+}
+.c5-gate .c5-btn-primary { margin-left: auto; }
+
+.c5-status {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--c5-blue-soft);
+  color: var(--c5-blue);
+  font-size: 12px;
+}
+.c5-status[data-level="error"] { background: var(--c5-red-soft); color: var(--c5-red); }
+.c5-status[data-level="warn"] { background: var(--c5-amber-soft); color: var(--c5-amber); }
+
+/* ---------------------------------------------------- region selection --- */
+.c5-region-fill {
+  fill: rgba(36, 95, 143, .14);
+  stroke: none;
+  pointer-events: none;
+}
+.c5-region-outline {
+  fill: none;
+  stroke: #245f8f;
+  stroke-width: .45;
+  stroke-dasharray: 2 1.4;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+[data-c5-layer="region-selection"].is-drawing .c5-region-outline { stroke-dasharray: 1.2 1; }
+.c5-region-handle {
+  fill: #ffffff;
+  stroke: #245f8f;
+  stroke-width: .35;
+  cursor: grab;
+}
+.c5-region-handle:hover { fill: #e7eff7; }
+
+@media (prefers-color-scheme: dark) {
+  /* The C4 workbench is light; this block only matters when the component is
+     mounted on a dark host page without the workbench variables. */
+  .c5-ai:not([data-theme="light"]) { background: #182029; color: #e6edf4; border-color: #2b3743; }
+}

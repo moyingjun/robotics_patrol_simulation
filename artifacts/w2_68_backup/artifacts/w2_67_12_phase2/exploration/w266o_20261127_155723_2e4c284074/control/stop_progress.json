@@ -1,0 +1,14 @@
+{
+  "run_id": "w266o_20261127_155723_2e4c284074",
+  "request_id": "14119540a25c42dea791ffba9cfd3f1b",
+  "phase": "STOPPED_SETTLED",
+  "updated_utc": "2026-11-27T07:58:27.150788+00:00",
+  "action_outcomes": [
+    {
+      "action": "/navigate_to_pose",
+      "uuid": "9dc1b1210e0c48c098d81e5d9f19e8c7",
+      "status": 5,
+      "outcome": "CANCELED"
+    }
+  ]
+}

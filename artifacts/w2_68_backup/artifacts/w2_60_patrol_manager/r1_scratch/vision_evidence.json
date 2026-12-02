@@ -1,0 +1,1067 @@
+{
+ "target": "obs_B1",
+ "events": [
+  {
+   "what": "kill",
+   "pid": 19147
+  },
+  {
+   "what": "restarted",
+   "pid": 19820,
+   "found_at": 1795325858.5551639
+  }
+ ],
+ "run_id": "w260_20261122_133522_web0136",
+ "pid_before": 19147,
+ "status_before": {
+  "schema": "w257.live.status.v1",
+  "stats": {
+   "received": 505,
+   "processed": 365,
+   "tf_failed": 5,
+   "dropped": 132
+  },
+  "frames": {
+   "received": 505,
+   "processed": 365
+  },
+  "last": {
+   "schema": "w257.live.frame.v1",
+   "seq": 370,
+   "sim_stamp": 110.25,
+   "sim_recv": 110.877,
+   "tf": {
+    "ok": true,
+    "map": {
+     "x": 3.894,
+     "y": -0.5315,
+     "yaw": 1.5242
+    },
+    "world": {
+     "x": 1.294,
+     "y": -0.5315,
+     "yaw": 1.5242
+    }
+   },
+   "pose": {
+    "robot_world": {
+     "x": 1.294,
+     "y": -0.5315,
+     "yaw": 1.5242
+    },
+    "camera_world": {
+     "x": 1.3186,
+     "y": -0.4622,
+     "z": 0.567,
+     "yaw": 1.53021
+    },
+    "source": "refined_aruco",
+    "refinement": {
+     "markers_used": [
+      5,
+      7,
+      23,
+      24
+     ],
+     "markers_rejected": [],
+     "rms_px": 1.268,
+     "max_px": 2.069,
+     "delta_xy_m": 0.0234,
+     "delta_yaw_deg": 0.344,
+     "initial_camera_world": {
+      "x": 1.2977,
+      "y": -0.4515,
+      "z": 0.567,
+      "yaw": 1.5242
+     }
+    },
+    "refine_rejected": []
+   },
+   "quality": {
+    "status": "OK",
+    "reasons": [],
+    "laplacian_var": 243.84,
+    "mean_brightness": 111.6,
+    "clipped_pct": 0.0,
+    "dark_pct": 3.51
+   },
+   "markers": [
+    {
+     "marker_id": 5,
+     "side_px": 79.18,
+     "center_px": [
+      658.0,
+      267.5
+     ],
+     "kind": "placard",
+     "slot_id": "A2-L1-C2",
+     "object_id": null,
+     "observed_slot": "A2-L1-C2",
+     "observed_score": 0.355,
+     "observed_margin": 9.545
+    },
+    {
+     "marker_id": 23,
+     "side_px": 66.37,
+     "center_px": [
+      259.2,
+      259.3
+     ],
+     "kind": "bin",
+     "slot_id": "A2-L1-C1",
+     "object_id": "BIN-104",
+     "observed_slot": "A2-L1-C1",
+     "observed_score": 0.215,
+     "observed_margin": 9.685
+    },
+    {
+     "marker_id": 7,
+     "side_px": 78.83,
+     "center_px": [
+      657.7,
+      118.2
+     ],
+     "kind": "placard",
+     "slot_id": "A2-L2-C2",
+     "object_id": null,
+     "observed_slot": "A2-L2-C2",
+     "observed_score": 0.091,
+     "observed_margin": 9.809
+    },
+    {
+     "marker_id": 24,
+     "side_px": 79.66,
+     "center_px": [
+      259.5,
+      118.5
+     ],
+     "kind": "bin",
+     "slot_id": "A2-L2-C1",
+     "object_id": "BIN-105",
+     "observed_slot": "A2-L2-C1",
+     "observed_score": 0.075,
+     "observed_margin": 9.825
+    }
+   ],
+   "detections": [
+    {
+     "index": 1,
+     "bbox": [
+      168.0,
+      69.0,
+      203.0,
+      168.0
+     ],
+     "score": 0.9,
+     "method": "geom_rect",
+     "slot_id": null,
+     "distance_m": null,
+     "mapping": {
+      "reason": "size_inconsistent",
+      "coverage": null
+     }
+    },
+    {
+     "index": 2,
+     "bbox": [
+      318.0,
+      71.0,
+      367.0,
+      169.0
+     ],
+     "score": 0.8994,
+     "method": "geom_rect",
+     "slot_id": null,
+     "distance_m": null,
+     "mapping": {
+      "reason": "size_inconsistent",
+      "coverage": null
+     }
+    },
+    {
+     "index": 3,
+     "bbox": [
+      185.0,
+      202.0,
+      357.0,
+      317.0
+     ],
+     "score": 0.8678,
+     "method": "geom_rect",
+     "slot_id": "A2-L1-C1",
+     "distance_m": 2.919,
+     "mapping": {
+      "reason": "assigned",
+      "coverage": 0.9234
+     }
+    }
+   ],
+   "slot_rois": {
+    "A1-L1-C2": {
+     "slot_id": "A1-L1-C2",
+     "rack_id": "A1",
+     "facade_id": "A1_front",
+     "in_frame": false,
+     "distance_m": 3.532,
+     "poly_px": [
+      [
+       68.38,
+       298.31
+      ],
+      [
+       0.0,
+       303.4
+      ],
+      [
+       0.0,
+       194.91
+      ],
+      [
+       68.38,
+       206.37
+      ]
+     ],
+     "area_px": 6853.2,
+     "bbox_px": [
+      0.0,
+      194.91,
+      68.38,
+      303.4
+     ]
+    },
+    "A1-L2-C2": {
+     "slot_id": "A1-L2-C2",
+     "rack_id": "A1",
+     "facade_id": "A1_front",
+     "in_frame": false,
+     "distance_m": 3.57,
+     "poly_px": [
+      [
+       68.38,
+       189.43
+      ],
+      [
+       0.0,
+       189.15
+      ],
+      [
+       0.0,
+       66.43
+      ],
+      [
+       68.38,
+       97.49
+      ]
+     ],
+     "area_px": 7339.6,
+     "bbox_px": [
+      0.0,
+      66.43,
+      68.38,
+      189.43
+     ]
+    },
+    "A2-L1-C1": {
+     "slot_id": "A2-L1-C1",
+     "rack_id": "A2",
+     "facade_id": "A2_front",
+     "in_frame": true,
+     "distance_m": 2.919,
+     "poly_px": [
+      [
+       431.91,
+       297.78
+      ],
+      [
+       425.98,
+       307.89
+      ],
+      [
+       95.95,
+       308.54
+      ],
+      [
+       95.95,
+       183.37
+      ],
+      [
+       425.98,
+       184.83
+      ],
+      [
+       431.91,
+       207.54
+      ]
+     ],
+     "area_px": 41594.2,
+     "bbox_px": [
+      95.95,
+      183.37,
+      431.91,
+      308.54
+     ]
+    },
+    "A2-L1-C2": {
+     "slot_id": "A2-L1-C2",
+     "rack_id": "A2",
+     "facade_id": "A2_front",
+     "in_frame": true,
+     "distance_m": 2.932,
+     "poly_px": [
+      [
+       807.68,
+       307.14
+      ],
+      [
+       490.66,
+       307.76
+      ],
+      [
+       479.37,
+       297.72
+      ],
+      [
+       479.37,
+       207.7
+      ],
+      [
+       490.66,
+       185.11
+      ],
+      [
+       807.68,
+       186.51
+      ]
+     ],
+     "area_px": 39764.8,
+     "bbox_px": [
+      479.37,
+      185.11,
+      807.68,
+      307.76
+     ]
+    },
+    "A2-L2-C1": {
+     "slot_id": "A2-L2-C1",
+     "rack_id": "A2",
+     "facade_id": "A2_front",
+     "in_frame": true,
+     "distance_m": 2.965,
+     "poly_px": [
+      [
+       431.91,
+       190.92
+      ],
+      [
+       191.07,
+       189.93
+      ],
+      [
+       95.95,
+       160.32
+      ],
+      [
+       95.95,
+       35.15
+      ],
+      [
+       425.98,
+       39.09
+      ],
+      [
+       431.91,
+       100.68
+      ]
+     ],
+     "area_px": 49854.9,
+     "bbox_px": [
+      95.95,
+      35.15,
+      431.91,
+      190.92
+     ]
+    },
+    "A2-L2-C2": {
+     "slot_id": "A2-L2-C2",
+     "rack_id": "A2",
+     "facade_id": "A2_front",
+     "in_frame": true,
+     "distance_m": 2.977,
+     "poly_px": [
+      [
+       807.68,
+       164.29
+      ],
+      [
+       713.2,
+       192.07
+      ],
+      [
+       479.37,
+       191.11
+      ],
+      [
+       479.37,
+       101.09
+      ],
+      [
+       490.66,
+       39.87
+      ],
+      [
+       807.68,
+       43.65
+      ]
+     ],
+     "area_px": 47601.4,
+     "bbox_px": [
+      479.37,
+      39.87,
+      807.68,
+      192.07
+     ]
+    }
+   },
+   "decidable_slots": {
+    "A1-L1-C2": false,
+    "A1-L2-C2": false,
+    "A2-L1-C1": true,
+    "A2-L1-C2": true,
+    "A2-L2-C1": true,
+    "A2-L2-C2": true
+   },
+   "slot_visibility": {
+    "A2-L1-C1": 1.0,
+    "A2-L1-C2": 1.0,
+    "A2-L2-C1": 1.0,
+    "A2-L2-C2": 1.0
+   },
+   "counts": {
+    "detections": 3,
+    "assigned": 1,
+    "markers": 4,
+    "decidable": 4
+   },
+   "timing": {
+    "proc_ms": 164.88,
+    "recv_wall": 1795325845.782
+   }
+  }
+ },
+ "kill": {
+  "pid": 19147,
+  "signal": "SIGTERM",
+  "t_wall": 1795325848.1631455
+ },
+ "pid_after": 19820,
+ "status_after_restart": {
+  "error": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+ },
+ "recovered": true,
+ "manager_at_recovery": {
+  "t_wall": 1795325865.8105042,
+  "phase": "RUNNING",
+  "run_id": "w260_20261122_133522_web0136",
+  "completed": [
+   "obs_A1",
+   "obs_A2"
+  ],
+  "retries_total": 1,
+  "vision_restart_requests": 1,
+  "recovery": {
+   "state": "VISION_RESTART",
+   "station": "obs_B1",
+   "since_sim": 119.142,
+   "note": "视觉节点无新帧，已请求启动器重启视觉节点（本观察位第 1 次）",
+   "state_zh": "视觉节点重启中"
+  },
+  "faults": [
+   {
+    "kind": "VISION",
+    "station": "obs_B1",
+    "reason": "VISION_STALE",
+    "attempt": 1,
+    "t_sim": 118.998,
+    "health": {
+     "ok": false,
+     "http_ok": false,
+     "processed": null,
+     "last_sim": 111.375,
+     "age_s": 6.72,
+     "note": "status.json unreachable: URLError(ConnectionRefusedError(111, 'Connection refused'))"
+    },
+    "kind_zh": "视觉",
+    "reason_zh": "视觉数据陈旧"
+   }
+  ],
+  "stations": [
+   {
+    "station": "obs_A1",
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1
+   },
+   {
+    "station": "obs_A2",
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1
+   },
+   {
+    "station": "obs_B1",
+    "state": "OBSERVING",
+    "nav_attempts": 1,
+    "obs_attempts": 1
+   },
+   {
+    "station": "obs_B2",
+    "state": "PENDING",
+    "nav_attempts": 0,
+    "obs_attempts": 0
+   }
+  ]
+ },
+ "terminal": "COMPLETED",
+ "manager_terminal": {
+  "t_wall": 1795325930.7889984,
+  "phase": "COMPLETED",
+  "run_id": "w260_20261122_133522_web0136",
+  "completed": [
+   "obs_A1",
+   "obs_A2",
+   "obs_B1",
+   "obs_B2"
+  ],
+  "retries_total": 1,
+  "vision_restart_requests": 1,
+  "recovery": {
+   "state": "NONE",
+   "station": null,
+   "since_sim": 185.181,
+   "note": "",
+   "state_zh": "正常"
+  },
+  "faults": [
+   {
+    "kind": "VISION",
+    "station": "obs_B1",
+    "reason": "VISION_STALE",
+    "attempt": 1,
+    "t_sim": 118.998,
+    "health": {
+     "ok": false,
+     "http_ok": false,
+     "processed": null,
+     "last_sim": 111.375,
+     "age_s": 6.72,
+     "note": "status.json unreachable: URLError(ConnectionRefusedError(111, 'Connection refused'))"
+    },
+    "kind_zh": "视觉",
+    "reason_zh": "视觉数据陈旧"
+   }
+  ],
+  "stations": [
+   {
+    "station": "obs_A1",
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1
+   },
+   {
+    "station": "obs_A2",
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1
+   },
+   {
+    "station": "obs_B1",
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1
+   },
+   {
+    "station": "obs_B2",
+    "state": "DONE",
+    "nav_attempts": 1,
+    "obs_attempts": 1
+   }
+  ]
+ },
+ "status_end": {
+  "schema": "w257.live.status.v1",
+  "stats": {
+   "received": 444,
+   "processed": 338,
+   "tf_failed": 0,
+   "dropped": 102
+  },
+  "frames": {
+   "received": 444,
+   "processed": 338
+  },
+  "last": {
+   "schema": "w257.live.frame.v1",
+   "seq": 338,
+   "sim_stamp": 184.875,
+   "sim_recv": 185.61,
+   "tf": {
+    "ok": true,
+    "map": {
+     "x": 0.001,
+     "y": 0.0005,
+     "yaw": -0.1178
+    },
+    "world": {
+     "x": -2.599,
+     "y": 0.0005,
+     "yaw": -0.11777
+    }
+   },
+   "pose": {
+    "robot_world": {
+     "x": -2.599,
+     "y": 0.0005,
+     "yaw": -0.11777
+    },
+    "camera_world": {
+     "x": -2.5673,
+     "y": 0.0422,
+     "z": 0.567,
+     "yaw": -0.13234
+    },
+    "source": "refined_aruco",
+    "refinement": {
+     "markers_used": [
+      5,
+      7,
+      9,
+      25,
+      26,
+      27
+     ],
+     "markers_rejected": [],
+     "rms_px": 2.147,
+     "max_px": 3.812,
+     "delta_xy_m": 0.07,
+     "delta_yaw_deg": -0.835,
+     "initial_camera_world": {
+      "x": -2.5195,
+      "y": -0.0089,
+      "z": 0.567,
+      "yaw": -0.11777
+     }
+    },
+    "refine_rejected": []
+   },
+   "quality": {
+    "status": "OK",
+    "reasons": [],
+    "laplacian_var": 170.03,
+    "mean_brightness": 147.82,
+    "clipped_pct": 0.0,
+    "dark_pct": 0.82
+   },
+   "markers": [
+    {
+     "marker_id": 25,
+     "side_px": 28.57,
+     "center_px": [
+      706.0,
+      270.6
+     ],
+     "kind": "bin",
+     "slot_id": "B1-L1-C1",
+     "object_id": "BIN-106",
+     "observed_slot": "B1-L1-C1",
+     "observed_score": 0.844,
+     "observed_margin": 9.056
+    },
+    {
+     "marker_id": 5,
+     "side_px": 32.11,
+     "center_px": [
+      32.6,
+      270.3
+     ],
+     "kind": "placard",
+     "slot_id": "A2-L1-C2",
+     "object_id": null,
+     "observed_slot": "A2-L1-C2",
+     "observed_score": 0.435,
+     "observed_margin": 9.465
+    },
+    {
+     "marker_id": 9,
+     "side_px": 40.94,
+     "center_px": [
+      804.9,
+      269.7
+     ],
+     "kind": "placard",
+     "slot_id": "B1-L1-C2",
+     "object_id": null,
+     "observed_slot": "B1-L1-C1",
+     "observed_score": 0.407,
+     "observed_margin": 0.304
+    },
+    {
+     "marker_id": 26,
+     "side_px": 29.31,
+     "center_px": [
+      705.8,
+      196.3
+     ],
+     "kind": "bin",
+     "slot_id": "B1-L2-C1",
+     "object_id": "BIN-107",
+     "observed_slot": "B1-L2-C1",
+     "observed_score": 0.843,
+     "observed_margin": 9.057
+    },
+    {
+     "marker_id": 7,
+     "side_px": 33.17,
+     "center_px": [
+      31.6,
+      187.1
+     ],
+     "kind": "placard",
+     "slot_id": "A2-L2-C2",
+     "object_id": null,
+     "observed_slot": "A2-L2-C2",
+     "observed_score": 0.368,
+     "observed_margin": 9.532
+    },
+    {
+     "marker_id": 27,
+     "side_px": 34.76,
+     "center_px": [
+      814.7,
+      164.5
+     ],
+     "kind": "bin",
+     "slot_id": "B1-L2-C2",
+     "object_id": "BIN-108",
+     "observed_slot": "B1-L2-C1",
+     "observed_score": 0.447,
+     "observed_margin": 0.13
+    }
+   ],
+   "detections": [
+    {
+     "index": 1,
+     "bbox": [
+      791.0,
+      116.0,
+      882.0,
+      207.0
+     ],
+     "score": 0.8043,
+     "method": "geom_rect",
+     "slot_id": "B1-L2-C2",
+     "distance_m": 4.152,
+     "mapping": {
+      "reason": "assigned",
+      "coverage": 0.984
+     }
+    },
+    {
+     "index": 2,
+     "bbox": [
+      915.0,
+      118.0,
+      954.0,
+      190.0
+     ],
+     "score": 0.78,
+     "method": "geom_rect",
+     "slot_id": "B1-L2-C2",
+     "distance_m": 4.152,
+     "mapping": {
+      "reason": "assigned",
+      "coverage": 1.0
+     }
+    },
+    {
+     "index": 3,
+     "bbox": [
+      719.0,
+      165.0,
+      744.0,
+      219.0
+     ],
+     "score": 0.8569,
+     "method": "geom_rect",
+     "slot_id": null,
+     "distance_m": null,
+     "mapping": {
+      "reason": "size_inconsistent",
+      "coverage": null
+     }
+    },
+    {
+     "index": 4,
+     "bbox": [
+      719.0,
+      245.0,
+      744.0,
+      298.0
+     ],
+     "score": 0.8505,
+     "method": "geom_rect",
+     "slot_id": null,
+     "distance_m": null,
+     "mapping": {
+      "reason": "size_inconsistent",
+      "coverage": null
+     }
+    }
+   ],
+   "slot_rois": {
+    "A2-L1-C2": {
+     "slot_id": "A2-L1-C2",
+     "rack_id": "A2",
+     "facade_id": "A2_front",
+     "in_frame": false,
+     "distance_m": 5.096,
+     "poly_px": [
+      [
+       54.9,
+       289.41
+      ],
+      [
+       0.0,
+       292.73
+      ],
+      [
+       0.0,
+       218.92
+      ],
+      [
+       54.9,
+       226.38
+      ]
+     ],
+     "area_px": 3756.2,
+     "bbox_px": [
+      0.0,
+      218.92,
+      54.9,
+      292.73
+     ]
+    },
+    "A2-L2-C2": {
+     "slot_id": "A2-L2-C2",
+     "rack_id": "A2",
+     "facade_id": "A2_front",
+     "in_frame": false,
+     "distance_m": 5.122,
+     "poly_px": [
+      [
+       54.9,
+       214.77
+      ],
+      [
+       0.0,
+       214.29
+      ],
+      [
+       0.0,
+       131.51
+      ],
+      [
+       54.9,
+       151.75
+      ]
+     ],
+     "area_px": 4002.4,
+     "bbox_px": [
+      0.0,
+      131.51,
+      54.9,
+      214.77
+     ]
+    },
+    "B1-L1-C1": {
+     "slot_id": "B1-L1-C1",
+     "rack_id": "B1",
+     "facade_id": "B1_front",
+     "in_frame": true,
+     "distance_m": 5.136,
+     "poly_px": [
+      [
+       897.59,
+       291.0
+      ],
+      [
+       748.18,
+       291.57
+      ],
+      [
+       677.7,
+       287.49
+      ],
+      [
+       677.7,
+       230.69
+      ],
+      [
+       748.18,
+       221.51
+      ],
+      [
+       897.59,
+       222.8
+      ]
+     ],
+     "area_px": 14798.5,
+     "bbox_px": [
+      677.7,
+      221.51,
+      897.59,
+      291.57
+     ]
+    },
+    "B1-L1-C2": {
+     "slot_id": "B1-L1-C2",
+     "rack_id": "B1",
+     "facade_id": "B1_front",
+     "in_frame": false,
+     "distance_m": 4.12,
+     "poly_px": [
+      [
+       960.0,
+       299.6
+      ],
+      [
+       893.09,
+       299.96
+      ],
+      [
+       766.42,
+       292.63
+      ],
+      [
+       766.42,
+       219.14
+      ],
+      [
+       893.09,
+       202.64
+      ],
+      [
+       960.0,
+       203.47
+      ]
+     ],
+     "area_px": 17290.2,
+     "bbox_px": [
+      766.42,
+      202.64,
+      960.0,
+      299.96
+     ]
+    },
+    "B1-L2-C1": {
+     "slot_id": "B1-L2-C1",
+     "rack_id": "B1",
+     "facade_id": "B1_front",
+     "in_frame": true,
+     "distance_m": 5.162,
+     "poly_px": [
+      [
+       897.59,
+       210.24
+      ],
+      [
+       800.98,
+       221.3
+      ],
+      [
+       677.7,
+       220.22
+      ],
+      [
+       677.7,
+       163.42
+      ],
+      [
+       748.18,
+       138.55
+      ],
+      [
+       897.59,
+       142.04
+      ]
+     ],
+     "area_px": 16458.3,
+     "bbox_px": [
+      677.7,
+      138.55,
+      897.59,
+      221.3
+     ]
+    },
+    "B1-L2-C2": {
+     "slot_id": "B1-L2-C2",
+     "rack_id": "B1",
+     "facade_id": "B1_front",
+     "in_frame": false,
+     "distance_m": 4.152,
+     "poly_px": [
+      [
+       960.0,
+       203.09
+      ],
+      [
+       922.43,
+       207.39
+      ],
+      [
+       766.42,
+       205.6
+      ],
+      [
+       766.42,
+       132.11
+      ],
+      [
+       893.09,
+       87.39
+      ],
+      [
+       960.0,
+       89.63
+      ]
+     ],
+     "area_px": 20101.9,
+     "bbox_px": [
+      766.42,
+      87.39,
+      960.0,
+      207.39
+     ]
+    }
+   },
+   "decidable_slots": {
+    "A2-L1-C2": false,
+    "A2-L2-C2": false,
+    "B1-L1-C1": false,
+    "B1-L1-C2": false,
+    "B1-L2-C1": false,
+    "B1-L2-C2": false
+   },
+   "slot_visibility": {},
+   "counts": {
+    "detections": 4,
+    "assigned": 2,
+    "markers": 6,
+    "decidable": 0
+   },
+   "timing": {
+    "proc_ms": 158.07,
+    "recv_wall": 1795325929.81
+   }
+  }
+ }
+}

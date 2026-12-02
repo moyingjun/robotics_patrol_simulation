@@ -1,0 +1,134 @@
+{
+  "schema": "w257.run.summary.v1",
+  "run_id": "results",
+  "ended_at": "2026-11-26T19:20:31.820+00:00",
+  "route": "",
+  "started_sim": 164.625,
+  "ended_sim": 175.788,
+  "duration_sim_s": 11.16,
+  "state": "STOPPED",
+  "error": null,
+  "stations": [
+    {
+      "station": "vp_A2_0081",
+      "index": 0,
+      "nav": {
+        "name": "vp_A2_0081",
+        "goal_map": [
+          4.55,
+          -0.01
+        ],
+        "goal_yaw": 1.5008,
+        "accepted": false,
+        "status": null,
+        "dur_sim_s": null,
+        "timed_out": false,
+        "recoveries": null,
+        "attempts": 2,
+        "attempt_log": [
+          {
+            "attempt": 1,
+            "strategy": "SAME_GOAL",
+            "ok": false,
+            "status": 5,
+            "paused": false,
+            "stopped": false,
+            "timed_out": false,
+            "rejected": false,
+            "cancel_ack": null,
+            "cancel_return_code": null,
+            "result_pending": false,
+            "duration_s": 6.150245042001188,
+            "t_sim": 175.095
+          },
+          {
+            "attempt": 2,
+            "strategy": "REPLAN",
+            "ok": false,
+            "status": null,
+            "paused": false,
+            "stopped": true,
+            "timed_out": false,
+            "rejected": false,
+            "cancel_ack": null,
+            "cancel_return_code": null,
+            "result_pending": false,
+            "duration_s": null,
+            "t_sim": 175.65
+          }
+        ]
+      },
+      "arrival_pose": null,
+      "settle_sim_s": null,
+      "window": null,
+      "manager": {
+        "state": "CANCELED",
+        "obs_attempts": 0,
+        "obs_attempt_log": [],
+        "last_fault": {
+          "kind": "NAV",
+          "station": "vp_A2_0081",
+          "reason": "NAV_STATUS_5",
+          "attempt": 1,
+          "t_sim": 175.122,
+          "status": 5,
+          "timed_out": false,
+          "rejected": false
+        }
+      }
+    },
+    {
+      "station": "vp_B1_0035",
+      "index": 1,
+      "nav": {
+        "name": "vp_B1_0035",
+        "goal_map": [
+          2.99,
+          1.01
+        ],
+        "goal_yaw": -1.37936,
+        "accepted": false,
+        "status": null,
+        "dur_sim_s": null,
+        "timed_out": false,
+        "recoveries": null,
+        "attempts": 0,
+        "attempt_log": []
+      },
+      "arrival_pose": null,
+      "settle_sim_s": null,
+      "window": null,
+      "manager": {
+        "state": "PENDING",
+        "obs_attempts": 0,
+        "obs_attempt_log": [],
+        "last_fault": null
+      }
+    }
+  ],
+  "home_leg": null,
+  "manager": {
+    "schema": "w260.manager.summary.v1",
+    "reason": "operator_stop",
+    "completed": [],
+    "failed": [],
+    "retries_total": 1,
+    "consecutive_failures": 0,
+    "breaker_tripped": false,
+    "max_consecutive": 3,
+    "vision_restart_requests": 0,
+    "faults": [
+      {
+        "kind": "NAV",
+        "station": "vp_A2_0081",
+        "reason": "NAV_STATUS_5",
+        "attempt": 1,
+        "t_sim": 175.122,
+        "status": 5,
+        "timed_out": false,
+        "rejected": false
+      }
+    ],
+    "checkpoint_ok": true
+  }
+}

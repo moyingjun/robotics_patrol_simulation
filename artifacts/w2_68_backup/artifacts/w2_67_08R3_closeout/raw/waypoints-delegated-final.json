@@ -1,0 +1,287 @@
+{
+  "schema": "w266-map-gateway/1",
+  "ok": true,
+  "service": "w266_map_gateway",
+  "run_id": "w266o_20261125_181650_2fc5e71155",
+  "run_state": "READY",
+  "supervisor": {
+    "schema": "w266-online-supervisor/1",
+    "state": "OK",
+    "reason": "healthy",
+    "actions": [],
+    "map_age_s": 3.50829379499919,
+    "latched": false,
+    "navigation_open": false,
+    "restart_requested": false,
+    "restart_attempts": 0,
+    "generated_utc": "2026-11-25T10:17:38.477296+00:00",
+    "notes": [],
+    "reset_gate": null,
+    "telemetry": {
+      "map_publishers": 1,
+      "map_publisher_nodes": [
+        "/slam_toolbox"
+      ],
+      "nav2_lifecycle": {
+        "controller_server": "active",
+        "smoother_server": "active",
+        "planner_server": "active",
+        "route_server": "active",
+        "behavior_server": "active",
+        "velocity_smoother": "active",
+        "collision_monitor": "active",
+        "bt_navigator": "active",
+        "waypoint_follower": "active",
+        "docking_server": "active"
+      },
+      "navigate_to_pose_available": true,
+      "zero_speed_verified": true,
+      "odom_linear_max": 2.338163864816558e-20,
+      "odom_angular_max": 1.3834379582768408e-19,
+      "cmd_vel_nonzero_recent": false,
+      "active_goal": false,
+      "slam_state": "active",
+      "tf_ok": true,
+      "source": "rclpy_in_process"
+    }
+  },
+  "map": {
+    "map_id": "sha256:7aa8b7a6283a9194",
+    "frame_id": "map",
+    "stamp": {
+      "sec": 30,
+      "nanosec": 801000000
+    },
+    "stamp_ns": 30801000000,
+    "width": 161,
+    "height": 121,
+    "resolution": 0.05000000074505806,
+    "origin": [
+      -1.4170014509307276,
+      -3.023858047783518,
+      0.0
+    ],
+    "encoding": "trinary",
+    "occupancy": {
+      "unknown": -1,
+      "free": 0,
+      "occupied": 100,
+      "lethal_threshold": 100
+    },
+    "display": {
+      "y_flip": "v = height - 1 - j",
+      "cell_center": "map cell (i,j) center -> display (i+0.5, height-j-0.5)"
+    },
+    "schema": "w266-map-gateway/1",
+    "source": "nav_msgs/OccupancyGrid",
+    "navigation_truth": "nav_msgs/OccupancyGrid",
+    "png_role": "display_only",
+    "received_utc": "2026-11-25T10:17:34.973756+00:00",
+    "age_s": 5.562,
+    "stale": false,
+    "update_count": 2,
+    "png_url": "/api/map.png?v=sha256:7aa8b7a6283a9194"
+  },
+  "robot": {
+    "ok": true,
+    "frame_id": "map",
+    "base_frame_id": "base_footprint",
+    "x": 2.2371907112029066e-07,
+    "y": 3.322722480838387e-16,
+    "yaw": 2.970441954438605e-09,
+    "age_s": 1.953,
+    "updated_utc": "2026-11-25T10:17:38.583107+00:00"
+  },
+  "operation_result": null,
+  "navigation_truth": "nav_msgs/OccupancyGrid",
+  "png_role": "display_only",
+  "supervisor_age_s": 2.067379,
+  "stop": {
+    "run_id": "w266o_20261125_181650_2fc5e71155",
+    "request_id": "fc8dbd873c08436ead41181687d8077a",
+    "requested_utc": "2026-11-25T10:17:35.454000+00:00",
+    "request_monotonic": 12785.369072927,
+    "reason": "confirmed",
+    "evidence": {
+      "ok": true,
+      "reason": "confirmed",
+      "run_id": "w266o_20261125_181650_2fc5e71155",
+      "monotonic": 12789.42644445,
+      "cancel": {
+        "ok": true,
+        "phase": "STOPPED_SETTLED",
+        "active_before": [],
+        "cancels": [
+          {
+            "action": "/navigate_through_poses",
+            "uuid": null,
+            "return_code": 0,
+            "goals_canceling": []
+          },
+          {
+            "action": "/follow_waypoints",
+            "uuid": null,
+            "return_code": 0,
+            "goals_canceling": []
+          },
+          {
+            "action": "/navigate_to_pose",
+            "uuid": null,
+            "return_code": 0,
+            "goals_canceling": []
+          }
+        ],
+        "actions_checked": [
+          "/follow_waypoints",
+          "/navigate_through_poses",
+          "/navigate_to_pose"
+        ],
+        "action_results": {},
+        "action_outcomes": [],
+        "pending": [],
+        "remaining_active": [],
+        "issues": [],
+        "pending_goal_submissions": [],
+        "unverified_motion_risk": false,
+        "quiet": {
+          "window_s": 2.0301089839995257,
+          "gt_max_displacement_m": 0.0,
+          "gt_final_displacement_m": 0.0,
+          "gt_max_yaw_delta_rad": 0.0,
+          "odom_samples": 68,
+          "gt_samples": 7
+        },
+        "cmd_samples": 51,
+        "cmd_vel_publishers": [
+          "collision_monitor"
+        ],
+        "joint_window_s": 2.0301089839995257,
+        "zero_start": 12786.305250357,
+        "zero_end": 12788.335359341
+      },
+      "teardown": {
+        "ok": true,
+        "stages": [
+          {
+            "pid": 36314,
+            "signal": 2
+          },
+          {
+            "pid": 36351,
+            "signal": 2
+          },
+          {
+            "pid": 36352,
+            "signal": 2
+          },
+          {
+            "pid": 36353,
+            "signal": 2
+          },
+          {
+            "pid": 36354,
+            "signal": 2
+          },
+          {
+            "pid": 36501,
+            "signal": 2
+          },
+          {
+            "pid": 36502,
+            "signal": 2
+          },
+          {
+            "pid": 36503,
+            "signal": 2
+          },
+          {
+            "pid": 36645,
+            "signal": 2
+          },
+          {
+            "pid": 36688,
+            "signal": 2
+          },
+          {
+            "pid": 36733,
+            "signal": 2
+          },
+          {
+            "pid": 36734,
+            "signal": 2
+          },
+          {
+            "pid": 36735,
+            "signal": 2
+          },
+          {
+            "pid": 36736,
+            "signal": 2
+          },
+          {
+            "pid": 36737,
+            "signal": 2
+          },
+          {
+            "pid": 36738,
+            "signal": 2
+          },
+          {
+            "pid": 36739,
+            "signal": 2
+          },
+          {
+            "pid": 36740,
+            "signal": 2
+          },
+          {
+            "pid": 36741,
+            "signal": 2
+          },
+          {
+            "pid": 36742,
+            "signal": 2
+          },
+          {
+            "pid": 36745,
+            "signal": 2
+          },
+          {
+            "pid": 37023,
+            "signal": 2
+          },
+          {
+            "pid": 37024,
+            "signal": 2
+          },
+          {
+            "pid": 37025,
+            "signal": 2
+          },
+          {
+            "pid": 37304,
+            "signal": 2
+          }
+        ],
+        "remaining_token_pids": [],
+        "post_teardown_procs_excluding_status_gateway": 0,
+        "post_teardown_procs": null,
+        "port_8848_free": false,
+        "status_gateway_retained": true,
+        "semaphores_deleted": false,
+        "duration_s": 1.0247
+      }
+    },
+    "state": "STOPPED",
+    "updated_utc": "2026-11-25T10:17:39.517132+00:00",
+    "progress": {
+      "run_id": "w266o_20261125_181650_2fc5e71155",
+      "request_id": "fc8dbd873c08436ead41181687d8077a",
+      "phase": "STOPPED_SETTLED",
+      "updated_utc": "2026-11-25T10:17:38.431066+00:00",
+      "action_outcomes": []
+    }
+  },
+  "acceptance_probe_available": false,
+  "stop_available": true
+}

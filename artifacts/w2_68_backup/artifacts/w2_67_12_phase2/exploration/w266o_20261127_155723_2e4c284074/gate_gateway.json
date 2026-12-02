@@ -1,0 +1,146 @@
+{
+  "schema": "w266-gateway-check/1",
+  "started_at": "2026-11-27T07:57:54.502727+00:00",
+  "base_url": "http://127.0.0.1:8848",
+  "ok": true,
+  "ended_at": "2026-11-27T07:58:01.580914+00:00",
+  "meta": {
+    "map_id": "sha256:538daf8c17458e23",
+    "frame_id": "map",
+    "stamp": {
+      "sec": 27,
+      "nanosec": 201000000
+    },
+    "stamp_ns": 27201000000,
+    "width": 161,
+    "height": 121,
+    "resolution": 0.05000000074505806,
+    "origin": [
+      -1.4221124503697458,
+      -3.019780808490769,
+      0.0
+    ],
+    "encoding": "trinary",
+    "occupancy": {
+      "unknown": -1,
+      "free": 0,
+      "occupied": 100,
+      "lethal_threshold": 100
+    },
+    "display": {
+      "y_flip": "v = height - 1 - j",
+      "cell_center": "map cell (i,j) center -> display (i+0.5, height-j-0.5)"
+    },
+    "schema": "w266-map-gateway/1",
+    "source": "nav_msgs/OccupancyGrid",
+    "navigation_truth": "nav_msgs/OccupancyGrid",
+    "png_role": "display_only",
+    "received_utc": "2026-11-27T07:58:01.365442+00:00",
+    "age_s": 0.201,
+    "stale": false,
+    "update_count": 2,
+    "png_url": "/api/map.png?v=sha256:538daf8c17458e23"
+  },
+  "attempts": [
+    {
+      "at_utc": "2026-11-27T07:57:54.502761+00:00",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "at_utc": "2026-11-27T07:57:55.547627+00:00",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "at_utc": "2026-11-27T07:57:56.548739+00:00",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "at_utc": "2026-11-27T07:57:57.549669+00:00",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "at_utc": "2026-11-27T07:57:58.550370+00:00",
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "at_utc": "2026-11-27T07:57:59.550979+00:00",
+      "health": {
+        "ok": true,
+        "schema": "w266-map-gateway/1",
+        "service": "w266_map_gateway",
+        "map_ready": false,
+        "map_id": null,
+        "navigation_truth": "nav_msgs/OccupancyGrid",
+        "png_role": "display_only"
+      },
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "at_utc": "2026-11-27T07:58:00.557270+00:00",
+      "health": {
+        "ok": true,
+        "schema": "w266-map-gateway/1",
+        "service": "w266_map_gateway",
+        "map_ready": false,
+        "map_id": null,
+        "navigation_truth": "nav_msgs/OccupancyGrid",
+        "png_role": "display_only"
+      },
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "at_utc": "2026-11-27T07:58:01.562174+00:00",
+      "health": {
+        "ok": true,
+        "schema": "w266-map-gateway/1",
+        "service": "w266_map_gateway",
+        "map_ready": true,
+        "map_id": "sha256:538daf8c17458e23",
+        "navigation_truth": "nav_msgs/OccupancyGrid",
+        "png_role": "display_only"
+      },
+      "meta": {
+        "map_id": "sha256:538daf8c17458e23",
+        "frame_id": "map",
+        "stamp": {
+          "sec": 27,
+          "nanosec": 201000000
+        },
+        "stamp_ns": 27201000000,
+        "width": 161,
+        "height": 121,
+        "resolution": 0.05000000074505806,
+        "origin": [
+          -1.4221124503697458,
+          -3.019780808490769,
+          0.0
+        ],
+        "encoding": "trinary",
+        "occupancy": {
+          "unknown": -1,
+          "free": 0,
+          "occupied": 100,
+          "lethal_threshold": 100
+        },
+        "display": {
+          "y_flip": "v = height - 1 - j",
+          "cell_center": "map cell (i,j) center -> display (i+0.5, height-j-0.5)"
+        },
+        "schema": "w266-map-gateway/1",
+        "source": "nav_msgs/OccupancyGrid",
+        "navigation_truth": "nav_msgs/OccupancyGrid",
+        "png_role": "display_only",
+        "received_utc": "2026-11-27T07:58:01.365442+00:00",
+        "age_s": 0.201,
+        "stale": false,
+        "update_count": 2,
+        "png_url": "/api/map.png?v=sha256:538daf8c17458e23"
+      },
+      "problems": []
+    }
+  ],
+  "map_id": "sha256:538daf8c17458e23",
+  "width": 161,
+  "height": 121,
+  "resolution": 0.05000000074505806
+}

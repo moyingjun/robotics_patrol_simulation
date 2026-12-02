@@ -1,0 +1,11 @@
+{
+  "accepted": true,
+  "stop": {
+    "run_id": "w266o_20261127_155842_88054083b0",
+    "request_id": "9e55525ff168496098bb94eff4a6a29a",
+    "requested_utc": "2026-11-27T08:01:50.105955+00:00",
+    "request_monotonic": 98748.670684756,
+    "state": "STOP_REQUESTED",
+    "updated_utc": "2026-11-27T08:01:50.106014+00:00"
+  }
+}

@@ -1,0 +1,84 @@
+# W2.54-B2-D — vision-facing profile of the asset library.
+# This file is a design reference for B2-A (OpenCV) and the perception layer.
+# HSV numbers are computed from the design RGBA, NOT measured from a Gazebo frame.
+# Calibrate against captured frames before using them as detector thresholds.
+
+schema: w254.b2d.vision_profile.v1
+date: "2026-11-20"
+dictionary: DICT_4X4_50
+camera_reference:
+  model: "W2.50 inspection camera; 960x540, HFOV 1.1 rad"
+  fx_px: 782.83
+  fy_px: 782.83
+  cx_px: 480.0
+  cy_px: 270.0
+  note: "Derived from SDF HFOV and image size; same as W2.50."
+
+label:
+  pattern: "ArUco 4x4 + 1-module black border = 6x6 modules"
+  quiet_zone_m: 0.02
+  frame: "dark backplate 6 mm larger than the white plate"
+  plate_formula: "plate_size = marker_size + 2 * quiet_zone_m"
+  expected_side_px_formula: "fx * marker_size / range_m"
+  confidence: null
+  confidence_note: "ArUco rule detection provides no probability; never fill confidence with a heuristic."
+
+quality_thresholds:
+  reliable_side_px: 45
+  intermittent_side_px: 30
+  note: >-
+    >=45 px: reliable in W2.50 evidence; 30-45 px: intermittent; <30 px: do not
+    treat as a detection. These are inherited from W2.50 and must be re-measured
+    for the new small markers.
+
+markers:
+  - {size_m: 0.24, recommended_max_range_m: 4.18, used_by: [SKU-A-1001, SKU-A-1002, SKU-B-2001, SKU-B-2002, SKU-C-3001, SKU-E-5001]}
+  - {size_m: 0.20, recommended_max_range_m: 3.48, used_by: [SKU-H-8001]}
+  - {size_m: 0.18, recommended_max_range_m: 3.13, used_by: [SKU-F-6001]}
+  - {size_m: 0.16, recommended_max_range_m: 2.78, used_by: [SKU-G-7001]}
+  - {size_m: 0.14, recommended_max_range_m: 2.44, used_by: [SKU-D-4001]}
+
+expected_side_px:
+  columns_m: [1.5, 2.0, 3.0, 4.0, 4.5]
+  rows:
+    - {size_m: 0.24, px: [125.3, 93.9, 62.6, 47.0, 41.8]}
+    - {size_m: 0.20, px: [104.4, 78.3, 52.2, 39.1, 34.8]}
+    - {size_m: 0.18, px: [94.0, 70.5, 47.0, 35.2, 31.3]}
+    - {size_m: 0.16, px: [83.5, 62.6, 41.8, 31.3, 27.8]}
+    - {size_m: 0.14, px: [73.1, 54.8, 36.5, 27.4, 24.4]}
+
+hsv_reference:
+  source: "design RGBA converted with colorsys; OpenCV H in [0,179], S/V in [0,255]"
+  warning: "Rendered HSV shifts with exposure, ambient and material specular; calibrate."
+  entries:
+    - {sku: SKU-A-1001, color: blue,         rgb: [0.13, 0.32, 0.55], h: 105.8, s: 194.7, v: 140.2}
+    - {sku: SKU-A-1002, color: orange,       rgb: [0.85, 0.40, 0.08], h: 12.4,  s: 231.0, v: 216.8}
+    - {sku: SKU-B-2001, color: green,        rgb: [0.12, 0.48, 0.22], h: 68.0,  s: 191.2, v: 122.4}
+    - {sku: SKU-B-2002, color: red,          rgb: [0.68, 0.10, 0.12], h: 178.0, s: 217.5, v: 173.4}
+    - {sku: SKU-C-3001, color: light_teal,   rgb: [0.30, 0.78, 0.78], h: 89.5,  s: 156.9, v: 198.9}
+    - {sku: SKU-D-4001, color: yellow_green, rgb: [0.75, 0.85, 0.05], h: 33.6,  s: 240.0, v: 216.8}
+    - {sku: SKU-E-5001, color: purple,       rgb: [0.40, 0.18, 0.55], h: 137.1, s: 171.5, v: 140.2}
+    - {sku: SKU-F-6001, color: grey,         rgb: [0.55, 0.57, 0.62], h: 110.8, s: 28.8,  v: 158.1}
+    - {sku: SKU-G-7001, color: black,        rgb: [0.07, 0.07, 0.08], h: 119.3, s: 31.9,  v: 20.4}
+    - {sku: SKU-H-8001, color: brown,        rgb: [0.50, 0.34, 0.18], h: 14.9,  s: 163.2, v: 127.5}
+
+color_separation:
+  hue_tolerance: 8
+  saturation_min: 60
+  value_min: 35
+  close_pairs:
+    - {pair: [SKU-A-1001, SKU-C-3001], d_h: 16.3, advice: "blue is darker (V 140 vs 199); use V as a secondary cue"}
+    - {pair: [SKU-A-1002, SKU-B-2002], d_h: 14.4, advice: "orange is brighter (V 217 vs 173); use V as a secondary cue"}
+    - {pair: [SKU-A-1002, SKU-H-8001], d_h: 2.5,  advice: "brown carton has much lower S/V; use marker and shape, not hue"}
+    - {pair: [SKU-B-2002, SKU-H-8001], d_h: 16.9, advice: "use S/V and marker; carton has no ribs/handles"}
+    - {pair: [SKU-D-4001, SKU-H-8001], d_h: 18.7, advice: "yellow-green is much brighter; use V"}
+  neutral: [SKU-F-6001, SKU-G-7001]
+  neutral_note: "Grey and black have low saturation; do not classify them by hue."
+
+opencv_hints:
+  detector: "cv2.aruco.ArucoDetector for OpenCV >=4.7; WSL OpenCV 4.6 uses Dictionary_get + detectMarkers"
+  order: "look up marker_bin first, then marker_slot (W2.50 identity rule)"
+  empty_rule: "EMPTY requires an empty placard marker; absence of a bin marker is UNKNOWN / NOT_DETECTED"
+  min_marker_side_px: 30
+  recommended_roi: "label plate is centred on the -x face; ROI around the projected box centre is safe"
+  avoid: "no texture maps, no text, no logos on the label plate; keep the white quiet zone clean"

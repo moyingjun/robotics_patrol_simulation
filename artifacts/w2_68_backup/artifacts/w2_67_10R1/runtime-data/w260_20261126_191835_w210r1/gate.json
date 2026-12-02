@@ -1,0 +1,41 @@
+{
+ "layers": {
+  "L1_gazebo_single_instance": {
+   "pass": true,
+   "detail": "gz sim processes = 1"
+  },
+  "L2_robot_entity_single": {
+   "pass": true,
+   "detail": "turtlebot3_waffle entries = 1"
+  },
+  "L3_bridge_flowing": {
+   "pass": true,
+   "detail": "/odom +95, /scan +26 in 3 s"
+  },
+  "L4_tf_chain": {
+   "pass": true,
+   "detail": "map->base_footprint resolvable after 0s"
+  },
+  "L7_action_probe_zero_motion": {
+   "pass": true,
+   "detail": "{\"server_available\": true, \"waited_s\": 0.0, \"attempt_1_accepted\": false, \"attempt_2_accepted\": true, \"result_status\": 4, \"result_ok\": true}"
+  },
+  "L8_lifecycle_states_final": {
+   "pass": true,
+   "detail": "{\"/amcl\": \"active\", \"/map_server\": \"active\", \"/planner_server\": \"active\", \"/controller_server\": \"active\", \"/bt_navigator\": \"active\", \"/behavior_server\": \"active\", \"/velocity_smoother\": \"active\", \"/collision_monitor\": \"active\"}"
+  }
+ },
+ "ready": true,
+ "t_probe_start": 1795691947.669172,
+ "lifecycle_final": {
+  "/amcl": "active",
+  "/map_server": "active",
+  "/planner_server": "active",
+  "/controller_server": "active",
+  "/bt_navigator": "active",
+  "/behavior_server": "active",
+  "/velocity_smoother": "active",
+  "/collision_monitor": "active"
+ },
+ "wall_s": 10.1
+}

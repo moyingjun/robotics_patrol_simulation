@@ -1,0 +1,99 @@
+{
+  "schema": "w257.run.summary.v1",
+  "run_id": "results",
+  "ended_at": "2026-11-26T19:13:55.047+00:00",
+  "route": "",
+  "started_sim": 76.02,
+  "ended_sim": 85.416,
+  "duration_sim_s": 9.4,
+  "state": "STOPPED",
+  "error": null,
+  "stations": [
+    {
+      "station": "vp_A2_0081",
+      "index": 0,
+      "nav": {
+        "name": "vp_A2_0081",
+        "goal_map": [
+          4.55,
+          -0.01
+        ],
+        "goal_yaw": 1.5008,
+        "accepted": false,
+        "status": null,
+        "dur_sim_s": 4.361985067997011,
+        "timed_out": false,
+        "recoveries": null,
+        "attempts": 1,
+        "attempt_log": [
+          {
+            "attempt": 1,
+            "strategy": "SAME_GOAL",
+            "ok": false,
+            "status": null,
+            "paused": false,
+            "stopped": true,
+            "timed_out": false,
+            "rejected": false,
+            "cancel_ack": null,
+            "cancel_return_code": null,
+            "result_pending": false,
+            "duration_s": 4.361985067997011,
+            "t_sim": 85.293
+          }
+        ]
+      },
+      "arrival_pose": null,
+      "settle_sim_s": null,
+      "window": null,
+      "manager": {
+        "state": "CANCELED",
+        "obs_attempts": 0,
+        "obs_attempt_log": [],
+        "last_fault": null
+      }
+    },
+    {
+      "station": "vp_B1_0035",
+      "index": 1,
+      "nav": {
+        "name": "vp_B1_0035",
+        "goal_map": [
+          2.99,
+          1.01
+        ],
+        "goal_yaw": -1.37936,
+        "accepted": false,
+        "status": null,
+        "dur_sim_s": null,
+        "timed_out": false,
+        "recoveries": null,
+        "attempts": 0,
+        "attempt_log": []
+      },
+      "arrival_pose": null,
+      "settle_sim_s": null,
+      "window": null,
+      "manager": {
+        "state": "PENDING",
+        "obs_attempts": 0,
+        "obs_attempt_log": [],
+        "last_fault": null
+      }
+    }
+  ],
+  "home_leg": null,
+  "manager": {
+    "schema": "w260.manager.summary.v1",
+    "reason": "operator_stop",
+    "completed": [],
+    "failed": [],
+    "retries_total": 0,
+    "consecutive_failures": 0,
+    "breaker_tripped": false,
+    "max_consecutive": 3,
+    "vision_restart_requests": 0,
+    "faults": [],
+    "checkpoint_ok": true
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "run_id": "w213a_20261127T091133_d2cb20f8",
+  "browser": "158.0.8127.38",
+  "tests_passed": [
+    "T1",
+    "T10",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9"
+  ],
+  "dispatch_count": 4,
+  "arrivals": [
+    {
+      "uuid": "a8e739b6ba024cafbb275ed8ba20517c",
+      "gt_position_error_m": 0.045639405837895296,
+      "gt_yaw_error_rad": 0.07837391233951618,
+      "joint_s": 2.568671628003358,
+      "independent_cmd_samples": 52,
+      "independent_odom_samples": 64,
+      "independent_gt_samples": 131
+    },
+    {
+      "uuid": "a5b0c4f2c6fd4abcbf7a1535cf05ce3d",
+      "gt_position_error_m": 0.04163282016159879,
+      "gt_yaw_error_rad": 0.08868713192934008,
+      "joint_s": 2.6351163600047585,
+      "independent_cmd_samples": 54,
+      "independent_odom_samples": 67,
+      "independent_gt_samples": 136
+    }
+  ],
+  "obstacle": {
+    "map_xy": [
+      2.9890000659376383,
+      0.05000004619359988
+    ],
+    "canceled_uuid": "3714e84163fe4370b1e1e511259e3efc",
+    "recovered_uuid": "a5b0c4f2c6fd4abcbf7a1535cf05ce3d",
+    "joint_before_confirmation_s": 2.715193124007783,
+    "gt_center_min_box_clearance_m": 0.5415095116951214
+  },
+  "stop": {
+    "uuid": "09c5cdd960f14d699f9cc578a0ece1f4",
+    "terminal": 5,
+    "phase": "STOPPED_SETTLED",
+    "joint_window_s": 2.4744425030075945
+  },
+  "map": {
+    "version": "sha256:a260b3827beefb83",
+    "origin": [
+      -1.436,
+      -3.05,
+      0.0
+    ],
+    "resolution": 0.05000000074505806,
+    "width": 162,
+    "height": 122,
+    "datum": [
+      2.6,
+      -0.0,
+      0
+    ]
+  },
+  "telemetry_event_counts": {
+    "observer_started": 1,
+    "graph": 18,
+    "proof": 580,
+    "gazebo_gt": 136,
+    "odom": 2101,
+    "camera_frame": 42,
+    "map": 1,
+    "velocity": 6141,
+    "action_status": 49,
+    "violation": 4
+  },
+  "cleanup": {
+    "lock_released": true,
+    "remaining_token_pids": [],
+    "error": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "dispatch": "0ba39b0689d94683b2cf224c601d0193",
+  "uuid": "acff044f556e47de8d97bd11622a5d7a",
+  "candidate": "vp_A2_0081",
+  "map": [
+    4.55,
+    -0.01
+  ],
+  "run_id": "w260_20261127_035214_w211r3_14392",
+  "plan_hash": "f393058cde0f5aa702c3bb8365cec14bcd93008a51e16f03e1c0b02b52bd09b6",
+  "costmap_stamp": [
+    142,
+    626000000
+  ],
+  "source": "global",
+  "goal_cell": [
+    119,
+    60
+  ],
+  "center_cost": 253,
+  "observations": 2,
+  "occupied_for_s": 1.998780310001166,
+  "monotonic": 55137.816732631
+}

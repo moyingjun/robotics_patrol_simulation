@@ -1,0 +1,24 @@
+{
+  "schema": "w266-teardown/2",
+  "run_id": "w266o_20261125_181220_1e5d6b3321",
+  "ended_at": "2026-11-25T10:13:20.694414+00:00",
+  "ok": false,
+  "reason": "navigation_stop_unconfirmed",
+  "cancel": null,
+  "teardown": {
+    "ok": true,
+    "stages": [
+      {
+        "pid": 28951,
+        "signal": 2
+      }
+    ],
+    "remaining_token_pids": [],
+    "post_teardown_procs_excluding_status_gateway": 0,
+    "post_teardown_procs": 0,
+    "port_8848_free": true,
+    "status_gateway_retained": false,
+    "semaphores_deleted": false,
+    "duration_s": 1.0194
+  }
+}

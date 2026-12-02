@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>W2.66 在线 SLAM 地图 / 操作员</title>
+  <link rel="stylesheet" href="/operator.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">W2.66 · ONLINE SLAM</div>
+        <h1>地图网关与操作员确认</h1>
+      </div>
+      <div id="stateBadge" class="badge state-unknown">UNKNOWN</div>
+    </header>
+
+    <section class="status-grid">
+      <article class="card status-card">
+        <h2>监督器</h2>
+        <dl>
+          <div><dt>状态</dt><dd id="supervisorState">UNKNOWN</dd></div>
+          <div><dt>原因</dt><dd id="supervisorReason">—</dd></div>
+          <div><dt>导航开放</dt><dd id="navigationOpen">—</dd></div>
+          <div><dt>地图年龄</dt><dd id="mapAge">—</dd></div>
+          <div><dt>地图版本</dt><dd id="mapId" class="mono">—</dd></div>
+          <div><dt>地图时间</dt><dd id="mapStamp">—</dd></div>
+          <div><dt>尺寸 / 分辨率</dt><dd id="mapSize">—</dd></div>
+          <div><dt>frame_id</dt><dd id="mapFrame">—</dd></div>
+          <div><dt>机器人位姿</dt><dd id="robotPose">—</dd></div>
+        </dl>
+        <div id="staleFlag" class="stale hidden">STALE · 地图超过 12 s 未更新</div>
+      </article>
+
+      <article class="card map-card">
+        <div class="map-head">
+          <h2>真实 OccupancyGrid</h2>
+          <span class="hint">PNG 仅显示，导航事实源是 /map</span>
+        </div>
+        <div id="mapWrap" class="map-wrap">
+          <img id="mapImage" alt="SLAM OccupancyGrid" />
+          <svg id="mapOverlay" viewBox="0 0 1 1" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <circle id="robotMarker" r="0.9" class="robot-marker hidden"></circle>
+            <line id="robotHeading" x1="0" y1="0" x2="0" y2="0" class="robot-heading hidden"></line>
+          </svg>
+          <div id="mapEmpty" class="map-empty">等待真实 /map…</div>
+        </div>
+      </article>
+
+      <article class="card action-card">
+        <h2>操作员操作</h2>
+        <p class="hint">操作只提交请求，不直接修改监督器状态。DEGRADED 用确认；FAULT 用 reset 健康门禁。</p>
+        <button id="ackButton" class="btn btn-warn" disabled>确认 DEGRADED</button>
+        <button id="resetButton" class="btn btn-danger" disabled>请求 FAULT reset</button>
+        <div id="actionMessage" class="action-message"></div>
+        <div class="result-box">
+          <h3>最近一次操作结果</h3>
+          <pre id="operationResult">—</pre>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span id="gatewayHealth">gateway: connecting…</span>
+      <span id="lastPoll">—</span>
+    </footer>
+  </main>
+  <script src="/operator.js"></script>
+</body>
+</html>

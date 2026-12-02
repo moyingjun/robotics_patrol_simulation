@@ -1,0 +1,70 @@
+# W2.54-B2-D — placement rules for the asset library.
+# These are design rules checked by tools/validate_assets.py against the
+# resolved gallery layout. They apply to the library's 1.2 m shelf bay,
+# 1.2 x 1.0 m pallet and free-floor stacks.
+
+schema: w254.b2d.placement_rules.v1
+date: "2026-11-20"
+
+shelf:
+  model: b2d_shelf_bay
+  bay_width_m: 1.20
+  depth_m: 1.00
+  height_m: 2.20
+  post_width_m: 0.08
+  clear_width_between_posts_m: 1.04
+  usable_width_m: 1.04          # y in [-0.52, +0.52]
+  deck_x_range_m: [-0.48, 0.48]
+  levels:
+    - {index: 0, deck_top_z_m: 0.43, clear_height_m: 0.82}
+    - {index: 1, deck_top_z_m: 1.33, clear_height_m: 0.82}
+    - {index: 2, deck_top_z_m: 2.23, clear_height_m: 0.80}   # open top; 0.80 is a display rule
+  front_setback_m: 0.02
+  rear_clearance_m: 0.06
+  lateral_gap_min_m: 0.05
+  max_stack_height_m: 0.78
+  max_front_overhang_m: 0.00
+  label_side: aisle              # -x for this gallery; every label faces the overview camera
+  observation_band_z_m: [0.40, 1.10]
+  recognition_levels: [0]        # only the bottom deck is inside the W2.41 observation band
+  display_only_levels: [1, 2]    # visual demonstration; do not quote recognition accuracy here
+  empty_slot:
+    placard_prefix: b2d_placard_empty_
+    placard_marker_ids: [0, 1, 2, 3]
+    marker_center_pose: [-0.515, 0.0, 0.56]   # x, y(slot), z; plate normal -x
+    note: >-
+      Empty slots carry an explicit placard. Do not infer EMPTY from a missing
+      bin marker.
+
+pallet:
+  model: b2d_pallet
+  footprint_m: [1.20, 1.00]
+  deck_top_z_m: 0.14
+  usable_footprint_m: [1.10, 0.90]   # x, y; 0.05 m edge margin
+  lateral_gap_min_m: 0.04
+  max_load_height_m: 1.00
+  stackable: true
+
+stack:
+  same_footprint_tolerance_m: 0.02
+  footprint_ratio_min: 0.80          # top footprint / bottom footprint
+  vertical_alignment_tolerance_m: 0.01
+  top_mass_le_bottom_mass: true
+  max_stack_source: sku_catalog.stack.max_stack
+  note: >-
+    The max_stack values are limited by the 0.78 m shelf clearance, not by a
+    mechanical load test. Floor stacks use the same conservative limit.
+
+lineup:
+  placement: floor
+  spacing_m: 0.65
+  lateral_gap_min_m: 0.05
+  label_side: "-x"
+  note: "One instance per SKU, ordered A-1001 ... H-8001, markers 10-19."
+
+forbidden:
+  - "box overhanging the shelf front face"
+  - "box intersecting a shelf post or the rear lip"
+  - "two markers with the same ID visible in the same gallery"
+  - "EMPTY inferred from absence of a bin marker"
+  - "texture maps for box appearance (headless ogre2 renders them black in this workspace)"

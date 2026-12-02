@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智能仓储巡检工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <strong class="brand">智能仓储巡检工作台</strong>
+    <div class="status-group" aria-label="机器人状态">
+      <span class="connection" id="connection">等待连接</span>
+      <span id="robot-status">等待定位</span>
+      <span id="owner">控制权 —</span>
+      <span id="speed">速度 —</span>
+    </div>
+    <button class="stop" id="stop">安全停止</button>
+  </header>
+  <main class="workbench">
+    <section class="workspace" aria-labelledby="map-title">
+      <div class="workspace-head"><div><h1 id="map-title">仓库地图</h1><p>在地图上选择目标，检查路线后开始导航。</p></div>
+        <button class="secondary" id="toggle-drawer" aria-controls="drawer" aria-expanded="true">收起路线</button>
+      </div>
+      <div class="map-space">
+        <div class="map-tools" role="group" aria-label="地图工具">
+          <button class="secondary" id="pan" aria-pressed="true">查看</button>
+          <button class="secondary" id="point" aria-pressed="false">选导航点</button>
+          <button class="secondary" id="inspect" aria-pressed="false">选货架</button>
+          <span class="tool-separator"></span>
+          <button class="secondary" id="zoom-in" aria-label="放大地图">＋</button>
+          <button class="secondary" id="zoom-out" aria-label="缩小地图">−</button>
+          <button class="secondary" id="fit">适应地图</button>
+        </div>
+        <div class="map-plot">
+          <canvas id="map" tabindex="0" aria-label="交互式地图。使用方向键移动十字光标，回车选点或设置朝向。"></canvas>
+          <p id="map-tip">正在同步本次地图</p>
+          <div class="map-legend"><span class="legend-plan">审核路线</span><span class="legend-track">实走轨迹</span><span class="legend-scan">激光</span></div>
+        </div>
+        <section class="camera" aria-label="实时相机">
+          <div><strong>车载相机</strong><button id="toggle-camera" class="secondary" aria-expanded="true">收起</button></div>
+          <img id="camera" alt="本次运行的机器人相机画面" hidden>
+          <p id="camera-message">等待真实相机帧</p>
+        </section>
+      </div>
+    </section>
+    <aside class="drawer" id="drawer" aria-labelledby="review-title">
+      <h2 id="review-title">路线审核</h2>
+      <p class="muted" id="review-help">先选择一个地面位置或货架。</p>
+      <fieldset id="selected-rack" hidden><legend>选择要观察的货位</legend><div id="slot-list"></div></fieldset>
+      <dl id="review-facts">
+        <div><dt>当前机器人</dt><dd id="position">等待定位</dd></div>
+        <div><dt>目标世界坐标</dt><dd id="goal">未选择</dd></div>
+        <div><dt>最终朝向</dt><dd id="heading">—</dd></div>
+        <div><dt>路线距离</dt><dd id="distance">—</dd></div>
+        <div><dt>预计耗时</dt><dd id="eta">—</dd></div>
+        <div><dt>可达性</dt><dd id="reachable">待计算</dd></div>
+        <div><dt>路线有效性</dt><dd id="validity">待确认</dd></div>
+        <div><dt>地图版本</dt><dd id="version">—</dd></div>
+        <div><dt>结束位置</dt><dd id="ending">目标处</dd></div>
+        <div id="cover-row" hidden><dt>观察覆盖</dt><dd id="coverage"></dd></div>
+      </dl>
+      <label class="angle" id="angle-line" hidden>手动设置朝向（度）
+        <input id="angle" type="number" min="-180" max="180" step="1" aria-label="目标朝向（度）">
+      </label>
+      <p class="risk" id="risk">路线要通过当前地图、障碍和机器人通行范围检查。</p>
+      <div id="button-row">
+        <button class="primary" id="calculate" disabled>计算路线</button>
+        <button class="primary" id="confirm" hidden>确认并开始</button>
+        <button class="secondary" id="pause" hidden>暂停导航</button>
+        <button class="secondary" id="clear" disabled>取消目标</button>
+        <button class="secondary" id="results" hidden>查看停稳结果</button>
+      </div>
+      <p id="proof" class="muted" hidden></p>
+    </aside>
+  </main>
+  <footer class="progress" aria-label="执行进度">
+    <div id="status-text" role="status" aria-live="polite">正在连接仿真。</div>
+    <ol id="steps"><li>选择目标</li><li>审核路线</li><li>正在导航</li><li>到达停稳</li></ol>
+  </footer>
+</body>
+</html>

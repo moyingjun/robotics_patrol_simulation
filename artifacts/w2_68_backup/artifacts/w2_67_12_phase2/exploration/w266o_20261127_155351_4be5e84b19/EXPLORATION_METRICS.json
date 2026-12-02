@@ -1,0 +1,496 @@
+{
+  "run_id": "w266o_20261127_155351_4be5e84b19",
+  "initial_map": {
+    "map_id": "sha256:d67f05625d260a6e",
+    "sequence": 1,
+    "known": 1605,
+    "unknown": 17876,
+    "free": 1538,
+    "stamp_ns": 38001000000,
+    "changed": true,
+    "file": "map-live-0001.json.gz"
+  },
+  "end": {
+    "event": "exploration_complete",
+    "monotonic": 98449.656611578,
+    "arrived": [
+      [
+        2.018004551077793,
+        0.990406075435133
+      ]
+    ],
+    "repeats": 0,
+    "returned_home": false,
+    "map": {
+      "map_id": "sha256:24916bf4e0ea8c11",
+      "sequence": 122,
+      "known": 14529,
+      "unknown": 5073,
+      "free": 13803,
+      "stamp_ns": 149400000000,
+      "changed": false
+    },
+    "home": {
+      "x": 2.2371907112024608e-07,
+      "y": 3.3227224808370655e-16,
+      "yaw": 2.9704419543416706e-09
+    },
+    "final": {
+      "x": -0.004199155539551684,
+      "y": -0.0027068768303852506,
+      "yaw": -0.14426450799311827
+    },
+    "dynamic_replan_seen": true
+  },
+  "changed_maps": 26,
+  "map_messages": 122,
+  "final_known": 14529,
+  "final_unknown": 5073,
+  "gt_samples": 6479,
+  "gt_length_m": 6.668883713258055,
+  "home_gt_error_m": null,
+  "home_gt_error_rad": null,
+  "execution_checked_samples": 510,
+  "execution_samples_outside_stopping_envelope": 0,
+  "paths": [
+    {
+      "event": "executed_path",
+      "monotonic": 98326.821993309,
+      "uuid": "7cd57d612b754f3190b80128d6ee7a97",
+      "map": {
+        "map_id": "sha256:d67f05625d260a6e",
+        "sequence": 7,
+        "known": 1605,
+        "unknown": 17876,
+        "free": 1538,
+        "stamp_ns": 43200000000,
+        "changed": false
+      },
+      "path_version": "326f996a284bc621215742d18b34e02112f579af61beaf2392422a8e1fa11f87",
+      "revision": 49,
+      "initial_sweep": "known_free"
+    },
+    {
+      "event": "executed_path",
+      "monotonic": 98339.043227965,
+      "uuid": "a8a13c9b47ac4d3cb2b0fa81a36c861e",
+      "map": {
+        "map_id": "sha256:d67f05625d260a6e",
+        "sequence": 19,
+        "known": 1605,
+        "unknown": 17876,
+        "free": 1538,
+        "stamp_ns": 53601000000,
+        "changed": false
+      },
+      "path_version": "7ed196f9c9c9ce808f63a95cef0e7996783ce4631c659d025b4923e7f7fc055f",
+      "revision": 86,
+      "initial_sweep": "known_free"
+    },
+    {
+      "event": "executed_path",
+      "monotonic": 98344.475625136,
+      "uuid": "b15db1a13e284086bfca289256fd233a",
+      "map": {
+        "map_id": "sha256:5f81d04a3c59a10f",
+        "sequence": 24,
+        "known": 4910,
+        "unknown": 14571,
+        "free": 4629,
+        "stamp_ns": 57801000000,
+        "changed": false
+      },
+      "path_version": "596f0ab2bae0e5d1e0519fc8465379dda5c60507f54bae22fefcc03cac57d3c3",
+      "revision": 88,
+      "initial_sweep": "known_free"
+    },
+    {
+      "event": "executed_path",
+      "monotonic": 98356.184715444,
+      "uuid": "ca2dd2ced75e445e9bc39a5e1d1b7ec5",
+      "map": {
+        "map_id": "sha256:5f81d04a3c59a10f",
+        "sequence": 36,
+        "known": 4910,
+        "unknown": 14571,
+        "free": 4629,
+        "stamp_ns": 68202000000,
+        "changed": false
+      },
+      "path_version": "58e8817235bc40b3533120af8ef5889f42170ba6bf2104f8988f47d24ea460c9",
+      "revision": 137,
+      "initial_sweep": "known_free"
+    },
+    {
+      "event": "executed_path",
+      "monotonic": 98368.769401048,
+      "uuid": "00c7d64addc04cb089af4545dd57437b",
+      "map": {
+        "map_id": "sha256:26ee7e0ca7c92873",
+        "sequence": 48,
+        "known": 10264,
+        "unknown": 9217,
+        "free": 9802,
+        "stamp_ns": 78600000000,
+        "changed": false
+      },
+      "path_version": "c097c7a4ca0e31a2da0348cf55c6897117222b93af532e6337d5006cbb8ee9e5",
+      "revision": 159,
+      "initial_sweep": "known_free"
+    },
+    {
+      "event": "executed_path",
+      "monotonic": 98410.408351311,
+      "uuid": "aa89bd1fe4944faf9f9f88c33c9de351",
+      "map": {
+        "map_id": "sha256:2a73fe2b31c2b08f",
+        "sequence": 83,
+        "known": 14220,
+        "unknown": 5382,
+        "free": 13512,
+        "stamp_ns": 115002000000,
+        "changed": false
+      },
+      "path_version": "336bce12022c4ea9bb515390edc08996a08cb1126fb707f1c84e4afcdf7b565e",
+      "revision": 205,
+      "initial_sweep": "known_free"
+    },
+    {
+      "event": "executed_path",
+      "monotonic": 98421.792847549,
+      "uuid": "239aa69ca4ad4140b3836152d292ca39",
+      "map": {
+        "map_id": "sha256:23c62091603b9f7d",
+        "sequence": 94,
+        "known": 14426,
+        "unknown": 5176,
+        "free": 13691,
+        "stamp_ns": 124602000000,
+        "changed": false
+      },
+      "path_version": "2bb2d854a5d1e5721c5d541bcd1e45a7438dab1d63520dca3e7aeb9e94082011",
+      "revision": 207,
+      "initial_sweep": "known_free"
+    },
+    {
+      "event": "executed_path",
+      "monotonic": 98437.153254212,
+      "uuid": "dba351f9cde34211ae28277aaf4ae146",
+      "map": {
+        "map_id": "sha256:24916bf4e0ea8c11",
+        "sequence": 110,
+        "known": 14529,
+        "unknown": 5073,
+        "free": 13803,
+        "stamp_ns": 138801000000,
+        "changed": false
+      },
+      "path_version": "da5fb5321771912c6274ca869417a6787ef4c5b6df0380454c9814e63be5182b",
+      "revision": 209,
+      "initial_sweep": "known_free"
+    },
+    {
+      "event": "executed_path",
+      "monotonic": 98442.17312463,
+      "uuid": "1c5fe9bdc0d84364a98f2d9dba334aee",
+      "map": {
+        "map_id": "sha256:24916bf4e0ea8c11",
+        "sequence": 115,
+        "known": 14529,
+        "unknown": 5073,
+        "free": 13803,
+        "stamp_ns": 143202000000,
+        "changed": false
+      },
+      "path_version": "da5fb5321771912c6274ca869417a6787ef4c5b6df0380454c9814e63be5182b",
+      "revision": 211,
+      "initial_sweep": "known_free"
+    }
+  ],
+  "goals": [
+    {
+      "event": "dispatch",
+      "monotonic": 98326.471067158,
+      "uuid": "7cd57d612b754f3190b80128d6ee7a97",
+      "name": "frontier-0",
+      "map": {
+        "map_id": "sha256:d67f05625d260a6e",
+        "sequence": 6,
+        "known": 1605,
+        "unknown": 17876,
+        "free": 1538,
+        "stamp_ns": 42402000000,
+        "changed": false
+      },
+      "target": {
+        "x": 0.17188347860335768,
+        "y": 0.33912566366336333,
+        "yaw": -0.35299038782691045
+      }
+    },
+    {
+      "event": "dispatch",
+      "monotonic": 98338.86781992,
+      "uuid": "a8a13c9b47ac4d3cb2b0fa81a36c861e",
+      "name": "frontier-1",
+      "map": {
+        "map_id": "sha256:d67f05625d260a6e",
+        "sequence": 18,
+        "known": 1605,
+        "unknown": 17876,
+        "free": 1538,
+        "stamp_ns": 52800000000,
+        "changed": false
+      },
+      "target": {
+        "x": -0.44420981882080035,
+        "y": -0.09397640014461128,
+        "yaw": -1.4141944498128813
+      }
+    },
+    {
+      "event": "dispatch",
+      "monotonic": 98344.301499178,
+      "uuid": "b15db1a13e284086bfca289256fd233a",
+      "name": "frontier-1-replan",
+      "map": {
+        "map_id": "sha256:5f81d04a3c59a10f",
+        "sequence": 24,
+        "known": 4910,
+        "unknown": 14571,
+        "free": 4629,
+        "stamp_ns": 57801000000,
+        "changed": false
+      },
+      "target": {
+        "x": -0.44420981882080035,
+        "y": -0.09397640014461128,
+        "yaw": -1.4141944498128813
+      }
+    },
+    {
+      "event": "dispatch",
+      "monotonic": 98355.980443103,
+      "uuid": "ca2dd2ced75e445e9bc39a5e1d1b7ec5",
+      "name": "frontier-2",
+      "map": {
+        "map_id": "sha256:5f81d04a3c59a10f",
+        "sequence": 36,
+        "known": 4910,
+        "unknown": 14571,
+        "free": 4629,
+        "stamp_ns": 68202000000,
+        "changed": false
+      },
+      "target": {
+        "x": -7.663519651113226e-05,
+        "y": 1.056023616991724,
+        "yaw": 1.97568811307998
+      }
+    },
+    {
+      "event": "dispatch",
+      "monotonic": 98368.435600228,
+      "uuid": "00c7d64addc04cb089af4545dd57437b",
+      "name": "frontier-3",
+      "map": {
+        "map_id": "sha256:26ee7e0ca7c92873",
+        "sequence": 48,
+        "known": 10264,
+        "unknown": 9217,
+        "free": 9802,
+        "stamp_ns": 78600000000,
+        "changed": false
+      },
+      "target": {
+        "x": 2.018004551077793,
+        "y": 0.990406075435133,
+        "yaw": 0.6202494859828215
+      }
+    },
+    {
+      "event": "dispatch",
+      "monotonic": 98409.976194895,
+      "uuid": "aa89bd1fe4944faf9f9f88c33c9de351",
+      "name": "frontier-4",
+      "map": {
+        "map_id": "sha256:2a73fe2b31c2b08f",
+        "sequence": 82,
+        "known": 14220,
+        "unknown": 5382,
+        "free": 13512,
+        "stamp_ns": 114201000000,
+        "changed": false
+      },
+      "target": {
+        "x": 2.73859674763521,
+        "y": -1.5076865081186837,
+        "yaw": -1.6233793884058383
+      }
+    },
+    {
+      "event": "dispatch",
+      "monotonic": 98421.483965588,
+      "uuid": "239aa69ca4ad4140b3836152d292ca39",
+      "name": "home-1",
+      "map": {
+        "map_id": "sha256:23c62091603b9f7d",
+        "sequence": 94,
+        "known": 14426,
+        "unknown": 5176,
+        "free": 13691,
+        "stamp_ns": 124602000000,
+        "changed": false
+      },
+      "target": {
+        "x": 2.2371907112024608e-07,
+        "y": 3.3227224808370655e-16,
+        "yaw": 2.9704419543416706e-09
+      }
+    },
+    {
+      "event": "dispatch",
+      "monotonic": 98437.030661394,
+      "uuid": "dba351f9cde34211ae28277aaf4ae146",
+      "name": "home-2",
+      "map": {
+        "map_id": "sha256:24916bf4e0ea8c11",
+        "sequence": 110,
+        "known": 14529,
+        "unknown": 5073,
+        "free": 13803,
+        "stamp_ns": 138801000000,
+        "changed": false
+      },
+      "target": {
+        "x": 2.2371907112024608e-07,
+        "y": 3.3227224808370655e-16,
+        "yaw": 2.9704419543416706e-09
+      }
+    },
+    {
+      "event": "dispatch",
+      "monotonic": 98442.052462591,
+      "uuid": "1c5fe9bdc0d84364a98f2d9dba334aee",
+      "name": "home-3",
+      "map": {
+        "map_id": "sha256:24916bf4e0ea8c11",
+        "sequence": 115,
+        "known": 14529,
+        "unknown": 5073,
+        "free": 13803,
+        "stamp_ns": 143202000000,
+        "changed": false
+      },
+      "target": {
+        "x": 2.2371907112024608e-07,
+        "y": 3.3227224808370655e-16,
+        "yaw": 2.9704419543416706e-09
+      }
+    }
+  ],
+  "map_trigger": [
+    {
+      "event": "replan_trigger",
+      "monotonic": 98340.930951278,
+      "uuid": "a8a13c9b47ac4d3cb2b0fa81a36c861e",
+      "reason": "new_slam_information_during_motion",
+      "previous": {
+        "map_id": "sha256:d67f05625d260a6e",
+        "sequence": 18,
+        "known": 1605,
+        "unknown": 17876,
+        "free": 1538,
+        "stamp_ns": 52800000000,
+        "changed": false
+      },
+      "current": {
+        "map_id": "sha256:5f81d04a3c59a10f",
+        "sequence": 21,
+        "known": 4910,
+        "unknown": 14571,
+        "free": 4629,
+        "stamp_ns": 55401000000,
+        "changed": true,
+        "file": "map-live-0021.json.gz"
+      },
+      "moving_pose": {
+        "x": -0.12740271068505038,
+        "y": 0.10167224456381668,
+        "yaw": -0.6592528715111641
+      },
+      "moved_m": 0.18405685684670686,
+      "prior_path_version": "7ed196f9c9c9ce808f63a95cef0e7996783ce4631c659d025b4923e7f7fc055f"
+    }
+  ],
+  "r3_stop_request": [],
+  "gt_map_audit": {
+    "registration": "start-anchored Gazebo GT, offline only",
+    "extra_radius_for_observed_tf_deviation_m": 0.23207467015231947,
+    "tf_matches": 510,
+    "checked_gt_samples": 6479,
+    "sampled_nonfree_count": 256,
+    "nonfree_excerpt": [
+      {
+        "monotonic": 98327.700554615,
+        "map_sequence": 1,
+        "x": 0.03870869403061629,
+        "y": -0.002097082365563608
+      },
+      {
+        "monotonic": 98327.743961754,
+        "map_sequence": 1,
+        "x": 0.039423840568686495,
+        "y": -0.0021570606722424285
+      },
+      {
+        "monotonic": 98327.761812835,
+        "map_sequence": 1,
+        "x": 0.04085407325457622,
+        "y": -0.0022777843119623177
+      },
+      {
+        "monotonic": 98327.780127488,
+        "map_sequence": 1,
+        "x": 0.04228504997159774,
+        "y": -0.0024011644713158938
+      },
+      {
+        "monotonic": 98327.798541118,
+        "map_sequence": 1,
+        "x": 0.043481122214397955,
+        "y": -0.0025088825962245468
+      },
+      {
+        "monotonic": 98327.816548347,
+        "map_sequence": 1,
+        "x": 0.04491625474404214,
+        "y": -0.002639940046427488
+      },
+      {
+        "monotonic": 98327.834476254,
+        "map_sequence": 1,
+        "x": 0.04635115464815808,
+        "y": -0.002773626948667281
+      },
+      {
+        "monotonic": 98327.852532325,
+        "map_sequence": 1,
+        "x": 0.047785766121989516,
+        "y": -0.0029104675213496396
+      },
+      {
+        "monotonic": 98327.870578697,
+        "map_sequence": 1,
+        "x": 0.04920225182166846,
+        "y": -0.0030499882399290202
+      },
+      {
+        "monotonic": 98327.88885117,
+        "map_sequence": 1,
+        "x": 0.05060950391422218,
+        "y": -0.0031925384921142313
+      }
+    ]
+  }
+}

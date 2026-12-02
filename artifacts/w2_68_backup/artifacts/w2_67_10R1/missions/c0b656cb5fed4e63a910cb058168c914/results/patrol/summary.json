@@ -1,0 +1,251 @@
+{
+  "schema": "w257.run.summary.v1",
+  "run_id": "results",
+  "ended_at": "2026-11-26T11:24:24.029+00:00",
+  "route": "",
+  "started_sim": 193.116,
+  "ended_sim": 300.297,
+  "duration_sim_s": 107.18,
+  "state": "COMPLETED",
+  "error": null,
+  "stations": [
+    {
+      "station": "obs_A1",
+      "index": 0,
+      "nav": {
+        "name": "obs_A1",
+        "goal_map": [
+          1.25,
+          -0.6
+        ],
+        "goal_yaw": 1.570796,
+        "accepted": true,
+        "status": 4,
+        "dur_sim_s": 7.17,
+        "timed_out": false,
+        "recoveries": null,
+        "attempts": 1,
+        "attempt_log": [
+          {
+            "attempt": 1,
+            "strategy": "SAME_GOAL",
+            "ok": true,
+            "status": 4,
+            "paused": false,
+            "stopped": false,
+            "timed_out": false,
+            "rejected": false,
+            "cancel_ack": null,
+            "cancel_return_code": null,
+            "result_pending": false,
+            "duration_s": 7.17,
+            "t_sim": 200.952
+          }
+        ]
+      },
+      "arrival_pose": {
+        "x": 1.2251,
+        "y": -0.5726,
+        "yaw": 1.5186
+      },
+      "settle_sim_s": 0.55,
+      "window": {
+        "t0_sim": 201.627,
+        "t1_sim": 219.627,
+        "frames": 103,
+        "raw_saved": 18,
+        "window_file": "window_obs_A1.json",
+        "attempt": 1
+      },
+      "manager": {
+        "state": "DONE",
+        "obs_attempts": 1,
+        "obs_attempt_log": [
+          {
+            "attempt": 1,
+            "ok": true,
+            "frames": 103,
+            "raw_saved": 18,
+            "decidable_slots": 0,
+            "vision_ok": true,
+            "paused": false,
+            "stopped": false,
+            "t_sim": 219.627
+          }
+        ],
+        "last_fault": null
+      }
+    },
+    {
+      "station": "obs_A2",
+      "index": 1,
+      "nav": {
+        "name": "obs_A2",
+        "goal_map": [
+          3.95,
+          -0.6
+        ],
+        "goal_yaw": 1.570796,
+        "accepted": true,
+        "status": 4,
+        "dur_sim_s": 17.08,
+        "timed_out": false,
+        "recoveries": null,
+        "attempts": 1,
+        "attempt_log": [
+          {
+            "attempt": 1,
+            "strategy": "SAME_GOAL",
+            "ok": true,
+            "status": 4,
+            "paused": false,
+            "stopped": false,
+            "timed_out": false,
+            "rejected": false,
+            "cancel_ack": null,
+            "cancel_return_code": null,
+            "result_pending": false,
+            "duration_s": 17.08,
+            "t_sim": 236.94
+          }
+        ]
+      },
+      "arrival_pose": {
+        "x": 3.9052,
+        "y": -0.6083,
+        "yaw": 1.596
+      },
+      "settle_sim_s": 1.07,
+      "window": {
+        "t0_sim": 238.17,
+        "t1_sim": 256.203,
+        "frames": 115,
+        "raw_saved": 18,
+        "window_file": "window_obs_A2.json",
+        "attempt": 1
+      },
+      "manager": {
+        "state": "DONE",
+        "obs_attempts": 1,
+        "obs_attempt_log": [
+          {
+            "attempt": 1,
+            "ok": true,
+            "frames": 115,
+            "raw_saved": 18,
+            "decidable_slots": 0,
+            "vision_ok": true,
+            "paused": false,
+            "stopped": false,
+            "t_sim": 256.23
+          }
+        ],
+        "last_fault": null
+      }
+    },
+    {
+      "station": "obs_B1",
+      "index": 2,
+      "nav": {
+        "name": "obs_B1",
+        "goal_map": [
+          3.95,
+          0.6
+        ],
+        "goal_yaw": -1.570796,
+        "accepted": true,
+        "status": 4,
+        "dur_sim_s": 7.19,
+        "timed_out": false,
+        "recoveries": null,
+        "attempts": 1,
+        "attempt_log": [
+          {
+            "attempt": 1,
+            "strategy": "SAME_GOAL",
+            "ok": true,
+            "status": 4,
+            "paused": false,
+            "stopped": false,
+            "timed_out": false,
+            "rejected": false,
+            "cancel_ack": null,
+            "cancel_return_code": null,
+            "result_pending": false,
+            "duration_s": 7.19,
+            "t_sim": 263.625
+          }
+        ]
+      },
+      "arrival_pose": {
+        "x": 3.9352,
+        "y": 0.6058,
+        "yaw": -1.5273
+      },
+      "settle_sim_s": 1.48,
+      "window": {
+        "t0_sim": 265.23,
+        "t1_sim": 283.251,
+        "frames": 111,
+        "raw_saved": 18,
+        "window_file": "window_obs_B1.json",
+        "attempt": 1
+      },
+      "manager": {
+        "state": "DONE",
+        "obs_attempts": 1,
+        "obs_attempt_log": [
+          {
+            "attempt": 1,
+            "ok": true,
+            "frames": 111,
+            "raw_saved": 18,
+            "decidable_slots": 0,
+            "vision_ok": true,
+            "paused": false,
+            "stopped": false,
+            "t_sim": 283.251
+          }
+        ],
+        "last_fault": null
+      }
+    }
+  ],
+  "home_leg": {
+    "reason": "mission_end",
+    "attempts": 1,
+    "nav": {
+      "status": 4,
+      "ok": true,
+      "timed_out": false,
+      "rejected": false,
+      "paused": false,
+      "stopped": false,
+      "duration_s": 16.71
+    },
+    "final_pose": {
+      "x": -0.0115,
+      "y": -0.008,
+      "yaw": -0.0481
+    },
+    "ok": true
+  },
+  "manager": {
+    "schema": "w260.manager.summary.v1",
+    "reason": null,
+    "completed": [
+      "obs_A1",
+      "obs_A2",
+      "obs_B1"
+    ],
+    "failed": [],
+    "retries_total": 0,
+    "consecutive_failures": 0,
+    "breaker_tripped": false,
+    "max_consecutive": 3,
+    "vision_restart_requests": 0,
+    "faults": [],
+    "checkpoint_ok": true,
+    "safe_home": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "racks": {
+    "A1": {"rack_id":"A","category":"日用家居","color":"blue","label":"蓝色"},
+    "B1": {"rack_id":"B","category":"常温食品","color":"green","label":"绿色"},
+    "A2": {"rack_id":"C","category":"办公用品","color":"yellow","label":"黄色"},
+    "B2": {"rack_id":"D","category":"工具耗材","color":"purple","label":"紫色"}
+  },
+  "bins": {
+    "BIN-101":{"name":"纸巾","home":"A1-L1-C1","batch":"A-01","storage":"干燥"},
+    "BIN-102":{"name":"毛巾","home":"A1-L2-C1","batch":"A-02","storage":"干燥"},
+    "BIN-103":{"name":"陶瓷杯","home":"A1-L2-C2","batch":"A-03","storage":"易碎"},
+    "BIN-104":{"name":"笔记本","home":"A2-L1-C1","batch":"C-01","storage":"防潮"},
+    "BIN-105":{"name":"办公文具","home":"A2-L2-C1","batch":"C-02","storage":"常温"},
+    "BIN-106":{"name":"大米","home":"B1-L1-C1","batch":"B-01","storage":"常温防潮","best_before":"2027-06-01"},
+    "BIN-107":{"name":"罐头","home":"B1-L2-C1","batch":"B-02","storage":"常温","best_before":"2028-06-01"},
+    "BIN-108":{"name":"谷物食品","home":"B1-L2-C2","batch":"B-03","storage":"常温防潮","best_before":"2027-09-01"},
+    "BIN-109":{"name":"螺丝刀套装","home":"B2-L1-C1","batch":"D-01","storage":"防潮"},
+    "BIN-110":{"name":"扳手套装","home":"B2-L2-C2","batch":"D-02","storage":"防潮"}
+  },
+  "received_at":"2026-12-03"
+}

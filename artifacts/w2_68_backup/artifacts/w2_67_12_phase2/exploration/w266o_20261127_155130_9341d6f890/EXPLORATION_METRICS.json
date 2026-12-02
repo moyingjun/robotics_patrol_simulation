@@ -1,0 +1,254 @@
+{
+  "run_id": "w266o_20261127_155130_9341d6f890",
+  "initial_map": {
+    "map_id": "sha256:cf6751ff8305afb4",
+    "sequence": 1,
+    "known": 1595,
+    "unknown": 17886,
+    "free": 1525,
+    "stamp_ns": 31602000000,
+    "changed": true,
+    "file": "map-live-0001.json.gz"
+  },
+  "end": {
+    "event": "exploration_complete",
+    "monotonic": 98214.346469897,
+    "arrived": [
+      [
+        0.6015861192037635,
+        0.051348728804560206
+      ],
+      [
+        1.4469881411495704,
+        0.6428773234481095
+      ]
+    ],
+    "repeats": 0,
+    "returned_home": false,
+    "map": {
+      "map_id": "sha256:06858b5a972f2bb3",
+      "sequence": 42,
+      "known": 14047,
+      "unknown": 5434,
+      "free": 13366,
+      "stamp_ns": 68202000000,
+      "changed": false
+    },
+    "home": {
+      "x": 2.23719071120304e-07,
+      "y": 3.3227224808387802e-16,
+      "yaw": 2.970441954511006e-09
+    },
+    "final": {
+      "x": 1.0553975685417734,
+      "y": 0.30489221645061615,
+      "yaw": 2.6499898244949693
+    },
+    "dynamic_replan_seen": true
+  },
+  "changed_maps": 10,
+  "map_messages": 42,
+  "final_known": 14047,
+  "final_unknown": 5434,
+  "gt_samples": 2114,
+  "gt_length_m": 2.3164444146977177,
+  "home_gt_error_m": null,
+  "home_gt_error_rad": null,
+  "execution_checked_samples": 175,
+  "execution_samples_outside_stopping_envelope": 0,
+  "paths": [
+    {
+      "event": "executed_path",
+      "monotonic": 98177.730484947,
+      "uuid": "60877f3ffb6949fb96cc7e547524d7de",
+      "map": {
+        "map_id": "sha256:cf6751ff8305afb4",
+        "sequence": 6,
+        "known": 1595,
+        "unknown": 17886,
+        "free": 1525,
+        "stamp_ns": 36201000000,
+        "changed": false
+      },
+      "path_version": "4fd4be8b6d7568317d8ebe0bcba31f76f97adadeaa754718d118d4a4e1a754c6",
+      "revision": 39,
+      "initial_sweep": "known_free"
+    },
+    {
+      "event": "executed_path",
+      "monotonic": 98183.270471503,
+      "uuid": "3c4caf72bb0847c4b1489b3c9ff94ba9",
+      "map": {
+        "map_id": "sha256:c5e245083c9d438f",
+        "sequence": 11,
+        "known": 8725,
+        "unknown": 10756,
+        "free": 8363,
+        "stamp_ns": 40602000000,
+        "changed": false
+      },
+      "path_version": "5b97232e82f0c6103a50c4bd1a9acb5bed2a3d9d749b03f713a4f9bc8aa1035a",
+      "revision": 41,
+      "initial_sweep": "known_free"
+    },
+    {
+      "event": "executed_path",
+      "monotonic": 98193.286498899,
+      "uuid": "fedba7c4154043bb88f7e34fb5c4a37a",
+      "map": {
+        "map_id": "sha256:c5e245083c9d438f",
+        "sequence": 21,
+        "known": 8725,
+        "unknown": 10756,
+        "free": 8363,
+        "stamp_ns": 49602000000,
+        "changed": false
+      },
+      "path_version": "b9ea990e03784983736f993917705c13bd9bfd64a690d2016bc9aac117647002",
+      "revision": 70,
+      "initial_sweep": "known_free"
+    },
+    {
+      "event": "executed_path",
+      "monotonic": 98202.298258087,
+      "uuid": "ffad3bea4d0e4cb28442c1fd686baff9",
+      "map": {
+        "map_id": "sha256:bbef5ed5ad739787",
+        "sequence": 30,
+        "known": 13767,
+        "unknown": 5714,
+        "free": 13135,
+        "stamp_ns": 57600000000,
+        "changed": false
+      },
+      "path_version": "db6eef4cb09ce0a4945a3a16d882fa4750a00f18acb0c5dc09f65b0ef0c5138a",
+      "revision": 72,
+      "initial_sweep": "known_free"
+    }
+  ],
+  "goals": [
+    {
+      "event": "dispatch",
+      "monotonic": 98177.38619722,
+      "uuid": "60877f3ffb6949fb96cc7e547524d7de",
+      "name": "frontier-0",
+      "map": {
+        "map_id": "sha256:cf6751ff8305afb4",
+        "sequence": 5,
+        "known": 1595,
+        "unknown": 17886,
+        "free": 1525,
+        "stamp_ns": 35202000000,
+        "changed": false
+      },
+      "target": {
+        "x": 0.6015861192037635,
+        "y": 0.051348728804560206,
+        "yaw": -0.07677189126977804
+      }
+    },
+    {
+      "event": "dispatch",
+      "monotonic": 98183.132100697,
+      "uuid": "3c4caf72bb0847c4b1489b3c9ff94ba9",
+      "name": "frontier-0-replan",
+      "map": {
+        "map_id": "sha256:c5e245083c9d438f",
+        "sequence": 11,
+        "known": 8725,
+        "unknown": 10756,
+        "free": 8363,
+        "stamp_ns": 40602000000,
+        "changed": false
+      },
+      "target": {
+        "x": 0.6015861192037635,
+        "y": 0.051348728804560206,
+        "yaw": -0.07677189126977804
+      }
+    },
+    {
+      "event": "dispatch",
+      "monotonic": 98193.065415447,
+      "uuid": "fedba7c4154043bb88f7e34fb5c4a37a",
+      "name": "frontier-1",
+      "map": {
+        "map_id": "sha256:c5e245083c9d438f",
+        "sequence": 21,
+        "known": 8725,
+        "unknown": 10756,
+        "free": 8363,
+        "stamp_ns": 49602000000,
+        "changed": false
+      },
+      "target": {
+        "x": 1.4469881411495704,
+        "y": 0.6428773234481095,
+        "yaw": 0.8408966686431651
+      }
+    },
+    {
+      "event": "dispatch",
+      "monotonic": 98202.054983711,
+      "uuid": "ffad3bea4d0e4cb28442c1fd686baff9",
+      "name": "home",
+      "map": {
+        "map_id": "sha256:bbef5ed5ad739787",
+        "sequence": 30,
+        "known": 13767,
+        "unknown": 5714,
+        "free": 13135,
+        "stamp_ns": 57600000000,
+        "changed": false
+      },
+      "target": {
+        "x": 2.23719071120304e-07,
+        "y": 3.3227224808387802e-16,
+        "yaw": 2.970441954511006e-09
+      }
+    }
+  ],
+  "map_trigger": [
+    {
+      "event": "replan_trigger",
+      "monotonic": 98179.601865063,
+      "uuid": "60877f3ffb6949fb96cc7e547524d7de",
+      "reason": "new_slam_information_during_motion",
+      "previous": {
+        "map_id": "sha256:cf6751ff8305afb4",
+        "sequence": 5,
+        "known": 1595,
+        "unknown": 17886,
+        "free": 1525,
+        "stamp_ns": 35202000000,
+        "changed": false
+      },
+      "current": {
+        "map_id": "sha256:892e0fa5d700071d",
+        "sequence": 8,
+        "known": 5030,
+        "unknown": 14451,
+        "free": 4778,
+        "stamp_ns": 37800000000,
+        "changed": true,
+        "file": "map-live-0008.json.gz"
+      },
+      "moving_pose": {
+        "x": 0.3277769207021146,
+        "y": -0.0057764961854981645,
+        "yaw": -0.03395155660730312
+      },
+      "moved_m": 0.3278275933982602,
+      "prior_path_version": "4fd4be8b6d7568317d8ebe0bcba31f76f97adadeaa754718d118d4a4e1a754c6"
+    }
+  ],
+  "r3_stop_request": [],
+  "gt_map_audit": {
+    "registration": "start-anchored Gazebo GT, offline only",
+    "extra_radius_for_observed_tf_deviation_m": 0.07946236821724122,
+    "tf_matches": 175,
+    "checked_gt_samples": 2114,
+    "sampled_nonfree_count": 0,
+    "nonfree_excerpt": []
+  }
+}

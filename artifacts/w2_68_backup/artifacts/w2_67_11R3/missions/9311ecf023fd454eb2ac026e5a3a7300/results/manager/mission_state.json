@@ -1,0 +1,187 @@
+{
+ "schema": "w260.manager.state.v1",
+ "run_id": "results",
+ "updated_at": "2026-11-26T19:56:32.871+00:00",
+ "phase": "COMPLETED",
+ "error": null,
+ "resumed": false,
+ "started_sim": 131.019,
+ "sim_now": 224.625,
+ "stations_order": [
+  "vp_A2_0081",
+  "vp_B1_0035"
+ ],
+ "completed": [
+  "vp_A2_0081",
+  "vp_B1_0035"
+ ],
+ "failed": [],
+ "stations": {
+  "vp_A2_0081": {
+   "station": "vp_A2_0081",
+   "index": 0,
+   "state": "DONE",
+   "nav_attempts": 1,
+   "obs_attempts": 1,
+   "nav_attempt_log": [
+    {
+     "attempt": 1,
+     "strategy": "SAME_GOAL",
+     "ok": true,
+     "status": 4,
+     "paused": false,
+     "stopped": false,
+     "timed_out": false,
+     "rejected": false,
+     "cancel_ack": null,
+     "cancel_return_code": null,
+     "result_pending": false,
+     "duration_s": 8.470488879000186,
+     "t_sim": 157.206
+    }
+   ],
+   "obs_attempt_log": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "frames": 137,
+     "raw_saved": 18,
+     "decidable_slots": 0,
+     "vision_ok": true,
+     "paused": false,
+     "stopped": false,
+     "t_sim": 177.438
+    }
+   ],
+   "consecutive_failures_at_start": 0,
+   "last_fault": null,
+   "arrival_pose": {
+    "x": 3.9215,
+    "y": -0.0279,
+    "yaw": 1.1399
+   },
+   "settle_sim_s": 1.8,
+   "window": {
+    "t0_sim": 159.144,
+    "t1_sim": 177.144,
+    "frames": 137,
+    "raw_saved": 18,
+    "window_file": "window_vp_A2_0081_r2_1_a1_c343b7.json",
+    "attempt": 1
+   }
+  },
+  "vp_B1_0035": {
+   "station": "vp_B1_0035",
+   "index": 1,
+   "state": "DONE",
+   "nav_attempts": 1,
+   "obs_attempts": 1,
+   "nav_attempt_log": [
+    {
+     "attempt": 1,
+     "strategy": "SAME_GOAL",
+     "ok": true,
+     "status": 4,
+     "paused": false,
+     "stopped": false,
+     "timed_out": false,
+     "rejected": false,
+     "cancel_ack": null,
+     "cancel_return_code": null,
+     "result_pending": false,
+     "duration_s": 11.517077901000448,
+     "t_sim": 191.103
+    }
+   ],
+   "obs_attempt_log": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "frames": 101,
+     "raw_saved": 18,
+     "decidable_slots": 0,
+     "vision_ok": true,
+     "paused": false,
+     "stopped": false,
+     "t_sim": 210.252
+    }
+   ],
+   "consecutive_failures_at_start": 0,
+   "last_fault": null,
+   "arrival_pose": {
+    "x": 2.9674,
+    "y": 1.0169,
+    "yaw": -1.4328
+   },
+   "settle_sim_s": 0.49,
+   "window": {
+    "t0_sim": 191.763,
+    "t1_sim": 209.781,
+    "frames": 101,
+    "raw_saved": 18,
+    "window_file": "window_vp_B1_0035_a1_1ec883.json",
+    "attempt": 1
+   }
+  }
+ },
+ "retries_total": 0,
+ "consecutive_failures": 0,
+ "breaker_tripped": false,
+ "max_consecutive": 3,
+ "faults": [],
+ "recovery": {
+  "state": "NONE",
+  "station": null,
+  "since_sim": 224.625,
+  "note": ""
+ },
+ "vision_restart_requests": 0,
+ "station_restarts": {},
+ "policy": {
+  "nav": {
+   "max_attempts": 3,
+   "replan_from_attempt": 2,
+   "via_home_from_attempt": 3,
+   "backoff_s": [
+    0.5,
+    1.5,
+    3.0
+   ]
+  },
+  "observation": {
+   "max_attempts": 2,
+   "min_frames": 8,
+   "min_raw": 1,
+   "vision_stale_s": 5.0,
+   "vision_recover_wait_s": 30.0,
+   "vision_restart_requests": 1,
+   "vision_restart_total": 6
+  },
+  "faults": {
+   "max_consecutive": 3,
+   "home_max_attempts": 3
+  },
+  "mission": {
+   "poll_s": 0.2
+  }
+ },
+ "home_leg": {
+  "reason": "mission_end",
+  "attempts": 1,
+  "nav": {
+   "status": 4,
+   "ok": true,
+   "timed_out": false,
+   "rejected": false,
+   "paused": false,
+   "stopped": false,
+   "duration_s": 14.11
+  },
+  "final_pose": {
+   "x": -0.0488,
+   "y": -0.0289,
+   "yaw": -0.0385
+  },
+  "ok": true
+ }
+}

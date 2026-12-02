@@ -1,0 +1,283 @@
+{
+  "source": "ARCHIVE",
+  "mission_id": "0deeb1b9715f4b00a012b39351accabb",
+  "run_id": "w260_20261127_034453_w211r3_22122",
+  "map_version": "sha256:a260b3827beefb83",
+  "plan_hash": "edcc1297514209b86172ce37aa6c58a3d6fab59cf8a939588db7c0c999497c0f",
+  "target_slot_results": [
+    {
+      "slot_id": "A2-L1-C2",
+      "state": "EMPTY",
+      "object_id": null,
+      "sku_id": null,
+      "marker_id": null,
+      "unknown_reason": null,
+      "last_seen_sim": 121.377,
+      "last_decidable_sim": 121.377,
+      "evidence": "patrol/vp_A2_0081_a1_343575.jsonl",
+      "station": "vp_A2_0081",
+      "viewpoint": "vp_A2_0081",
+      "candidate_map": [
+        4.55,
+        -0.01
+      ],
+      "candidate_yaw": 1.5008,
+      "attempt": 1
+    },
+    {
+      "slot_id": "B1-L2-C2",
+      "state": "OCCUPIED",
+      "object_id": "BIN-108",
+      "sku_id": "SKU-H-8001",
+      "marker_id": 27,
+      "unknown_reason": null,
+      "last_seen_sim": 153.375,
+      "last_decidable_sim": 153.375,
+      "evidence": "patrol/vp_B1_0035_a1_dd5dbb.jsonl",
+      "station": "vp_B1_0035",
+      "viewpoint": "vp_B1_0035",
+      "candidate_map": [
+        2.99,
+        1.01
+      ],
+      "candidate_yaw": -1.37936,
+      "attempt": 1
+    }
+  ],
+  "completed_targets": [
+    "A2-L1-C2",
+    "B1-L2-C2"
+  ],
+  "failed_targets": [],
+  "executor_exit": 0,
+  "w260": {
+    "schema": "w257.run.summary.v1",
+    "run_id": "results",
+    "ended_at": "2026-11-26T19:48:07.407+00:00",
+    "route": "",
+    "started_sim": 80.265,
+    "ended_sim": 169.542,
+    "duration_sim_s": 89.28,
+    "state": "COMPLETED",
+    "error": null,
+    "stations": [
+      {
+        "station": "vp_A2_0081",
+        "index": 0,
+        "nav": {
+          "name": "vp_A2_0081",
+          "goal_map": [
+            4.55,
+            -0.01
+          ],
+          "goal_yaw": 1.5008,
+          "accepted": true,
+          "status": 4,
+          "dur_sim_s": 19.21799584299879,
+          "timed_out": false,
+          "recoveries": null,
+          "attempts": 1,
+          "attempt_log": [
+            {
+              "attempt": 1,
+              "strategy": "SAME_GOAL",
+              "ok": true,
+              "status": 4,
+              "paused": false,
+              "stopped": false,
+              "timed_out": false,
+              "rejected": false,
+              "cancel_ack": null,
+              "cancel_return_code": null,
+              "result_pending": false,
+              "duration_s": 19.21799584299879,
+              "t_sim": 102.291
+            }
+          ]
+        },
+        "arrival_pose": {
+          "x": 4.4889,
+          "y": 0.03,
+          "yaw": 1.4294
+        },
+        "settle_sim_s": 1.08,
+        "window": {
+          "t0_sim": 103.533,
+          "t1_sim": 121.581,
+          "frames": 145,
+          "raw_saved": 18,
+          "window_file": "window_vp_A2_0081_a1_343575.json",
+          "attempt": 1
+        },
+        "manager": {
+          "state": "DONE",
+          "obs_attempts": 1,
+          "obs_attempt_log": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "frames": 145,
+              "raw_saved": 18,
+              "decidable_slots": 0,
+              "vision_ok": true,
+              "paused": false,
+              "stopped": false,
+              "t_sim": 121.911
+            }
+          ],
+          "last_fault": null
+        }
+      },
+      {
+        "station": "vp_B1_0035",
+        "index": 1,
+        "nav": {
+          "name": "vp_B1_0035",
+          "goal_map": [
+            2.99,
+            1.01
+          ],
+          "goal_yaw": -1.37936,
+          "accepted": true,
+          "status": 4,
+          "dur_sim_s": 11.707473864000349,
+          "timed_out": false,
+          "recoveries": null,
+          "attempts": 1,
+          "attempt_log": [
+            {
+              "attempt": 1,
+              "strategy": "SAME_GOAL",
+              "ok": true,
+              "status": 4,
+              "paused": false,
+              "stopped": false,
+              "timed_out": false,
+              "rejected": false,
+              "cancel_ack": null,
+              "cancel_return_code": null,
+              "result_pending": false,
+              "duration_s": 11.707473864000349,
+              "t_sim": 135.615
+            }
+          ]
+        },
+        "arrival_pose": {
+          "x": 3.0341,
+          "y": 1.007,
+          "yaw": -1.4103
+        },
+        "settle_sim_s": 0.58,
+        "window": {
+          "t0_sim": 136.281,
+          "t1_sim": 154.284,
+          "frames": 107,
+          "raw_saved": 18,
+          "window_file": "window_vp_B1_0035_a1_dd5dbb.json",
+          "attempt": 1
+        },
+        "manager": {
+          "state": "DONE",
+          "obs_attempts": 1,
+          "obs_attempt_log": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "frames": 107,
+              "raw_saved": 18,
+              "decidable_slots": 0,
+              "vision_ok": true,
+              "paused": false,
+              "stopped": false,
+              "t_sim": 154.626
+            }
+          ],
+          "last_fault": null
+        }
+      }
+    ],
+    "home_leg": {
+      "reason": "mission_end",
+      "attempts": 1,
+      "nav": {
+        "status": 4,
+        "ok": true,
+        "timed_out": false,
+        "rejected": false,
+        "paused": false,
+        "stopped": false,
+        "duration_s": 14.56
+      },
+      "final_pose": {
+        "x": -0.0106,
+        "y": 0.0379,
+        "yaw": -0.06
+      },
+      "ok": true
+    },
+    "manager": {
+      "schema": "w260.manager.summary.v1",
+      "reason": null,
+      "completed": [
+        "vp_A2_0081",
+        "vp_B1_0035"
+      ],
+      "failed": [],
+      "retries_total": 0,
+      "consecutive_failures": 0,
+      "breaker_tripped": false,
+      "max_consecutive": 3,
+      "vision_restart_requests": 0,
+      "faults": [],
+      "checkpoint_ok": true,
+      "safe_home": true
+    }
+  },
+  "observation_windows": [
+    {
+      "event": "visual_evaluation",
+      "monotonic": 54672.441013048,
+      "sim": 121.911,
+      "station": "vp_A2_0081",
+      "candidate": "vp_A2_0081",
+      "attempt": 1,
+      "window": {
+        "t0_sim": 103.533,
+        "t1_sim": 121.581,
+        "frames": 145,
+        "raw_saved": 18,
+        "window_file": "window_vp_A2_0081_a1_343575.json",
+        "attempt": 1
+      },
+      "newly_verified": [
+        "A2-L1-C2"
+      ],
+      "missing": [],
+      "ok": true
+    },
+    {
+      "event": "visual_evaluation",
+      "monotonic": 54709.265137893,
+      "sim": 154.626,
+      "station": "vp_B1_0035",
+      "candidate": "vp_B1_0035",
+      "attempt": 1,
+      "window": {
+        "t0_sim": 136.281,
+        "t1_sim": 154.284,
+        "frames": 107,
+        "raw_saved": 18,
+        "window_file": "window_vp_B1_0035_a1_dd5dbb.json",
+        "attempt": 1
+      },
+      "newly_verified": [
+        "B1-L2-C2"
+      ],
+      "missing": [],
+      "ok": true
+    }
+  ],
+  "vision_frames": 252,
+  "status": "COMPLETED",
+  "finished_monotonic": 54726.743166296
+}

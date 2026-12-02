@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "plan_id": "a-two-slot-demo-v1",
+  "scope": "demonstration_only_not_actual_inventory",
+  "materials": {
+    "MAT:BOX001": {"sku": "SKU-001"},
+    "MAT:BOX002": {"sku": "SKU-002"}
+  },
+  "slots": [
+    {"slot_id": "A-01", "location_code": "LOC:A-01", "expected_material": "MAT:BOX001", "expected_sku": "SKU-001"},
+    {"slot_id": "A-02", "location_code": "LOC:A-02", "expected_material": "MAT:BOX002", "expected_sku": "SKU-002"}
+  ]
+}

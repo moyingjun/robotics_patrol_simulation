@@ -1,0 +1,323 @@
+{
+  "schema": "w266-map-gateway/1",
+  "ok": true,
+  "service": "w266_map_gateway",
+  "run_id": "w266o_20261125_182618_60f4b2c5a0",
+  "run_state": "READY",
+  "supervisor": {
+    "schema": "w266-online-supervisor/1",
+    "state": "OK",
+    "reason": "healthy",
+    "actions": [],
+    "map_age_s": 3.866735094001342,
+    "latched": false,
+    "navigation_open": false,
+    "restart_requested": false,
+    "restart_attempts": 0,
+    "generated_utc": "2026-11-25T10:27:15.979966+00:00",
+    "notes": [],
+    "reset_gate": null,
+    "telemetry": {
+      "map_publishers": 1,
+      "map_publisher_nodes": [
+        "/slam_toolbox"
+      ],
+      "nav2_lifecycle": {
+        "controller_server": "active",
+        "smoother_server": "active",
+        "planner_server": "active",
+        "route_server": "active",
+        "behavior_server": "active",
+        "velocity_smoother": "active",
+        "collision_monitor": "active",
+        "bt_navigator": "active",
+        "waypoint_follower": "active",
+        "docking_server": "active"
+      },
+      "navigate_to_pose_available": true,
+      "zero_speed_verified": true,
+      "odom_linear_max": 0.0,
+      "odom_angular_max": 0.0,
+      "cmd_vel_nonzero_recent": false,
+      "active_goal": false,
+      "slam_state": "active",
+      "tf_ok": true,
+      "source": "rclpy_in_process"
+    }
+  },
+  "map": {
+    "map_id": "sha256:9d218ed3778b80b1",
+    "frame_id": "map",
+    "stamp": {
+      "sec": 38,
+      "nanosec": 601000000
+    },
+    "stamp_ns": 38601000000,
+    "width": 161,
+    "height": 121,
+    "resolution": 0.05000000074505806,
+    "origin": [
+      -1.4323316309628322,
+      -3.0208508658055226,
+      0.0
+    ],
+    "encoding": "trinary",
+    "occupancy": {
+      "unknown": -1,
+      "free": 0,
+      "occupied": 100,
+      "lethal_threshold": 100
+    },
+    "display": {
+      "y_flip": "v = height - 1 - j",
+      "cell_center": "map cell (i,j) center -> display (i+0.5, height-j-0.5)"
+    },
+    "schema": "w266-map-gateway/1",
+    "source": "nav_msgs/OccupancyGrid",
+    "navigation_truth": "nav_msgs/OccupancyGrid",
+    "png_role": "display_only",
+    "received_utc": "2026-11-25T10:27:12.100032+00:00",
+    "age_s": 5.574,
+    "stale": false,
+    "update_count": 4,
+    "png_url": "/api/map.png?v=sha256:9d218ed3778b80b1"
+  },
+  "robot": {
+    "ok": true,
+    "frame_id": "map",
+    "base_frame_id": "base_footprint",
+    "x": 0.06871170766301514,
+    "y": -0.00029251071713316183,
+    "yaw": -0.008046892306527104,
+    "age_s": 1.737,
+    "updated_utc": "2026-11-25T10:27:15.937655+00:00"
+  },
+  "operation_result": null,
+  "navigation_truth": "nav_msgs/OccupancyGrid",
+  "png_role": "display_only",
+  "supervisor_age_s": 1.714684,
+  "stop": {
+    "run_id": "w266o_20261125_182618_60f4b2c5a0",
+    "request_id": "c4e9a28014dd46f38f27bf1605210f44",
+    "requested_utc": "2026-11-25T10:27:12.116286+00:00",
+    "request_monotonic": 13362.031357787,
+    "reason": "confirmed",
+    "evidence": {
+      "ok": true,
+      "reason": "confirmed",
+      "run_id": "w266o_20261125_182618_60f4b2c5a0",
+      "monotonic": 13367.010922229,
+      "cancel": {
+        "ok": true,
+        "phase": "STOPPED_SETTLED",
+        "active_before": [
+          "5ab4bcb9da158d95c4d46234927132ad",
+          "91a23feee09d401b8f5f4a6f460b4c48"
+        ],
+        "cancels": [
+          {
+            "action": "/navigate_through_poses",
+            "uuid": null,
+            "return_code": 0,
+            "goals_canceling": []
+          },
+          {
+            "action": "/follow_waypoints",
+            "uuid": null,
+            "return_code": 0,
+            "goals_canceling": [
+              "91a23feee09d401b8f5f4a6f460b4c48"
+            ]
+          },
+          {
+            "action": "/navigate_to_pose",
+            "uuid": null,
+            "return_code": 0,
+            "goals_canceling": [
+              "5ab4bcb9da158d95c4d46234927132ad"
+            ]
+          }
+        ],
+        "actions_checked": [
+          "/follow_waypoints",
+          "/navigate_through_poses",
+          "/navigate_to_pose"
+        ],
+        "action_results": {
+          "5ab4bcb9da158d95c4d46234927132ad": 5,
+          "91a23feee09d401b8f5f4a6f460b4c48": 5
+        },
+        "action_outcomes": [
+          {
+            "action": "/follow_waypoints",
+            "uuid": "91a23feee09d401b8f5f4a6f460b4c48",
+            "status": 5,
+            "outcome": "CANCELED"
+          },
+          {
+            "action": "/navigate_to_pose",
+            "uuid": "5ab4bcb9da158d95c4d46234927132ad",
+            "status": 5,
+            "outcome": "CANCELED"
+          }
+        ],
+        "pending": [],
+        "remaining_active": [],
+        "issues": [],
+        "pending_goal_submissions": [],
+        "unverified_motion_risk": false,
+        "quiet": {
+          "window_s": 2.4454036810002435,
+          "gt_max_displacement_m": 0.0,
+          "gt_final_displacement_m": 0.0,
+          "gt_max_yaw_delta_rad": 0.0,
+          "odom_samples": 46,
+          "gt_samples": 6
+        },
+        "cmd_samples": 46,
+        "cmd_vel_publishers": [
+          "collision_monitor"
+        ],
+        "joint_window_s": 2.4454036810002435,
+        "zero_start": 13363.310955145,
+        "zero_end": 13365.756358826
+      },
+      "teardown": {
+        "ok": true,
+        "stages": [
+          {
+            "pid": 40139,
+            "signal": 2
+          },
+          {
+            "pid": 40177,
+            "signal": 2
+          },
+          {
+            "pid": 40178,
+            "signal": 2
+          },
+          {
+            "pid": 40179,
+            "signal": 2
+          },
+          {
+            "pid": 40180,
+            "signal": 2
+          },
+          {
+            "pid": 40332,
+            "signal": 2
+          },
+          {
+            "pid": 40333,
+            "signal": 2
+          },
+          {
+            "pid": 40334,
+            "signal": 2
+          },
+          {
+            "pid": 40482,
+            "signal": 2
+          },
+          {
+            "pid": 40522,
+            "signal": 2
+          },
+          {
+            "pid": 40567,
+            "signal": 2
+          },
+          {
+            "pid": 40568,
+            "signal": 2
+          },
+          {
+            "pid": 40569,
+            "signal": 2
+          },
+          {
+            "pid": 40570,
+            "signal": 2
+          },
+          {
+            "pid": 40571,
+            "signal": 2
+          },
+          {
+            "pid": 40572,
+            "signal": 2
+          },
+          {
+            "pid": 40573,
+            "signal": 2
+          },
+          {
+            "pid": 40574,
+            "signal": 2
+          },
+          {
+            "pid": 40575,
+            "signal": 2
+          },
+          {
+            "pid": 40576,
+            "signal": 2
+          },
+          {
+            "pid": 40577,
+            "signal": 2
+          },
+          {
+            "pid": 40836,
+            "signal": 2
+          },
+          {
+            "pid": 40837,
+            "signal": 2
+          },
+          {
+            "pid": 40838,
+            "signal": 2
+          },
+          {
+            "pid": 41446,
+            "signal": 2
+          }
+        ],
+        "remaining_token_pids": [],
+        "post_teardown_procs_excluding_status_gateway": 0,
+        "post_teardown_procs": null,
+        "port_8848_free": false,
+        "status_gateway_retained": true,
+        "semaphores_deleted": false,
+        "duration_s": 1.0721
+      }
+    },
+    "state": "STOPPED",
+    "updated_utc": "2026-11-25T10:27:17.106845+00:00",
+    "progress": {
+      "run_id": "w266o_20261125_182618_60f4b2c5a0",
+      "request_id": "c4e9a28014dd46f38f27bf1605210f44",
+      "phase": "STOPPED_SETTLED",
+      "updated_utc": "2026-11-25T10:27:15.885196+00:00",
+      "action_outcomes": [
+        {
+          "action": "/navigate_to_pose",
+          "uuid": "5ab4bcb9da158d95c4d46234927132ad",
+          "status": 5,
+          "outcome": "CANCELED"
+        },
+        {
+          "action": "/follow_waypoints",
+          "uuid": "91a23feee09d401b8f5f4a6f460b4c48",
+          "status": 5,
+          "outcome": "CANCELED"
+        }
+      ]
+    }
+  },
+  "acceptance_probe_available": false,
+  "stop_available": true
+}

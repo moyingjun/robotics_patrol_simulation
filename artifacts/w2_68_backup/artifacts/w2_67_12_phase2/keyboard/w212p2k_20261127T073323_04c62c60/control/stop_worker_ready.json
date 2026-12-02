@@ -1,0 +1,9 @@
+{
+  "run_id": "w212p2k_20261127T073323_04c62c60",
+  "monotonic": 97067.402135403,
+  "actions": [
+    "/follow_waypoints",
+    "/navigate_through_poses",
+    "/navigate_to_pose"
+  ]
+}

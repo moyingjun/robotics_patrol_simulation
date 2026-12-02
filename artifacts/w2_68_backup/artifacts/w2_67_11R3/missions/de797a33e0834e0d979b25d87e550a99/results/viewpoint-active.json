@@ -1,0 +1,12 @@
+{
+  "dispatch": "6dab22226916410ebabe0f70c6d4e914",
+  "station": "obs_A2",
+  "candidate": "obs_A2",
+  "map": [
+    3.95,
+    -0.6
+  ],
+  "yaw": 1.570796,
+  "action_uuid": null,
+  "in_flight": false
+}

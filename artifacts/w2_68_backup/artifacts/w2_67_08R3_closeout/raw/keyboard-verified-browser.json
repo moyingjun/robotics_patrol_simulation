@@ -1,0 +1,5 @@
+{
+  "ok": false,
+  "error": "{'exceptionId': 1, 'text': 'Uncaught', 'lineNumber': 0, 'columnNumber': 56, 'scriptId': '3', 'stackTrace': {'callFrames': [{'functionName': '', 'scriptId': '3', 'url': '', 'lineNumber': 0, 'columnNumber': 56}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'TypeError', 'description': \"TypeError: Cannot read properties of null (reading 'disabled')\\n    at <anonymous>:1:57\", 'objectId': '-3288999465960383312.1.2'}}",
+  "steps": []
+}

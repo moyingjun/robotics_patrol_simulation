@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "schema": "w266-map-gateway/1",
+  "service": "w266_map_gateway",
+  "map_ready": true,
+  "map_id": "sha256:ac216c7bbf61fa44",
+  "navigation_truth": "nav_msgs/OccupancyGrid",
+  "png_role": "display_only"
+}

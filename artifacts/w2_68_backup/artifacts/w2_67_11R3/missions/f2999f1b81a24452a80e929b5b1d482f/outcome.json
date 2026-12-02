@@ -1,0 +1,203 @@
+{
+  "source": "ARCHIVE",
+  "mission_id": "f2999f1b81a24452a80e929b5b1d482f",
+  "run_id": "w260_20261127_031431_w211r3_25880",
+  "map_version": "sha256:a260b3827beefb83",
+  "plan_hash": "4f5c028ca7c1ab963c77c671d13936625a641ce974215d6e8c623f11ddc7e506",
+  "target_slot_results": [],
+  "completed_targets": [],
+  "failed_targets": [],
+  "executor_exit": 0,
+  "w260": {
+    "schema": "w257.run.summary.v1",
+    "run_id": "results",
+    "ended_at": "2026-11-26T19:16:33.222+00:00",
+    "route": "",
+    "started_sim": 77.286,
+    "ended_sim": 105.135,
+    "duration_sim_s": 27.85,
+    "state": "STOPPED",
+    "error": null,
+    "stations": [
+      {
+        "station": "vp_A2_0081",
+        "index": 0,
+        "nav": {
+          "name": "vp_A2_0081",
+          "goal_map": [
+            4.55,
+            -0.01
+          ],
+          "goal_yaw": 1.5008,
+          "accepted": false,
+          "status": null,
+          "dur_sim_s": 5.7699839400011115,
+          "timed_out": false,
+          "recoveries": null,
+          "attempts": 1,
+          "attempt_log": [
+            {
+              "attempt": 1,
+              "strategy": "SAME_GOAL",
+              "ok": false,
+              "status": null,
+              "paused": false,
+              "stopped": true,
+              "timed_out": false,
+              "rejected": false,
+              "cancel_ack": null,
+              "cancel_return_code": null,
+              "result_pending": false,
+              "duration_s": 5.7699839400011115,
+              "t_sim": 104.982
+            }
+          ]
+        },
+        "arrival_pose": null,
+        "settle_sim_s": null,
+        "window": null,
+        "manager": {
+          "state": "CANCELED",
+          "obs_attempts": 0,
+          "obs_attempt_log": [],
+          "last_fault": null
+        }
+      },
+      {
+        "station": "vp_B1_0035",
+        "index": 1,
+        "nav": {
+          "name": "vp_B1_0035",
+          "goal_map": [
+            2.99,
+            1.01
+          ],
+          "goal_yaw": -1.37936,
+          "accepted": false,
+          "status": null,
+          "dur_sim_s": null,
+          "timed_out": false,
+          "recoveries": null,
+          "attempts": 0,
+          "attempt_log": []
+        },
+        "arrival_pose": null,
+        "settle_sim_s": null,
+        "window": null,
+        "manager": {
+          "state": "PENDING",
+          "obs_attempts": 0,
+          "obs_attempt_log": [],
+          "last_fault": null
+        }
+      }
+    ],
+    "home_leg": null,
+    "manager": {
+      "schema": "w260.manager.summary.v1",
+      "reason": "operator_stop",
+      "completed": [],
+      "failed": [],
+      "retries_total": 0,
+      "consecutive_failures": 0,
+      "breaker_tripped": false,
+      "max_consecutive": 3,
+      "vision_restart_requests": 0,
+      "faults": [],
+      "checkpoint_ok": true
+    }
+  },
+  "observation_windows": [],
+  "vision_frames": 0,
+  "stop": {
+    "phase": "STOPPED_SETTLED",
+    "request": {
+      "run_id": "w260_20261127_031431_w211r3_25880",
+      "request_id": "0953259956cd49c89d9ffebb49b4c3b8",
+      "state": "STOP_REQUESTED",
+      "request_monotonic": 52831.586216695,
+      "requested_utc": "2026-11-26T19:16:33.021544+00:00"
+    },
+    "progress": {
+      "run_id": "w260_20261127_031431_w211r3_25880",
+      "request_id": "0953259956cd49c89d9ffebb49b4c3b8",
+      "phase": "STOPPED_SETTLED",
+      "updated_utc": "2026-11-26T19:16:35.562753+00:00",
+      "action_outcomes": [
+        {
+          "action": "/navigate_to_pose",
+          "uuid": "3e03fbc3618f45ba9c6b36cdf8f88565",
+          "status": 5,
+          "outcome": "CANCELED"
+        }
+      ]
+    },
+    "result": {
+      "ok": true,
+      "phase": "STOPPED_SETTLED",
+      "active_before": [
+        "3e03fbc3618f45ba9c6b36cdf8f88565"
+      ],
+      "cancels": [
+        {
+          "action": "/navigate_to_pose",
+          "uuid": null,
+          "return_code": 0,
+          "goals_canceling": [
+            "3e03fbc3618f45ba9c6b36cdf8f88565"
+          ]
+        },
+        {
+          "action": "/navigate_through_poses",
+          "uuid": null,
+          "return_code": 0,
+          "goals_canceling": []
+        },
+        {
+          "action": "/follow_waypoints",
+          "uuid": null,
+          "return_code": 0,
+          "goals_canceling": []
+        }
+      ],
+      "actions_checked": [
+        "/follow_waypoints",
+        "/navigate_through_poses",
+        "/navigate_to_pose"
+      ],
+      "action_results": {
+        "3e03fbc3618f45ba9c6b36cdf8f88565": 5
+      },
+      "action_outcomes": [
+        {
+          "action": "/navigate_to_pose",
+          "uuid": "3e03fbc3618f45ba9c6b36cdf8f88565",
+          "status": 5,
+          "outcome": "CANCELED"
+        }
+      ],
+      "pending": [],
+      "remaining_active": [],
+      "issues": [],
+      "pending_goal_submissions": [],
+      "unverified_motion_risk": false,
+      "quiet": {
+        "window_s": 2.0269639370017103,
+        "gt_max_displacement_m": 0.0005180366967146641,
+        "gt_final_displacement_m": 0.0005180366967146641,
+        "gt_max_yaw_delta_rad": 1.0177692022494966e-09,
+        "odom_samples": 54,
+        "gt_samples": 5
+      },
+      "cmd_samples": 44,
+      "cmd_vel_publishers": [
+        "collision_monitor"
+      ],
+      "joint_window_s": 2.0269639370017103,
+      "zero_start": 52832.083065924,
+      "zero_end": 52834.110029861
+    }
+  },
+  "status": "STOPPED",
+  "finished_monotonic": 52834.140263372
+}

@@ -1,0 +1,73 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="b2d_pallet">
+    <static>true</static>
+    <link name="link">
+      <visual name="base_collision">
+        <pose>0 0 0.07 0 0 0</pose>
+        <geometry><box><size>1.2 1 0.14</size></box></geometry>
+        <material><ambient>0.52 0.4 0.26 1</ambient><diffuse>0.52 0.4 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="base_collision_c">
+        <pose>0 0 0.07 0 0 0</pose>
+        <geometry><box><size>1.2 1 0.14</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+      <visual name="bearer_-0.45">
+        <pose>0 -0.45 0.03 0 0 0</pose>
+        <geometry><box><size>1.2 0.1 0.06</size></box></geometry>
+        <material><ambient>0.38 0.28 0.16 1</ambient><diffuse>0.38 0.28 0.16 1</diffuse><specular>0.05 0.05 0.05 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="stringer_-0.45">
+        <pose>0 -0.45 0.09 0 0 0</pose>
+        <geometry><box><size>1.2 0.08 0.06</size></box></geometry>
+        <material><ambient>0.52 0.4 0.26 1</ambient><diffuse>0.52 0.4 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="bearer_0.0">
+        <pose>0 0 0.03 0 0 0</pose>
+        <geometry><box><size>1.2 0.1 0.06</size></box></geometry>
+        <material><ambient>0.38 0.28 0.16 1</ambient><diffuse>0.38 0.28 0.16 1</diffuse><specular>0.05 0.05 0.05 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="stringer_0.0">
+        <pose>0 0 0.09 0 0 0</pose>
+        <geometry><box><size>1.2 0.08 0.06</size></box></geometry>
+        <material><ambient>0.52 0.4 0.26 1</ambient><diffuse>0.52 0.4 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="bearer_0.45">
+        <pose>0 0.45 0.03 0 0 0</pose>
+        <geometry><box><size>1.2 0.1 0.06</size></box></geometry>
+        <material><ambient>0.38 0.28 0.16 1</ambient><diffuse>0.38 0.28 0.16 1</diffuse><specular>0.05 0.05 0.05 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="stringer_0.45">
+        <pose>0 0.45 0.09 0 0 0</pose>
+        <geometry><box><size>1.2 0.08 0.06</size></box></geometry>
+        <material><ambient>0.52 0.4 0.26 1</ambient><diffuse>0.52 0.4 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="board_-0.4">
+        <pose>-0.4 0 0.13 0 0 0</pose>
+        <geometry><box><size>0.15 1 0.02</size></box></geometry>
+        <material><ambient>0.52 0.4 0.26 1</ambient><diffuse>0.52 0.4 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="board_-0.2">
+        <pose>-0.2 0 0.13 0 0 0</pose>
+        <geometry><box><size>0.15 1 0.02</size></box></geometry>
+        <material><ambient>0.52 0.4 0.26 1</ambient><diffuse>0.52 0.4 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="board_0.0">
+        <pose>0 0 0.13 0 0 0</pose>
+        <geometry><box><size>0.15 1 0.02</size></box></geometry>
+        <material><ambient>0.52 0.4 0.26 1</ambient><diffuse>0.52 0.4 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="board_0.2">
+        <pose>0.2 0 0.13 0 0 0</pose>
+        <geometry><box><size>0.15 1 0.02</size></box></geometry>
+        <material><ambient>0.52 0.4 0.26 1</ambient><diffuse>0.52 0.4 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="board_0.4">
+        <pose>0.4 0 0.13 0 0 0</pose>
+        <geometry><box><size>0.15 1 0.02</size></box></geometry>
+        <material><ambient>0.52 0.4 0.26 1</ambient><diffuse>0.52 0.4 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

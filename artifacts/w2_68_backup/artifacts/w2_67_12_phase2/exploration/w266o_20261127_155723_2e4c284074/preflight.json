@@ -1,0 +1,6 @@
+{
+  "preflight_procs": 0,
+  "port_8848_in_use": false,
+  "port_8848_free": true,
+  "preflight_pattern": "gz sim|gz_server|nav2_|ros2 launch|ros_gz_bridge|ros_gz_image|slam_toolbox|w266_map_gateway|w266_online_supervisor"
+}

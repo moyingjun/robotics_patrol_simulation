@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "phase": "STOPPED_SETTLED",
+  "active_before": [
+    "9dc1b1210e0c48c098d81e5d9f19e8c7"
+  ],
+  "cancels": [
+    {
+      "action": "/navigate_to_pose",
+      "uuid": null,
+      "return_code": 0,
+      "goals_canceling": [
+        "9dc1b1210e0c48c098d81e5d9f19e8c7"
+      ]
+    },
+    {
+      "action": "/navigate_through_poses",
+      "uuid": null,
+      "return_code": 0,
+      "goals_canceling": []
+    },
+    {
+      "action": "/follow_waypoints",
+      "uuid": null,
+      "return_code": 0,
+      "goals_canceling": []
+    }
+  ],
+  "actions_checked": [
+    "/follow_waypoints",
+    "/navigate_through_poses",
+    "/navigate_to_pose"
+  ],
+  "action_results": {
+    "9dc1b1210e0c48c098d81e5d9f19e8c7": 5
+  },
+  "action_outcomes": [
+    {
+      "action": "/navigate_to_pose",
+      "uuid": "9dc1b1210e0c48c098d81e5d9f19e8c7",
+      "status": 5,
+      "outcome": "CANCELED"
+    }
+  ],
+  "pending": [],
+  "remaining_active": [],
+  "issues": [],
+  "pending_goal_submissions": [],
+  "unverified_motion_risk": false,
+  "quiet": {
+    "window_s": 2.173571653009276,
+    "gt_max_displacement_m": 0.0,
+    "gt_final_displacement_m": 0.0,
+    "gt_max_yaw_delta_rad": 0.0,
+    "odom_samples": 26,
+    "gt_samples": 5
+  },
+  "cmd_samples": 25,
+  "cmd_vel_publishers": [
+    "collision_monitor"
+  ],
+  "joint_window_s": 2.124605568998959,
+  "zero_start": 98543.506642603,
+  "zero_end": 98545.631248172
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "SOFTWARE_CLOCK_FIXTURE",
+  "threshold_s": 0.5,
+  "fresh_output": true,
+  "source_expiry_zeroed": true,
+  "unavailable_producer_denied": true,
+  "regressed_version_rejected": true,
+  "different_run_rejected": true
+}

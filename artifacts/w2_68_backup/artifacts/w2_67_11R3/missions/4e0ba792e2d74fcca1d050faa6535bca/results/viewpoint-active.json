@@ -1,0 +1,12 @@
+{
+  "dispatch": "38bcfde8526e42b1b4a4663def3b7e50",
+  "station": "vp_A2_0081",
+  "candidate": "vp_A2_0081",
+  "map": [
+    4.55,
+    -0.01
+  ],
+  "yaw": 1.5008,
+  "action_uuid": null,
+  "in_flight": false
+}

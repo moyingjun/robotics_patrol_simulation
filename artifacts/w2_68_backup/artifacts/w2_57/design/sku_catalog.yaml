@@ -1,0 +1,69 @@
+# =============================================================================
+# W2.57 货物目录 / SKU & bin catalog
+# =============================================================================
+# 4 种 SKU（复用 B2-D 的几何/颜色/特征定义），10 个物理货箱。
+# 每个货箱实例在 W2.57 内生成独立模型 w257_bin_<n>（B2-D 原模型只读，不动）。
+#
+# 尺寸约定（与 B2-D 一致）：dimensions_m = {x: 进深, y: 面宽, z: 高度}
+#   标记贴在 -x 面（货物正面）。场景中货箱世界 yaw = 所属货架 yaw（±90°），
+#   于是 -x 面正好朝向中央主通道 / 观察位。
+#
+# 三层 ID 分离：
+#   slot_id（rack_layout.yaml）——货位，16 个，永久不变
+#   object_id（本文件 bins）   ——物理货箱，永久不变
+#   sku_id                     ——商品种类，多个货箱可同 SKU
+# 标记号段：空位标牌 0–15，货箱身份 20–29（两段不重叠；查表仍先 bin 后 placard）。
+# =============================================================================
+
+schema_version: "w257.sku_catalog.v1"
+date: "2026-11-21"
+frame_id: "w257_world"
+asset_root: "artifacts/w2_54_b2_d_assets"
+visual_reference: "artifacts/w2_54_b2_d_assets/config/sku_catalog.yaml"
+
+marker_policy:
+  dictionary: DICT_4X4_50
+  placards: [0, 15]
+  bins: [20, 29]
+  note: "货箱标记先查（bin），再查空位标牌（placard）；W2.50/W2.55 顺序保持"
+
+skus:
+  - sku_id: SKU-A-1001
+    display_name: "中号蓝色周转箱"
+    object_class: tote
+    dimensions_m: {x: 0.42, y: 0.55, z: 0.30}
+    color: {name: blue, rgba: [0.13, 0.32, 0.55, 1.0]}
+    label: {type: aruco, side: "-x", marker_size_m: 0.24}
+
+  - sku_id: SKU-A-1002
+    display_name: "中号橙色周转箱"
+    object_class: tote
+    dimensions_m: {x: 0.42, y: 0.55, z: 0.30}
+    color: {name: orange, rgba: [0.85, 0.40, 0.08, 1.0]}
+    label: {type: aruco, side: "-x", marker_size_m: 0.24}
+
+  - sku_id: SKU-B-2001
+    display_name: "中号绿色周转箱"
+    object_class: tote
+    dimensions_m: {x: 0.42, y: 0.55, z: 0.30}
+    color: {name: green, rgba: [0.12, 0.48, 0.22, 1.0]}
+    label: {type: aruco, side: "-x", marker_size_m: 0.24}
+
+  - sku_id: SKU-H-8001
+    display_name: "牛皮纸箱"
+    object_class: carton
+    dimensions_m: {x: 0.55, y: 0.45, z: 0.35}
+    color: {name: brown, rgba: [0.50, 0.34, 0.18, 1.0]}
+    label: {type: aruco, side: "-x", marker_size_m: 0.20}
+
+bins:
+  - {object_id: BIN-101, sku_id: SKU-A-1001, marker_id: 20, model: w257_bin_101}
+  - {object_id: BIN-102, sku_id: SKU-A-1002, marker_id: 21, model: w257_bin_102}
+  - {object_id: BIN-103, sku_id: SKU-B-2001, marker_id: 22, model: w257_bin_103}
+  - {object_id: BIN-104, sku_id: SKU-H-8001, marker_id: 23, model: w257_bin_104}
+  - {object_id: BIN-105, sku_id: SKU-A-1001, marker_id: 24, model: w257_bin_105}
+  - {object_id: BIN-106, sku_id: SKU-A-1002, marker_id: 25, model: w257_bin_106}
+  - {object_id: BIN-107, sku_id: SKU-B-2001, marker_id: 26, model: w257_bin_107}
+  - {object_id: BIN-108, sku_id: SKU-H-8001, marker_id: 27, model: w257_bin_108}
+  - {object_id: BIN-109, sku_id: SKU-A-1001, marker_id: 28, model: w257_bin_109}
+  - {object_id: BIN-110, sku_id: SKU-A-1002, marker_id: 29, model: w257_bin_110}

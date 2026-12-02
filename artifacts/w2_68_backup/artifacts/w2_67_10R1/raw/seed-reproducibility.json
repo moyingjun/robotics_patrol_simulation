@@ -1,0 +1,7 @@
+{
+  "same_seed_target_selection": true,
+  "same_seed_station_order": true,
+  "different_seed_legal_change": true,
+  "candidate_count": 16,
+  "different_seed_candidate_count": 16
+}

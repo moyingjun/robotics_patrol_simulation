@@ -1,0 +1,182 @@
+{
+  "ok": true,
+  "steps": [
+    "rendered_drive_page",
+    "deadman_press_and_release",
+    "browser_transport_lost_with_deadman_held",
+    "second_tab_focus_released_lease",
+    "stop_during_keyboard_motion"
+  ],
+  "title": "仓储机器人 · 键盘驾驶",
+  "browser_events": [
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1795601930290.648,
+          "url": "http://127.0.0.1:8848/favicon.ico",
+          "networkRequestId": "37404.3"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+          "timestamp": 1795601933624.192,
+          "url": "http://127.0.0.1:8848/api/motion",
+          "networkRequestId": "37404.37"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+          "timestamp": 1795601934419.269,
+          "url": "http://127.0.0.1:8848/api/motion",
+          "networkRequestId": "37404.38"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+          "timestamp": 1795601935236.343,
+          "url": "http://127.0.0.1:8848/api/motion",
+          "networkRequestId": "37404.39"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+          "timestamp": 1795601936034.442,
+          "url": "http://127.0.0.1:8848/api/motion",
+          "networkRequestId": "37404.40"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+          "timestamp": 1795601938034.2,
+          "url": "http://127.0.0.1:8848/api/motion",
+          "networkRequestId": "37404.65"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+          "timestamp": 1795601938947.46,
+          "url": "http://127.0.0.1:8848/api/motion",
+          "networkRequestId": "37404.66"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+          "timestamp": 1795601939758.063,
+          "url": "http://127.0.0.1:8848/api/motion",
+          "networkRequestId": "37404.67"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+          "timestamp": 1795601940567.211,
+          "url": "http://127.0.0.1:8848/api/motion",
+          "networkRequestId": "37404.68"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+          "timestamp": 1795601942716.954,
+          "url": "http://127.0.0.1:8848/api/motion",
+          "networkRequestId": "37404.96"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+          "timestamp": 1795601943512.167,
+          "url": "http://127.0.0.1:8848/api/motion",
+          "networkRequestId": "37404.97"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+          "timestamp": 1795601944322.383,
+          "url": "http://127.0.0.1:8848/api/motion",
+          "networkRequestId": "37404.98"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+          "timestamp": 1795601945131.062,
+          "url": "http://127.0.0.1:8848/api/motion",
+          "networkRequestId": "37404.99"
+        }
+      }
+    }
+  ]
+}

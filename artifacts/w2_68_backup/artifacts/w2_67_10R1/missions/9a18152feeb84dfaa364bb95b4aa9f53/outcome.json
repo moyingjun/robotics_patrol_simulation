@@ -1,0 +1,501 @@
+{
+  "source": "ARCHIVE",
+  "mission_id": "9a18152feeb84dfaa364bb95b4aa9f53",
+  "run_id": "w260_20261126_185053_w210r1",
+  "map_version": "sha256:a260b3827beefb83",
+  "target_slot_results": [
+    {
+      "slot_id": "A1-L1-C1",
+      "state": "OCCUPIED",
+      "object_id": "BIN-101",
+      "sku_id": "SKU-A-1001",
+      "marker_id": 20,
+      "unknown_reason": null,
+      "last_seen_sim": 579.126,
+      "last_decidable_sim": 579.126,
+      "evidence": {
+        "frames_total": 354,
+        "frames_decidable": 108,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 108,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {
+          "BIN-101": {
+            "frames": 108,
+            "span_s": 17.874,
+            "seen": 108,
+            "weak_frames": 0,
+            "min_side_px": 77.21,
+            "max_side_px": 77.21
+          }
+        },
+        "placards": {}
+      }
+    },
+    {
+      "slot_id": "A1-L1-C2",
+      "state": "EMPTY",
+      "object_id": null,
+      "sku_id": null,
+      "marker_id": null,
+      "unknown_reason": null,
+      "last_seen_sim": 579.126,
+      "last_decidable_sim": 579.126,
+      "evidence": {
+        "frames_total": 354,
+        "frames_decidable": 108,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 108,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {},
+        "placards": {
+          "1": {
+            "frames": 108,
+            "span_s": 17.874,
+            "seen": 108,
+            "weak_frames": 0,
+            "min_side_px": 77.03
+          }
+        }
+      }
+    },
+    {
+      "slot_id": "A2-L1-C1",
+      "state": "OCCUPIED",
+      "object_id": "BIN-104",
+      "sku_id": "SKU-H-8001",
+      "marker_id": 23,
+      "unknown_reason": null,
+      "last_seen_sim": 611.376,
+      "last_decidable_sim": 611.376,
+      "evidence": {
+        "frames_total": 354,
+        "frames_decidable": 126,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 126,
+        "attribution": {
+          "observed": 126,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {
+          "BIN-104": {
+            "frames": 126,
+            "span_s": 17.874,
+            "seen": 126,
+            "weak_frames": 0,
+            "min_side_px": 64.83,
+            "max_side_px": 64.83
+          }
+        },
+        "placards": {}
+      }
+    },
+    {
+      "slot_id": "A2-L1-C2",
+      "state": "EMPTY",
+      "object_id": null,
+      "sku_id": null,
+      "marker_id": null,
+      "unknown_reason": null,
+      "last_seen_sim": 611.376,
+      "last_decidable_sim": 611.376,
+      "evidence": {
+        "frames_total": 354,
+        "frames_decidable": 126,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 126,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {},
+        "placards": {
+          "5": {
+            "frames": 126,
+            "span_s": 17.874,
+            "seen": 126,
+            "weak_frames": 0,
+            "min_side_px": 78.94
+          }
+        }
+      }
+    },
+    {
+      "slot_id": "B1-L1-C1",
+      "state": "OCCUPIED",
+      "object_id": "BIN-106",
+      "sku_id": "SKU-A-1002",
+      "marker_id": 25,
+      "unknown_reason": null,
+      "last_seen_sim": 638.127,
+      "last_decidable_sim": 638.127,
+      "evidence": {
+        "frames_total": 354,
+        "frames_decidable": 120,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 120,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {
+          "BIN-106": {
+            "frames": 120,
+            "span_s": 18.0,
+            "seen": 120,
+            "weak_frames": 0,
+            "min_side_px": 74.96,
+            "max_side_px": 74.96
+          }
+        },
+        "placards": {}
+      }
+    },
+    {
+      "slot_id": "B1-L1-C2",
+      "state": "EMPTY",
+      "object_id": null,
+      "sku_id": null,
+      "marker_id": null,
+      "unknown_reason": null,
+      "last_seen_sim": 638.127,
+      "last_decidable_sim": 638.127,
+      "evidence": {
+        "frames_total": 354,
+        "frames_decidable": 120,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 120,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {},
+        "placards": {
+          "9": {
+            "frames": 120,
+            "span_s": 18.0,
+            "seen": 120,
+            "weak_frames": 0,
+            "min_side_px": 77.06
+          }
+        }
+      }
+    }
+  ],
+  "failed_targets": [],
+  "completed_targets": [
+    "A1-L1-C1",
+    "A1-L1-C2",
+    "A2-L1-C1",
+    "A2-L1-C2",
+    "B1-L1-C1",
+    "B1-L1-C2"
+  ],
+  "executor_exit": 0,
+  "w260": {
+    "schema": "w257.run.summary.v1",
+    "run_id": "results",
+    "ended_at": "2026-11-26T11:03:14.846+00:00",
+    "route": "",
+    "started_sim": 552.414,
+    "ended_sim": 655.053,
+    "duration_sim_s": 102.64,
+    "state": "COMPLETED",
+    "error": null,
+    "stations": [
+      {
+        "station": "obs_A1",
+        "index": 0,
+        "nav": {
+          "name": "obs_A1",
+          "goal_map": [
+            1.25,
+            -0.6
+          ],
+          "goal_yaw": 1.570796,
+          "accepted": true,
+          "status": 4,
+          "dur_sim_s": 7.37,
+          "timed_out": false,
+          "recoveries": null,
+          "attempts": 1,
+          "attempt_log": [
+            {
+              "attempt": 1,
+              "strategy": "SAME_GOAL",
+              "ok": true,
+              "status": 4,
+              "paused": false,
+              "stopped": false,
+              "timed_out": false,
+              "rejected": false,
+              "cancel_ack": null,
+              "cancel_return_code": null,
+              "result_pending": false,
+              "duration_s": 7.37,
+              "t_sim": 560.559
+            }
+          ]
+        },
+        "arrival_pose": {
+          "x": 1.2217,
+          "y": -0.5803,
+          "yaw": 1.529
+        },
+        "settle_sim_s": 0.58,
+        "window": {
+          "t0_sim": 561.252,
+          "t1_sim": 579.255,
+          "frames": 104,
+          "raw_saved": 18,
+          "window_file": "window_obs_A1.json",
+          "attempt": 1
+        },
+        "manager": {
+          "state": "DONE",
+          "obs_attempts": 1,
+          "obs_attempt_log": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "frames": 104,
+              "raw_saved": 18,
+              "decidable_slots": 0,
+              "vision_ok": true,
+              "paused": false,
+              "stopped": false,
+              "t_sim": 579.285
+            }
+          ],
+          "last_fault": null
+        }
+      },
+      {
+        "station": "obs_A2",
+        "index": 1,
+        "nav": {
+          "name": "obs_A2",
+          "goal_map": [
+            3.95,
+            -0.6
+          ],
+          "goal_yaw": 1.570796,
+          "accepted": true,
+          "status": 4,
+          "dur_sim_s": 12.24,
+          "timed_out": false,
+          "recoveries": null,
+          "attempts": 1,
+          "attempt_log": [
+            {
+              "attempt": 1,
+              "strategy": "SAME_GOAL",
+              "ok": true,
+              "status": 4,
+              "paused": false,
+              "stopped": false,
+              "timed_out": false,
+              "rejected": false,
+              "cancel_ack": null,
+              "cancel_return_code": null,
+              "result_pending": false,
+              "duration_s": 12.24,
+              "t_sim": 591.768
+            }
+          ]
+        },
+        "arrival_pose": {
+          "x": 3.9126,
+          "y": -0.5486,
+          "yaw": 1.5238
+        },
+        "settle_sim_s": 1.45,
+        "window": {
+          "t0_sim": 593.376,
+          "t1_sim": 611.388,
+          "frames": 126,
+          "raw_saved": 18,
+          "window_file": "window_obs_A2.json",
+          "attempt": 1
+        },
+        "manager": {
+          "state": "DONE",
+          "obs_attempts": 1,
+          "obs_attempt_log": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "frames": 126,
+              "raw_saved": 18,
+              "decidable_slots": 0,
+              "vision_ok": true,
+              "paused": false,
+              "stopped": false,
+              "t_sim": 611.4
+            }
+          ],
+          "last_fault": null
+        }
+      },
+      {
+        "station": "obs_B1",
+        "index": 2,
+        "nav": {
+          "name": "obs_B1",
+          "goal_map": [
+            3.95,
+            0.6
+          ],
+          "goal_yaw": -1.570796,
+          "accepted": true,
+          "status": 4,
+          "dur_sim_s": 7.06,
+          "timed_out": false,
+          "recoveries": null,
+          "attempts": 1,
+          "attempt_log": [
+            {
+              "attempt": 1,
+              "strategy": "SAME_GOAL",
+              "ok": true,
+              "status": 4,
+              "paused": false,
+              "stopped": false,
+              "timed_out": false,
+              "rejected": false,
+              "cancel_ack": null,
+              "cancel_return_code": null,
+              "result_pending": false,
+              "duration_s": 7.06,
+              "t_sim": 618.69
+            }
+          ]
+        },
+        "arrival_pose": {
+          "x": 3.9942,
+          "y": 0.6135,
+          "yaw": -1.5362
+        },
+        "settle_sim_s": 1.28,
+        "window": {
+          "t0_sim": 620.124,
+          "t1_sim": 638.133,
+          "frames": 116,
+          "raw_saved": 18,
+          "window_file": "window_obs_B1.json",
+          "attempt": 1
+        },
+        "manager": {
+          "state": "DONE",
+          "obs_attempts": 1,
+          "obs_attempt_log": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "frames": 116,
+              "raw_saved": 18,
+              "decidable_slots": 0,
+              "vision_ok": true,
+              "paused": false,
+              "stopped": false,
+              "t_sim": 638.169
+            }
+          ],
+          "last_fault": null
+        }
+      }
+    ],
+    "home_leg": {
+      "reason": "mission_end",
+      "attempts": 1,
+      "nav": {
+        "status": 4,
+        "ok": true,
+        "timed_out": false,
+        "rejected": false,
+        "paused": false,
+        "stopped": false,
+        "duration_s": 16.56
+      },
+      "final_pose": {
+        "x": 0.0075,
+        "y": 0.004,
+        "yaw": -0.0586
+      },
+      "ok": true
+    },
+    "manager": {
+      "schema": "w260.manager.summary.v1",
+      "reason": null,
+      "completed": [
+        "obs_A1",
+        "obs_A2",
+        "obs_B1"
+      ],
+      "failed": [],
+      "retries_total": 0,
+      "consecutive_failures": 0,
+      "breaker_tripped": false,
+      "max_consecutive": 3,
+      "vision_restart_requests": 0,
+      "faults": [],
+      "checkpoint_ok": true,
+      "safe_home": true
+    }
+  },
+  "observation_windows": [
+    {
+      "station": "obs_A1",
+      "t0": 561.25,
+      "t1": 579.25,
+      "frames": 104
+    },
+    {
+      "station": "obs_A2",
+      "t0": 593.38,
+      "t1": 611.39,
+      "frames": 126
+    },
+    {
+      "station": "obs_B1",
+      "t0": 620.12,
+      "t1": 638.13,
+      "frames": 116
+    }
+  ],
+  "vision_frames": 354,
+  "inventory_exit": 0,
+  "anomalies": [],
+  "status": "COMPLETED",
+  "finished_monotonic": 23235.643712443
+}

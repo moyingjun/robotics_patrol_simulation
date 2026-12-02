@@ -1,0 +1,205 @@
+{
+  "schema": "w255.amcl_vs_gt.v2",
+  "records": "/tmp/w26709-bo9dk7vb/runtime-data/w260_20261127_035732_w211r3_4525/vision/records.jsonl",
+  "robot": "/tmp/w26709-bo9dk7vb/runtime-data/w260_20261127_035732_w211r3_4525/gt/robot.jsonl",
+  "path": "/tmp/w26709-bo9dk7vb/runtime-data/w260_20261127_035732_w211r3_4525/amcl_path.jsonl",
+  "map_offset": {
+    "x": 2.6,
+    "y": 0.0
+  },
+  "paired": 124,
+  "unpaired": 0,
+  "summary": {
+    "xy_m": {
+      "n": 124,
+      "mean": 0.0005,
+      "median": 0.0005,
+      "p95": 0.0005,
+      "max": 0.0007
+    },
+    "yaw_deg": {
+      "n": 124,
+      "mean": 0.0013,
+      "median": 0.0006,
+      "p95": 0.0023,
+      "max": 0.0069
+    },
+    "mean_error_vector": {
+      "dx": 0.0005,
+      "dy": 0.0
+    },
+    "mean_signed_yaw_deg": -0.001
+  },
+  "records_fit": {
+    "n": 124,
+    "theta_deg": 0.001,
+    "t": [
+      -0.0005,
+      0.0
+    ],
+    "rms_before": 0.0005,
+    "rms_after": 0.0001,
+    "p95_after": 0.0,
+    "max_after": 0.0004
+  },
+  "path_fit": {
+    "n": 237,
+    "theta_deg": 0.001,
+    "t": [
+      -0.0005,
+      0.0
+    ],
+    "rms_before": 0.0005,
+    "rms_after": 0.0,
+    "p95_after": 0.0,
+    "max_after": 0.0003,
+    "samples": 237,
+    "first_half": {
+      "n": 118,
+      "theta_deg": 0.0,
+      "t": [
+        -0.0005,
+        0.0
+      ],
+      "rms_before": 0.0005,
+      "rms_after": 0.0,
+      "p95_after": 0.0,
+      "max_after": 0.0
+    },
+    "second_half": {
+      "n": 119,
+      "theta_deg": 0.007,
+      "t": [
+        -0.0005,
+        0.0003
+      ],
+      "rms_before": 0.0005,
+      "rms_after": 0.0001,
+      "p95_after": 0.0,
+      "max_after": 0.0003
+    }
+  },
+  "windows": [],
+  "worst": [
+    {
+      "sim_stamp": 49.002,
+      "amcl_world": {
+        "x": -2.5716,
+        "y": -0.0001,
+        "yaw": -0.0024
+      },
+      "amcl_map": {
+        "x": 0.0284,
+        "y": -0.0001,
+        "yaw": -0.0024
+      },
+      "gt": {
+        "t_sim": 49.002,
+        "x": -2.572311111111111,
+        "y": -0.0001,
+        "yaw": -0.0023599999999999177
+      },
+      "err_xy_m": 0.0007,
+      "err_yaw_deg": 0.002,
+      "dx": 0.0007,
+      "dy": 0.0,
+      "dyaw_deg": -0.002
+    },
+    {
+      "sim_stamp": 51.876,
+      "amcl_world": {
+        "x": -2.5219,
+        "y": -0.0002,
+        "yaw": -0.0024
+      },
+      "amcl_map": {
+        "x": 0.0781,
+        "y": -0.0002,
+        "yaw": -0.0024
+      },
+      "gt": {
+        "t_sim": 51.876,
+        "x": -2.5225833333333334,
+        "y": -0.0002,
+        "yaw": -0.0023599999999999177
+      },
+      "err_xy_m": 0.0007,
+      "err_yaw_deg": 0.002,
+      "dx": 0.0007,
+      "dy": 0.0,
+      "dyaw_deg": -0.002
+    },
+    {
+      "sim_stamp": 36.501,
+      "amcl_world": {
+        "x": -2.6,
+        "y": -0.0,
+        "yaw": -0.0
+      },
+      "amcl_map": {
+        "x": -0.0,
+        "y": -0.0,
+        "yaw": -0.0
+      },
+      "gt": {
+        "t_sim": 36.501,
+        "x": -2.6005,
+        "y": 0.0,
+        "yaw": -1.0000000000065512e-05
+      },
+      "err_xy_m": 0.0005,
+      "err_yaw_deg": 0.001,
+      "dx": 0.0005,
+      "dy": -0.0,
+      "dyaw_deg": 0.001
+    },
+    {
+      "sim_stamp": 36.627,
+      "amcl_world": {
+        "x": -2.6,
+        "y": -0.0,
+        "yaw": -0.0
+      },
+      "amcl_map": {
+        "x": -0.0,
+        "y": -0.0,
+        "yaw": -0.0
+      },
+      "gt": {
+        "t_sim": 36.627,
+        "x": -2.6005,
+        "y": 0.0,
+        "yaw": -1.0000000000065512e-05
+      },
+      "err_xy_m": 0.0005,
+      "err_yaw_deg": 0.001,
+      "dx": 0.0005,
+      "dy": -0.0,
+      "dyaw_deg": 0.001
+    },
+    {
+      "sim_stamp": 36.75,
+      "amcl_world": {
+        "x": -2.6,
+        "y": -0.0,
+        "yaw": -0.0
+      },
+      "amcl_map": {
+        "x": -0.0,
+        "y": -0.0,
+        "yaw": -0.0
+      },
+      "gt": {
+        "t_sim": 36.75,
+        "x": -2.6005,
+        "y": 0.0,
+        "yaw": -1.0000000000065512e-05
+      },
+      "err_xy_m": 0.0005,
+      "err_yaw_deg": 0.001,
+      "dx": 0.0005,
+      "dy": -0.0,
+      "dyaw_deg": 0.001
+    }
+  ]
+}

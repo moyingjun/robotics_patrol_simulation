@@ -1,0 +1,64 @@
+# =============================================================================
+# W2.57 库存判定阈值 / Inventory thresholds (3 states)
+# =============================================================================
+# 算法与 W2.55 完全相同（src/w257_inventory.py 由 W2.55 版本适配路径与 16 货位），
+# 这里只固定数值，避免为实现"新场景"重写库存系统。
+#
+# 核心原则：
+#   1) EMPTY 必须有正向证据（该货位自己的标牌被稳定解出），绝不"没看到货箱 = 空"。
+#   2) 看不清、遮挡、识别失败、无法关联 => UNKNOWN。
+#   3) slot_id / object_id / sku_id 三层身份分开。
+#   4) Ground Truth 只在离线评估中使用，不进入识别链路。
+# =============================================================================
+
+schema_version: "w257.inventory_rules.v1"
+date: "2026-11-21"
+applies_to: "w257_world / A1,A2,B1,B2 / 16 slots"
+
+states:
+  OCCUPIED: "货箱标记稳定且唯一关联到该货位"
+  EMPTY:    "该货位自己的标牌稳定解出，开口可见比例达标，且无任何货箱证据"
+  UNKNOWN:  "其余情况（NOT_OBSERVED / OCCLUDED / LOW_QUALITY / NO_MARKER / CONTRADICTORY_MARKERS / MULTIPLE_OBJECTS / WRONG_SLOT_PLACARD）"
+
+thresholds:
+  min_visible_fraction: 0.90
+  min_marker_side_px: 45.0
+  min_marker_side_px_weak: 30.0
+  stable_min_frames: 5
+  stable_min_span_s: 0.80
+  observation_window_s: 18.0
+  max_association_range_m: 6.0
+  nominal_marker_side_px:
+    L1: 78.8      # 0.24 m 标记 / 2.385 m 相机距（W2.57 与 W2.55 同为 2.50 m 观察距）
+    L2: 78.8
+  quality_note: "confidence 恒为 null（ArUco 无概率）；质量只由 side_px / 稳定帧 / 可见比例衡量"
+
+identity:
+  slot_id: "货位（rack_layout.yaml），16 个"
+  object_id: "物理货箱（sku_catalog.yaml bins），10 个"
+  sku_id: "商品种类（4 种）"
+  resolution:
+    - "object_id 只来自货箱标记 20–29 查表；标牌 0–15 只证明空位"
+    - "标记查表先 bin 后 placard"
+
+anomaly_layer:
+  reference: "plan_w257.yaml 的 reference_plan (SCN-A)"
+  rules:
+    WRONG_LOCATION: "object_id 已知且观测货位 != 计划货位"
+    OCCUPANCY_MISMATCH: "已判定货位的状态与计划不符"
+    UNEXPECTED_ITEM: "观测到计划外的 object_id"
+    MISSING_ITEM: "计划中的 object_id 未在任何已判定货位出现"
+  note: "UNKNOWN 货位不参与异常比较；识别层本身不做异常判断"
+
+ground_truth_policy:
+  allowed_use: ["离线评估（GT 来自 Gazebo dynamic_pose，独立于识别链路）"]
+  forbidden_use: ["识别节点读取 GT", "用 GT 修正任何状态"]
+
+acceptance:
+  must_report_separately: ["标记检出率", "状态准确率", "身份准确率"]
+  counts:
+    false_empty_critical: "GT=OCCUPIED 却报 EMPTY —— 必须为 0"
+    abstain: "UNKNOWN 不算识别成功"
+  minimum_bar:
+    - "16/16 货位给出决定（10 OCCUPIED + 6 EMPTY），身份 10/10"
+    - "false_empty_critical = 0"

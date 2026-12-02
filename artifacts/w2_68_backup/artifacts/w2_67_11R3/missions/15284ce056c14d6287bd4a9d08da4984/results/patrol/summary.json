@@ -1,0 +1,115 @@
+{
+  "schema": "w257.run.summary.v1",
+  "run_id": "results",
+  "ended_at": "2026-11-26T19:38:05.115+00:00",
+  "route": "",
+  "started_sim": 93.504,
+  "ended_sim": 136.233,
+  "duration_sim_s": 42.73,
+  "state": "COMPLETED",
+  "error": null,
+  "stations": [
+    {
+      "station": "vp_A1_0081",
+      "index": 0,
+      "nav": {
+        "name": "vp_A1_0081",
+        "goal_map": [
+          1.85,
+          -0.01
+        ],
+        "goal_yaw": 1.5008,
+        "accepted": true,
+        "status": 4,
+        "dur_sim_s": 9.981374962997506,
+        "timed_out": false,
+        "recoveries": null,
+        "attempts": 1,
+        "attempt_log": [
+          {
+            "attempt": 1,
+            "strategy": "SAME_GOAL",
+            "ok": true,
+            "status": 4,
+            "paused": false,
+            "stopped": false,
+            "timed_out": false,
+            "rejected": false,
+            "cancel_ack": null,
+            "cancel_return_code": null,
+            "result_pending": false,
+            "duration_s": 9.981374962997506,
+            "t_sim": 106.251
+          }
+        ]
+      },
+      "arrival_pose": {
+        "x": 1.8135,
+        "y": 0.142,
+        "yaw": 1.4381
+      },
+      "settle_sim_s": 0.52,
+      "window": {
+        "t0_sim": 106.92,
+        "t1_sim": 124.947,
+        "frames": 123,
+        "raw_saved": 18,
+        "window_file": "window_vp_A1_0081_a1_ebc49f.json",
+        "attempt": 1
+      },
+      "manager": {
+        "state": "DONE",
+        "obs_attempts": 1,
+        "obs_attempt_log": [
+          {
+            "attempt": 1,
+            "ok": true,
+            "frames": 123,
+            "raw_saved": 18,
+            "decidable_slots": 0,
+            "vision_ok": true,
+            "paused": false,
+            "stopped": false,
+            "t_sim": 125.367
+          }
+        ],
+        "last_fault": null
+      }
+    }
+  ],
+  "home_leg": {
+    "reason": "mission_end",
+    "attempts": 1,
+    "nav": {
+      "status": 4,
+      "ok": true,
+      "timed_out": false,
+      "rejected": false,
+      "paused": false,
+      "stopped": false,
+      "duration_s": 10.52
+    },
+    "final_pose": {
+      "x": -0.0116,
+      "y": 0.0044,
+      "yaw": -0.0372
+    },
+    "ok": true
+  },
+  "manager": {
+    "schema": "w260.manager.summary.v1",
+    "reason": null,
+    "completed": [
+      "vp_A1_0081"
+    ],
+    "failed": [],
+    "retries_total": 0,
+    "consecutive_failures": 0,
+    "breaker_tripped": false,
+    "max_consecutive": 3,
+    "vision_restart_requests": 0,
+    "faults": [],
+    "checkpoint_ok": true,
+    "safe_home": true
+  }
+}

@@ -1,0 +1,570 @@
+{
+ "schema": "w257.inventory.v1",
+ "generated_at": "2026-11-24T11:07:22+00:00",
+ "scenario": "SCN-A",
+ "frames_used": 528,
+ "first_sim_stamp": 43.002,
+ "last_sim_stamp": 138.876,
+ "thresholds": {
+  "min_marker_side_px": 45.0,
+  "stable_min_frames": 5,
+  "stable_min_span_s": 0.8,
+  "min_visible_fraction": 0.9,
+  "max_association_range_m": 6.0
+ },
+ "counts": {
+  "OCCUPIED": 8,
+  "EMPTY": 4,
+  "UNKNOWN": 4
+ },
+ "plan_scenario": "SCN-A",
+ "anomalies": [],
+ "anomaly_counts": {},
+ "slots": [
+  {
+   "slot_id": "A1-L1-C1",
+   "state": "OCCUPIED",
+   "object_id": "BIN-101",
+   "sku_id": "SKU-A-1001",
+   "marker_id": 20,
+   "unknown_reason": null,
+   "last_seen_sim": 81.252,
+   "last_decidable_sim": 81.252,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 109,
+    "roi_visible_fraction": 1.0,
+    "visible_fraction_source": "geometric",
+    "occluded_frames": 0,
+    "assignment_hits": 6,
+    "attribution": {
+     "observed": 109,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {},
+    "bins": {
+     "BIN-101": {
+      "frames": 109,
+      "span_s": 20.127,
+      "seen": 109,
+      "weak_frames": 0,
+      "min_side_px": 76.94,
+      "max_side_px": 81.57
+     }
+    },
+    "placards": {}
+   }
+  },
+  {
+   "slot_id": "A1-L1-C2",
+   "state": "EMPTY",
+   "object_id": null,
+   "sku_id": null,
+   "marker_id": null,
+   "unknown_reason": null,
+   "last_seen_sim": 82.002,
+   "last_decidable_sim": 82.002,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 118,
+    "roi_visible_fraction": 1.0,
+    "visible_fraction_source": "geometric",
+    "occluded_frames": 0,
+    "assignment_hits": 0,
+    "attribution": {
+     "observed": 118,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {},
+    "bins": {},
+    "placards": {
+     "1": {
+      "frames": 118,
+      "span_s": 21.75,
+      "seen": 118,
+      "weak_frames": 0,
+      "min_side_px": 72.77
+     }
+    }
+   }
+  },
+  {
+   "slot_id": "A1-L2-C1",
+   "state": "OCCUPIED",
+   "object_id": "BIN-102",
+   "sku_id": "SKU-A-1002",
+   "marker_id": 21,
+   "unknown_reason": null,
+   "last_seen_sim": 81.252,
+   "last_decidable_sim": 81.252,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 109,
+    "roi_visible_fraction": 1.0,
+    "visible_fraction_source": "geometric",
+    "occluded_frames": 0,
+    "assignment_hits": 5,
+    "attribution": {
+     "observed": 109,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {},
+    "bins": {
+     "BIN-102": {
+      "frames": 109,
+      "span_s": 20.127,
+      "seen": 109,
+      "weak_frames": 0,
+      "min_side_px": 77.09,
+      "max_side_px": 81.61
+     }
+    },
+    "placards": {}
+   }
+  },
+  {
+   "slot_id": "A1-L2-C2",
+   "state": "OCCUPIED",
+   "object_id": "BIN-103",
+   "sku_id": "SKU-B-2001",
+   "marker_id": 22,
+   "unknown_reason": null,
+   "last_seen_sim": 82.002,
+   "last_decidable_sim": 82.002,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 118,
+    "roi_visible_fraction": 1.0,
+    "visible_fraction_source": "geometric",
+    "occluded_frames": 0,
+    "assignment_hits": 3,
+    "attribution": {
+     "observed": 118,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {},
+    "bins": {
+     "BIN-103": {
+      "frames": 118,
+      "span_s": 21.75,
+      "seen": 118,
+      "weak_frames": 0,
+      "min_side_px": 71.38,
+      "max_side_px": 81.05
+     }
+    },
+    "placards": {}
+   }
+  },
+  {
+   "slot_id": "A2-L1-C1",
+   "state": "OCCUPIED",
+   "object_id": "BIN-104",
+   "sku_id": "SKU-H-8001",
+   "marker_id": 23,
+   "unknown_reason": null,
+   "last_seen_sim": 113.502,
+   "last_decidable_sim": 113.502,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 154,
+    "roi_visible_fraction": 1.0,
+    "visible_fraction_source": "geometric",
+    "occluded_frames": 0,
+    "assignment_hits": 175,
+    "attribution": {
+     "observed": 154,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {},
+    "bins": {
+     "BIN-104": {
+      "frames": 145,
+      "span_s": 53.877,
+      "seen": 154,
+      "weak_frames": 9,
+      "min_side_px": 42.36,
+      "max_side_px": 89.64
+     }
+    },
+    "placards": {}
+   }
+  },
+  {
+   "slot_id": "A2-L1-C2",
+   "state": "EMPTY",
+   "object_id": null,
+   "sku_id": null,
+   "marker_id": null,
+   "unknown_reason": null,
+   "last_seen_sim": 114.75,
+   "last_decidable_sim": 114.75,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 165,
+    "roi_visible_fraction": 1.0,
+    "visible_fraction_source": "geometric",
+    "occluded_frames": 0,
+    "assignment_hits": 0,
+    "attribution": {
+     "observed": 165,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {},
+    "bins": {},
+    "placards": {
+     "5": {
+      "frames": 150,
+      "span_s": 23.499,
+      "seen": 165,
+      "weak_frames": 15,
+      "min_side_px": 36.9
+     }
+    }
+   }
+  },
+  {
+   "slot_id": "A2-L2-C1",
+   "state": "OCCUPIED",
+   "object_id": "BIN-105",
+   "sku_id": "SKU-A-1001",
+   "marker_id": 24,
+   "unknown_reason": null,
+   "last_seen_sim": 112.752,
+   "last_decidable_sim": 112.752,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 148,
+    "roi_visible_fraction": 1.0,
+    "visible_fraction_source": "geometric",
+    "occluded_frames": 0,
+    "assignment_hits": 36,
+    "attribution": {
+     "observed": 148,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {},
+    "bins": {
+     "BIN-105": {
+      "frames": 148,
+      "span_s": 53.127,
+      "seen": 148,
+      "weak_frames": 0,
+      "min_side_px": 50.94,
+      "max_side_px": 90.75
+     }
+    },
+    "placards": {}
+   }
+  },
+  {
+   "slot_id": "A2-L2-C2",
+   "state": "EMPTY",
+   "object_id": null,
+   "sku_id": null,
+   "marker_id": null,
+   "unknown_reason": null,
+   "last_seen_sim": 112.626,
+   "last_decidable_sim": 112.626,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 155,
+    "roi_visible_fraction": 1.0,
+    "visible_fraction_source": "geometric",
+    "occluded_frames": 0,
+    "assignment_hits": 0,
+    "attribution": {
+     "observed": 155,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {},
+    "bins": {},
+    "placards": {
+     "7": {
+      "frames": 140,
+      "span_s": 21.375,
+      "seen": 155,
+      "weak_frames": 15,
+      "min_side_px": 37.01
+     }
+    }
+   }
+  },
+  {
+   "slot_id": "B1-L1-C1",
+   "state": "OCCUPIED",
+   "object_id": "BIN-106",
+   "sku_id": "SKU-A-1002",
+   "marker_id": 25,
+   "unknown_reason": null,
+   "last_seen_sim": 138.876,
+   "last_decidable_sim": 138.876,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 139,
+    "roi_visible_fraction": 1.0,
+    "visible_fraction_source": "geometric",
+    "occluded_frames": 0,
+    "assignment_hits": 66,
+    "attribution": {
+     "observed": 151,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {
+     "9": 12
+    },
+    "bins": {
+     "BIN-106": {
+      "frames": 127,
+      "span_s": 21.624,
+      "seen": 139,
+      "weak_frames": 12,
+      "min_side_px": 30.75,
+      "max_side_px": 78.43
+     }
+    },
+    "placards": {
+     "9": {
+      "frames": 11,
+      "span_s": 1.875,
+      "seen": 12,
+      "weak_frames": 1,
+      "min_side_px": 44.12
+     }
+    }
+   }
+  },
+  {
+   "slot_id": "B1-L1-C2",
+   "state": "EMPTY",
+   "object_id": null,
+   "sku_id": null,
+   "marker_id": null,
+   "unknown_reason": null,
+   "last_seen_sim": 138.876,
+   "last_decidable_sim": 138.876,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 136,
+    "roi_visible_fraction": 1.0,
+    "visible_fraction_source": "geometric",
+    "occluded_frames": 0,
+    "assignment_hits": 0,
+    "attribution": {
+     "observed": 121,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {},
+    "bins": {},
+    "placards": {
+     "9": {
+      "frames": 121,
+      "span_s": 20.751,
+      "seen": 121,
+      "weak_frames": 0,
+      "min_side_px": 73.43
+     }
+    }
+   }
+  },
+  {
+   "slot_id": "B1-L2-C1",
+   "state": "OCCUPIED",
+   "object_id": "BIN-107",
+   "sku_id": "SKU-B-2001",
+   "marker_id": 26,
+   "unknown_reason": null,
+   "last_seen_sim": 138.876,
+   "last_decidable_sim": 138.876,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 138,
+    "roi_visible_fraction": 1.0,
+    "visible_fraction_source": "geometric",
+    "occluded_frames": 0,
+    "assignment_hits": 13,
+    "attribution": {
+     "observed": 147,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {
+     "27": 9
+    },
+    "bins": {
+     "BIN-107": {
+      "frames": 127,
+      "span_s": 21.624,
+      "seen": 138,
+      "weak_frames": 11,
+      "min_side_px": 32.51,
+      "max_side_px": 78.55
+     },
+     "BIN-108": {
+      "frames": 2,
+      "span_s": 0.249,
+      "seen": 9,
+      "weak_frames": 7,
+      "min_side_px": 38.65,
+      "max_side_px": 48.18
+     }
+    },
+    "placards": {}
+   }
+  },
+  {
+   "slot_id": "B1-L2-C2",
+   "state": "OCCUPIED",
+   "object_id": "BIN-108",
+   "sku_id": "SKU-H-8001",
+   "marker_id": 27,
+   "unknown_reason": null,
+   "last_seen_sim": 138.876,
+   "last_decidable_sim": 138.876,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 136,
+    "roi_visible_fraction": 1.0,
+    "visible_fraction_source": "geometric",
+    "occluded_frames": 0,
+    "assignment_hits": 148,
+    "attribution": {
+     "observed": 121,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {},
+    "bins": {
+     "BIN-108": {
+      "frames": 121,
+      "span_s": 20.751,
+      "seen": 121,
+      "weak_frames": 0,
+      "min_side_px": 59.77,
+      "max_side_px": 66.43
+     }
+    },
+    "placards": {}
+   }
+  },
+  {
+   "slot_id": "B2-L1-C1",
+   "state": "UNKNOWN",
+   "object_id": null,
+   "sku_id": null,
+   "marker_id": null,
+   "unknown_reason": "NOT_OBSERVED",
+   "last_seen_sim": null,
+   "last_decidable_sim": null,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 0,
+    "roi_visible_fraction": 0.0,
+    "visible_fraction_source": "bbox_proxy",
+    "occluded_frames": 0,
+    "assignment_hits": 4,
+    "attribution": {
+     "observed": 0,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {},
+    "bins": {},
+    "placards": {}
+   }
+  },
+  {
+   "slot_id": "B2-L1-C2",
+   "state": "UNKNOWN",
+   "object_id": null,
+   "sku_id": null,
+   "marker_id": null,
+   "unknown_reason": "NOT_OBSERVED",
+   "last_seen_sim": null,
+   "last_decidable_sim": null,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 0,
+    "roi_visible_fraction": 0.0,
+    "visible_fraction_source": "bbox_proxy",
+    "occluded_frames": 0,
+    "assignment_hits": 0,
+    "attribution": {
+     "observed": 0,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {},
+    "bins": {},
+    "placards": {}
+   }
+  },
+  {
+   "slot_id": "B2-L2-C1",
+   "state": "UNKNOWN",
+   "object_id": null,
+   "sku_id": null,
+   "marker_id": null,
+   "unknown_reason": "NOT_OBSERVED",
+   "last_seen_sim": null,
+   "last_decidable_sim": null,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 0,
+    "roi_visible_fraction": 0.0,
+    "visible_fraction_source": "bbox_proxy",
+    "occluded_frames": 0,
+    "assignment_hits": 0,
+    "attribution": {
+     "observed": 0,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {},
+    "bins": {},
+    "placards": {}
+   }
+  },
+  {
+   "slot_id": "B2-L2-C2",
+   "state": "UNKNOWN",
+   "object_id": null,
+   "sku_id": null,
+   "marker_id": null,
+   "unknown_reason": "NOT_OBSERVED",
+   "last_seen_sim": null,
+   "last_decidable_sim": null,
+   "evidence": {
+    "frames_total": 528,
+    "frames_decidable": 0,
+    "roi_visible_fraction": 0.0,
+    "visible_fraction_source": "bbox_proxy",
+    "occluded_frames": 0,
+    "assignment_hits": 0,
+    "attribution": {
+     "observed": 0,
+     "table": 0
+    },
+    "unattributed_markers": 0,
+    "foreign_markers": {},
+    "bins": {},
+    "placards": {}
+   }
+  }
+ ],
+ "_refresh": {
+  "at": "2026-11-24T19:07:22+08:00",
+  "records_mtime": 1795518442.8759265,
+  "tool": "w257_inventory.py"
+ }
+}

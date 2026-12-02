@@ -1,0 +1,339 @@
+{
+ "target": "obs_B2",
+ "events": [
+  {
+   "at": 1795325392.5199358,
+   "what": "start",
+   "resp": {
+    "ok": true,
+    "run_id": "w260_20261122_132924_web9112",
+    "attached": true
+   }
+  },
+  {
+   "at": 1795325521.1892807,
+   "what": "pause_requested",
+   "resp": {
+    "ok": true,
+    "paused": true,
+    "run_id": "w260_20261122_132924_web9112"
+   },
+   "manager_before": {
+    "t_wall": 1795325521.189274,
+    "phase": "RUNNING",
+    "run_id": "w260_20261122_132924_web9112",
+    "retries_total": 0,
+    "completed": [
+     "obs_A1",
+     "obs_A2",
+     "obs_B1"
+    ],
+    "pause_flag": false,
+    "stations": [
+     {
+      "station": "obs_A1",
+      "state": "DONE",
+      "nav_attempts": 1,
+      "nav_log": [
+       {
+        "attempt": 1,
+        "strategy": "SAME_GOAL",
+        "ok": true,
+        "status": 4,
+        "paused": false,
+        "stopped": false,
+        "timed_out": false,
+        "rejected": false,
+        "duration_s": 7.2,
+        "t_sim": 60.942
+       }
+      ],
+      "obs_attempts": 1
+     },
+     {
+      "station": "obs_A2",
+      "state": "DONE",
+      "nav_attempts": 1,
+      "nav_log": [
+       {
+        "attempt": 1,
+        "strategy": "SAME_GOAL",
+        "ok": true,
+        "status": 4,
+        "paused": false,
+        "stopped": false,
+        "timed_out": false,
+        "rejected": false,
+        "duration_s": 11.88,
+        "t_sim": 91.758
+       }
+      ],
+      "obs_attempts": 1
+     },
+     {
+      "station": "obs_B1",
+      "state": "DONE",
+      "nav_attempts": 1,
+      "nav_log": [
+       {
+        "attempt": 1,
+        "strategy": "SAME_GOAL",
+        "ok": true,
+        "status": 4,
+        "paused": false,
+        "stopped": false,
+        "timed_out": false,
+        "rejected": false,
+        "duration_s": 7.05,
+        "t_sim": 117.714
+       }
+      ],
+      "obs_attempts": 1
+     },
+     {
+      "station": "obs_B2",
+      "state": "NAVIGATING",
+      "nav_attempts": 1,
+      "nav_log": [],
+      "obs_attempts": 0
+     }
+    ]
+   }
+  },
+  {
+   "at": 1795325521.7779555,
+   "what": "pause_ack",
+   "manager": {
+    "t_wall": 1795325521.777958,
+    "phase": "PAUSED",
+    "run_id": "w260_20261122_132924_web9112",
+    "retries_total": 0,
+    "completed": [
+     "obs_A1",
+     "obs_A2",
+     "obs_B1"
+    ],
+    "pause_flag": true,
+    "stations": [
+     {
+      "station": "obs_A1",
+      "state": "DONE",
+      "nav_attempts": 1,
+      "nav_log": [
+       {
+        "attempt": 1,
+        "strategy": "SAME_GOAL",
+        "ok": true,
+        "status": 4,
+        "paused": false,
+        "stopped": false,
+        "timed_out": false,
+        "rejected": false,
+        "duration_s": 7.2,
+        "t_sim": 60.942
+       }
+      ],
+      "obs_attempts": 1
+     },
+     {
+      "station": "obs_A2",
+      "state": "DONE",
+      "nav_attempts": 1,
+      "nav_log": [
+       {
+        "attempt": 1,
+        "strategy": "SAME_GOAL",
+        "ok": true,
+        "status": 4,
+        "paused": false,
+        "stopped": false,
+        "timed_out": false,
+        "rejected": false,
+        "duration_s": 11.88,
+        "t_sim": 91.758
+       }
+      ],
+      "obs_attempts": 1
+     },
+     {
+      "station": "obs_B1",
+      "state": "DONE",
+      "nav_attempts": 1,
+      "nav_log": [
+       {
+        "attempt": 1,
+        "strategy": "SAME_GOAL",
+        "ok": true,
+        "status": 4,
+        "paused": false,
+        "stopped": false,
+        "timed_out": false,
+        "rejected": false,
+        "duration_s": 7.05,
+        "t_sim": 117.714
+       }
+      ],
+      "obs_attempts": 1
+     },
+     {
+      "station": "obs_B2",
+      "state": "PENDING",
+      "nav_attempts": 0,
+      "nav_log": [
+       {
+        "attempt": 1,
+        "strategy": "SAME_GOAL",
+        "ok": false,
+        "status": 5,
+        "paused": true,
+        "stopped": false,
+        "timed_out": false,
+        "rejected": false,
+        "duration_s": 0.33,
+        "t_sim": 137.826,
+        "counted": false
+       }
+      ],
+      "obs_attempts": 0
+     }
+    ]
+   }
+  },
+  {
+   "at": 1795325526.8139608,
+   "what": "stop_check",
+   "window": "last 56 samples of 4 s",
+   "stop": {
+    "n": 56,
+    "span_m": 0.0118,
+    "last": [
+     3.9594,
+     0.5942
+    ]
+   }
+  },
+  {
+   "at": 1795325526.8523724,
+   "what": "resume_requested",
+   "resp": {
+    "ok": true,
+    "paused": false,
+    "run_id": "w260_20261122_132924_web9112"
+   }
+  },
+  {
+   "at": 1795325573.0098424,
+   "what": "terminal",
+   "manager": {
+    "t_wall": 1795325573.0098443,
+    "phase": "COMPLETED",
+    "run_id": "w260_20261122_132924_web9112",
+    "retries_total": 0,
+    "completed": [
+     "obs_A1",
+     "obs_A2",
+     "obs_B1",
+     "obs_B2"
+    ],
+    "pause_flag": false,
+    "stations": [
+     {
+      "station": "obs_A1",
+      "state": "DONE",
+      "nav_attempts": 1,
+      "nav_log": [
+       {
+        "attempt": 1,
+        "strategy": "SAME_GOAL",
+        "ok": true,
+        "status": 4,
+        "paused": false,
+        "stopped": false,
+        "timed_out": false,
+        "rejected": false,
+        "duration_s": 7.2,
+        "t_sim": 60.942
+       }
+      ],
+      "obs_attempts": 1
+     },
+     {
+      "station": "obs_A2",
+      "state": "DONE",
+      "nav_attempts": 1,
+      "nav_log": [
+       {
+        "attempt": 1,
+        "strategy": "SAME_GOAL",
+        "ok": true,
+        "status": 4,
+        "paused": false,
+        "stopped": false,
+        "timed_out": false,
+        "rejected": false,
+        "duration_s": 11.88,
+        "t_sim": 91.758
+       }
+      ],
+      "obs_attempts": 1
+     },
+     {
+      "station": "obs_B1",
+      "state": "DONE",
+      "nav_attempts": 1,
+      "nav_log": [
+       {
+        "attempt": 1,
+        "strategy": "SAME_GOAL",
+        "ok": true,
+        "status": 4,
+        "paused": false,
+        "stopped": false,
+        "timed_out": false,
+        "rejected": false,
+        "duration_s": 7.05,
+        "t_sim": 117.714
+       }
+      ],
+      "obs_attempts": 1
+     },
+     {
+      "station": "obs_B2",
+      "state": "DONE",
+      "nav_attempts": 1,
+      "nav_log": [
+       {
+        "attempt": 1,
+        "strategy": "SAME_GOAL",
+        "ok": false,
+        "status": 5,
+        "paused": true,
+        "stopped": false,
+        "timed_out": false,
+        "rejected": false,
+        "duration_s": 0.33,
+        "t_sim": 137.826,
+        "counted": false
+       },
+       {
+        "attempt": 1,
+        "strategy": "SAME_GOAL",
+        "ok": true,
+        "status": 4,
+        "paused": false,
+        "stopped": false,
+        "timed_out": false,
+        "rejected": false,
+        "duration_s": 12.0,
+        "t_sim": 154.626
+       }
+      ],
+      "obs_attempts": 1
+     }
+    ]
+   }
+  }
+ ],
+ "run_id": "w260_20261122_132924_web9112",
+ "terminal": "COMPLETED"
+}

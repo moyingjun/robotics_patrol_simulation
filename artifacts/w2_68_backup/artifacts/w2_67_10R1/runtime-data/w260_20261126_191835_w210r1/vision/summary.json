@@ -1,0 +1,11 @@
+{
+  "schema": "w257.live.summary.v1",
+  "ended_at": "2026-11-26T11:25:52+00:00",
+  "stats": {
+    "received": 2262,
+    "processed": 2188,
+    "tf_failed": 2,
+    "dropped": 72
+  },
+  "frames_written": 2188
+}

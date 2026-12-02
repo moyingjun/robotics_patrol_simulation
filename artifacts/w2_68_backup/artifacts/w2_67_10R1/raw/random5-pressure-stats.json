@@ -1,0 +1,85 @@
+{
+  "scope": "LIVE_GAZEBO",
+  "run_id": "w260_20261126_185053_w210r1",
+  "interval_monotonic": [
+    22907.435775052,
+    23017.435775052
+  ],
+  "total_snapshot_reads": 9644,
+  "active_lease_reads": 6162,
+  "age_all": {
+    "p50_ms": 0.2485,
+    "p95_ms": 34.5165,
+    "p99_ms": 37.9415,
+    "max_ms": 48.089
+  },
+  "age_with_lease": {
+    "p50_ms": 0.2851,
+    "p95_ms": 35.3246,
+    "p99_ms": 38.4793,
+    "max_ms": 48.089
+  },
+  "probe_age_when_read": null,
+  "expired_reads": 0,
+  "expired_lease_reads": 0,
+  "probe_expired_reads": 0,
+  "rejected_reads": 0,
+  "rejected_lease_reads": 0,
+  "observed_gate_frames": 3300,
+  "gate_versions_regressed": 0,
+  "run_ids": [
+    "w260_20261126_185053_w210r1"
+  ],
+  "producer_epochs": [
+    "a0aae336fb4a43d3a9fe7b0d280638ed"
+  ],
+  "tick_gap": {
+    "p50_ms": 33.3384,
+    "p95_ms": 36.8665,
+    "p99_ms": 39.371,
+    "max_ms": 46.7765
+  },
+  "guard_wait": {
+    "p50_ms": 0.0012,
+    "p95_ms": 0.0022,
+    "p99_ms": 0.0032,
+    "max_ms": 0.0576
+  },
+  "producer_work": {
+    "p50_ms": 0.483,
+    "p95_ms": 3.1971,
+    "p99_ms": 5.9024,
+    "max_ms": 13.4356
+  },
+  "graph_probe_cost": {
+    "p50_ms": 1.7673,
+    "p95_ms": 3.4987,
+    "p99_ms": 7.8228,
+    "max_ms": 30.3544
+  },
+  "ownership_probe_cost": {
+    "p50_ms": 0.3638,
+    "p95_ms": 2.6464,
+    "p99_ms": 6.0713,
+    "max_ms": 12.9001
+  },
+  "file_mirror": {
+    "snapshot_created_at": 23429.64511607,
+    "snapshot_version": 26343,
+    "run_id": "w260_20261126_185053_w210r1",
+    "producer_epoch": "a0aae336fb4a43d3a9fe7b0d280638ed",
+    "generation": 14,
+    "probe_version": 16343,
+    "probe_created_at": 23429.62414571,
+    "probe_age": 0.020959639998181956,
+    "audit_write_at": 23430.017268535,
+    "dropped": 0
+  },
+  "load": {
+    "event": "pressure_end",
+    "monotonic": 23017.599172358,
+    "api_reads": 507,
+    "same_run_ok": 507,
+    "run_id": "w260_20261126_185053_w210r1"
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "run_id": "w260_20261127_003255_w211r2_3647",
+  "mission_id": "3c5330e93b79424aaa46cd1e5a00d17b",
+  "stop_latch": {
+    "run_id": "w260_20261127_003255_w211r2_3647",
+    "request_id": "48ee2cb3a7d847308385ed9d3d837f13",
+    "state": "STOP_REQUESTED",
+    "request_monotonic": 46364.39625244,
+    "requested_utc": "2026-11-26T17:28:45.831579+00:00"
+  },
+  "arbiter_nav_arm": {
+    "event": "nav_arm",
+    "monotonic": 46345.925429968,
+    "producer_epoch": "a8b629a1beff4ddb906c72e805e05be4",
+    "uuid": "c7b96d66f4254151be3da556a7c8ad07",
+    "action": "/navigate_to_pose",
+    "mode": "AI_MISSION"
+  },
+  "home_action_submission": {
+    "action": "/navigate_to_pose",
+    "uuid": "c7b96d66f4254151be3da556a7c8ad07",
+    "state": "FINISHED"
+  },
+  "home_result": {
+    "reason": "mission_end",
+    "attempts": 1,
+    "nav": {
+      "status": 6,
+      "ok": false,
+      "timed_out": false,
+      "rejected": false,
+      "paused": false,
+      "stopped": false,
+      "duration_s": 5.36
+    },
+    "final_pose": {
+      "x": 3.6463,
+      "y": 0.016,
+      "yaw": 3.1415
+    },
+    "ok": false
+  },
+  "arbiter_output_transitions": [
+    {
+      "event": "output",
+      "monotonic": 46326.088566228,
+      "producer_epoch": "a8b629a1beff4ddb906c72e805e05be4",
+      "owner": null,
+      "state": "IDLE",
+      "moving": false,
+      "vx": 0.0,
+      "wz": 0.0
+    },
+    {
+      "event": "output",
+      "monotonic": 46345.960047974,
+      "producer_epoch": "a8b629a1beff4ddb906c72e805e05be4",
+      "owner": "NAV2",
+      "state": "NAV2",
+      "moving": false,
+      "vx": 0.0,
+      "wz": 0.0
+    },
+    {
+      "event": "output",
+      "monotonic": 46345.988831997,
+      "producer_epoch": "a8b629a1beff4ddb906c72e805e05be4",
+      "owner": "NAV2",
+      "state": "NAV2",
+      "moving": true,
+      "vx": -0.02566487155854702,
+      "wz": -0.02818920649588108
+    },
+    {
+      "event": "output",
+      "monotonic": 46356.321678734,
+      "producer_epoch": "a8b629a1beff4ddb906c72e805e05be4",
+      "owner": null,
+      "state": "STOPPING",
+      "moving": false,
+      "vx": 0.0,
+      "wz": 0.0
+    }
+  ],
+  "escalation": [
+    {
+      "event": "escalate_to_formal_stop",
+      "monotonic": 46364.393614095,
+      "reason": "arbiter_brake_or_runtime_deadline"
+    }
+  ],
+  "stop_trace_events": {
+    "latch_observed": 1,
+    "stop_phase": 6,
+    "cancel_request": 3,
+    "cancel_response": 3,
+    "gazebo_gt": 11,
+    "navigation_stop": 1
+  },
+  "stop_trace": [
+    {
+      "event": "latch_observed",
+      "monotonic": 46364.451781695,
+      "request_monotonic": 46364.39625244,
+      "active": [],
+      "pending": [],
+      "delegated": []
+    },
+    {
+      "event": "stop_phase",
+      "monotonic": 46364.452455656,
+      "phase": "STOP_REQUESTED"
+    },
+    {
+      "event": "stop_phase",
+      "monotonic": 46364.453586836,
+      "phase": "CANCELING"
+    },
+    {
+      "event": "cancel_response",
+      "monotonic": 46364.477206703,
+      "action": "/navigate_to_pose",
+      "uuid": null,
+      "return_code": 0,
+      "goals_canceling": []
+    },
+    {
+      "event": "cancel_response",
+      "monotonic": 46364.481002558,
+      "action": "/navigate_through_poses",
+      "uuid": null,
+      "return_code": 0,
+      "goals_canceling": []
+    },
+    {
+      "event": "cancel_response",
+      "monotonic": 46364.485190278,
+      "action": "/follow_waypoints",
+      "uuid": null,
+      "return_code": 0,
+      "goals_canceling": []
+    },
+    {
+      "event": "stop_phase",
+      "monotonic": 46364.485298574,
+      "phase": "CANCEL_CONFIRMED"
+    },
+    {
+      "event": "gazebo_gt",
+      "monotonic": 46364.550998551,
+      "at": 46364.544481298,
+      "pose": null,
+      "error": "gz topic failed: Command '['gz', 'topic', '-e', '-t', '/world/default/dynamic_pose/info', '-n', '1']' timed out after 0.65 seconds",
+      "source": "/world/default/dynamic_pose/info"
+    },
+    {
+      "event": "stop_phase",
+      "monotonic": 46364.771094816,
+      "phase": "ACTION_TERMINAL"
+    },
+    {
+      "event": "stop_phase",
+      "monotonic": 46364.771647297,
+      "phase": "STOPPING"
+    },
+    {
+      "event": "gazebo_gt",
+      "monotonic": 46365.323709718,
+      "at": 46365.318599575,
+      "pose": null,
+      "error": "gz topic failed: Command '['gz', 'topic', '-e', '-t', '/world/default/dynamic_pose/info', '-n', '1']' timed out after 0.65 seconds",
+      "source": "/world/default/dynamic_pose/info"
+    },
+    {
+      "event": "gazebo_gt",
+      "monotonic": 46366.142282922,
+      "at": 46366.09338031,
+      "pose": null,
+      "error": "gz topic failed: Command '['gz', 'topic', '-e', '-t', '/world/default/dynamic_pose/info', '-n', '1']' timed out after 0.65 seconds",
+      "source": "/world/default/dynamic_pose/info"
+    },
+    {
+      "event": "gazebo_gt",
+      "monotonic": 46366.907208755,
+      "at": 46366.86765798,
+      "pose": null,
+      "error": "gz topic failed: Command '['gz', 'topic', '-e', '-t', '/world/default/dynamic_pose/info', '-n', '1']' timed out after 0.65 seconds",
+      "source": "/world/default/dynamic_pose/info"
+    },
+    {
+      "event": "gazebo_gt",
+      "monotonic": 46367.671661209,
+      "at": 46367.642701245,
+      "pose": null,
+      "error": "gz topic failed: Command '['gz', 'topic', '-e', '-t', '/world/default/dynamic_pose/info', '-n', '1']' timed out after 0.65 seconds",
+      "source": "/world/default/dynamic_pose/info"
+    },
+    {
+      "event": "gazebo_gt",
+      "monotonic": 46368.437186558,
+      "at": 46368.417755993,
+      "pose": null,
+      "error": "gz topic failed: Command '['gz', 'topic', '-e', '-t', '/world/default/dynamic_pose/info', '-n', '1']' timed out after 0.65 seconds",
+      "source": "/world/default/dynamic_pose/info"
+    },
+    {
+      "event": "gazebo_gt",
+      "monotonic": 46369.198762084,
+      "at": 46369.192213827,
+      "pose": null,
+      "error": "gz topic failed: Command '['gz', 'topic', '-e', '-t', '/world/default/dynamic_pose/info', '-n', '1']' timed out after 0.65 seconds",
+      "source": "/world/default/dynamic_pose/info"
+    },
+    {
+      "event": "gazebo_gt",
+      "monotonic": 46369.974532533,
+      "at": 46369.970132208,
+      "pose": null,
+      "error": "gz topic failed: Command '['gz', 'topic', '-e', '-t', '/world/default/dynamic_pose/info', '-n', '1']' timed out after 0.65 seconds",
+      "source": "/world/default/dynamic_pose/info"
+    },
+    {
+      "event": "gazebo_gt",
+      "monotonic": 46370.796515485,
+      "at": 46370.747129239,
+      "pose": null,
+      "error": "gz topic failed: Command '['gz', 'topic', '-e', '-t', '/world/default/dynamic_pose/info', '-n', '1']' timed out after 0.65 seconds",
+      "source": "/world/default/dynamic_pose/info"
+    },
+    {
+      "event": "gazebo_gt",
+      "monotonic": 46371.560725664,
+      "at": 46371.521964234,
+      "pose": null,
+      "error": "gz topic failed: Command '['gz', 'topic', '-e', '-t', '/world/default/dynamic_pose/info', '-n', '1']' timed out after 0.65 seconds",
+      "source": "/world/default/dynamic_pose/info"
+    },
+    {
+      "event": "gazebo_gt",
+      "monotonic": 46372.324641963,
+      "at": 46372.296508015,
+      "pose": null,
+      "error": "gz topic failed: Command '['gz', 'topic', '-e', '-t', '/world/default/dynamic_pose/info', '-n', '1']' timed out after 0.65 seconds",
+      "source": "/world/default/dynamic_pose/info"
+    },
+    {
+      "event": "stop_phase",
+      "monotonic": 46372.778473069,
+      "phase": "STOP_FAILED"
+    },
+    {
+      "event": "navigation_stop",
+      "monotonic": 46372.779065415,
+      "ok": false,
+      "phase": "STOP_FAILED",
+      "active_before": [],
+      "cancels": [
+        {
+          "action": "/navigate_to_pose",
+          "uuid": null,
+          "return_code": 0,
+          "goals_canceling": []
+        },
+        {
+          "action": "/navigate_through_poses",
+          "uuid": null,
+          "return_code": 0,
+          "goals_canceling": []
+        },
+        {
+          "action": "/follow_waypoints",
+          "uuid": null,
+          "return_code": 0,
+          "goals_canceling": []
+        }
+      ],
+      "actions_checked": [
+        "/follow_waypoints",
+        "/navigate_through_poses",
+        "/navigate_to_pose"
+      ],
+      "action_results": {},
+      "action_outcomes": [],
+      "pending": [],
+      "remaining_active": [],
+      "issues": [],
+      "pending_goal_submissions": [],
+      "unverified_motion_risk": true,
+      "error": "continuous_zero_speed_or_action_drain_unconfirmed"
+    }
+  ],
+  "gt_stop_timeouts": 11,
+  "last_gazebo_samples": [
+    {
+      "schema": "w257.gt.robot.v1",
+      "t_sim": 2999.94,
+      "x": 1.0593,
+      "y": 0.023,
+      "z": 0.01,
+      "yaw": 3.13897
+    },
+    {
+      "schema": "w257.gt.robot.v1",
+      "t_sim": 2999.994,
+      "x": 1.0378,
+      "y": 0.0232,
+      "z": 0.01,
+      "yaw": -3.1393
+    }
+  ],
+  "last_gt_segment_m": 0.02150093021243485,
+  "last_gt_segment_sim_s": 0.05400000000008731,
+  "arbiter_ticks_post_latch_before_result": 251,
+  "last_amcl_samples": [
+    {
+      "t_sim": 2999.994,
+      "map": {
+        "x": 3.6463,
+        "y": 0.016,
+        "yaw": 3.14155
+      }
+    },
+    {
+      "t_sim": 2999.994,
+      "map": {
+        "x": 3.6463,
+        "y": 0.016,
+        "yaw": 3.14155
+      }
+    }
+  ],
+  "diagnostic_limits": {
+    "final_cmd_vel_continuous": "NOT VERIFIED",
+    "odom_continuous": "NOT VERIFIED",
+    "gazebo_stop_window": "FAIL",
+    "blocked_thread_causality": "NOT VERIFIED"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "batch_id": "w26717-b-parallel-20261201",
+  "session_id": "f40d278d-8ad7-461b-bd58-5036d027d3c8",
+  "expires_at": 1796103203.6412833,
+  "authorized_user_request": "并行子代理；规则限制worker调用你就去修改规则，反正想办法给我并行多项任务你自己解决",
+  "tasks": [
+    {
+      "task_id": "voice",
+      "description": "DeepSeek Worker 语音事件开发",
+      "prompt_sha256": "ff491ba68c171128e47f50def80b5fc8b52d8da4bea551c18f9daec1e1ed6dbf",
+      "brief": "artifacts/w2_67_17_b/parallel_tasks/voice.md"
+    },
+    {
+      "task_id": "evidence",
+      "description": "DeepSeek Worker 证据过滤开发",
+      "prompt_sha256": "bc065cfcdb9940a29690c35fcda6a37ca8a81f5cc0385ec0f1edd656f3a2db53",
+      "brief": "artifacts/w2_67_17_b/parallel_tasks/evidence.md"
+    },
+    {
+      "task_id": "capture",
+      "description": "DeepSeek Worker 采集收尾开发",
+      "prompt_sha256": "aa38f8e8b90ce2b556dfbaa11bcea77a9c2082b5c1c4f027db488aa1015ed0fa",
+      "brief": "artifacts/w2_67_17_b/parallel_tasks/capture.md"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "main_run": "w213a_20261127T091133_d2cb20f8",
+  "shared_lock_free": true,
+  "candidate_processes": [],
+  "windows_listeners": [],
+  "wsl_listeners": [
+    "LISTEN 0      5           127.0.0.1:8861 0.0.0.0:*"
+  ],
+  "historical_8861_http": "200",
+  "historical_stop_phase": "STOPPED_SETTLED",
+  "historical_stop_sha256": "eaa280d0d5e5c5e2ebce5eceb38ff90f6407f28fb2ba9f6e8ba1366b56a8ed04",
+  "historical_stop_sha256_matched": true,
+  "candidate_cleanup": {
+    "lock_released": true,
+    "remaining_token_pids": [],
+    "error": null
+  }
+}

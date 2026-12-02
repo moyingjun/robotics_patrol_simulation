@@ -1,0 +1,162 @@
+{
+  "schema": "w260.manager.state.v1",
+  "run_id": "w260_20261127_034934_w211r3_19646",
+  "updated_at": "2026-11-26T19:51:24.872+00:00",
+  "phase": "PAUSED",
+  "error": null,
+  "resumed": false,
+  "started_sim": 50.124,
+  "sim_now": 93.627,
+  "stations_order": [
+    "obs_A2",
+    "obs_B1"
+  ],
+  "completed": [
+    "obs_A2"
+  ],
+  "failed": [],
+  "stations": {
+    "obs_A2": {
+      "station": "obs_A2",
+      "index": 0,
+      "state": "DONE",
+      "nav_attempts": 1,
+      "obs_attempts": 1,
+      "nav_attempt_log": [
+        {
+          "attempt": 1,
+          "strategy": "SAME_GOAL",
+          "ok": false,
+          "status": 5,
+          "paused": true,
+          "stopped": false,
+          "timed_out": false,
+          "rejected": false,
+          "cancel_ack": true,
+          "cancel_return_code": 0,
+          "result_pending": false,
+          "duration_s": 0.3,
+          "t_sim": 51.006,
+          "counted": false
+        },
+        {
+          "attempt": 1,
+          "strategy": "SAME_GOAL",
+          "ok": true,
+          "status": 4,
+          "paused": false,
+          "stopped": false,
+          "timed_out": false,
+          "rejected": false,
+          "cancel_ack": null,
+          "cancel_return_code": null,
+          "result_pending": false,
+          "duration_s": 12.67,
+          "t_sim": 74.724
+        }
+      ],
+      "obs_attempt_log": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "frames": 138,
+          "raw_saved": 18,
+          "decidable_slots": 0,
+          "vision_ok": true,
+          "paused": false,
+          "stopped": false,
+          "t_sim": 93.402
+        }
+      ],
+      "consecutive_failures_at_start": 0,
+      "last_fault": null,
+      "arrival_pose": {
+        "x": 3.9347,
+        "y": -0.5997,
+        "yaw": 1.5286
+      },
+      "settle_sim_s": 0.57,
+      "window": {
+        "t0_sim": 75.369,
+        "t1_sim": 93.402,
+        "frames": 138,
+        "raw_saved": 18,
+        "window_file": "window_obs_A2.json",
+        "attempt": 1
+      }
+    },
+    "obs_B1": {
+      "station": "obs_B1",
+      "index": 1,
+      "state": "PENDING",
+      "nav_attempts": 0,
+      "obs_attempts": 0,
+      "nav_attempt_log": [
+        {
+          "attempt": 1,
+          "strategy": "SAME_GOAL",
+          "ok": false,
+          "status": 5,
+          "paused": true,
+          "stopped": false,
+          "timed_out": false,
+          "rejected": false,
+          "cancel_ack": true,
+          "cancel_return_code": 0,
+          "result_pending": false,
+          "duration_s": 0.08,
+          "t_sim": 93.606,
+          "counted": false
+        }
+      ],
+      "obs_attempt_log": [],
+      "consecutive_failures_at_start": 0,
+      "last_fault": null,
+      "arrival_pose": null,
+      "settle_sim_s": null,
+      "window": null
+    }
+  },
+  "retries_total": 0,
+  "consecutive_failures": 0,
+  "breaker_tripped": false,
+  "max_consecutive": 3,
+  "faults": [],
+  "recovery": {
+    "state": "NONE",
+    "station": null,
+    "since_sim": 93.432,
+    "note": ""
+  },
+  "vision_restart_requests": 0,
+  "station_restarts": {},
+  "policy": {
+    "nav": {
+      "max_attempts": 3,
+      "replan_from_attempt": 2,
+      "via_home_from_attempt": 3,
+      "backoff_s": [
+        0.5,
+        1.5,
+        3.0
+      ]
+    },
+    "observation": {
+      "max_attempts": 2,
+      "min_frames": 8,
+      "min_raw": 1,
+      "vision_stale_s": 5.0,
+      "vision_recover_wait_s": 30.0,
+      "vision_restart_requests": 1,
+      "vision_restart_total": 6
+    },
+    "faults": {
+      "max_consecutive": 3,
+      "home_max_attempts": 3
+    },
+    "mission": {
+      "poll_s": 0.2
+    }
+  },
+  "home_leg": null
+}

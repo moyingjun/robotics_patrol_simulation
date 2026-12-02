@@ -1,0 +1,87 @@
+{
+  "version": "158.0.8127.38",
+  "url": "http://127.0.0.1:8872/",
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "outcomes": [
+    {
+      "caseId": "lost-0.10-1",
+      "v": 0.1,
+      "outcome": "zero_and_released"
+    },
+    {
+      "caseId": "lost-0.10-2",
+      "v": 0.1,
+      "outcome": "zero_and_released"
+    },
+    {
+      "caseId": "lost-0.10-3",
+      "v": 0.1,
+      "outcome": "zero_and_released"
+    },
+    {
+      "caseId": "lost-0.10-4",
+      "v": 0.1,
+      "outcome": "zero_and_released"
+    },
+    {
+      "caseId": "lost-0.10-5",
+      "v": 0.1,
+      "outcome": "zero_and_released"
+    },
+    {
+      "caseId": "lost-0.20-1",
+      "v": 0.2,
+      "outcome": "zero_and_released"
+    },
+    {
+      "caseId": "lost-0.20-2",
+      "v": 0.2,
+      "outcome": "zero_and_released"
+    },
+    {
+      "caseId": "lost-0.20-3",
+      "v": 0.2,
+      "outcome": "zero_and_released"
+    },
+    {
+      "caseId": "lost-0.20-4",
+      "v": 0.2,
+      "outcome": "zero_and_released"
+    },
+    {
+      "caseId": "lost-0.20-5",
+      "v": 0.2,
+      "outcome": "zero_and_released"
+    },
+    {
+      "caseId": "lost-0.30-1",
+      "v": 0.3,
+      "outcome": "zero_and_released"
+    },
+    {
+      "caseId": "lost-0.30-2",
+      "v": 0.3,
+      "outcome": "zero_and_released"
+    },
+    {
+      "caseId": "lost-0.30-3",
+      "v": 0.3,
+      "outcome": "zero_and_released"
+    },
+    {
+      "caseId": "lost-0.30-4",
+      "v": 0.3,
+      "outcome": "zero_and_released"
+    },
+    {
+      "caseId": "lost-0.30-5",
+      "v": 0.3,
+      "outcome": "zero_and_released"
+    },
+    {
+      "regression": "normal_keyup"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+#targeted-recheck { margin-block: 8px; padding: 12px; border: 1px solid #cbd9df; background: #f7fafb; }
+#targeted-recheck h2 { margin: 0; font-size: 1.05rem; }
+#targeted-recheck p { margin-block: 5px; overflow-wrap: anywhere; }
+#targeted-recheck label { display: block; font-weight: 650; margin-top: 8px; }
+#targeted-recheck textarea { display: block; width: 100%; box-sizing: border-box; resize: vertical; margin: 5px 0; font: inherit; }
+#targeted-recheck button { margin: 3px 6px 3px 0; }
+#targeted-recheck button[hidden] { display: none; }
+#targeted-recheck [role="status"] { font-weight: 650; }
+#map-overlay [data-obstacle-drag="true"] { pointer-events: all; cursor: grab; touch-action: none; }
+#map-overlay [data-obstacle-drag="true"][data-dragging="true"] { cursor: grabbing; fill: #235b80; stroke: #235b80; }
+#map-overlay [data-obstacle-entity] { cursor: pointer; pointer-events: all; }
+#map-overlay[data-evidence-origin="MOCK"][data-recheck-route="true"] .route-leg { stroke-dasharray: 2.5 2; }
+#w26719-obstacle [data-obstacle-coordinates] { font-variant-numeric: tabular-nums; }
+#w26719-obstacle button:disabled { cursor: not-allowed; }

@@ -1,0 +1,96 @@
+{
+  "frozen_baseline_entries": {
+    "w2_67_11": 9286,
+    "w2_67_11R2": 32200
+  },
+  "original_preview": "PREVIEW",
+  "nav2_byte_identical_scopes": 10,
+  "owned_running_processes": [],
+  "candidate_port_released": true,
+  "shared_lock_available": true,
+  "formal": {
+    "w260_20261127_031213_w211r3_1257": {
+      "archived": true,
+      "scoped_remaining": 0,
+      "stop_phase": "STOPPED_SETTLED",
+      "proof_ok": true
+    },
+    "w260_20261127_031431_w211r3_25880": {
+      "archived": true,
+      "scoped_remaining": 0,
+      "stop_phase": "STOPPED_SETTLED",
+      "proof_ok": true
+    },
+    "w260_20261127_031710_w211r3_11219": {
+      "archived": true,
+      "scoped_remaining": 0,
+      "stop_phase": "STOPPED_SETTLED",
+      "proof_ok": true
+    },
+    "w260_20261127_032219_w211r3_7654": {
+      "archived": true,
+      "scoped_remaining": 0,
+      "stop_phase": "STOPPED_SETTLED",
+      "proof_ok": true
+    },
+    "w260_20261127_033527_w211r3_29976": {
+      "archived": true,
+      "scoped_remaining": 0,
+      "stop_phase": "STOPPED_SETTLED",
+      "proof_ok": true
+    },
+    "w260_20261127_034056_w211r3_18782": {
+      "archived": true,
+      "scoped_remaining": 0,
+      "stop_phase": "STOPPED_SETTLED",
+      "proof_ok": true
+    },
+    "w260_20261127_034453_w211r3_22122": {
+      "archived": true,
+      "scoped_remaining": 0,
+      "stop_phase": "STOPPED_SETTLED",
+      "proof_ok": true
+    },
+    "w260_20261127_034934_w211r3_19646": {
+      "archived": true,
+      "scoped_remaining": 0,
+      "stop_phase": "STOPPED_SETTLED",
+      "proof_ok": true
+    },
+    "w260_20261127_035214_w211r3_14392": {
+      "archived": true,
+      "scoped_remaining": 0,
+      "stop_phase": "STOPPED_SETTLED",
+      "proof_ok": true
+    },
+    "w260_20261127_035732_w211r3_4525": {
+      "archived": true,
+      "scoped_remaining": 0,
+      "stop_phase": "STOPPED_SETTLED",
+      "proof_ok": true
+    }
+  },
+  "frontier": {
+    "w266o_20261127_035907_ef86da5368": {
+      "stop_verified": true,
+      "teardown": true,
+      "remaining": [],
+      "port_released": true,
+      "startup_blocked": false
+    },
+    "w266o_20261127_040046_394742cc61": {
+      "stop_verified": null,
+      "teardown": true,
+      "remaining": [],
+      "port_released": true,
+      "startup_blocked": true
+    },
+    "w266o_20261127_040222_4b8fff4a5b": {
+      "stop_verified": true,
+      "teardown": true,
+      "remaining": [],
+      "port_released": true,
+      "startup_blocked": false
+    }
+  }
+}

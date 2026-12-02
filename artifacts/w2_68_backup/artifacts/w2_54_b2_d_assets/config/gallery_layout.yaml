@@ -1,0 +1,64 @@
+# W2.54-B2-D — declarative gallery layout.
+# tools/build_assets.py resolves this file into concrete instance models and
+# reports/gallery_instances.json. Marker IDs are explicit so the registry is
+# stable across rebuilds. All boxes are dynamic; shelf, pallet and placards are
+# static. Nothing here touches the production world.
+
+schema: w254.b2d.gallery_layout.v1
+world_name: b2d_asset_gallery
+
+shelf:
+  model: b2d_shelf_bay
+  pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  levels:
+    - level: 0
+      items:
+        - {id: shelf_l0_a, pos_y: -0.24, sku: SKU-A-1001, marker_id: 20}
+        - {id: shelf_l0_empty, pos_y: 0.28, placard_marker_id: 0}
+    - level: 1
+      items:
+        - {id: shelf_l1_e, pos_y: -0.28, sku: SKU-E-5001, marker_id: 21}
+        - {id: shelf_l1_d, pos_y: 0.28, stack: [SKU-D-4001, SKU-D-4001], marker_ids: [22, 23]}
+    - level: 2
+      items:
+        - {id: shelf_l2_f, pos_y: -0.28, sku: SKU-F-6001, marker_id: 24}
+        - {id: shelf_l2_g, pos_y: 0.30, sku: SKU-G-7001, marker_id: 25}
+
+lineup:
+  x: -3.50
+  y_start: -2.925
+  spacing: 0.65
+  z_base: 0.0
+  yaw: 0.0
+  items:
+    - {id: lineup_00, sku: SKU-A-1001, marker_id: 10}
+    - {id: lineup_01, sku: SKU-A-1002, marker_id: 11}
+    - {id: lineup_02, sku: SKU-B-2001, marker_id: 12}
+    - {id: lineup_03, sku: SKU-B-2002, marker_id: 13}
+    - {id: lineup_04, sku: SKU-C-3001, marker_id: 14}
+    - {id: lineup_05, sku: SKU-D-4001, marker_id: 15}
+    - {id: lineup_06, sku: SKU-E-5001, marker_id: 16}
+    - {id: lineup_07, sku: SKU-F-6001, marker_id: 17}
+    - {id: lineup_08, sku: SKU-G-7001, marker_id: 18}
+    - {id: lineup_09, sku: SKU-H-8001, marker_id: 19}
+
+pallet:
+  pose: [-1.50, 3.80, 0.0, 0.0, 0.0, 0.0]
+  items:
+    - {id: pallet_d_1, sku: SKU-D-4001, marker_id: 26, offset: [-0.17, -0.22]}
+    - {id: pallet_d_2, sku: SKU-D-4001, marker_id: 27, offset: [0.17, -0.22]}
+    - {id: pallet_d_3, sku: SKU-D-4001, marker_id: 28, offset: [-0.17, 0.22]}
+    - {id: pallet_d_4, sku: SKU-D-4001, marker_id: 29, offset: [0.17, 0.22]}
+
+stack_demo:
+  - id: stack_a
+    pose: [-1.50, -3.80, 0.0]
+    items:
+      - {sku: SKU-A-1001, marker_id: 30}
+      - {sku: SKU-A-1001, marker_id: 31}
+  - id: stack_d
+    pose: [-0.60, -3.80, 0.0]
+    items:
+      - {sku: SKU-D-4001, marker_id: 32}
+      - {sku: SKU-D-4001, marker_id: 33}
+      - {sku: SKU-D-4001, marker_id: 34}

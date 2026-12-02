@@ -1,0 +1,10 @@
+{
+ "run_id": "w260_20261125_174032_web02bb",
+ "pid": null,
+ "scenario": "SCN-A",
+ "started_epoch": 1795599632.8873682,
+ "stop_requested": false,
+ "returncode": 0,
+ "ended_epoch": 1795599968.975138,
+ "stale_pid_cleared": true
+}

@@ -1,0 +1,192 @@
+{
+  "schema": "w257.gt.summary.v1",
+  "source": "/tmp/w26709-tajwltkq/runtime-data/w260_20261126_191835_w210r1/gt/gt_gz_raw.jsonl",
+  "source_topic": "/world/default/dynamic_pose/info",
+  "note": "parsed from the Gazebo transport dump; no ROS, TF or AMCL involved",
+  "parsed_at": "2026-11-26T11:26:05+00:00",
+  "raw_lines": 21467,
+  "samples": 733,
+  "skipped_no_stamp": 0,
+  "t_first_sim": 10.941,
+  "t_last_sim": 382.89,
+  "robot_entity": "turtlebot3_waffle",
+  "robot_samples": 6684,
+  "robot_first": {
+    "schema": "w257.gt.robot.v1",
+    "t_sim": 10.941,
+    "x": -2.6005,
+    "y": -0.0,
+    "z": 0.01,
+    "yaw": -1e-05
+  },
+  "robot_last": {
+    "schema": "w257.gt.robot.v1",
+    "t_sim": 382.875,
+    "x": -1.2257,
+    "y": 0.1084,
+    "z": 0.01,
+    "yaw": 0.10309
+  },
+  "bins": {
+    "BIN-101": {
+      "entity": "bin_101",
+      "marker_id": 20,
+      "sku_id": "SKU-A-1001",
+      "last_world": {
+        "x": -1.95,
+        "y": 2.15,
+        "z": 0.58,
+        "yaw": 1.5708
+      },
+      "true_slot": "A1-L1-C1",
+      "slots_seen": [
+        "A1-L1-C1"
+      ],
+      "max_drift_m": 0.0
+    },
+    "BIN-102": {
+      "entity": "bin_102",
+      "marker_id": 21,
+      "sku_id": "SKU-A-1002",
+      "last_world": {
+        "x": -1.95,
+        "y": 2.15,
+        "z": 1.03,
+        "yaw": 1.5708
+      },
+      "true_slot": "A1-L2-C1",
+      "slots_seen": [
+        "A1-L2-C1"
+      ],
+      "max_drift_m": 0.0
+    },
+    "BIN-103": {
+      "entity": "bin_103",
+      "marker_id": 22,
+      "sku_id": "SKU-B-2001",
+      "last_world": {
+        "x": -0.75,
+        "y": 2.15,
+        "z": 1.03,
+        "yaw": 1.5708
+      },
+      "true_slot": "A1-L2-C2",
+      "slots_seen": [
+        "A1-L2-C2"
+      ],
+      "max_drift_m": 0.0
+    },
+    "BIN-104": {
+      "entity": "bin_104",
+      "marker_id": 23,
+      "sku_id": "SKU-H-8001",
+      "last_world": {
+        "x": 0.75,
+        "y": 2.215,
+        "z": 0.605,
+        "yaw": 1.5708
+      },
+      "true_slot": "A2-L1-C1",
+      "slots_seen": [
+        "A2-L1-C1"
+      ],
+      "max_drift_m": 0.0
+    },
+    "BIN-105": {
+      "entity": "bin_105",
+      "marker_id": 24,
+      "sku_id": "SKU-A-1001",
+      "last_world": {
+        "x": 0.75,
+        "y": 2.15,
+        "z": 1.03,
+        "yaw": 1.5708
+      },
+      "true_slot": "A2-L2-C1",
+      "slots_seen": [
+        "A2-L2-C1"
+      ],
+      "max_drift_m": 0.0
+    },
+    "BIN-106": {
+      "entity": "bin_106",
+      "marker_id": 25,
+      "sku_id": "SKU-A-1002",
+      "last_world": {
+        "x": 1.95,
+        "y": -2.15,
+        "z": 0.58,
+        "yaw": -1.5708
+      },
+      "true_slot": "B1-L1-C1",
+      "slots_seen": [
+        "B1-L1-C1"
+      ],
+      "max_drift_m": 0.0
+    },
+    "BIN-107": {
+      "entity": "bin_107",
+      "marker_id": 26,
+      "sku_id": "SKU-B-2001",
+      "last_world": {
+        "x": 1.95,
+        "y": -2.15,
+        "z": 1.03,
+        "yaw": -1.5708
+      },
+      "true_slot": "B1-L2-C1",
+      "slots_seen": [
+        "B1-L2-C1"
+      ],
+      "max_drift_m": 0.0
+    },
+    "BIN-108": {
+      "entity": "bin_108",
+      "marker_id": 27,
+      "sku_id": "SKU-H-8001",
+      "last_world": {
+        "x": 0.75,
+        "y": -2.215,
+        "z": 1.055,
+        "yaw": -1.5708
+      },
+      "true_slot": "B1-L2-C2",
+      "slots_seen": [
+        "B1-L2-C2"
+      ],
+      "max_drift_m": 0.0
+    },
+    "BIN-109": {
+      "entity": "bin_109",
+      "marker_id": 28,
+      "sku_id": "SKU-A-1001",
+      "last_world": {
+        "x": -0.75,
+        "y": -2.15,
+        "z": 0.58,
+        "yaw": -1.5708
+      },
+      "true_slot": "B2-L1-C1",
+      "slots_seen": [
+        "B2-L1-C1"
+      ],
+      "max_drift_m": 0.0
+    },
+    "BIN-110": {
+      "entity": "bin_110",
+      "marker_id": 29,
+      "sku_id": "SKU-A-1002",
+      "last_world": {
+        "x": -1.95,
+        "y": -2.15,
+        "z": 1.03,
+        "yaw": -1.5708
+      },
+      "true_slot": "B2-L2-C2",
+      "slots_seen": [
+        "B2-L2-C2"
+      ],
+      "max_drift_m": 0.0
+    }
+  }
+}

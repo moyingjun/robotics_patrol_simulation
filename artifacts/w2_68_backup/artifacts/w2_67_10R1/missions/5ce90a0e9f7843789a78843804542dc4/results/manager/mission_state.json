@@ -1,0 +1,109 @@
+{
+ "schema": "w260.manager.state.v1",
+ "run_id": "results",
+ "updated_at": "2026-11-26T11:25:57.665+00:00",
+ "phase": "FAILED",
+ "error": "RuntimeError: formal action did not obtain a resting motion lease",
+ "resumed": false,
+ "started_sim": 369.966,
+ "sim_now": 384.495,
+ "stations_order": [
+  "obs_B1"
+ ],
+ "completed": [],
+ "failed": [],
+ "stations": {
+  "obs_B1": {
+   "station": "obs_B1",
+   "index": 0,
+   "state": "NAV_RETRY",
+   "nav_attempts": 2,
+   "obs_attempts": 0,
+   "nav_attempt_log": [
+    {
+     "attempt": 1,
+     "strategy": "SAME_GOAL",
+     "ok": false,
+     "status": 5,
+     "paused": false,
+     "stopped": false,
+     "timed_out": false,
+     "rejected": false,
+     "cancel_ack": null,
+     "cancel_return_code": null,
+     "result_pending": false,
+     "duration_s": 3.94,
+     "t_sim": 374.637
+    }
+   ],
+   "obs_attempt_log": [],
+   "consecutive_failures_at_start": 0,
+   "last_fault": {
+    "kind": "NAV",
+    "station": "obs_B1",
+    "reason": "NAV_STATUS_5",
+    "attempt": 1,
+    "t_sim": 374.664,
+    "status": 5,
+    "timed_out": false,
+    "rejected": false
+   },
+   "arrival_pose": null,
+   "settle_sim_s": null,
+   "window": null
+  }
+ },
+ "retries_total": 1,
+ "consecutive_failures": 0,
+ "breaker_tripped": false,
+ "max_consecutive": 3,
+ "faults": [
+  {
+   "kind": "NAV",
+   "station": "obs_B1",
+   "reason": "NAV_STATUS_5",
+   "attempt": 1,
+   "t_sim": 374.664,
+   "status": 5,
+   "timed_out": false,
+   "rejected": false
+  }
+ ],
+ "recovery": {
+  "state": "NONE",
+  "station": null,
+  "since_sim": 384.468,
+  "note": ""
+ },
+ "vision_restart_requests": 0,
+ "station_restarts": {},
+ "policy": {
+  "nav": {
+   "max_attempts": 3,
+   "replan_from_attempt": 2,
+   "via_home_from_attempt": 3,
+   "backoff_s": [
+    0.5,
+    1.5,
+    3.0
+   ]
+  },
+  "observation": {
+   "max_attempts": 2,
+   "min_frames": 8,
+   "min_raw": 1,
+   "vision_stale_s": 5.0,
+   "vision_recover_wait_s": 30.0,
+   "vision_restart_requests": 1,
+   "vision_restart_total": 6
+  },
+  "faults": {
+   "max_consecutive": 3,
+   "home_max_attempts": 3
+  },
+  "mission": {
+   "poll_s": 0.2
+  }
+ },
+ "home_leg": null
+}

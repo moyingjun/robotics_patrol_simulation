@@ -1,0 +1,45 @@
+{
+  "schema": "w257.run.summary.v1",
+  "run_id": "results",
+  "ended_at": "2026-11-26T11:06:18.069+00:00",
+  "route": "",
+  "started_sim": 804.624,
+  "ended_sim": 819.738,
+  "duration_sim_s": 15.11,
+  "state": "COMPLETED",
+  "error": null,
+  "stations": [],
+  "home_leg": {
+    "reason": "mission_end",
+    "attempts": 1,
+    "nav": {
+      "status": 4,
+      "ok": true,
+      "timed_out": false,
+      "rejected": false,
+      "paused": false,
+      "stopped": false,
+      "duration_s": 14.29
+    },
+    "final_pose": {
+      "x": -0.005,
+      "y": 0.0072,
+      "yaw": 0.045
+    },
+    "ok": true
+  },
+  "manager": {
+    "schema": "w260.manager.summary.v1",
+    "reason": null,
+    "completed": [],
+    "failed": [],
+    "retries_total": 0,
+    "consecutive_failures": 0,
+    "breaker_tripped": false,
+    "max_consecutive": 3,
+    "vision_restart_requests": 0,
+    "faults": [],
+    "checkpoint_ok": true,
+    "safe_home": true
+  }
+}

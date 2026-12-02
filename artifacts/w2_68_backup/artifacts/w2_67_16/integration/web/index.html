@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>W2.67-16 仓储巡检驾驶工作台 · 地图点选导航</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/gamepad.css">
+  <link rel="stylesheet" href="/static/ai-task.css">
+  <link rel="stylesheet" href="/static/c6.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">仓</div>
+      <div>
+        <h1>仓储巡检驾驶工作台</h1>
+        <p>W2.67-16 · WASD 驾驶 + 右键点选导航 · Motion Arbiter 统一出口</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span id="evidence-badge" class="badge badge-source" data-level="LIVE">LIVE</span>
+      <span id="system-badges" class="badge-group">
+        <span class="badge sys" data-ok="false" id="sys-ros">ROS</span>
+        <span class="badge sys" data-ok="false" id="sys-gazebo">Gazebo</span>
+        <span class="badge sys" data-ok="false" id="sys-nav2">Nav2</span>
+      </span>
+      <span id="run-id" class="connection mono">—</span>
+      <span id="mode-chip" class="mode-chip" data-mode="PATROL">自动巡检</span>
+      <span id="authority-chip" class="authority-chip">—</span>
+      <button id="stop-button" class="btn-stop" type="button" title="安全停止（独立于模式切换）">STOP</button>
+      <span id="connection" class="connection" data-online="false">正在连接工作台</span>
+    </div>
+  </header>
+
+  <nav class="mode-bar" aria-label="运行模式">
+    <div class="mode-tabs" role="tablist">
+      <button class="mode-tab" data-mode="PATROL" role="tab" type="button">
+        <b>自动巡检</b><small>复用 W2.60 MissionEngine · 检查点续跑</small>
+      </button>
+      <button class="mode-tab" data-mode="TELEOP" role="tab" type="button">
+        <b>人工驾驶</b><small>WASD 直接接管 · 右键地图点选导航 · 经 Motion Arbiter</small>
+      </button>
+      <button class="mode-tab" data-mode="AI" role="tab" type="button">
+        <b>AI 自主任务</b><small>地图选点 · 多目标预览/确认 · Nav2 执行</small>
+      </button>
+    </div>
+    <div id="switch-banner" class="switch-banner" data-phase="READY" hidden>
+      <span id="switch-text"></span>
+      <span class="switch-track" aria-hidden="true">
+        <i data-step="SWITCH_REQUESTED"></i><i data-step="QUIESCING"></i>
+        <i data-step="SETTLING"></i><i data-step="AUTHORITY_TRANSFER"></i><i data-step="READY"></i>
+      </span>
+      <ol id="switch-steps" class="switch-steps"></ol>
+    </div>
+  </nav>
+
+  <main class="shell c6-shell">
+    <section class="status-strip" aria-label="机器人与任务概览">
+      <div class="status-item status-primary">
+        <span>任务</span>
+        <strong id="task-state">等待数据</strong>
+        <small id="task-label">—</small>
+      </div>
+      <div class="status-item">
+        <span>机器人位姿（map）</span>
+        <strong id="robot-pose" class="mono">—</strong>
+        <small id="robot-velocity">速度 —</small>
+      </div>
+      <div class="status-item">
+        <span>控制权</span>
+        <strong id="control-owner">—</strong>
+        <small id="control-detail">—</small>
+      </div>
+      <div class="status-item">
+        <span>地图</span>
+        <strong id="map-revision">—</strong>
+        <small id="map-datum">—</small>
+      </div>
+      <div class="status-item">
+        <span>运行</span>
+        <strong id="run-clock">—</strong>
+        <small id="platform-note">ROS 2 Jazzy · Gazebo Harmonic</small>
+      </div>
+    </section>
+
+    <div class="c6-live">
+      <section class="card map-card c6-map-card" aria-labelledby="map-title">
+        <div class="card-head">
+          <div>
+            <h2 id="map-title">仓库地图 · 实时遥测</h2>
+            <p id="map-meta" class="subtext">正在读取 SLAM 栅格地图</p>
+          </div>
+          <div class="map-tools" role="group" aria-label="地图操作">
+            <span id="map-mode-badge" class="map-mode-badge" data-mode="UNKNOWN">地图模式 —</span>
+            <button id="map-zoom-in" type="button" title="放大">＋</button>
+            <button id="map-zoom-out" type="button" title="缩小">－</button>
+            <button id="map-follow" type="button" data-active="true" title="视角跟随机器人">跟随</button>
+            <button id="map-fit" type="button" title="恢复全图">全图</button>
+            <button id="map-demo" type="button" data-active="false" title="演示模式：突出核心图层">演示</button>
+            <button id="region-example" type="button">载入示例区域</button>
+            <button id="region-draw" type="button" data-active="false">绘制区域</button>
+            <button id="region-clear" type="button">清空</button>
+          </div>
+        </div>
+        <div class="layer-bar" id="layer-bar" role="group" aria-label="地图图层">
+          <span class="layer-label">核心图层</span>
+          <button type="button" data-layer="scan" data-active="true"><i class="dot dot-scan"></i>LaserScan</button>
+          <button type="button" data-layer="trail" data-active="true"><i class="dot dot-trail"></i>实际轨迹</button>
+          <button type="button" data-layer="plan" data-active="true"><i class="dot dot-plan"></i>NavFn 全局路径</button>
+          <button type="button" data-layer="mppi" data-active="true"><i class="dot dot-mppi"></i>MPPI 局部轨迹</button>
+          <button type="button" data-layer="mapUpdates" data-active="true"><i class="dot dot-slam"></i>地图更新</button>
+          <span class="layer-divider"></span>
+          <span class="layer-label">高级</span>
+          <button type="button" data-layer="costmapLocal" data-active="false"><i class="dot dot-cost"></i>局部代价地图</button>
+          <button type="button" data-layer="costmapGlobal" data-active="false"><i class="dot dot-costg"></i>全局代价地图</button>
+          <button type="button" data-layer="candidates" data-active="false"><i class="dot dot-cand"></i>MPPI 候选点</button>
+          <button type="button" data-layer="obstacle" data-active="true"><i class="dot dot-obstacle"></i>动态障碍</button>
+          <button type="button" data-layer="preview" data-active="true"><i class="dot dot-preview"></i>任务预览路径</button>
+        </div>
+        <p id="map-help" class="hint">人工驾驶：WASD 驾驶，右键地图设置导航目标；AI：左键选点。滚轮缩放 · 左键拖动平移 · 松开按键即停车。</p>
+        <div id="map-stage" class="map-stage c6-stage">
+          <div id="map-frame" class="map-frame">
+            <div id="map-viewport" class="map-viewport">
+              <canvas id="map-canvas" hidden aria-label="仓库占据栅格地图"></canvas>
+              <canvas id="fx-cost" class="fx-canvas" aria-hidden="true"></canvas>
+              <svg id="map-overlay" viewBox="0 0 100 100" role="application" tabindex="0"
+                aria-label="仓库地图"></svg>
+              <canvas id="fx-scan" class="fx-canvas" aria-hidden="true"></canvas>
+            </div>
+          </div>
+          <div id="fresh-strip" class="fresh-strip" aria-label="数据新鲜度"></div>
+          <div id="view-info" class="view-info mono">跟随 · 1.0×</div>
+
+          <div id="drive-hud" class="drive-hud" aria-label="驾驶状态">
+            <div class="hud-row">
+              <span id="hud-state" class="hud-state" data-state="IDLE">未接管</span>
+              <span id="hud-speed" class="mono">v 0.00 · ω 0.00</span>
+            </div>
+            <div class="hud-keys" aria-hidden="true">
+              <span class="hud-key" data-code="KeyW">W</span>
+              <span class="hud-key" data-code="KeyA">A</span>
+              <span class="hud-key" data-code="KeyS">S</span>
+              <span class="hud-key" data-code="KeyD">D</span>
+              <span id="hud-brake" class="hud-brake" hidden>软停</span>
+            </div>
+            <div class="hud-foot">
+              <span id="hud-limit">固定低速 0.10 m/s · 0.40 rad/s</span>
+              <span id="hud-hint">松开 = 零速并释放</span>
+            </div>
+          </div>
+
+          <div id="nav-dock" class="nav-dock" hidden aria-label="地图导航目标">
+            <div class="nav-dock-head">
+              <span id="nav-phase" class="nav-phase" data-phase="IDLE">—</span>
+              <button id="nav-close" type="button" class="nav-x" title="清除目标（Esc）" aria-label="清除目标">×</button>
+            </div>
+            <p id="nav-title" class="nav-title">—</p>
+            <dl class="nav-meta">
+              <div><dt>路线</dt><dd id="nav-length">—</dd></div>
+              <div><dt>预计</dt><dd id="nav-eta">—</dd></div>
+              <div><dt>规划器</dt><dd id="nav-planner" class="mono">—</dd></div>
+            </dl>
+            <progress id="nav-progress" max="1" value="0" hidden></progress>
+            <p id="nav-note" class="nav-note" hidden></p>
+            <div class="nav-actions">
+              <button id="nav-confirm" type="button" class="btn-primary">确认前往</button>
+              <button id="nav-replace" type="button">替换并预览</button>
+              <button id="nav-cancel" type="button" class="btn-danger">取消导航</button>
+              <button id="nav-clear" type="button">清除</button>
+            </div>
+          </div>
+
+          <section class="card camera-card camera-pip" aria-labelledby="camera-title">
+            <div class="camera-pip-head">
+              <span id="camera-title" class="camera-pip-title">实时相机</span>
+              <span id="camera-stamp" class="pill">—</span>
+              <button id="camera-expand" type="button" class="cam-btn" aria-pressed="false">放大</button>
+            </div>
+            <div class="camera-wrap">
+              <img id="camera-image" alt="机器人相机画面" hidden>
+              <div id="camera-empty" class="camera-empty">等待相机帧。</div>
+            </div>
+            <span class="camera-pip-source">/inspection/camera/image</span>
+          </section>
+
+          <div id="map-empty" class="map-empty">正在读取 SLAM 占据栅格…</div>
+          <div id="map-tooltip" class="map-tooltip" hidden></div>
+        </div>
+        <div class="map-underbar">
+          <ul class="legend c6-legend" aria-label="地图图例">
+            <li><i class="legend-scan"></i>激光点（map）</li>
+            <li><i class="legend-trail"></i>实际运动轨迹</li>
+            <li><i class="legend-plan"></i>NavFn 实际全局路径</li>
+            <li><i class="legend-nav"></i>地图导航目标路线</li>
+            <li><i class="legend-preview"></i>任务预览路径</li>
+            <li><i class="legend-mppi"></i>MPPI 最优轨迹</li>
+            <li><i class="legend-obstacle"></i>动态障碍</li>
+            <li><i class="legend-slam"></i>SLAM 地图更新</li>
+            <li><i class="legend-region"></i>巡检区域</li>
+            <li><i class="legend-station"></i>观察站</li>
+            <li><i class="legend-slot"></i>货位</li>
+            <li><i class="legend-robot"></i>机器人</li>
+          </ul>
+          <div class="map-stats">
+            <span id="cursor-info"></span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-rail c6-rail" aria-label="状态与模式面板">
+        <div class="rail-tabs" role="tablist" aria-label="侧栏页面">
+          <button type="button" class="rail-tab" data-page="drive" role="tab"
+            aria-selected="true" aria-controls="rail-page-drive" data-active="true">驾驶</button>
+          <button type="button" class="rail-tab" data-page="task" role="tab"
+            aria-selected="false" aria-controls="rail-page-task">任务</button>
+          <button type="button" class="rail-tab" data-page="stock" role="tab"
+            aria-selected="false" aria-controls="rail-page-stock">库存</button>
+          <button type="button" class="rail-tab" data-page="log" role="tab"
+            aria-selected="false" aria-controls="rail-page-log">日志</button>
+        </div>
+        <div class="rail-pages">
+          <section id="rail-page-drive" class="rail-page" data-page="drive" role="tabpanel" aria-label="驾驶">
+            <section class="card live-card" aria-labelledby="live-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="live-title">实时导航遥测</h2>
+                  <p class="subtext" id="live-source">只读订阅 · 来源 LIVE</p>
+                </div>
+                <span id="live-quality" class="state-badge" data-status="IDLE">等待采集器</span>
+              </div>
+              <dl class="telemetry-grid">
+                <div><dt>位姿（map）</dt><dd id="live-pose" class="mono">—</dd></div>
+                <div><dt>实测 / 指令速度</dt><dd id="live-velocity" class="mono">—</dd></div>
+                <div><dt>NavFn 全局路径</dt><dd id="live-plan">—</dd></div>
+                <div><dt>MPPI 最优轨迹</dt><dd id="live-mppi">—</dd></div>
+                <div><dt>局部代价地图</dt><dd id="live-costmap">—</dd></div>
+                <div><dt>地图模式</dt><dd id="live-mapmode">—</dd></div>
+                <div><dt>动态障碍</dt><dd id="live-obstacle">—</dd></div>
+                <div><dt>数据龄</dt><dd id="live-ages" class="mono">—</dd></div>
+              </dl>
+              <div class="action-grid">
+                <button id="obstacle-spawn" type="button">在路径前方放置障碍</button>
+                <button id="obstacle-remove" type="button">移除障碍</button>
+              </div>
+              <p class="hint">运行时经 <code>ros_gz_sim create</code> / <code>gz service remove</code> 生成与移除，不改 World 文件。</p>
+            </section>
+
+            <section class="card mode-panel" data-panel="TELEOP" aria-labelledby="teleop-title">
+              <div class="card-head">
+                <h2 id="teleop-title">人工驾驶</h2>
+                <span id="teleop-badge" class="state-badge" data-status="IDLE">未接管</span>
+              </div>
+              <p class="hint">按 W/A/S/D 直接接管，松开全部方向键后先发零速帧再释放租约。右键地图设置导航目标；所有速度经 Motion Arbiter 单一出口。</p>
+              <dl class="task-meta">
+                <div><dt>租约持有者</dt><dd id="teleop-owner">—</dd></div>
+                <div><dt>驾驶方式</dt><dd id="teleop-gear">WASD · 固定低速</dd></div>
+                <div><dt>输入</dt><dd id="teleop-deadman">—</dd></div>
+                <div><dt>实测速度</dt><dd id="teleop-velocity" class="mono">0.00 / 0.00</dd></div>
+                <div><dt>地图导航</dt><dd id="teleop-nav">—</dd></div>
+                <div><dt>实体手柄</dt><dd id="teleop-joy">未连接</dd></div>
+              </dl>
+              <div class="action-grid">
+                <button id="teleop-release" type="button" class="btn-danger">结束驾驶并释放（Esc）</button>
+              </div>
+              <div id="gamepad-panel"></div>
+              <div class="teleop-keys">
+                <p><b>键盘</b>：W 前进 · S 后退 · A 左转 · D 右转（可组合成弧线）· 空格软停车 · Esc 取消导航/释放 · 松开 = 零速</p>
+                <p><b>浏览器手柄</b>：左摇杆驱动 · LB 死区开关 · LT/RB 速度档 · A 接管 · B 释放</p>
+                <p><b>实体手柄</b>：usbipd-win → /dev/input → joy → teleop_twist_joy → 仲裁器；LB 死区、A 接管、B 释放、X 取消导航、Y 相机</p>
+              </div>
+              <p id="teleop-note" class="notice" hidden></p>
+            </section>
+            <p id="rail-drive-empty" class="rail-empty" hidden>
+              当前不是人工驾驶模式。切换到“人工驾驶”后，WASD 会直接接管；无需再找接管按钮。
+            </p>
+          </section>
+
+          <section id="rail-page-task" class="rail-page" data-page="task" role="tabpanel" aria-label="任务" hidden>
+            <p id="rail-task-empty" class="rail-empty" hidden>
+              当前为人工驾驶模式。自动巡检与 AI 任务需先切换到对应模式，切换会先回收驾驶权并确认停稳。
+            </p>
+            <section class="card mode-panel" data-panel="PATROL" aria-labelledby="patrol-title">
+              <div class="card-head">
+                <h2 id="patrol-title">自动巡检</h2>
+                <span id="patrol-badge" class="state-badge" data-status="IDLE">待命</span>
+              </div>
+              <p class="hint">W2.60 MissionEngine + Phase A 预览/确认；暂停后切换模式，回来点击“继续”从同一检查点续跑，不重复、不跳过观察站。</p>
+              <div class="progress-block">
+                <div class="progress-label"><span>站点进度</span><b id="patrol-progress-text">0/4</b></div>
+                <progress id="patrol-progress" max="4" value="0">0/4</progress>
+              </div>
+              <ol id="patrol-stations" class="station-list"></ol>
+              <div class="action-grid">
+                <button id="patrol-start" type="button" class="btn-primary">开始巡检</button>
+                <button id="patrol-resume" type="button">继续</button>
+                <button id="patrol-pause" type="button">暂停</button>
+              </div>
+              <p id="patrol-note" class="notice" hidden></p>
+            </section>
+
+            <section class="card mode-panel" data-panel="AI" aria-labelledby="ai-title">
+              <div class="card-head">
+                <h2 id="ai-title">AI 自主任务</h2>
+                <span id="ai-badge" class="state-badge" data-status="IDLE">空闲</span>
+              </div>
+              <p class="hint">在左侧地图点选目标（可多选），或点选观察站。预览 → 确认 → Nav2 执行；LLM/页面层不直接发送速度。</p>
+              <div id="ai-task-host"></div>
+              <div id="ai-goals" class="goal-list"></div>
+              <div class="action-grid">
+                <button id="ai-add-station" type="button">加入全部观察站</button>
+                <button id="ai-clear" type="button">清空目标</button>
+                <button id="ai-preview" type="button">预览第一段</button>
+                <button id="ai-start" type="button" class="btn-primary">确认并执行全部</button>
+                <button id="ai-home" type="button">完成后返回 HOME</button>
+              </div>
+              <p id="ai-note" class="notice" hidden></p>
+              <div id="ai-legs" class="ai-legs"></div>
+            </section>
+
+            <section class="card anomaly-card" aria-labelledby="anomaly-title">
+              <div class="card-head">
+                <h2 id="anomaly-title">异常汇总</h2>
+                <span class="subtext">库存与感知</span>
+              </div>
+              <div id="anomaly-box" class="anomaly-box">暂无异常记录。</div>
+            </section>
+          </section>
+
+          <section id="rail-page-stock" class="rail-page" data-page="stock" role="tabpanel" aria-label="库存" hidden>
+            <section class="card inventory-card" aria-labelledby="inventory-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="inventory-title">货位与库存</h2>
+                  <p class="subtext">16 个货位；未观察与未判定分开标识。</p>
+                </div>
+                <div id="inventory-counts" class="count-chips"></div>
+              </div>
+              <div id="inventory-racks" class="inventory-racks"></div>
+            </section>
+          </section>
+
+          <section id="rail-page-log" class="rail-page" data-page="log" role="tabpanel" aria-label="日志" hidden>
+            <section class="card log-card" aria-labelledby="log-title">
+              <div class="card-head">
+                <h2 id="log-title">操作日志</h2>
+                <span class="subtext">模式切换与操作</span>
+              </div>
+              <ol id="log-list" class="log-list"></ol>
+            </section>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <section id="diagnostics" class="diagnostics" data-open="false" aria-label="高级诊断">
+      <header class="diag-head">
+        <button id="diag-toggle" type="button" aria-expanded="false" aria-controls="diag-body">
+          <span class="diag-caret" aria-hidden="true">▸</span>
+          <b>高级诊断</b>
+          <span id="diag-summary" class="diag-summary">—</span>
+        </button>
+        <span class="diag-note">默认折叠 · A–E 分组独立开关 · 只读遥测</span>
+      </header>
+      <div id="diag-body" class="diag-body" hidden>
+        <div class="diag-groups">
+          <section class="diag-group" data-group="A">
+            <header><label><input type="checkbox" data-group-toggle="A" checked> A · 传感器</label></header>
+            <div id="diag-a" class="diag-content"></div>
+          </section>
+          <section class="diag-group" data-group="B">
+            <header><label><input type="checkbox" data-group-toggle="B" checked> B · Nav2</label></header>
+            <div id="diag-b" class="diag-content"></div>
+          </section>
+          <section class="diag-group" data-group="C">
+            <header><label><input type="checkbox" data-group-toggle="C" checked> C · 安全</label></header>
+            <div id="diag-c" class="diag-content"></div>
+          </section>
+          <section class="diag-group" data-group="D">
+            <header><label><input type="checkbox" data-group-toggle="D" checked> D · SLAM</label></header>
+            <div id="diag-d" class="diag-content"></div>
+          </section>
+          <section class="diag-group" data-group="E">
+            <header><label><input type="checkbox" data-group-toggle="E" checked> E · 系统</label></header>
+            <div id="diag-e" class="diag-content"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>W2.67-16 · WASD 驾驶 + 地图右键点选导航 · 规划结果以页面数据源标注为准</span>
+      <span>STOP 独立于模式切换：切换不会解除安全停止。</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="stop-dialog" class="modal" aria-labelledby="stop-title">
+    <form method="dialog" class="dialog-content">
+      <header class="dialog-head">
+        <div>
+          <h2 id="stop-title">确认安全停止？</h2>
+          <p>该操作调用既有安全停止链；STOP 锁存后普通模式切换不能解除。</p>
+        </div>
+        <button type="submit" value="cancel" class="icon-button" aria-label="关闭">关闭</button>
+      </header>
+      <div class="dialog-actions">
+        <button id="stop-confirm" type="button" class="btn-danger">确认安全停止</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="switch-dialog" class="modal" aria-labelledby="switch-title">
+    <form method="dialog" class="dialog-content">
+      <header class="dialog-head">
+        <div>
+          <h2 id="switch-title">切换运行模式？</h2>
+          <p id="switch-summary"></p>
+        </div>
+        <button type="submit" value="cancel" class="icon-button" aria-label="关闭">关闭</button>
+      </header>
+      <div class="dialog-actions">
+        <button id="switch-confirm" type="button" class="btn-primary">确认切换</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

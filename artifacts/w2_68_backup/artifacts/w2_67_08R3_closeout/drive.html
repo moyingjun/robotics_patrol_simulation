@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>仓储机器人 · 键盘驾驶</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:17px system-ui;color:#edf2f0;background:#142125;display:grid;place-items:center;min-height:100vh;margin:0}
+main{max-width:34rem;padding:2rem;border:1px solid #56716c;border-radius:12px;background:#203137}
+h1{font-size:1.65rem}p{line-height:1.5}button{font:inherit;padding:.65rem 1rem;border:0;border-radius:5px;cursor:pointer}
+#claim{background:#9ce0ca;color:#122c27}#stop{background:#a52424;color:#fff}button:disabled{opacity:.45}#status{min-height:1.5em}
+</style>
+<main><h1>键盘驾驶</h1><p>取得控制权后，按住空格使能。W / S 前后，A / D 转向。松开空格或离开页面会释放控制权。</p>
+<p id="status" role="status">等待运行信息</p>
+<button id="claim" disabled>申请键盘控制</button>
+<button id="stop" disabled>安全停止</button></main>
+<script>
+const status=document.querySelector('#status'), claim=document.querySelector('#claim'), stop=document.querySelector('#stop');
+const keys=new Set(), movement=new Set(['Space','KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
+let run=null, lease=null, seq=0, busy=false, stopped=false, changing=false, generation=0;
+const client=crypto.randomUUID();
+function update(){claim.disabled=!run||!!lease||changing||stopped;stop.disabled=!run||stopped;}
+async function post(path,data){
+  const reply=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true});
+  const result=await reply.json();
+  if(!reply.ok)throw Error(result.error||'请求被拒绝');
+  return result;
+}
+function send(op,data={}){return post('/api/motion',{run_id:run,op,...data});}
+function release(reason){
+  generation++;
+  keys.clear();
+  const token=lease;lease=null;
+  if(token){status.textContent='控制权已释放';send('release',{token,reason}).catch(()=>{});}
+  update();
+}
+claim.onclick=async()=>{
+  if(changing||stopped||!document.hasFocus())return;
+  const id=++generation;
+  changing=true;update();
+  try{
+    const result=await send('claim',{client});
+    if(id!==generation||stopped||!document.hasFocus()){
+      send('release',{token:result.token,reason:'focus_during_claim'}).catch(()=>{});
+      return;
+    }
+    lease=result.token;seq=0;status.textContent='已取得键盘控制权';
+  }catch(error){status.textContent=error.message;}
+  finally{changing=false;update();}
+};
+stop.onclick=async()=>{
+  // STOP latches the run at the server, including a currently active lease.
+  stopped=true;lease=null;keys.clear();generation++;update();
+  try{
+    await post('/api/operator/stop',{run_id:run,operator:true,action:'stop'});
+    status.textContent='已提交安全停止';
+  }catch(error){status.textContent=error.message;}
+};
+addEventListener('keydown',event=>{
+  if(!movement.has(event.code))return;
+  event.preventDefault();if(lease)keys.add(event.code);
+});
+addEventListener('keyup',event=>{
+  keys.delete(event.code);
+  if(event.code==='Space')release('deadman_keyup');
+});
+addEventListener('blur',()=>release('blur'));
+addEventListener('pagehide',()=>release('pagehide'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)release('hidden');});
+setInterval(async()=>{
+  if(!lease||busy||stopped)return;
+  const token=lease;
+  busy=true;
+  try{
+    if(!document.hasFocus()||document.hidden){release('focus_guard');return;}
+    const ready=keys.has('Space');
+    if(ready){
+      await send('keys',{token,seq:++seq,keys:[...keys],focused:true,deadman:true});
+    }else{
+      // An armed latch sends zero keepalives without accepting movement.
+      await send('keys',{token,seq:++seq,keys:[],focused:true,deadman:true});
+    }
+  }catch(error){
+    if(lease===token){lease=null;keys.clear();status.textContent=error.message;update();}
+  }finally{busy=false;}
+},50);
+(async()=>{
+  try{
+    const state=await (await fetch('/api/state',{cache:'no-store'})).json();
+    run=state.run_id;stopped=!!state.stop;
+    status.textContent=stopped?'安全停止已锁存':'待申请';
+    update();
+  }catch(error){status.textContent='运行信息不可用';}
+})();
+</script></html>
+

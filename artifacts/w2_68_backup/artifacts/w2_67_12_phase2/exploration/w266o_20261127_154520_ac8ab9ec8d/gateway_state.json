@@ -1,0 +1,9 @@
+{
+  "schema": "w266-map-gateway/1",
+  "service": "w266_map_gateway",
+  "port": 8848,
+  "bind": "127.0.0.1",
+  "started_utc": "2026-11-27T07:45:54.981677+00:00",
+  "navigation_truth": "nav_msgs/OccupancyGrid",
+  "publishes_map": false
+}

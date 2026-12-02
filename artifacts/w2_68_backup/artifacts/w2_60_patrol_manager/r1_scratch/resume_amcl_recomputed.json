@@ -1,0 +1,17 @@
+{
+ "resumed_session_amcl_vs_gt": {
+  "xy_m": {
+   "n": 1285,
+   "mean": 0.0215,
+   "p95": 0.0417,
+   "max": 0.0446
+  },
+  "yaw_deg": {
+   "n": 1285,
+   "mean": 0.3215,
+   "p95": 0.8139,
+   "max": 1.8661
+  }
+ },
+ "note": "recomputed on the resumed session only (map = world + 2.6); the launcher amcl_eval.json mixes both Gazebo sessions whose sim clocks both start at 0"
+}

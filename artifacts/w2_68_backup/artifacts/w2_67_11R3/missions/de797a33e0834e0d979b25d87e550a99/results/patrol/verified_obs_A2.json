@@ -1,0 +1,21 @@
+{
+  "A2-L1-C2": {
+    "slot_id": "A2-L1-C2",
+    "state": "EMPTY",
+    "object_id": null,
+    "sku_id": null,
+    "marker_id": null,
+    "unknown_reason": null,
+    "last_seen_sim": 124.875,
+    "last_decidable_sim": 124.875,
+    "evidence": "patrol/obs_A2_a1_9d0e9b.jsonl",
+    "station": "obs_A2",
+    "viewpoint": "obs_A2",
+    "candidate_map": [
+      3.95,
+      -0.6
+    ],
+    "candidate_yaw": 1.570796,
+    "attempt": 1
+  }
+}

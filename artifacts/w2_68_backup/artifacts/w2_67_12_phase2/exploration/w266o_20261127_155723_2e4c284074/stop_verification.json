@@ -1,0 +1,187 @@
+{
+  "ok": true,
+  "reason": "confirmed",
+  "run_id": "w266o_20261127_155723_2e4c284074",
+  "monotonic": 98547.872701067,
+  "cancel": {
+    "ok": true,
+    "phase": "STOPPED_SETTLED",
+    "active_before": [
+      "9dc1b1210e0c48c098d81e5d9f19e8c7"
+    ],
+    "cancels": [
+      {
+        "action": "/navigate_to_pose",
+        "uuid": null,
+        "return_code": 0,
+        "goals_canceling": [
+          "9dc1b1210e0c48c098d81e5d9f19e8c7"
+        ]
+      },
+      {
+        "action": "/navigate_through_poses",
+        "uuid": null,
+        "return_code": 0,
+        "goals_canceling": []
+      },
+      {
+        "action": "/follow_waypoints",
+        "uuid": null,
+        "return_code": 0,
+        "goals_canceling": []
+      }
+    ],
+    "actions_checked": [
+      "/follow_waypoints",
+      "/navigate_through_poses",
+      "/navigate_to_pose"
+    ],
+    "action_results": {
+      "9dc1b1210e0c48c098d81e5d9f19e8c7": 5
+    },
+    "action_outcomes": [
+      {
+        "action": "/navigate_to_pose",
+        "uuid": "9dc1b1210e0c48c098d81e5d9f19e8c7",
+        "status": 5,
+        "outcome": "CANCELED"
+      }
+    ],
+    "pending": [],
+    "remaining_active": [],
+    "issues": [],
+    "pending_goal_submissions": [],
+    "unverified_motion_risk": false,
+    "quiet": {
+      "window_s": 2.173571653009276,
+      "gt_max_displacement_m": 0.0,
+      "gt_final_displacement_m": 0.0,
+      "gt_max_yaw_delta_rad": 0.0,
+      "odom_samples": 26,
+      "gt_samples": 5
+    },
+    "cmd_samples": 25,
+    "cmd_vel_publishers": [
+      "collision_monitor"
+    ],
+    "joint_window_s": 2.124605568998959,
+    "zero_start": 98543.506642603,
+    "zero_end": 98545.631248172
+  },
+  "teardown": {
+    "ok": true,
+    "stages": [
+      {
+        "pid": 866422,
+        "signal": 2
+      },
+      {
+        "pid": 866461,
+        "signal": 2
+      },
+      {
+        "pid": 866462,
+        "signal": 2
+      },
+      {
+        "pid": 866463,
+        "signal": 2
+      },
+      {
+        "pid": 866464,
+        "signal": 2
+      },
+      {
+        "pid": 866607,
+        "signal": 2
+      },
+      {
+        "pid": 866608,
+        "signal": 2
+      },
+      {
+        "pid": 866610,
+        "signal": 2
+      },
+      {
+        "pid": 866726,
+        "signal": 2
+      },
+      {
+        "pid": 866804,
+        "signal": 2
+      },
+      {
+        "pid": 866820,
+        "signal": 2
+      },
+      {
+        "pid": 866826,
+        "signal": 2
+      },
+      {
+        "pid": 866831,
+        "signal": 2
+      },
+      {
+        "pid": 866836,
+        "signal": 2
+      },
+      {
+        "pid": 866853,
+        "signal": 2
+      },
+      {
+        "pid": 866854,
+        "signal": 2
+      },
+      {
+        "pid": 866855,
+        "signal": 2
+      },
+      {
+        "pid": 866856,
+        "signal": 2
+      },
+      {
+        "pid": 866857,
+        "signal": 2
+      },
+      {
+        "pid": 866858,
+        "signal": 2
+      },
+      {
+        "pid": 866859,
+        "signal": 2
+      },
+      {
+        "pid": 867114,
+        "signal": 2
+      },
+      {
+        "pid": 867115,
+        "signal": 2
+      },
+      {
+        "pid": 867116,
+        "signal": 2
+      },
+      {
+        "pid": 868181,
+        "signal": 2
+      },
+      {
+        "pid": 868192,
+        "signal": 15
+      }
+    ],
+    "remaining_token_pids": [],
+    "post_teardown_procs_excluding_status_gateway": 0,
+    "post_teardown_procs": null,
+    "port_8848_free": false,
+    "status_gateway_retained": true,
+    "semaphores_deleted": false,
+    "duration_s": 2.049
+  }
+}

@@ -1,0 +1,74 @@
+{
+ "schema": "w260.manager.state.v1",
+ "run_id": "w260_20261127_031431_w211r3_25880",
+ "updated_at": "2026-11-26T19:15:33.456+00:00",
+ "phase": "COMPLETED",
+ "error": null,
+ "resumed": false,
+ "started_sim": 50.121,
+ "sim_now": 50.919,
+ "stations_order": [],
+ "completed": [],
+ "failed": [],
+ "stations": {},
+ "retries_total": 0,
+ "consecutive_failures": 0,
+ "breaker_tripped": false,
+ "max_consecutive": 3,
+ "faults": [],
+ "recovery": {
+  "state": "NONE",
+  "station": null,
+  "since_sim": 50.889,
+  "note": ""
+ },
+ "vision_restart_requests": 0,
+ "station_restarts": {},
+ "policy": {
+  "nav": {
+   "max_attempts": 3,
+   "replan_from_attempt": 2,
+   "via_home_from_attempt": 3,
+   "backoff_s": [
+    0.5,
+    1.5,
+    3.0
+   ]
+  },
+  "observation": {
+   "max_attempts": 2,
+   "min_frames": 8,
+   "min_raw": 1,
+   "vision_stale_s": 5.0,
+   "vision_recover_wait_s": 30.0,
+   "vision_restart_requests": 1,
+   "vision_restart_total": 6
+  },
+  "faults": {
+   "max_consecutive": 3,
+   "home_max_attempts": 3
+  },
+  "mission": {
+   "poll_s": 0.2
+  }
+ },
+ "home_leg": {
+  "reason": "mission_end",
+  "attempts": 1,
+  "nav": {
+   "status": 4,
+   "ok": true,
+   "timed_out": false,
+   "rejected": false,
+   "paused": false,
+   "stopped": false,
+   "duration_s": 0.16
+  },
+  "final_pose": {
+   "x": -0.0,
+   "y": -0.0,
+   "yaw": -0.0
+  },
+  "ok": true
+ }
+}

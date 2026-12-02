@@ -1,0 +1,41 @@
+{
+  "schema": "w266-online-supervisor/1",
+  "state": "OK",
+  "reason": "healthy",
+  "actions": [],
+  "map_age_s": 0.04528305900748819,
+  "latched": false,
+  "navigation_open": true,
+  "restart_requested": false,
+  "restart_attempts": 0,
+  "generated_utc": "2026-11-27T07:52:59.982642+00:00",
+  "notes": [],
+  "reset_gate": null,
+  "telemetry": {
+    "map_publishers": 1,
+    "map_publisher_nodes": [
+      "/slam_toolbox"
+    ],
+    "nav2_lifecycle": {
+      "controller_server": "active",
+      "smoother_server": "active",
+      "planner_server": "active",
+      "route_server": "active",
+      "behavior_server": "active",
+      "velocity_smoother": "active",
+      "collision_monitor": "active",
+      "bt_navigator": "active",
+      "waypoint_follower": "active",
+      "docking_server": "active"
+    },
+    "navigate_to_pose_available": true,
+    "zero_speed_verified": true,
+    "odom_linear_max": 0.0,
+    "odom_angular_max": 0.0,
+    "cmd_vel_nonzero_recent": false,
+    "active_goal": false,
+    "slam_state": "active",
+    "tf_ok": true,
+    "source": "rclpy_in_process"
+  }
+}

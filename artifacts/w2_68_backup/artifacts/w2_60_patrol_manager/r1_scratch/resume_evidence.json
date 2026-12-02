@@ -1,0 +1,261 @@
+{
+ "events": [],
+ "run_id": "w260_20261122_135845_web59af",
+ "crash": {
+  "pids": [
+   26211
+  ],
+  "at": 1795327255.3999739,
+  "manager_before": {
+   "phase": "RUNNING",
+   "completed": [
+    "obs_A1",
+    "obs_A2"
+   ],
+   "stations": [
+    [
+     "obs_A1",
+     "DONE",
+     1,
+     1
+    ],
+    [
+     "obs_A2",
+     "DONE",
+     1,
+     1
+    ],
+    [
+     "obs_B1",
+     "NAVIGATING",
+     1,
+     0
+    ],
+    [
+     "obs_B2",
+     "PENDING",
+     0,
+     0
+    ]
+   ]
+  },
+  "checkpoint": {
+   "phase": "RUNNING",
+   "completed": [
+    "obs_A1",
+    "obs_A2"
+   ],
+   "stations": {
+    "obs_A1": "DONE",
+    "obs_A2": "DONE",
+    "obs_B1": "NAVIGATING",
+    "obs_B2": "PENDING"
+   },
+   "retries_total": 0
+  },
+  "summary_exists": false,
+  "done_exists": false,
+  "journal_has_end": false
+ },
+ "stop_resp": {
+  "ok": true,
+  "run_id": "w260_20261122_135845_web59af"
+ },
+ "stack_down": true,
+ "resume_resp": {
+  "ok": true,
+  "run_id": "w260_20261122_135845_web59af",
+  "pid": 26830,
+  "resumed": true
+ },
+ "terminal": "COMPLETED",
+ "manager_terminal": {
+  "completed": [
+   "obs_A1",
+   "obs_A2",
+   "obs_B1",
+   "obs_B2"
+  ],
+  "retries_total": 0,
+  "resumed": true
+ },
+ "journal_events": [
+  {
+   "event": "PHASE",
+   "t_sim": 55.287,
+   "station": null,
+   "phase": "IDLE"
+  },
+  {
+   "event": "MISSION_START",
+   "t_sim": 55.434,
+   "station": null,
+   "phase": "RUNNING"
+  },
+  {
+   "event": "STATION_BEGIN",
+   "t_sim": 55.461,
+   "station": "obs_A1",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "NAV_ATTEMPT",
+   "t_sim": 55.53,
+   "station": "obs_A1",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "STATION_DONE",
+   "t_sim": 82.782,
+   "station": "obs_A1",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "STATION_BEGIN",
+   "t_sim": 82.824,
+   "station": "obs_A2",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "NAV_ATTEMPT",
+   "t_sim": 82.875,
+   "station": "obs_A2",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "STATION_DONE",
+   "t_sim": 114.756,
+   "station": "obs_A2",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "STATION_BEGIN",
+   "t_sim": 114.798,
+   "station": "obs_B1",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "NAV_ATTEMPT",
+   "t_sim": 114.828,
+   "station": "obs_B1",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "CHECKPOINT_LOADED",
+   "t_sim": 0.0,
+   "station": null,
+   "phase": "IDLE"
+  },
+  {
+   "event": "PHASE",
+   "t_sim": 61.341,
+   "station": null,
+   "phase": "IDLE"
+  },
+  {
+   "event": "MISSION_START",
+   "t_sim": 61.395,
+   "station": null,
+   "phase": "RUNNING"
+  },
+  {
+   "event": "STATION_SKIPPED_COMPLETED",
+   "t_sim": 61.401,
+   "station": "obs_A1",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "STATION_SKIPPED_COMPLETED",
+   "t_sim": 61.401,
+   "station": "obs_A2",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "STATION_BEGIN",
+   "t_sim": 61.416,
+   "station": "obs_B1",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "NAV_ATTEMPT",
+   "t_sim": 61.488,
+   "station": "obs_B1",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "STATION_DONE",
+   "t_sim": 93.531,
+   "station": "obs_B1",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "STATION_BEGIN",
+   "t_sim": 93.588,
+   "station": "obs_B2",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "NAV_ATTEMPT",
+   "t_sim": 93.627,
+   "station": "obs_B2",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "STATION_DONE",
+   "t_sim": 124.737,
+   "station": "obs_B2",
+   "phase": "RUNNING"
+  },
+  {
+   "event": "PHASE",
+   "t_sim": 124.785,
+   "station": null,
+   "phase": "RUNNING"
+  },
+  {
+   "event": "PHASE",
+   "t_sim": 134.013,
+   "station": null,
+   "phase": "RETURNING_HOME"
+  },
+  {
+   "event": "MISSION_END",
+   "t_sim": 134.064,
+   "station": null,
+   "phase": "COMPLETED"
+  }
+ ],
+ "post_resume_nav": [
+  {
+   "station": "obs_A1",
+   "t_sim": 55.53
+  },
+  {
+   "station": "obs_A2",
+   "t_sim": 82.875
+  },
+  {
+   "station": "obs_B1",
+   "t_sim": 114.828
+  },
+  {
+   "station": "obs_B1",
+   "t_sim": 61.488
+  },
+  {
+   "station": "obs_B2",
+   "t_sim": 93.627
+  }
+ ],
+ "summary": {
+  "state": "COMPLETED",
+  "home_ok": true,
+  "completed": [
+   "obs_A1",
+   "obs_A2",
+   "obs_B1",
+   "obs_B2"
+  ],
+  "retries_total": 0
+ }
+}

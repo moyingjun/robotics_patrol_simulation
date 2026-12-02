@@ -1,0 +1,38 @@
+[
+  {
+    "case": "deadman_release",
+    "arbiter_moving_monotonic": 12862.625654211,
+    "arbiter_zero_monotonic": 12863.49355953,
+    "cmd_max_linear_m_s": 0.2,
+    "odom_max_linear_m_s": 0.2000000000309849,
+    "final_cmd_zero_after_arbiter_s": 0.12076274900027784,
+    "gt_displacement_m": 0.14340001604043948
+  },
+  {
+    "case": "network_timeout",
+    "arbiter_moving_monotonic": 12867.123889682,
+    "arbiter_zero_monotonic": 12868.191511541,
+    "cmd_max_linear_m_s": 0.2,
+    "odom_max_linear_m_s": 0.20000000003037313,
+    "final_cmd_zero_after_arbiter_s": 0.08497879700007616,
+    "gt_displacement_m": 0.17999999930760324
+  },
+  {
+    "case": "browser_blur",
+    "arbiter_moving_monotonic": 12871.723720186,
+    "arbiter_zero_monotonic": 12872.587876944,
+    "cmd_max_linear_m_s": 0.2,
+    "odom_max_linear_m_s": 0.2000000000309819,
+    "final_cmd_zero_after_arbiter_s": 0.10568957000032242,
+    "gt_displacement_m": 0.1499999992195775
+  },
+  {
+    "case": "stop",
+    "arbiter_moving_monotonic": 12876.286903748,
+    "arbiter_zero_monotonic": 12877.160209867,
+    "cmd_max_linear_m_s": 0.2,
+    "odom_max_linear_m_s": 0.20000000002976806,
+    "final_cmd_zero_after_arbiter_s": 0.1296917770014261,
+    "gt_displacement_m": 0.15839999924893355
+  }
+]
