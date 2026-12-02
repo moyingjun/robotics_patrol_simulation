@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "plan_id": "cabinet-plan-v1",
+  "description": "Approved independent slot ledger. Scene fixtures do not change this plan.",
+  "cabinets": {
+    "A": {"destination": "inspection_a", "qr": "CAB:A", "cells": {
+      "r1c1": "red", "r1c2": "yellow", "r1c3": "red", "r1c4": "yellow",
+      "r2c1": "red", "r2c2": "empty", "r2c3": "yellow", "r2c4": "empty"
+    }},
+    "B": {"destination": "inspection_b", "qr": "CAB:B", "cells": {
+      "r1c1": "blue", "r1c2": "green", "r1c3": "blue", "r1c4": "green",
+      "r2c1": "green", "r2c2": "blue", "r2c3": "empty", "r2c4": "empty"
+    }}
+  }
+}

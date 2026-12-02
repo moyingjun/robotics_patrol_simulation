@@ -1,0 +1,28 @@
+# W2.60 mission-manager policy (read by src/w260_manager.load_policy)
+#
+# Every limit here is deliberately small and finite: the manager must always be
+# able to stop.  Values were chosen against W2.57's real runs (4/4 stations
+# SUCCEEDED with 0 recoveries, 18 s observation windows, ~7-8 perception
+# messages/s).
+
+nav:
+  max_attempts: 3            # per station, per run
+  replan_from_attempt: 2     # attempt 2+ is journaled as a re-plan
+  via_home_from_attempt: 3   # last attempt transits via HOME (a different route)
+  backoff_s: [0.5, 1.5, 3.0] # wall-clock wait before attempts 2, 3, 4...
+
+observation:
+  max_attempts: 2            # per station, per run
+  min_frames: 8              # perception messages inside an 18 s window
+  min_raw: 1                 # camera frames saved at the image stamp
+  vision_stale_s: 5.0        # sim seconds without a new perception frame
+  vision_recover_wait_s: 30.0
+  vision_restart_requests: 1 # launcher restart requests per station
+  vision_restart_total: 6    # launcher restart requests per run
+
+faults:
+  max_consecutive: 3         # circuit breaker -> abort, then safe HOME
+  home_max_attempts: 3       # HOME leg retries after a breaker abort
+
+mission:
+  poll_s: 0.2                # pause/stop poll interval

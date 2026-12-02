@@ -1,0 +1,36 @@
+{
+  "scene_id": "warehouse_v1",
+  "description": "Representative single-floor warehouse; dimensions are design choices, not a surveyed site.",
+  "floor": {"width": 18.0, "depth": 12.0, "wall_height": 3.2, "wall_thickness": 0.18},
+  "rack_guard_height": 0.30,
+  "spawn": {"x": -7.5, "y": -4.8, "yaw": 0.0},
+  "overview_camera_pose": [0.0, -10.0, 18.0, 0.0, 1.0636978, 1.5707963268],
+  "racks": [
+    {"name": "rack_a_south", "asset": "ShelfD", "x": -4.0, "y": -2.0, "yaw": 1.5707963268},
+    {"name": "rack_a_north", "asset": "ShelfE", "x": -4.0, "y": 2.0, "yaw": 1.5707963268},
+    {"name": "rack_b_south", "asset": "ShelfE", "x": 0.0, "y": -2.0, "yaw": 1.5707963268},
+    {"name": "rack_b_north", "asset": "ShelfD", "x": 0.0, "y": 2.0, "yaw": 1.5707963268},
+    {"name": "rack_c_south", "asset": "ShelfD", "x": 4.0, "y": -2.0, "yaw": 1.5707963268},
+    {"name": "rack_c_north", "asset": "ShelfE", "x": 4.0, "y": 2.0, "yaw": 1.5707963268}
+  ],
+  "props": [
+    {"name": "receiving_pallet", "asset": "ClutteringA", "x": -7.4, "y": -1.2, "yaw": 0.0},
+    {"name": "receiving_goods", "asset": "ClutteringC", "x": -7.4, "y": 2.0, "yaw": 0.0},
+    {"name": "shipping_pallet", "asset": "ClutteringA", "x": 7.3, "y": -1.0, "yaw": 0.0},
+    {"name": "shipping_goods", "asset": "ClutteringC", "x": 7.3, "y": 2.0, "yaw": 0.0},
+    {"name": "manual_pallet_jack", "asset": "PalletJackB", "x": 7.1, "y": -3.8, "yaw": 3.1415926536}
+  ],
+  "destinations": [
+    {"name": "inspection_a", "label": "A 货架区", "x": -5.4, "y": 1.0, "yaw": 0.0},
+    {"name": "inspection_b", "label": "B 货架区", "x": -2.0, "y": 1.0, "yaw": 0.0},
+    {"name": "inspection_c", "label": "C 货架区", "x": 2.0, "y": 1.0, "yaw": 0.0},
+    {"name": "inspection_return", "label": "仓库返回区", "x": -7.5, "y": -4.8, "yaw": 0.0}
+  ],
+  "mapping_world_route": [
+    [-5.4,-4.8,1.5708],[-5.4,-3.0,1.5708],[-5.4,-1.0,1.5708],[-5.4,1.0,1.5708],[-5.4,3.0,1.5708],[-5.4,4.8,0.0],
+    [-3.8,4.8,0.0],[-2.0,4.8,-1.5708],[-2.0,3.0,-1.5708],[-2.0,1.0,-1.5708],[-2.0,-1.0,-1.5708],[-2.0,-3.0,-1.5708],[-2.0,-4.8,0.0],
+    [0.0,-4.8,0.0],[2.0,-4.8,1.5708],[2.0,-3.0,1.5708],[2.0,-1.0,1.5708],[2.0,1.0,1.5708],[2.0,3.0,1.5708],[2.0,4.8,0.0],
+    [3.8,4.8,0.0],[5.4,4.8,-1.5708],[5.4,3.0,-1.5708],[5.4,1.0,-1.5708],[5.4,-1.0,-1.5708],[5.4,-3.0,-1.5708],[5.4,-4.8,3.1416],
+    [3.4,-4.8,3.1416],[1.4,-4.8,3.1416],[-0.6,-4.8,3.1416],[-2.6,-4.8,3.1416],[-4.6,-4.8,3.1416],[-6.3,-4.8,3.1416],[-7.5,-4.8,0.0]
+  ]
+}

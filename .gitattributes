@@ -1,0 +1,14 @@
+* text=auto
+*.sh text eol=lf
+*.md text eol=lf
+*.pgm -text
+# Runtime source and pinned model blobs keep the published bytes.
+indoor_patrol/warehouse/assets/aws/** -text !eol
+indoor_patrol/warehouse/upstream/** -text !eol
+indoor_patrol/warehouse/licenses/** -text !eol
+indoor_patrol/warehouse/worlds/** -text !eol
+indoor_patrol/warehouse/maps/** -text !eol
+indoor_patrol/warehouse/robot/** -text !eol
+indoor_patrol/warehouse/config/** -text !eol
+artifacts/w2_60_patrol_manager/** -text !eol
+LICENSE -text !eol

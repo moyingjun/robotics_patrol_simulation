@@ -1,0 +1,34 @@
+[
+  {
+    "payload": "LOC:A-01",
+    "file": "assets/slot_labels/materials/textures/LOC_A-01.png",
+    "physical_side_m": 0.14,
+    "core_modules": 21,
+    "quiet_zone_modules": 4,
+    "sha256": "d6f01e6b13e2e1c64fbe2325f805445036071aab31305f44c81b9301bfe8355c"
+  },
+  {
+    "payload": "LOC:A-02",
+    "file": "assets/slot_labels/materials/textures/LOC_A-02.png",
+    "physical_side_m": 0.14,
+    "core_modules": 21,
+    "quiet_zone_modules": 4,
+    "sha256": "02472b762b1e398f49be4a371a7722c73ef0cf9c015b5f198f455c536888eb5f"
+  },
+  {
+    "payload": "MAT:BOX001",
+    "file": "assets/slot_labels/materials/textures/MAT_BOX001.png",
+    "physical_side_m": 0.14,
+    "core_modules": 21,
+    "quiet_zone_modules": 4,
+    "sha256": "f1f1f13bfda69eafd97bce500671ac4a38e7f76a709be744ec9f493f74ecb303"
+  },
+  {
+    "payload": "MAT:BOX002",
+    "file": "assets/slot_labels/materials/textures/MAT_BOX002.png",
+    "physical_side_m": 0.14,
+    "core_modules": 21,
+    "quiet_zone_modules": 4,
+    "sha256": "71d12b02d75c057f2b20659ed4cefc4ba523155e76af22e2afe380776384a5e1"
+  }
+]
