@@ -1,5 +1,7 @@
 # 安装、操作与测试
 
+> **开发状态** 这是公开开发基线。W2.67 最终三模式工作台、中文补检、动态障碍和最终 Collector 的真实统一集成仍在进行，完整答辩演示闭环尚未验收。欢迎通过 PR 持续完善。
+
 ## 环境
 
 参考环境为 Ubuntu 24.04（Windows 11 用户可用 WSL2 与 WSLg）、ROS 2 Jazzy、Gazebo Harmonic、Nav2 1.3.13、SLAM Toolbox 2.8.5、ros_gz 1.0.24、Python 3.12 与 OpenCV 4.6。先按 [ROS 2 Jazzy 安装文档](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) 配置官方软件源。以下安装命令使用 Jazzy 软件源当前可用的包版本。复现实验时记录实际安装版本。
