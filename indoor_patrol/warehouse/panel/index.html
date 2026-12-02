@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仓库巡检工作台</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/slots.css"></head>
+<body>
+<header class="header"><div class="brand"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="m10 17 14-7 14 7v17l-14 7-14-7Z" fill="none" stroke="white" stroke-width="2.5"/><path d="m10 17 14 7 14-7M24 24v17" fill="none" stroke="white" stroke-width="2"/><circle cx="18" cy="27" r="2" fill="white"/><circle cx="30" cy="27" r="2" fill="white"/></svg><div><h1>仓库巡检工作台</h1><p>Gazebo · TurtleBot3 · Nav2</p></div></div><div class="header-actions"><span id="connection">正在连接</span><button id="stop" class="danger"><span aria-hidden="true">■</span> 停止任务</button></div></header>
+<nav class="workspace-links" aria-label="工作台页内导航"><a href="#robot-monitor">机器人监控</a><a href="#slot-panel">A区货位管理</a><a href="#cycle-panel">业务循环</a><a href="#cabinet-panel">货柜台账</a><a href="#cabinet-model-trace">Laya 真实调用</a><span>页内跳转，不发送机器人命令</span></nav>
+<main class="workspace" id="robot-monitor">
+<section class="panel ops-panel" id="ops-panel" aria-labelledby="ops-title">
+  <div class="ops-head">
+    <div><h2 id="ops-title">自主巡检</h2><p class="help">一次开始：创建业务轮次 → Nav2 导航 → 停车采集 → 视觉核验 → 返航归档。会移动机器人。</p></div>
+    <div class="ops-action"><button id="ops-start" class="primary" type="button">开始自主巡检</button><span id="ops-state" class="status">正在读取</span></div>
+  </div>
+  <ol class="ops-stages" id="ops-stages">
+    <li data-stage="prepare"><b>1</b><span>准备</span></li><li data-stage="navigate"><b>2</b><span>导航</span></li><li data-stage="stop"><b>3</b><span>停车</span></li><li data-stage="capture"><b>4</b><span>采集</span></li><li data-stage="verify"><b>5</b><span>核验</span></li><li data-stage="return"><b>6</b><span>返航</span></li><li data-stage="done"><b>7</b><span>完成</span></li>
+  </ol>
+  <div class="ops-summary">
+    <div><span>导航</span><strong id="ops-nav">—</strong></div>
+    <div><span>巡检结论</span><strong id="ops-verdict">—</strong></div>
+    <div><span>本轮未关闭工单</span><strong id="ops-open">—</strong></div>
+    <div><span>本轮已销项</span><strong id="ops-closed">—</strong></div>
+  </div>
+  <p class="ops-note">导航完成不等于巡检合格；发现异常不等于任务失败；申请整改不等于工单关闭，只有新的有效复查证据才能销项。UNKNOWN 不会被当作正常或缺货。</p>
+</section>
+<aside class="tasks panel"><h2>巡检控制</h2><p class="help">主入口是上方“开始自主巡检”。下面是单独巡检：只导航与观察，不创建业务轮次，也不产生工单。</p><details class="secondary-task"><summary>单独巡检（不建业务轮次）</summary><fieldset id="places"><legend class="sr-only">选择已知巡检地点</legend><label><input type="checkbox" value="inspection_a" checked>A 货架区</label><label><input type="checkbox" value="inspection_b" checked>B 货架区</label><label><input type="checkbox" value="inspection_c" checked>C 货架区</label><label><input type="checkbox" value="inspection_return" checked>返回区</label></fieldset><label class="demo-option"><input type="checkbox" id="occlusion">C 区遮挡演练</label><p class="help">按所列顺序执行。遮挡演练会在 Gazebo 中临时遮住 C 区标签，再自动移除。</p><button id="start" class="primary wide">▶ 开始巡检</button></details><div class="divider"></div><h3>任务状态</h3><p class="status" id="mission-state">未开始</p><p id="progress" class="help">等待选择任务</p><ol id="step-list" class="step-list"></ol><h3>Laya 状态</h3><p class="status" id="model-status">正在检查</p><p class="help">模型提供建议；程序核验后执行。停止与接管在本机处理。</p><h3>数据归档</h3><p class="help">图片、事件短片和打卡日志保存到本机，可下载任务证据包。</p><a id="archive" class="button secondary wide disabled" aria-disabled="true">下载任务证据</a></aside>
+<section class="center"><section class="panel camera-panel"><div class="section-heading"><h2>机器人 RGB 相机</h2><span id="camera-status" class="small">等待画面</span></div><div class="camera-view"><img id="camera" src="/api/camera.mjpg" alt="机器人当前相机画面"><div id="camera-overlay">正在连接机器人相机</div><div class="camera-caption"><span id="camera-stamp">—</span><span>960 × 540 · 实时画面</span></div></div></section><section class="panel map-panel"><div class="section-heading"><h2>实时地图</h2><span class="small">保存地图 · AMCL 位姿</span></div><div class="map-viewport" id="map-viewport" role="group" aria-label="实时地图，可缩放与拖动"><div class="map-stage" id="map-stage"><img id="map" src="/api/map.png" alt="真实占据栅格地图与机器人位姿" draggable="false"></div><div class="map-tools" role="toolbar" aria-label="地图缩放与复位"><button type="button" id="map-zoom-out" title="缩小地图" aria-label="缩小地图">−</button><span class="map-zoom" id="map-zoom" aria-live="polite">100%</span><button type="button" id="map-zoom-in" title="放大地图" aria-label="放大地图">+</button><button type="button" id="map-reset" title="复位缩放与位置" aria-label="复位地图">复位</button></div></div><div class="map-caption"><span id="pose">位姿读取中</span><span id="sensors">传感器检查中</span></div><p class="map-note">黄色折线是历史位姿轨迹（已走过，不是规划路径）。滚轮或按钮缩放，按住拖动平移，复位恢复居中。</p></section></section>
+<aside class="right"><section class="panel observation"><h2>观察与处置</h2><label for="evidence-select" class="sr-only">选择本任务的历史观测</label><select id="evidence-select" aria-label="选择历史观测"><option value="">最新观测</option></select><div id="evidence-empty" class="evidence-empty"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="36" rx="3"/><circle cx="19" cy="18" r="3"/><path d="m10 35 10-10 7 6 6-5 6 9"/></svg><p>到点后读取二维码和颜色</p></div><img id="evidence-image" alt="本次巡检标注图" hidden><dl class="facts"><div><dt>物品身份</dt><dd id="qr">—</dd></div><div><dt>实际颜色</dt><dd id="observed-color">—</dd></div><div><dt>预期颜色</dt><dd id="expected-color">—</dd></div><div><dt>标签类别</dt><dd id="category">—</dd></div><div><dt>Laya 建议</dt><dd id="model-choice">—</dd></div><div><dt>程序处置</dt><dd id="execution-choice">—</dd></div></dl><p id="decision-note" class="help">现场图像和模型原始输出分别保留。</p><div class="evidence-actions"><button id="photo" class="text-button" disabled>查看原图</button><button id="clip" class="text-button" disabled>事件短片</button></div><section id="review" class="review" hidden><h3>等待人工复核</h3><p>继续会保留异常，表示确认查看，并不代表错放已修复。</p><label for="review-note" class="sr-only">人工确认说明</label><textarea id="review-note" rows="2" maxlength="300" placeholder="填写确认说明，例如：已记录错放，保留异常继续演示。"></textarea><button id="review-continue" class="primary wide">保留异常并继续</button><div class="review-buttons"><button id="review-retry" class="secondary">重新拍摄</button><button id="review-end" class="secondary">结束任务</button></div></section></section><section class="panel manual-panel"><h2>人工接管</h2><button id="takeover" class="secondary teal wide">接管控制</button><button id="release" class="secondary wide" hidden>退出手动控制</button><div class="direction-pad"><button data-v="0.12,0" aria-label="向前移动">↑</button><button data-v="0,0.45" aria-label="向左旋转">←</button><button id="manual-zero" aria-label="手动停止">●</button><button data-v="0,-0.45" aria-label="向右旋转">→</button><button data-v="-0.10,0" aria-label="向后移动">↓</button></div><p id="manual-help" class="help centered">接管后按住移动，松开停止<br>断连或超时自动归零</p></section></aside>
+</main>
+<section class="panel slot-panel" id="slot-panel" aria-labelledby="slot-title">
+<div class="slot-heading"><div><h2 id="slot-title">A区动态货位管理</h2><p class="help">人工放箱、移箱和移除；实际改变原仓库实体，不更新计划台账，不发送导航目标。</p></div><span class="status" id="slot-phase">读取中</span></div>
+<p class="help" id="slot-source-note">仿真场景控制状态，非机器人识别结果</p>
+<div class="slot-grid"><button class="slot-card selected" id="slot-target-A-01" aria-pressed="true"><strong>A-01</strong><span class="slot-content">未回读</span><span class="slot-detail">LOC:A-01</span></button><button class="slot-card" id="slot-target-A-02" aria-pressed="false"><strong>A-02</strong><span class="slot-content">未回读</span><span class="slot-detail">LOC:A-02</span></button></div>
+<div class="slot-actions"><button id="slot-install" class="secondary" disabled>启用双货位 · 停用旧A看板</button><label>周转箱<select id="slot-box"><option value="BOX001">BOX001 · SKU-001</option><option value="BOX002">BOX002 · SKU-002</option></select></label><label>放入时的外观<select id="slot-appearance" disabled><option value="blue">蓝色</option><option value="yellow">黄色</option></select></label><span id="slot-target">目标货位：A-01</span><button id="slot-add" class="primary" disabled>放入所选箱</button><button id="slot-move" class="secondary" disabled>移动到所选货位</button><button id="slot-remove" class="secondary" disabled>移除所选箱</button><button id="slot-photo" class="secondary" disabled>相机拍新图 · 不移动</button></div>
+<p class="help" id="slot-blocked">等待实际停车及传感器状态。</p><p class="slot-message" id="slot-message" role="status" aria-live="polite">先选择货位，再选择操作。启用后旧A区颜色看板任务暂停，避免覆盖箱体。</p><a id="slot-evidence" hidden target="_blank" rel="noopener">查看本次真实实体操作记录</a>
+<button id="slot-reconcile" type="button" class="secondary" disabled>核实/继续上次场景操作</button><p class="help">网络超时不会自动重发。已发送但结果未知时只核实现场；只有确定未发送的请求才允许安全继续。</p>
+<p class="help" id="slot-vision">尚无本模块的真实机器人相机新图。</p><img class="slot-evidence-image" id="slot-image" alt="机器人原生RGB新图" hidden>
+<section class="slot-inventory" aria-labelledby="slot-inventory-title">
+  <div class="slot-heading"><div><h3 id="slot-inventory-title">身份与 SKU 核验</h3><p class="help">独立演示台账 · 由新相机图像核验，不使用上方场景状态作答案</p></div><span class="status" id="slot-inventory-phase">等待核验接口</span></div>
+  <div class="slot-actions"><button type="button" class="secondary" id="slot-inspection-new" disabled>建立新巡检轮次</button><button type="button" class="primary" id="slot-inspection-capture" disabled>拍摄新图并核验 · 不移动</button><button type="button" class="text-button" id="slot-inspection-repeat" disabled>重复提交本图 · 去重验证</button></div>
+  <p class="help" id="slot-inventory-note" role="status">运行中的旧版控制台尚未加载 W2.21 后端；本区不会把场景真值当作识别结果。</p>
+  <div class="slot-inventory-scroll"><table class="slot-inventory-table"><thead><tr><th>货位 / LOC</th><th>台账预期</th><th>实际 MAT / SKU</th><th>核验结果</th><th>尚未销项工单</th></tr></thead><tbody id="slot-inventory-rows"></tbody></table></div>
+  <p class="help">占用与身份分别核验：有箱未读到 MAT 保留 UNKNOWN；仅明确空托盘证据可判 MISSING。当前限 A 区已配置的蓝/黄色箱体与固定货位，未知外观保留 UNKNOWN，颜色不决定 SKU。外观只在放入时选择，移动保留原材质；原实体不直接换色。未识别散装数量。普通 MATCH 不会关闭旧单，须申请后的有效新图复查销项。</p>
+  <div class="slot-recheck-controls"><h3>人工整改申请与证据复查</h3><p id="slot-recheck-readiness" class="help">等待复查接口；申请整改本身不会关单。</p>
+    <label for="slot-recheck-note">整改说明（选填，最多300字；不替代视觉证据）</label><textarea id="slot-recheck-note" rows="2" maxlength="300" placeholder="例如：已把对应周转箱放回货位，申请重新拍摄核验。"></textarea>
+    <button type="button" class="primary" id="slot-recheck-run" disabled>获取新图并复查已申请工单 · 不移动</button>
+    <p class="help">本机没有用户认证，只记录实际 HTTP 操作来源，不声明操作者真实身份。相同像素可以来自新的静止相机消息；复查依据申请边界和原生消息证明新鲜度。</p>
+  </div>
+  <div id="slot-work-orders" class="slot-work-orders" aria-live="polite"></div>
+</section>
+</section>
+<section class="panel open-orders-panel" id="open-orders-panel" aria-labelledby="open-orders-title">
+  <div class="section-heading"><div><h2 id="open-orders-title">全局未关闭工单</h2><p class="help">跨轮次只读汇总，不复制也不重建工单。原图来自首次巡检；复查图仅在存在有效复查证据时显示。</p></div><span id="open-orders-count" class="status">读取中</span></div>
+  <div id="open-orders-list" class="open-orders-list"><p class="help">正在读取历史轮次…</p></div>
+</section>
+<section class="panel cycle-panel" id="cycle-panel" aria-labelledby="cycle-title">
+  <div class="section-heading cycle-heading"><div><h2 id="cycle-title">仓储业务循环</h2><p class="help">软件模拟摆货与整理；巡检、整改复查都由同一台机器人导航并取得新相机图像。只有复查证据满足规则，异常才销项。</p></div><span id="cycle-phase" class="status">正在读取循环状态</span></div>
+  <div class="cycle-history-controls"><label for="cycle-history-select">回看业务轮次</label><select id="cycle-history-select"><option value="">当前循环 · 实时状态</option></select><button id="cycle-history-return" class="secondary" hidden>返回当前循环</button><a id="cycle-archive" class="button secondary disabled" aria-disabled="true">下载本轮证据</a></div>
+  <p id="cycle-history-banner" class="cycle-history-banner" role="status" hidden></p>
+  <form id="cycle-controls" class="cycle-controls">
+    <label>摆货情境<select id="cycle-scenario"><option value="normal">正常摆放</option><option value="wrong_cabinet">跨柜错放</option><option value="missing">少货</option><option value="occluded">遮挡 · 保留人工处理</option><option value="mixed">错放与少货组合</option><option value="seeded">固定种子随机布局</option><option value="manual">手动编辑模拟摆货</option></select></label>
+    <label>随机种子<input id="cycle-seed" type="number" min="0" max="2147483647" step="1" value="42"></label>
+    <label>连续轮数<input id="cycle-rounds" type="number" min="1" max="5" step="1" value="1"></label>
+    <label>轮间等待 / 秒<input id="cycle-interval" type="number" min="0" max="300" step="1" value="0"></label>
+    <button id="cycle-start" class="primary" type="submit" disabled>开始业务循环 · 会移动</button>
+    <button id="cycle-stop" class="secondary cycle-stop" type="button">停止当前实时循环</button>
+    <section id="cycle-layout-editor" class="cycle-layout-editor" hidden><div class="section-heading"><h3>模拟摆货编辑 · 不改计划台账</h3><button id="cycle-layout-reset" type="button" class="secondary">按独立计划重置草稿</button></div><p class="help">下面只编辑下一轮的仿真摆货草稿。独立计划保持不变；开始后由服务端把草稿应用到 Gazebo，再由机器人实际观察。选择“空”表示不摆货，勾选“遮挡”表示在该格模拟加盖板。</p><p id="cycle-layout-ready" class="help">等待独立计划模板。</p><div id="cycle-layout-cards" class="cycle-layout-cards"></div></section>
+  </form>
+  <p id="cycle-operation" class="help" role="status" aria-live="polite">等待循环接口；现有机器人监控和停止入口继续可用。</p>
+  <ol class="cycle-stages" id="cycle-stages"><li data-stage="placement">1 模拟摆货</li><li data-stage="inspection">2 相机巡检</li><li data-stage="sorting">3 模拟整理</li><li data-stage="recheck">4 相机复查</li><li data-stage="finished">5 本轮归档</li></ol>
+  <div id="cycle-round-info" class="cycle-round-info small">尚无业务轮次。</div>
+  <div id="cycle-summary" class="cycle-summary"></div>
+  <div id="cycle-grids" class="cabinet-cards"></div>
+  <section class="cycle-subsection"><div class="section-heading"><h3>异常工单与复查销项</h3><span id="cycle-order-count" class="small">尚无异常记录</span></div><p class="help">“整理动作已执行”与“工单已关闭”分别记录。未知格不计为空格，未获得合格的新观察时继续待处理。</p><div id="cycle-orders" class="cycle-table-wrap"></div></section>
+  <section id="cycle-manual" class="cycle-manual" hidden><h3>需要人工处理的遮挡</h3><p class="help">此操作模拟操作员移除盖板，然后重新调用机器人导航和相机复查；不会直接把未知格改成正常或关闭工单。</p><label for="cycle-manual-note">处理说明</label><textarea id="cycle-manual-note" rows="2" maxlength="300" placeholder="例如：已确认移除演练盖板，请重新观察。"></textarea><button id="cycle-resume" class="primary" type="button" disabled>模拟解除遮挡并真实复查 · 会移动</button></section>
+  <section class="cycle-subsection"><h3>整理计划与软件执行记录</h3><p class="help">任务来源是巡检记录；软件通过 Gazebo 实体接口模拟归位、补货或暂存，没有第二台机器人或机械臂。</p><div id="cycle-repairs" class="cycle-repairs"></div></section>
+  <section class="cycle-subsection" id="cycle-model-trace"><div class="section-heading"><h3>Laya 决策记录与程序处置</h3><select id="cycle-model-select" aria-label="选择业务循环中的相机观测"><option value="">尚无实际观测</option></select></div><p id="cycle-model-meta" class="help">模型调用将随实际相机观察保存。候选概率不是业务准确率。</p><div id="cycle-model" class="cycle-model"></div><details class="cycle-raw-details"><summary>查看所选观测的真实请求、响应与程序核验</summary><pre id="cycle-model-json">尚无实际观测</pre></details></section>
+  <section class="cycle-subsection"><h3>本轮阶段事件</h3><div id="cycle-events" class="cycle-events"><p class="help">尚无循环事件。</p></div></section>
+</section>
+<section class="panel cabinet-panel" id="cabinet-panel" aria-labelledby="cabinet-title">
+  <div class="section-heading cabinet-heading"><div><h2 id="cabinet-title">货柜核验 · 独立计划台账</h2><p class="help">二维码确认货柜；每格颜色来自机器人相机。空格与未知分别记录，模型只提供建议。</p></div><span id="cabinet-phase" class="status">正在读取</span></div>
+  <div class="cabinet-history-controls"><label for="cabinet-history-select">回看已保存轮次</label><select id="cabinet-history-select" aria-label="回看已保存轮次"><option value="">当前轮次 · 实时状态</option></select><button id="cabinet-history-return" class="secondary" hidden>返回当前轮次</button></div>
+  <p id="cabinet-history-banner" class="cabinet-history-banner" role="status" hidden></p>
+  <div class="cabinet-controls"><fieldset id="cabinet-route"><legend class="sr-only">本轮要核验的货柜</legend><label><input type="checkbox" value="A" checked>A 柜</label><label><input type="checkbox" value="B" checked>B 柜</label></fieldset><button id="cabinet-run" class="primary" disabled>导航核验并返回 · 会移动</button><div class="cabinet-observe-controls"><label for="cabinet-current">当前位置拍摄</label><select id="cabinet-current"><option value="A">A 柜</option><option value="B">B 柜</option></select><button id="cabinet-observe" class="secondary" disabled>仅观察 · 不移动</button></div></div>
+  <p id="cabinet-operation" class="help" role="status" aria-live="polite">等待核验接口；本模块不改变上方手动控制。</p>
+  <div id="cabinet-round" class="cabinet-round small">尚无计划轮次</div>
+  <div id="cabinet-cards" class="cabinet-cards"></div>
+  <div class="cabinet-record-heading" id="cabinet-model-trace"><h3>观测与 Laya 实际调用</h3><label for="cabinet-record" class="sr-only">选择货柜核验记录</label><select id="cabinet-record" aria-label="选择货柜核验记录"><option value="">尚无实际观测</option></select></div>
+  <p id="cabinet-record-time" class="help">到点后保存照片、时间、台账比较及实际调用响应。</p>
+  <div class="cabinet-decision" id="cabinet-decision" hidden>
+    <div class="cabinet-decision-input"><h3>1 · 实际发送给 Laya 的事实</h3><dl id="cabinet-model-input" class="cabinet-input"></dl><div class="cabinet-evidence-links"><a id="cabinet-raw" target="_blank" rel="noopener">查看原图</a><a id="cabinet-annotated" target="_blank" rel="noopener">查看格子标注图</a></div></div>
+    <div class="cabinet-decision-model"><h3>2 · 原始选项与分数</h3><p id="cabinet-model-source" class="help"></p><div id="cabinet-probabilities"></div><p id="cabinet-model-result" class="cabinet-result"></p><p class="help">候选分数不是业务准确率；下方保留原始请求与响应。</p></div>
+    <div class="cabinet-decision-program"><h3>3 · 程序校验与最终处置</h3><p id="cabinet-final" class="cabinet-result"></p><ul id="cabinet-validation" class="cabinet-validation"></ul><p class="help">明确异常不能被模型的“继续”建议放行。不可读不计为空格。</p></div>
+  </div>
+  <details id="cabinet-raw-details" class="cabinet-raw-details" hidden><summary>查看此次真实请求、响应与核验记录</summary><pre id="cabinet-raw-json"></pre></details>
+</section>
+<section class="panel event-panel"><div class="section-heading"><h2>事件记录</h2><span id="checkins" class="small">尚无打卡</span></div><div id="events" class="events"><p class="empty-log">等待任务…</p></div></section>
+<section class="panel history-panel"><details><summary>历史任务与证据归档</summary><div id="history">正在读取</div></details></section>
+<div id="notice" role="status" aria-live="polite" hidden></div><dialog id="media-dialog"><div class="section-heading"><h2 id="media-title">现场证据</h2><button id="close-media" class="text-button">关闭 ✕</button></div><div id="media-content"></div></dialog>
+<script src="/app.js"></script><script src="/cabinet.js"></script><script src="/cycle.js"></script><script src="/slots.js"></script>
+<script>
+/* W2.33 地图交互增量：只对视口做 CSS 变换，不改地图像素、坐标换算与 /api/map.png 刷新机制 */
+(function(){
+  'use strict';
+  var viewport=document.getElementById('map-viewport');
+  var stage=document.getElementById('map-stage');
+  var zoomLabel=document.getElementById('map-zoom');
+  var mapImage=document.getElementById('map');
+  if(!viewport||!stage||!zoomLabel||!mapImage)return;
+  var MIN_SCALE=1,MAX_SCALE=4,STEP=1.25;
+  var scale=1,panX=0,panY=0;
+  var dragging=false,activePointer=null,startX=0,startY=0,fromX=0,fromY=0;
+
+  function boxSize(){return {w:viewport.clientWidth,h:viewport.clientHeight};}
+  function clampPan(){
+    var box=boxSize();
+    panX=Math.min(0,Math.max(box.w-box.w*scale,panX));
+    panY=Math.min(0,Math.max(box.h-box.h*scale,panY));
+  }
+  function draw(){
+    clampPan();
+    stage.style.transform='translate('+panX.toFixed(1)+'px,'+panY.toFixed(1)+'px) scale('+scale+')';
+    zoomLabel.textContent=Math.round(scale*100)+'%';
+    viewport.classList.toggle('pannable',scale>MIN_SCALE);
+  }
+  function zoomTo(next,clientX,clientY){
+    var target=Math.min(MAX_SCALE,Math.max(MIN_SCALE,next));
+    if(target===scale)return;
+    var rect=viewport.getBoundingClientRect();
+    var px=clientX-rect.left,py=clientY-rect.top;
+    panX=px-(px-panX)*(target/scale);
+    panY=py-(py-panY)*(target/scale);
+    scale=target;
+    draw();
+  }
+  function zoomCenter(factor){
+    var rect=viewport.getBoundingClientRect();
+    zoomTo(scale*factor,rect.left+rect.width/2,rect.top+rect.height/2);
+  }
+
+  viewport.addEventListener('wheel',function(event){
+    event.preventDefault();
+    var unit=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?100:1);
+    zoomTo(scale*(unit<0?1.12:1/1.12),event.clientX,event.clientY);
+  },{passive:false});
+
+  viewport.addEventListener('pointerdown',function(event){
+    if(event.pointerType==='mouse'&&event.button!==0)return;
+    if(event.target.closest('button'))return;
+    dragging=true;activePointer=event.pointerId;
+    startX=event.clientX;startY=event.clientY;fromX=panX;fromY=panY;
+    viewport.classList.add('dragging');
+    if(viewport.setPointerCapture){try{viewport.setPointerCapture(activePointer);}catch(error){}}
+    event.preventDefault();
+  });
+  viewport.addEventListener('pointermove',function(event){
+    if(!dragging||event.pointerId!==activePointer)return;
+    panX=fromX+(event.clientX-startX);
+    panY=fromY+(event.clientY-startY);
+    draw();
+  });
+  function endDrag(event){
+    if(!dragging)return;
+    if(event&&typeof event.pointerId==='number'&&event.pointerId!==activePointer)return;
+    dragging=false;activePointer=null;
+    viewport.classList.remove('dragging');
+  }
+  viewport.addEventListener('pointerup',endDrag);
+  viewport.addEventListener('pointercancel',endDrag);
+  viewport.addEventListener('lostpointercapture',endDrag);
+  window.addEventListener('blur',function(){endDrag();});
+
+  document.getElementById('map-zoom-in').addEventListener('click',function(){zoomCenter(STEP);});
+  document.getElementById('map-zoom-out').addEventListener('click',function(){zoomCenter(1/STEP);});
+  document.getElementById('map-reset').addEventListener('click',function(){scale=1;panX=0;panY=0;draw();});
+
+  if(window.ResizeObserver){new ResizeObserver(function(){draw();}).observe(viewport);}
+  else{window.addEventListener('resize',draw);}
+  draw();
+})();
+</script>
+<script>
+/* W2.34 操作台增量：单一巡检入口、阶段可视、任务/业务结果分离、全局未关闭工单（只读） */
+(function(){
+  'use strict';
+  var startButton=document.getElementById('ops-start');
+  if(!startButton)return;
+  var stateEl=document.getElementById('ops-state');
+  var navEl=document.getElementById('ops-nav');
+  var verdictEl=document.getElementById('ops-verdict');
+  var openEl=document.getElementById('ops-open');
+  var closedEl=document.getElementById('ops-closed');
+  var ordersCount=document.getElementById('open-orders-count');
+  var ordersList=document.getElementById('open-orders-list');
+  var stages=[].slice.call(document.querySelectorAll('#ops-stages li'));
+  var typeNames={wrong_material:'物料身份不符',misplaced:'颜色/货柜错放',missing:'缺货格',unexpected:'额外占用',unknown:'货格未知',identity_mismatch:'货柜码不符',unobserved:'未取得观察',invalid_evidence:'观察证据无效'};
+  var statusNames={open:'待处理',awaiting_recheck:'等待新图复查',recheck_failed:'复查仍不合格',recheck_unknown:'复查无法确认',retained_for_manual_review:'保留人工处理',pending_manual:'等待人工处理'};
+  var statusLabels={idle:'未开始',starting:'正在启动',running:'巡检进行中',completed:'已完成',completed_with_pending:'已完成，保留异常',awaiting_manual:'等待人工处理',awaiting_camera:'等待新图复查',failed:'本轮失败',canceled:'已停止',interrupted:'运行被中断',stopped:'已停止'};
+  var stageNames=['准备','导航','停车','采集','核验','返航','完成'];
+  var posting=false,ordersSignature='',cycleTimer=null;
+
+  function setText(element,value){if(element)element.textContent=value;}
+  function notify(message){if(typeof window.notice==='function')window.notice(message);}
+
+  function effectivePhase(cycle){
+    var phase=String(cycle.phase||'');
+    var terminal=/awaiting_manual|pending_manual|waiting_manual|canceled|failed|interrupted|stopped/.test(String(cycle.status)+' '+phase);
+    if(!terminal)return phase;
+    var events=cycle.events||[];
+    for(var index=events.length-1;index>=0;index--){
+      if(events[index].event==='phase_changed'&&events[index].phase){return String(events[index].phase);}
+    }
+    return phase;
+  }
+  function lastPatrol(cycle){
+    var events=cycle.events||[];
+    for(var index=events.length-1;index>=0;index--){
+      if(events[index].event==='patrol_progress')return events[index];
+    }
+    return null;
+  }
+  function stageIndex(cycle){
+    if(!cycle||cycle.status==='idle')return -1;
+    var phase=effectivePhase(cycle);
+    if(/^completed/.test(String(cycle.status))||phase==='finished')return 6;
+    var patrol=lastPatrol(cycle);
+    if(phase==='recheck'){
+      if(patrol&&patrol.destination==='inspection_return')return 5;
+      if(patrol&&patrol.state==='observing')return 2;
+      if(patrol&&(patrol.state==='navigating'||patrol.state==='starting'))return 1;
+      return 4;
+    }
+    if(phase==='sorting')return 4;
+    if(phase==='inspection'){
+      if(cycle.inspection&&cycle.inspection.result_state)return 4;
+      var observations=cycle.inspection&&cycle.inspection.observations||[];
+      if(observations.length&&(!patrol||patrol.state!=='observing'))return 3;
+      if(patrol&&patrol.state==='observing')return 2;
+      return 1;
+    }
+    if(phase==='placement'||phase==='preparing')return 0;
+    if(phase==='awaiting_manual'||phase==='pending_manual'||phase==='waiting_manual'){
+      if(cycle.recheck&&(cycle.recheck.observations||[]).length)return 4;
+      if((cycle.inspection&&cycle.inspection.observations||[]).length)return 4;
+      return 0;
+    }
+    return 0;
+  }
+  function counts(cycle){
+    var result={open:0,closed:0,unknown:0,observations:0};
+    (cycle&&cycle.work_orders||[]).forEach(function(order){if(order.status==='closed')result.closed+=1;else result.open+=1;});
+    ['inspection','recheck'].forEach(function(stage){
+      var observations=cycle&&cycle[stage]&&cycle[stage].observations||[];
+      observations.forEach(function(item){
+        result.observations+=1;
+        var unknown=item.vision&&item.vision.unknown_cells;
+        if(unknown&&unknown.length)result.unknown+=unknown.length;
+      });
+    });
+    return result;
+  }
+  function navText(cycle,phase){
+    if(!cycle||cycle.status==='idle')return '未开始';
+    if(phase==='placement'||phase==='preparing')return '准备中';
+    if(phase==='inspection'||phase==='recheck')return '导航 / 点位作业';
+    if(phase==='sorting')return '已停车';
+    return '已结束';
+  }
+  function verdictText(cycle,tally){
+    if(!cycle||cycle.status==='idle')return '等待开始';
+    if(!tally.observations)return '等待首次采集';
+    if(tally.unknown&&!tally.open)return '有 '+tally.unknown+' 格无法确认，未计为正常';
+    if(tally.open)return '发现 '+tally.open+' 项待处理'+(tally.unknown?' · '+tally.unknown+' 格 UNKNOWN':'');
+    if(tally.closed)return '已销项 '+tally.closed+' 项';
+    return '本轮未登记异常';
+  }
+
+  function renderCycle(data){
+    var cycle=data&&data.cycle;
+    var robot=data&&data.robot||{};
+    var phase=cycle?effectivePhase(cycle):'';
+    var index=stageIndex(cycle);
+    stages.forEach(function(item,position){
+      item.className=position<index?'done':position===index?'current':'';
+      if(position===index)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
+    });
+    var tally=counts(cycle);
+    var status=cycle?String(cycle.status||'idle'):'idle';
+    var stateText=index>=0?('阶段 '+(index+1)+'/7 · '+stageNames[index]):'未开始';
+    if(/failed|canceled|interrupted|stopped/.test(status))stateText=(statusLabels[status]||status)+' · '+stateText;
+    setText(stateEl,stateText);
+    stateEl.className='status '+(status==='failed'?'error':status==='awaiting_manual'?'warn':/^completed/.test(status)?'ok':'');
+    setText(navEl,navText(cycle,phase));
+    setText(verdictEl,verdictText(cycle,tally));
+    setText(openEl,String(tally.open));
+    setText(closedEl,String(tally.closed));
+
+    var manual=Boolean(robot.manual);
+    var busy=Boolean(data&&(data.busy||data.reserved));
+    if(manual){startButton.disabled=true;startButton.textContent='人工接管中';}
+    else if(status==='awaiting_manual'){startButton.disabled=true;startButton.textContent='等待人工处理';}
+    else if(busy||cycle&&!['idle','completed','canceled','failed','interrupted','stopped'].includes(status)){
+      startButton.disabled=true;startButton.textContent=statusLabels[status]||'巡检进行中';
+    }else{startButton.disabled=false;startButton.textContent='开始自主巡检';}
+  }
+
+  function orderRow(order){
+    var row=document.createElement('article');
+    row.className='open-order';
+    var head=document.createElement('div');head.className='open-order-head';
+    var title=document.createElement('strong');title.textContent=(order.cell||'—')+' · '+(typeNames[order.type]||order.type||'异常');
+    var badge=document.createElement('span');badge.className='order-badge';badge.textContent=statusNames[order.status]||order.status||'待处理';
+    head.append(title,badge);
+    var meta=document.createElement('p');meta.className='open-order-meta';
+    meta.textContent='原始轮次 '+(order.cycle_id||'—')+(order.cycle_created_at?' · '+String(order.cycle_created_at).slice(0,16).replace('T',' '):'');
+    var actions=document.createElement('div');actions.className='open-order-actions';
+    if(order.source_image){var raw=document.createElement('a');raw.href=order.source_image;raw.target='_blank';raw.rel='noopener';raw.textContent='原始异常图';actions.append(raw);}
+    else{var missing=document.createElement('span');missing.className='open-order-missing';missing.textContent='原始图未归档';actions.append(missing);}
+    if(order.recheck_image){var recheck=document.createElement('a');recheck.href=order.recheck_image;recheck.target='_blank';recheck.rel='noopener';recheck.textContent='有效复查图';actions.append(recheck);}
+    if(order.cycle_id){var jump=document.createElement('button');jump.type='button';jump.className='text-button';jump.textContent='查看该轮';jump.addEventListener('click',function(){openCycle(order.cycle_id);});actions.append(jump);}
+    row.append(head,meta,actions);
+    return row;
+  }
+  function openCycle(cycleId){
+    var select=document.getElementById('cycle-history-select');
+    if(select){
+      var option=[].slice.call(select.options).filter(function(item){return item.value===cycleId;})[0];
+      if(!option){option=new Option(cycleId,cycleId);select.add(option);}
+      select.value=cycleId;
+      select.dispatchEvent(new Event('change'));
+    }
+    var panel=document.getElementById('cycle-panel');
+    if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function renderOrders(data){
+    var list=data&&data.open||[];
+    setText(ordersCount,list.length?list.length+' 项待处理':'无未关闭工单');
+    ordersCount.className='status '+(list.length?'warn':'ok');
+    var signature=list.map(function(order){return [order.id,order.cycle_id,order.status,order.source_image,order.recheck_image].join('|');}).join('\n');
+    if(signature===ordersSignature)return;
+    ordersSignature=signature;
+    ordersList.replaceChildren();
+    if(!list.length){
+      var empty=document.createElement('p');empty.className='help';
+      empty.textContent='当前已归档轮次均无未关闭工单。工单只在新证据满足规则时销项。';
+      ordersList.append(empty);return;
+    }
+    list.slice(0,10).forEach(function(order){ordersList.append(orderRow(order));});
+    if(list.length>10){
+      var more=document.createElement('p');more.className='help';
+      more.textContent='另有 '+(list.length-10)+' 项未显示，请按原始轮次追溯。';
+      ordersList.append(more);
+    }
+  }
+
+  async function pollCycle(){
+    clearTimeout(cycleTimer);
+    try{
+      var response=await fetch('/api/cycle/state',{cache:'no-store'});
+      if(!response.ok)throw new Error('HTTP '+response.status);
+      renderCycle(await response.json());
+    }catch(error){
+      setText(stateEl,'业务接口不可用');
+      stateEl.className='status error';
+      startButton.disabled=true;
+      startButton.textContent='开始自主巡检';
+    }finally{
+      cycleTimer=setTimeout(pollCycle,3000);
+    }
+  }
+  async function pollOrders(){
+    try{
+      var response=await fetch('/api/workorders/open',{cache:'no-store'});
+      if(!response.ok)throw new Error('HTTP '+response.status);
+      renderOrders(await response.json());
+    }catch(error){
+      setText(ordersCount,'工单接口不可用');
+      ordersCount.className='status error';
+    }finally{
+      setTimeout(pollOrders,6000);
+    }
+  }
+
+  startButton.addEventListener('click',async function(){
+    if(posting)return;
+    posting=true;
+    startButton.disabled=true;
+    startButton.textContent='正在创建业务轮次…';
+    try{
+      var scenario=document.getElementById('cycle-scenario');
+      var seed=document.getElementById('cycle-seed');
+      var rounds=document.getElementById('cycle-rounds');
+      var body={scenario:scenario?scenario.value:'mixed',seed:seed?Number(seed.value):42,rounds:rounds?Number(rounds.value):1,interval_seconds:0};
+      var response=await fetch('/api/cycle/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      var data=await response.json().catch(function(){return {};});
+      if(!response.ok)throw new Error(data.error||('HTTP '+response.status));
+      notify('自主巡检已开始：业务轮次 '+(data.cycle_id||'已创建'));
+      clearTimeout(cycleTimer);
+      pollCycle();
+    }catch(error){
+      startButton.disabled=false;
+      startButton.textContent='开始自主巡检';
+      notify('无法开始自主巡检：'+error.message);
+    }finally{
+      posting=false;
+    }
+  });
+
+  pollCycle();
+  pollOrders();
+})();
+</script>
+</body></html>

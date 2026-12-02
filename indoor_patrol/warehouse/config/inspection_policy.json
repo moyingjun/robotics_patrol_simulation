@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "description": "二维码标识货物批次；颜色是受控实验类别标签，不是通用物体识别。",
+  "minimum_color_ratio": 0.65,
+  "stations": {
+    "inspection_a": {"label": "A 货架区", "qr": "WH:A:001", "expected_color": "red", "category": "电子配件"},
+    "inspection_b": {"label": "B 货架区", "qr": "WH:B:001", "expected_color": "blue", "category": "工具配件"},
+    "inspection_c": {"label": "C 货架区", "qr": "WH:C:001", "expected_color": "green", "category": "日常耗材"}
+  },
+  "decision_backend": "laya",
+  "laya": {"base_url": "http://127.0.0.1:8766", "model": "multilingual", "minimum_answer_probability": 0.8, "threshold_calibrated": false, "timeout_seconds": 8, "automatic_motion_approved": false},
+  "jev": {"model": "jev-1.14.0", "confidence_threshold": 0.8, "timeout_seconds": 10}
+}
