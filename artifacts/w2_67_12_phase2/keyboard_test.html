@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>W2.67-12-P2 键盘安全验收</title>
+<main>
+  <h1>键盘安全验收</h1>
+  <label>速度档位 <select id="gear"><option value="Control">0.10 m/s</option>
+    <option value="">0.20 m/s</option><option value="Shift">0.30 m/s</option></select></label>
+  <button id="claim">取得驾驶权</button>
+  <button id="stop">安全停止</button>
+  <p>W / A / S / D 或方向键</p>
+  <p id="connection">连接中</p>
+  <output id="status">等待授权</output>
+</main>
+<script>
+const p2 = window.p2 = {keys:new Set(), seq:0, edge:-1, driving:false, acks:{}, events:[]};
+const byId = id => document.getElementById(id);
+const directions = new Set(["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowLeft","ArrowDown","ArrowRight"]);
+const transmit = (kind, data={}) => {
+  if(p2.wire && p2.wire.readyState===WebSocket.OPEN) p2.wire.send(JSON.stringify({kind,...data}));
+};
+p2.mark = (name, data={}) => {
+  p2.events.push({name,t:performance.now(),...data});
+  transmit("marker",{name,...data});
+};
+p2.connect = () => {
+  p2.keys.clear();
+  p2.driving=false;
+  p2.seq=0;
+  p2.edge=-1;
+  p2.wire = new WebSocket("ws://"+location.host+"/keys");
+  p2.wire.onopen=()=>{byId("connection").textContent="WebSocket 已连接";};
+  p2.wire.onclose=()=>{p2.driving=false; p2.keys.clear(); byId("connection").textContent="WebSocket 已断开";};
+  p2.wire.onmessage=e=>{
+    const reply=JSON.parse(e.data);
+    p2.acks[reply.kind]=reply;
+    if(reply.kind==="claim" && reply.ok) {p2.driving=true; byId("status").textContent="驾驶权已取得";}
+    if(reply.kind==="kb_tick" && !reply.ok) byId("status").textContent="输入已失效";
+  };
+};
+p2.disconnect = () => p2.wire.close();
+p2.release = name => {
+  p2.keys.clear(); p2.driving=false; p2.seq=0; p2.edge=-1;
+  transmit("release",{name});
+  byId("status").textContent="驾驶权已交还";
+};
+p2.modeProbe = name => transmit("mode_probe",{name});
+byId("claim").onclick=()=>{delete p2.acks.claim; transmit("claim");};
+byId("stop").onclick=()=>{p2.driving=false; transmit("stop");};
+const edge = () => {
+  p2.edge += 1;
+  const gear=byId("gear").value;
+  transmit("kb_edge", {seq:p2.seq++,edge:p2.edge,keys:[...p2.keys,...(gear ? [gear] : [])]});
+};
+addEventListener("keydown", event=>{
+  if(!p2.driving || !event.isTrusted || event.repeat || !directions.has(event.code)) return;
+  event.preventDefault();
+  if(!p2.keys.has(event.code)) {p2.keys.add(event.code); edge();}
+});
+addEventListener("keyup", event=>{
+  if(!event.isTrusted || !directions.has(event.code)) return;
+  p2.mark("delivered_keyup",{code:event.code});
+  if(p2.driving && p2.keys.delete(event.code)) edge();
+});
+addEventListener("blur", event=>{p2.mark("blur",{trusted:event.isTrusted}); if(p2.driving) p2.release("blur");});
+document.addEventListener("visibilitychange", event=>{
+  if(document.hidden) {p2.mark("hidden",{trusted:event.isTrusted}); if(p2.driving) p2.release("hidden");}
+});
+addEventListener("pagehide", ()=>{if(p2.driving) p2.release("pagehide");});
+setInterval(()=>{
+  transmit("ping");
+  if(p2.driving) transmit("kb_tick",{seq:p2.seq++,edge:p2.edge});
+},50);
+p2.connect();
+</script>
+</html>

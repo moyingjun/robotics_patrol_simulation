@@ -1,0 +1,5 @@
+{
+  "version": "v3",
+  "min_side_px": 16,
+  "min_chroma_ratio": 0.15
+}

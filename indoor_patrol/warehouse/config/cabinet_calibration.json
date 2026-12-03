@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "image_size": [
+    1200,
+    600
+  ],
+  "qr_rect": [
+    96.0,
+    186.0,
+    228.0,
+    228.0
+  ],
+  "cells": {
+    "r1c1": [
+      480,
+      125,
+      575,
+      260
+    ],
+    "r1c2": [
+      655,
+      125,
+      750,
+      260
+    ],
+    "r1c3": [
+      830,
+      125,
+      925,
+      260
+    ],
+    "r1c4": [
+      1005,
+      125,
+      1100,
+      260
+    ],
+    "r2c1": [
+      480,
+      360,
+      575,
+      495
+    ],
+    "r2c2": [
+      655,
+      360,
+      750,
+      495
+    ],
+    "r2c3": [
+      830,
+      360,
+      925,
+      495
+    ],
+    "r2c4": [
+      1005,
+      360,
+      1100,
+      495
+    ]
+  },
+  "minimum_color_ratio": 0.65,
+  "minimum_cell_area_px": 100,
+  "empty_pattern": {
+    "tile_px": 20,
+    "minimum_correlation": 0.65,
+    "minimum_std": 12,
+    "maximum_shift_px": 8
+  },
+  "description": "Image geometry and known empty-surface texture only; no actual or planned slot contents."
+}

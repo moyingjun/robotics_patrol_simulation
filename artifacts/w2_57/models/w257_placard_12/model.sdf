@@ -1,0 +1,163 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="w257_placard_12">
+    <static>true</static>
+    <link name="link">
+      <visual name="marker_frame">
+        <pose>0.004 0 0 0 0 0</pose>
+        <geometry><box><size>0.002 0.352 0.352</size></box></geometry>
+        <material><ambient>0.03 0.03 0.03 1</ambient><diffuse>0.03 0.03 0.03 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_base">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.006 0.34 0.34</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.04 0.04 0.04 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m00">
+        <pose>-0.0045 0.1 0.1 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m01">
+        <pose>-0.0045 0.06 0.1 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m02">
+        <pose>-0.0045 0.02 0.1 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m03">
+        <pose>-0.0045 -0.02 0.1 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m04">
+        <pose>-0.0045 -0.06 0.1 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m05">
+        <pose>-0.0045 -0.1 0.1 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m10">
+        <pose>-0.0045 0.1 0.06 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m11">
+        <pose>-0.0045 0.06 0.06 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m12">
+        <pose>-0.0045 0.02 0.06 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m13">
+        <pose>-0.0045 -0.02 0.06 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m14">
+        <pose>-0.0045 -0.06 0.06 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m15">
+        <pose>-0.0045 -0.1 0.06 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m20">
+        <pose>-0.0045 0.1 0.02 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m24">
+        <pose>-0.0045 -0.06 0.02 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m25">
+        <pose>-0.0045 -0.1 0.02 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m30">
+        <pose>-0.0045 0.1 -0.02 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m32">
+        <pose>-0.0045 0.02 -0.02 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m35">
+        <pose>-0.0045 -0.1 -0.02 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m40">
+        <pose>-0.0045 0.1 -0.06 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m41">
+        <pose>-0.0045 0.06 -0.06 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m45">
+        <pose>-0.0045 -0.1 -0.06 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m50">
+        <pose>-0.0045 0.1 -0.1 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m51">
+        <pose>-0.0045 0.06 -0.1 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m52">
+        <pose>-0.0045 0.02 -0.1 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m53">
+        <pose>-0.0045 -0.02 -0.1 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m54">
+        <pose>-0.0045 -0.06 -0.1 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="marker_m55">
+        <pose>-0.0045 -0.1 -0.1 0 0 0</pose>
+        <geometry><box><size>0.003 0.04 0.04</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><specular>0 0 0 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="bracket">
+        <pose>0.018 0 -0.145 0 0 0</pose>
+        <geometry><box><size>0.03 0.02 0.06</size></box></geometry>
+        <material><ambient>0.55 0.55 0.58 1</ambient><diffuse>0.55 0.55 0.58 1</diffuse><specular>0.2 0.2 0.2 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="foot">
+        <pose>0.018 0 -0.176 0 0 0</pose>
+        <geometry><box><size>0.1 0.1 0.012</size></box></geometry>
+        <material><ambient>0.35 0.36 0.38 1</ambient><diffuse>0.35 0.36 0.38 1</diffuse><specular>0.2 0.2 0.2 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>W2.66 A2 只读地图验证页</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101418;
+      --panel: #171d23;
+      --line: #2b343d;
+      --text: #e6edf3;
+      --muted: #93a1ad;
+      --accent: #ffcc00;
+      --error: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 12px;
+      padding: 12px;
+    }
+    header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    h1 { font-size: 18px; margin: 0; letter-spacing: 0.02em; }
+    .hint { color: var(--muted); font-size: 12px; }
+    .stage {
+      position: relative;
+      min-height: 420px;
+      background: #0b0e11;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+    aside {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      min-width: 0;
+      overflow: auto;
+    }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 16px 0 8px; }
+    h2:first-child { margin-top: 0; }
+    .status {
+      padding: 8px 10px;
+      border-left: 3px solid var(--accent);
+      background: #1d242b;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .status.error { border-left-color: var(--error); color: #ffd0d0; }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font: 12px/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace;
+      color: #c9d5df;
+    }
+    label { display: block; margin: 8px 0 4px; color: var(--muted); font-size: 12px; }
+    input[type="file"] { width: 100%; font-size: 12px; color: var(--text); }
+    button {
+      margin-top: 10px;
+      background: #26313a;
+      color: var(--text);
+      border: 1px solid #3a4854;
+      border-radius: 6px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font: inherit;
+    }
+    button:hover { background: #303d48; }
+    .legend { display: grid; gap: 6px; }
+    .legend div { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    .swatch { width: 18px; height: 18px; border: 1px solid #606c78; border-radius: 3px; }
+    .note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+    @media (max-width: 900px) {
+      body { grid-template-columns: 1fr; grid-template-rows: auto minmax(360px, 60vh) auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>W2.66 A2 地图合同验证页</h1>
+    <span class="hint">同一份 OccupancyGrid → 同一套坐标/分类/渲染；只读，不发送导航目标。</span>
+  </header>
+
+  <main class="stage">
+    <canvas id="map" aria-label="OccupancyGrid 地图"></canvas>
+  </main>
+
+  <aside>
+    <h2>状态</h2>
+    <div id="status" class="status">初始化 ...</div>
+
+    <h2>地图元数据</h2>
+    <pre id="details">(尚未加载)</pre>
+
+    <h2>本地文件（无后端时使用）</h2>
+    <label for="metaFile">meta JSON（由 /api/map/meta 或 evidence/A2/w257_map_meta.json 提供）</label>
+    <input id="metaFile" type="file" accept=".json,application/json">
+    <label for="pngFile">地图 PNG（由 /api/map.png 或 W2.57 地图提供）</label>
+    <input id="pngFile" type="file" accept=".png,image/png">
+    <button id="reload" type="button">重新读取 API</button>
+    <p class="note">
+      也可以使用 <code>?meta=URL&amp;png=URL</code> 指定只读资源。
+      页面不会调用 NavigateToPose、NavigateThroughPoses 或 ComputePathToPose。
+    </p>
+
+    <h2>分类图例</h2>
+    <div class="legend">
+      <div><span class="swatch" style="background:#f8f8f8"></span>FREE（0..99）</div>
+      <div><span class="swatch" style="background:#96a0af"></span>UNKNOWN（-1）</div>
+      <div><span class="swatch" style="background:#141414"></span>OCCUPIED（&gt;=100）</div>
+    </div>
+
+    <h2>约定</h2>
+    <pre>u = gx / resolution
+v = height - gy / resolution
+v = height - 1 - j
+cell center: (i+0.5, j+0.5) * resolution</pre>
+  </aside>
+
+  <script src="map_viewer.js"></script>
+</body>
+</html>

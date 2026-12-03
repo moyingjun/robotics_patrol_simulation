@@ -1,0 +1,102 @@
+# W2.54-B2-D — compatibility map against W2.50 / W2.53.
+# Read-only reference: this file does not modify W2.50 or W2.53.
+
+schema: w254.b2d.w250_compat.v1
+date: "2026-11-20"
+
+source_references:
+  w250_scene_spec: artifacts/w2_50/scene_spec.json
+  w250_scene_gt: artifacts/w2_50/scene_ground_truth.json
+  w250_builder: artifacts/w2_50/tools/build_scene.py
+  w253_catalog: artifacts/w2_53/domain/catalog.json
+  w241_shelf: artifacts/w2_42a_w241_revision/models/w241_rack_a_m/model.sdf
+
+geometry_match:
+  legacy_dimensions_m: [0.42, 0.55, 0.30]
+  library_dimensions_m: [0.42, 0.55, 0.30]
+  match: true
+  marker_pattern_m: 0.24
+  marker_id_match: true
+  w250_plate_size_m: 0.24
+  library_plate_size_m: 0.28
+  library_quiet_zone_m: 0.02
+  plate_center_delta_m: 0.000
+  pattern_surface_delta_m: 0.0025
+  note: >-
+    The ArUco pattern stays 0.24 m; the library adds a 0.02 m white quiet zone
+    and a dark backplate. The white-plate centre is at the same 5 mm offset as
+    W2.50, so the marker-plate-centre GT is unchanged. The black module surface
+    moves about 2.5 mm forward (6 mm plate + 2 mm backplate vs W2.50's 10 mm
+    plate stack). This is below the W2.50 measurement noise but is stated for
+    completeness.
+
+bin_map:
+  - w250_bin_id: BIN-A-101
+    w250_slot: a_m_w1
+    w250_pose: [-4.25, -0.70, 0.58]
+    w253_sku: SKU-A-1001
+    b2d_sku: SKU-A-1001
+    marker_id: 10
+    b2d_model: models/b2d_bin_sku_a_1001
+    color_delta: "none (original W2.50 blue)"
+  - w250_bin_id: BIN-A-102
+    w250_slot: a_m_w3
+    w250_pose: [-4.25, 0.70, 0.58]
+    w253_sku: SKU-A-1002
+    b2d_sku: SKU-A-1002
+    marker_id: 11
+    b2d_model: models/b2d_bin_sku_a_1002
+    color_delta: "blue -> orange"
+  - w250_bin_id: BIN-B-201
+    w250_slot: b_m_w1
+    w250_pose: [-0.25, -0.80, 0.58]
+    w253_sku: SKU-B-2001
+    b2d_sku: SKU-B-2001
+    marker_id: 12
+    b2d_model: models/b2d_bin_sku_b_2001
+    color_delta: "blue -> green"
+  - w250_bin_id: BIN-B-202
+    w250_slot: b_m_w3
+    w250_pose: [-0.25, 0.60, 0.58]
+    w253_sku: SKU-B-2002
+    b2d_sku: SKU-B-2002
+    marker_id: 13
+    b2d_model: models/b2d_bin_sku_b_2002
+    color_delta: "blue -> red"
+  - w250_bin_id: BIN-C-301
+    w250_slot: c_m_w2
+    w250_pose: [3.75, 0.00, 0.58]
+    w253_sku: SKU-C-3001
+    b2d_sku: SKU-C-3001
+    marker_id: 14
+    b2d_model: models/b2d_bin_sku_c_3001
+    color_delta: "blue -> light teal"
+
+identity_order:
+  rule: "look up marker_bin before marker_slot"
+  bins: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  placards: [0, 1, 2, 3]
+  note: "New SKUs use 15-19; no collision with the five legacy bin IDs."
+
+integration_caveats:
+  - id: C-1
+    issue: "Library box models are dynamic (static=false, with collision and inertia); W2.50 boxes were static visual-only."
+    effect: "A direct include into the W2.50 scene will let physics settle the box."
+    action: "For a visual-only drop-in, add <static>true</static> in the include. For a dynamic drop-in, raise the centre z from 0.58 to 0.60 because the W2.41 front beam top is 0.45 m."
+  - id: C-2
+    issue: "W2.50's five legacy SKUs are all blue; the library changes four of them for colour separation."
+    effect: "If the production scene is migrated, W2.53's design_material_rgba no longer matches the rendered colour."
+    action: "Treat the colour change as a visual revision; update the catalog only with explicit authorisation. Do not rewrite w2_53/domain/catalog.json in place."
+  - id: C-3
+    issue: "The library adds a 0.02 m white quiet zone and a dark backplate."
+    effect: "The marker plane moves ~3 mm forward; the physical white plate is 0.28 m instead of 0.24 m."
+    action: "Use marker_size 0.24 for pose/scale calculations; use plate_size 0.28 only for ROI hints."
+  - id: C-4
+    issue: "W2.50 empty placards use marker IDs 0-3; the library keeps 0-9 reserved."
+    effect: "No collision; 4-9 are free for future empty bays."
+    action: "Keep the placard range separate from the bin range."
+
+non_goals:
+  - "No edit to indoor_patrol/warehouse/worlds/warehouse.sdf.xacro or any frozen production asset."
+  - "No edit to artifacts/w2_50/ or artifacts/w2_53/ files."
+  - "No claim that the W2.50 route or map remains valid with dynamic boxes; that requires a new run."

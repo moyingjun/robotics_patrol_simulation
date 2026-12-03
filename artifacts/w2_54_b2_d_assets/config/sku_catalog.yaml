@@ -1,0 +1,319 @@
+# W2.54-B2-D — warehouse material model library
+# Single source of truth for SKU identity, geometry, colour and stacking.
+#
+# Provenance: every number below is a DESIGN PARAMETER for simulation.
+# No vendor datasheet was used; nothing here should be quoted as a measured
+# product property. The five legacy SKUs reuse the W2.50 geometry and marker IDs.
+#
+# Local model frame: +x = depth (front is -x), +y = width, +z = up.
+# The ArUco pattern lives on the -x face unless label.side says otherwise.
+
+schema: w254.b2d.sku_catalog.v1
+date: "2026-11-20"
+status: "B2-D isolated asset line; production assets remain read-only"
+provenance:
+  default: DESIGN_PARAMETER
+  note: >-
+    Dimensions, masses, colours and stack limits are design parameters chosen for
+    a graduation-project simulation. They are not measured vendor data.
+
+dictionary: DICT_4X4_50
+marker_policy:
+  placard_range: [0, 9]
+  bin_range: [10, 39]
+  future_range: [40, 49]
+  legacy_placards: [0, 1, 2, 3]
+  legacy_bins: [10, 11, 12, 13, 14]
+  note: >-
+    Bins 10-14 are the W2.50 legacy identities. The gallery lineup reuses them;
+    additional instances take sequential IDs from 15 upward. Placards 0-3 stay
+    reserved for empty-slot placards so the W2.50 identity lookup order
+    (marker_bin before marker_slot) still works.
+
+materials:
+  plastic:
+    specular: 0.08
+    mu: 0.70
+    mu2: 0.65
+    description: "matte injection-moulded plastic; geometry-only detail, no texture maps"
+  metal:
+    specular: 0.55
+    mu: 0.45
+    mu2: 0.40
+    description: "painted sheet-metal case; geometry-only detail, no texture maps"
+  cardboard:
+    specular: 0.03
+    mu: 0.55
+    mu2: 0.50
+    description: "kraft corrugated carton; geometry-only detail, no texture maps"
+
+skus:
+  - sku_id: SKU-A-1001
+    name_zh: 中号蓝色周转箱
+    name_en: Medium blue tote
+    style: tote
+    object_class: tote
+    legacy: {w253_sku: SKU-A-1001, w250_bin_id: BIN-A-101, w250_marker_id: 10}
+    dimensions_m: {x: 0.42, y: 0.55, z: 0.30}
+    color: {name: blue, rgba: [0.13, 0.32, 0.55, 1.0]}
+    material: plastic
+    mass_kg: 2.4
+    mass_basis: DESIGN_ASSUMPTION
+    label: {side: "-x", marker_id: 10, marker_size_m: 0.24, plate_margin_m: 0.02, frame: true}
+    features:
+      corner_posts: true
+      corner_bumpers: false
+      ribs: 2
+      side_handles: true
+      lid_line: true
+      front_frame: false
+      rivets: false
+      top_handle_recess: false
+      tape_strip: false
+      flap_line: false
+    stacking: {stackable: true, max_stack: 2, max_load_kg: 15.0}
+    model: models/b2d_bin_sku_a_1001
+    notes: "Geometry and marker match W2.50 BIN-A-101; colour is the original W2.50 blue."
+
+  - sku_id: SKU-A-1002
+    name_zh: 中号橙色周转箱
+    name_en: Medium orange tote
+    style: tote
+    object_class: tote
+    legacy: {w253_sku: SKU-A-1002, w250_bin_id: BIN-A-102, w250_marker_id: 11}
+    dimensions_m: {x: 0.42, y: 0.55, z: 0.30}
+    color: {name: orange, rgba: [0.85, 0.40, 0.08, 1.0]}
+    material: plastic
+    mass_kg: 2.4
+    mass_basis: DESIGN_ASSUMPTION
+    label: {side: "-x", marker_id: 11, marker_size_m: 0.24, plate_margin_m: 0.02, frame: true}
+    features:
+      corner_posts: true
+      corner_bumpers: false
+      ribs: 2
+      side_handles: true
+      lid_line: true
+      front_frame: false
+      rivets: false
+      top_handle_recess: false
+      tape_strip: false
+      flap_line: false
+    stacking: {stackable: true, max_stack: 2, max_load_kg: 15.0}
+    model: models/b2d_bin_sku_a_1002
+    notes: "Legacy geometry and marker 11; colour changed from blue to orange for colour separation."
+
+  - sku_id: SKU-B-2001
+    name_zh: 中号绿色周转箱
+    name_en: Medium green tote
+    style: tote
+    object_class: tote
+    legacy: {w253_sku: SKU-B-2001, w250_bin_id: BIN-B-201, w250_marker_id: 12}
+    dimensions_m: {x: 0.42, y: 0.55, z: 0.30}
+    color: {name: green, rgba: [0.12, 0.48, 0.22, 1.0]}
+    material: plastic
+    mass_kg: 2.4
+    mass_basis: DESIGN_ASSUMPTION
+    label: {side: "-x", marker_id: 12, marker_size_m: 0.24, plate_margin_m: 0.02, frame: true}
+    features:
+      corner_posts: true
+      corner_bumpers: false
+      ribs: 2
+      side_handles: true
+      lid_line: true
+      front_frame: false
+      rivets: false
+      top_handle_recess: false
+      tape_strip: false
+      flap_line: false
+    stacking: {stackable: true, max_stack: 2, max_load_kg: 15.0}
+    model: models/b2d_bin_sku_b_2001
+    notes: "Legacy geometry and marker 12; colour changed from blue to green for colour separation."
+
+  - sku_id: SKU-B-2002
+    name_zh: 中号红色周转箱
+    name_en: Medium red tote
+    style: tote
+    object_class: tote
+    legacy: {w253_sku: SKU-B-2002, w250_bin_id: BIN-B-202, w250_marker_id: 13}
+    dimensions_m: {x: 0.42, y: 0.55, z: 0.30}
+    color: {name: red, rgba: [0.68, 0.10, 0.12, 1.0]}
+    material: plastic
+    mass_kg: 2.4
+    mass_basis: DESIGN_ASSUMPTION
+    label: {side: "-x", marker_id: 13, marker_size_m: 0.24, plate_margin_m: 0.02, frame: true}
+    features:
+      corner_posts: true
+      corner_bumpers: false
+      ribs: 2
+      side_handles: true
+      lid_line: true
+      front_frame: false
+      rivets: false
+      top_handle_recess: false
+      tape_strip: false
+      flap_line: false
+    stacking: {stackable: true, max_stack: 2, max_load_kg: 15.0}
+    model: models/b2d_bin_sku_b_2002
+    notes: "Legacy geometry and marker 13; colour changed from blue to red for colour separation."
+
+  - sku_id: SKU-C-3001
+    name_zh: 中号青色周转箱
+    name_en: Medium teal tote
+    style: tote
+    object_class: tote
+    legacy: {w253_sku: SKU-C-3001, w250_bin_id: BIN-C-301, w250_marker_id: 14}
+    dimensions_m: {x: 0.42, y: 0.55, z: 0.30}
+    color: {name: light_teal, rgba: [0.30, 0.78, 0.78, 1.0]}
+    material: plastic
+    mass_kg: 2.4
+    mass_basis: DESIGN_ASSUMPTION
+    label: {side: "-x", marker_id: 14, marker_size_m: 0.24, plate_margin_m: 0.02, frame: true}
+    features:
+      corner_posts: true
+      corner_bumpers: false
+      ribs: 2
+      side_handles: true
+      lid_line: true
+      front_frame: false
+      rivets: false
+      top_handle_recess: false
+      tape_strip: false
+      flap_line: false
+    stacking: {stackable: true, max_stack: 2, max_load_kg: 15.0}
+    model: models/b2d_bin_sku_c_3001
+    notes: "Legacy geometry and marker 14; colour changed from blue to teal for colour separation."
+
+  - sku_id: SKU-D-4001
+    name_zh: 小号黄绿色零件箱
+    name_en: Small yellow-green parts bin
+    style: small_bin
+    object_class: bin
+    legacy: null
+    dimensions_m: {x: 0.30, y: 0.40, z: 0.20}
+    color: {name: yellow_green, rgba: [0.75, 0.85, 0.05, 1.0]}
+    material: plastic
+    mass_kg: 1.0
+    mass_basis: DESIGN_ASSUMPTION
+    label: {side: "-x", marker_id: 15, marker_size_m: 0.14, plate_margin_m: 0.02, frame: true}
+    features:
+      corner_posts: true
+      corner_bumpers: false
+      ribs: 1
+      side_handles: true
+      lid_line: true
+      front_frame: false
+      rivets: false
+      top_handle_recess: false
+      tape_strip: false
+      flap_line: false
+    stacking: {stackable: true, max_stack: 3, max_load_kg: 6.0}
+    model: models/b2d_bin_sku_d_4001
+    notes: "New small bin. 0.14 m marker is reliable only at shorter range; see vision_profile.yaml."
+
+  - sku_id: SKU-E-5001
+    name_zh: 大号紫色周转箱
+    name_en: Large purple tote
+    style: large_tote
+    object_class: tote
+    legacy: null
+    dimensions_m: {x: 0.60, y: 0.40, z: 0.32}
+    color: {name: purple, rgba: [0.40, 0.18, 0.55, 1.0]}
+    material: plastic
+    mass_kg: 3.2
+    mass_basis: DESIGN_ASSUMPTION
+    label: {side: "-x", marker_id: 16, marker_size_m: 0.24, plate_margin_m: 0.02, frame: true}
+    features:
+      corner_posts: true
+      corner_bumpers: false
+      ribs: 3
+      side_handles: true
+      lid_line: true
+      front_frame: false
+      rivets: false
+      top_handle_recess: false
+      tape_strip: false
+      flap_line: false
+    stacking: {stackable: true, max_stack: 2, max_load_kg: 20.0}
+    model: models/b2d_bin_sku_e_5001
+    notes: "New large tote; 0.60 m depth still fits the 1.00 m shelf with 0.02 m front setback."
+
+  - sku_id: SKU-F-6001
+    name_zh: 灰色金属箱
+    name_en: Grey metal case
+    style: metal_case
+    object_class: case
+    legacy: null
+    dimensions_m: {x: 0.50, y: 0.35, z: 0.25}
+    color: {name: grey, rgba: [0.55, 0.57, 0.62, 1.0]}
+    material: metal
+    mass_kg: 8.0
+    mass_basis: DESIGN_ASSUMPTION
+    label: {side: "-x", marker_id: 17, marker_size_m: 0.18, plate_margin_m: 0.02, frame: true}
+    features:
+      corner_posts: false
+      corner_bumpers: true
+      ribs: 0
+      side_handles: false
+      lid_line: false
+      front_frame: false
+      rivets: true
+      top_handle_recess: true
+      tape_strip: false
+      flap_line: false
+    stacking: {stackable: true, max_stack: 2, max_load_kg: 16.0}
+    model: models/b2d_bin_sku_f_6001
+    notes: "Metal appearance via low-roughness material and geometric details; no PBR texture maps."
+
+  - sku_id: SKU-G-7001
+    name_zh: 高瘦黑色料箱
+    name_en: Tall black bin
+    style: tall_bin
+    object_class: bin
+    legacy: null
+    dimensions_m: {x: 0.40, y: 0.30, z: 0.45}
+    color: {name: black, rgba: [0.07, 0.07, 0.08, 1.0]}
+    material: plastic
+    mass_kg: 2.0
+    mass_basis: DESIGN_ASSUMPTION
+    label: {side: "-x", marker_id: 18, marker_size_m: 0.16, plate_margin_m: 0.02, frame: true}
+    features:
+      corner_posts: true
+      corner_bumpers: false
+      ribs: 2
+      side_handles: true
+      lid_line: true
+      front_frame: false
+      rivets: false
+      top_handle_recess: false
+      tape_strip: false
+      flap_line: false
+    stacking: {stackable: true, max_stack: 1, max_load_kg: 6.0}
+    model: models/b2d_bin_sku_g_7001
+    notes: "Tall bin: two units exceed the 0.78 m shelf clear height, so max_stack is 1."
+
+  - sku_id: SKU-H-8001
+    name_zh: 牛皮纸箱
+    name_en: Kraft carton
+    style: carton
+    object_class: carton
+    legacy: null
+    dimensions_m: {x: 0.55, y: 0.45, z: 0.35}
+    color: {name: brown, rgba: [0.50, 0.34, 0.18, 1.0]}
+    material: cardboard
+    mass_kg: 1.2
+    mass_basis: DESIGN_ASSUMPTION
+    label: {side: "-x", marker_id: 19, marker_size_m: 0.20, plate_margin_m: 0.02, frame: true}
+    features:
+      corner_posts: false
+      corner_bumpers: false
+      ribs: 0
+      side_handles: false
+      lid_line: false
+      front_frame: false
+      rivets: false
+      top_handle_recess: false
+      tape_strip: true
+      flap_line: true
+    stacking: {stackable: true, max_stack: 2, max_load_kg: 8.0}
+    model: models/b2d_bin_sku_h_8001
+    notes: "Kraft carton; brown is close to the orange hue, so OpenCV should use S/V and the marker."

@@ -1,0 +1,28 @@
+{
+  "rack_id": "A",
+  "origin": [
+    -4.27,
+    1.18,
+    0.57
+  ],
+  "rows": 1,
+  "columns": 2,
+  "column_pitch": 0.36,
+  "row_pitch": 0.24,
+  "box_size": [
+    0.2,
+    0.26,
+    0.18
+  ],
+  "label_side_m": 0.14,
+  "catalog": {
+    "BOX001": {
+      "sku": "SKU-001",
+      "color": "blue"
+    },
+    "BOX002": {
+      "sku": "SKU-002",
+      "color": "blue"
+    }
+  }
+}

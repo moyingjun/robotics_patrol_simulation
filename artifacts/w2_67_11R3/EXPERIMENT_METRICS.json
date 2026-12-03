@@ -1,0 +1,6704 @@
+{
+  "schema": "w2.67-11r3.thesis.v1",
+  "measurement": {
+    "same_start_m": 0.05,
+    "same_start_yaw_rad": 0.1,
+    "return_to_actual_start_m": 0.1,
+    "return_to_actual_start_yaw_rad": 0.15,
+    "max_sample_offset_sim_s": 0.25
+  },
+  "random_stability_r2": {
+    "attempts": 12,
+    "seeds": 10,
+    "completed": 10,
+    "actual_home_completed": 10,
+    "first_attempts": 10,
+    "first_completed": 8,
+    "retries": 2,
+    "retry_completed": 2,
+    "interrupted_motion": 1,
+    "statistics_completed": {
+      "duration": {
+        "n": 10,
+        "mean": 84.463
+      },
+      "actual_distance": {
+        "n": 10,
+        "mean": 8.290601381424661
+      },
+      "recovery_count": {
+        "n": 10,
+        "mean": 0
+      },
+      "vision_frames": {
+        "n": 10,
+        "mean": 248.5
+      }
+    },
+    "rows": [
+      "1879e1204f8e4d009bb8ed8555af4f7b",
+      "20b39705e24746a797cd89056bd8a3b0",
+      "b50ff45907e44032971dac3f50ce6fcb",
+      "e83c1ec40581419f846d14c63870aadc",
+      "605d0a2725b94ceca99f09f47acecb49",
+      "b7efaac9cf764e688e0f843bff786e26",
+      "3ddf4557409d4b03a0ca92704b522558",
+      "bf4c6b2b21b8431fa60f15a682b70d38",
+      "3c5330e93b79424aaa46cd1e5a00d17b",
+      "62e1dc4a7b964f599ba2a936336b448a",
+      "799c67b48a654d298ecde95e308116ba",
+      "ec6a98b3f2ad4137ac9b8e07a1309140"
+    ]
+  },
+  "clear_comparison_r2": {
+    "all_complete_pairs": {
+      "fixed": {
+        "n": 10,
+        "home_gt": 10,
+        "correct_inventory": 24,
+        "planned_distance": {
+          "n": 10,
+          "mean": 7.655849928488676
+        },
+        "actual_distance": {
+          "n": 10,
+          "mean": 8.134390073651273
+        },
+        "duration": {
+          "n": 10,
+          "mean": 83.49
+        },
+        "planning_seconds": {
+          "n": 10,
+          "mean": 4.3668962520983765
+        }
+      },
+      "dynamic": {
+        "n": 10,
+        "home_gt": 10,
+        "correct_inventory": 24,
+        "planned_distance": {
+          "n": 10,
+          "mean": 7.784843688064659
+        },
+        "actual_distance": {
+          "n": 10,
+          "mean": 8.290601381424661
+        },
+        "duration": {
+          "n": 10,
+          "mean": 84.463
+        },
+        "planning_seconds": {
+          "n": 10,
+          "mean": 5.470169393100514
+        }
+      }
+    },
+    "matched_actual_start": {
+      "fixed": {
+        "n": 8,
+        "home_gt": 8,
+        "correct_inventory": 19,
+        "planned_distance": {
+          "n": 8,
+          "mean": 8.048038386518007
+        },
+        "actual_distance": {
+          "n": 8,
+          "mean": 8.528763453072315
+        },
+        "duration": {
+          "n": 8,
+          "mean": 85.6475
+        },
+        "planning_seconds": {
+          "n": 8,
+          "mean": 4.462896948747584
+        }
+      },
+      "dynamic": {
+        "n": 8,
+        "home_gt": 8,
+        "correct_inventory": 19,
+        "planned_distance": {
+          "n": 8,
+          "mean": 8.225514418844218
+        },
+        "actual_distance": {
+          "n": 8,
+          "mean": 8.77017222665758
+        },
+        "duration": {
+          "n": 8,
+          "mean": 85.865
+        },
+        "planning_seconds": {
+          "n": 8,
+          "mean": 5.868165117875833
+        }
+      }
+    }
+  },
+  "obstacle_comparison_r3": {
+    "B": {
+      "arms": {
+        "dynamic": {
+          "experiment_id": "15284ce056c14d6287bd4a9d08da4984",
+          "final_status": "COMPLETED",
+          "map_id": "sha256:a260b3827beefb83",
+          "actual_distance": 4.235585782265927,
+          "planned_distance": 4.12838755888804,
+          "planned_legs": [
+            {
+              "from": "START",
+              "to": "vp_A1_0081",
+              "length_m": 2.051800748546515
+            },
+            {
+              "from": "vp_A1_0081",
+              "to": "HOME",
+              "length_m": 2.0765868103415244
+            }
+          ],
+          "planning_seconds": 3.7118621039990103,
+          "observation_success": true,
+          "home_gt_pass": true,
+          "recovery_count": 0,
+          "recovery_duration_s": [],
+          "return_home_error": {
+            "position_m": 0.06497576471269914,
+            "yaw_rad": 0.01742
+          },
+          "fixture_center_distances": [
+            {
+              "fixture_map": [
+                1.25,
+                -0.6
+              ],
+              "nearest_actual_center_m": 0.9086036814805453,
+              "nearest_planned_center_m": 0.8414867794564571
+            }
+          ]
+        },
+        "fixed": {
+          "experiment_id": "w260_20261127_033527_w211r3_29976-fixed-B-rejected",
+          "final_status": "PREVIEW_REJECTED",
+          "map_id": "sha256:a260b3827beefb83",
+          "actual_distance": null,
+          "planned_distance": null,
+          "planned_legs": null,
+          "planning_seconds": null,
+          "observation_success": false,
+          "home_gt_pass": null,
+          "recovery_count": null,
+          "recovery_duration_s": null,
+          "return_home_error": null,
+          "fixture_center_distances": null
+        }
+      },
+      "same_measured_start": {
+        "position_m": 1.8336739980998055e-05,
+        "yaw_rad": 3.717743667515158e-06
+      },
+      "matched": true,
+      "same_map_and_targets": true
+    },
+    "C": {
+      "arms": {
+        "dynamic": {
+          "experiment_id": "0deeb1b9715f4b00a012b39351accabb",
+          "final_status": "COMPLETED",
+          "map_id": "sha256:a260b3827beefb83",
+          "actual_distance": 11.399079430865834,
+          "planned_distance": 9.783412120109348,
+          "planned_legs": [
+            {
+              "from": "START",
+              "to": "vp_A2_0081",
+              "length_m": 4.701576018856572
+            },
+            {
+              "from": "vp_A2_0081",
+              "to": "vp_B1_0035",
+              "length_m": 1.8860364947464883
+            },
+            {
+              "from": "vp_B1_0035",
+              "to": "HOME",
+              "length_m": 3.1957996065062892
+            }
+          ],
+          "planning_seconds": 4.579769347001275,
+          "observation_success": true,
+          "home_gt_pass": true,
+          "recovery_count": 0,
+          "recovery_duration_s": [],
+          "return_home_error": {
+            "position_m": 0.07278633113435531,
+            "yaw_rad": 0.041749999999999995
+          },
+          "fixture_center_distances": [
+            {
+              "fixture_map": [
+                2.16,
+                -0.42
+              ],
+              "nearest_actual_center_m": 0.8584066751837381,
+              "nearest_planned_center_m": 0.8915734186359977
+            },
+            {
+              "fixture_map": [
+                3.57,
+                0.54
+              ],
+              "nearest_actual_center_m": 0.7202466591383815,
+              "nearest_planned_center_m": 0.06755945814985954
+            }
+          ]
+        },
+        "fixed": {
+          "experiment_id": "de797a33e0834e0d979b25d87e550a99",
+          "final_status": "REPLAN_REQUIRED",
+          "map_id": "sha256:a260b3827beefb83",
+          "actual_distance": 9.18271451577181,
+          "planned_distance": 9.589320420746255,
+          "planned_legs": [
+            {
+              "from": "START",
+              "to": "obs_A2",
+              "length_m": 4.320419376944255
+            },
+            {
+              "from": "obs_A2",
+              "to": "obs_B1",
+              "length_m": 1.2140000983477695
+            },
+            {
+              "from": "obs_B1",
+              "to": "HOME",
+              "length_m": 4.054900945454231
+            }
+          ],
+          "planning_seconds": 4.536662351005361,
+          "observation_success": false,
+          "home_gt_pass": true,
+          "recovery_count": 0,
+          "recovery_duration_s": [],
+          "return_home_error": {
+            "position_m": 0.05998008002662226,
+            "yaw_rad": 0.02919
+          },
+          "fixture_center_distances": [
+            {
+              "fixture_map": [
+                2.16,
+                -0.42
+              ],
+              "nearest_actual_center_m": 0.8126439072558165,
+              "nearest_planned_center_m": 0.8290338539614143
+            },
+            {
+              "fixture_map": [
+                3.57,
+                0.54
+              ],
+              "nearest_actual_center_m": 0.8502221121565822,
+              "nearest_planned_center_m": 0.059085036482203146
+            }
+          ]
+        }
+      },
+      "same_measured_start": {
+        "position_m": 0.0,
+        "yaw_rad": 0.0
+      },
+      "matched": true,
+      "same_map_and_targets": true
+    }
+  },
+  "stop_regressions": [
+    {
+      "case": "normal",
+      "status": "PASS",
+      "mission_id": "c8dcacd5c1b04f8f9bdb340fb51f2f22",
+      "run_id": "w260_20261127_031213_w211r3_1257",
+      "source": "runs/w260_20261127_031213_w211r3_1257",
+      "active_uuids": [
+        "5f69398118a245bf9d5c7e6b127955b2"
+      ],
+      "cancel_verified_uuids": [
+        "5f69398118a245bf9d5c7e6b127955b2"
+      ],
+      "old_recovery_uuid": null,
+      "action_results": {
+        "5f69398118a245bf9d5c7e6b127955b2": 5
+      },
+      "stop_result": "STOPPED_SETTLED",
+      "joint_window_s": 2.0085701099960716,
+      "snapshot_before_stop": 85.254,
+      "budget_event": {},
+      "budget_result": {},
+      "scoped_teardown": true,
+      "sample_events": {
+        "latch_observed": 1,
+        "stop_phase": 6,
+        "cancel_request": 3,
+        "action_status": 2,
+        "cancel_response": 3,
+        "odom": 72,
+        "cmd_vel": 57,
+        "action_result": 1,
+        "gazebo_gt": 6,
+        "settle_check": 1,
+        "navigation_stop": 1
+      }
+    },
+    {
+      "case": "recovery",
+      "status": "PASS",
+      "mission_id": "f2999f1b81a24452a80e929b5b1d482f",
+      "run_id": "w260_20261127_031431_w211r3_25880",
+      "source": "runs/w260_20261127_031431_w211r3_25880",
+      "active_uuids": [
+        "3e03fbc3618f45ba9c6b36cdf8f88565"
+      ],
+      "cancel_verified_uuids": [
+        "3e03fbc3618f45ba9c6b36cdf8f88565"
+      ],
+      "old_recovery_uuid": "0390de580d244f3786a21a760a0f12c1",
+      "action_results": {
+        "3e03fbc3618f45ba9c6b36cdf8f88565": 5
+      },
+      "stop_result": "STOPPED_SETTLED",
+      "joint_window_s": 2.0269639370017103,
+      "snapshot_before_stop": 104.94,
+      "budget_event": {},
+      "budget_result": {},
+      "scoped_teardown": true,
+      "sample_events": {
+        "latch_observed": 1,
+        "stop_phase": 6,
+        "cancel_request": 3,
+        "action_status": 2,
+        "odom": 65,
+        "cmd_vel": 51,
+        "cancel_response": 3,
+        "action_result": 1,
+        "gazebo_gt": 5,
+        "settle_check": 2,
+        "navigation_stop": 1
+      }
+    },
+    {
+      "case": "long",
+      "status": "PASS",
+      "mission_id": "4e0ba792e2d74fcca1d050faa6535bca",
+      "run_id": "w260_20261127_032219_w211r3_7654",
+      "source": "runs/w260_20261127_032219_w211r3_7654",
+      "active_uuids": [
+        "895120e466404acc8618e573b8d6d38d"
+      ],
+      "cancel_verified_uuids": [
+        "895120e466404acc8618e573b8d6d38d"
+      ],
+      "old_recovery_uuid": null,
+      "action_results": {
+        "895120e466404acc8618e573b8d6d38d": 5
+      },
+      "stop_result": "STOPPED_SETTLED",
+      "joint_window_s": 2.009067248000065,
+      "snapshot_before_stop": 634.602,
+      "budget_event": {},
+      "budget_result": {},
+      "scoped_teardown": true,
+      "sample_events": {
+        "latch_observed": 1,
+        "stop_phase": 6,
+        "cancel_request": 3,
+        "action_status": 2,
+        "cancel_response": 3,
+        "odom": 72,
+        "cmd_vel": 58,
+        "action_result": 1,
+        "gazebo_gt": 6,
+        "settle_check": 1,
+        "navigation_stop": 1
+      }
+    },
+    {
+      "case": "near_limit",
+      "status": "PASS",
+      "mission_id": "b6881026d87e41d1b10353f7a939252e",
+      "run_id": "w260_20261127_031710_w211r3_11219",
+      "source": "runs/w260_20261127_031710_w211r3_11219",
+      "active_uuids": [
+        "a1fff6449807429387d369fd95c08fee"
+      ],
+      "cancel_verified_uuids": [
+        "a1fff6449807429387d369fd95c08fee"
+      ],
+      "old_recovery_uuid": null,
+      "action_results": {
+        "a1fff6449807429387d369fd95c08fee": 5
+      },
+      "stop_result": "STOPPED_SETTLED",
+      "joint_window_s": 2.2450386290001916,
+      "snapshot_before_stop": null,
+      "budget_event": {
+        "event": "simulation_budget_reached",
+        "sim_s": 175.002,
+        "monotonic": 53069.489944413,
+        "limit_sim_s": 175.0
+      },
+      "budget_result": {
+        "event": "stop_proof_finished",
+        "sim_s": 177.741,
+        "monotonic": 53072.562057582,
+        "limit_sim_s": 175.0,
+        "errors": []
+      },
+      "scoped_teardown": true,
+      "sample_events": {
+        "latch_observed": 1,
+        "stop_phase": 6,
+        "cancel_request": 3,
+        "action_status": 2,
+        "odom": 75,
+        "cancel_response": 3,
+        "action_result": 1,
+        "cmd_vel": 59,
+        "gazebo_gt": 6,
+        "settle_check": 1,
+        "navigation_stop": 1
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "ad263012bf0445809e796149391f1b5c",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 418,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "fixed",
+      "target_bins": [
+        "B1-L2-C2",
+        "B2-L2-C1"
+      ],
+      "viewpoint_candidates": 2,
+      "selected_viewpoints": [
+        {
+          "id": "obs_B2",
+          "xy": [
+            1.25,
+            0.6
+          ],
+          "yaw": -1.570796
+        },
+        {
+          "id": "obs_B1",
+          "xy": [
+            3.95,
+            0.6
+          ],
+          "yaw": -1.570796
+        }
+      ],
+      "planned_distance": 8.120657420852009,
+      "actual_distance": 8.643433404590807,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "obs_B2",
+          "length_m": 1.371875889627955
+        },
+        {
+          "from": "obs_B2",
+          "to": "obs_B1",
+          "length_m": 2.685999959766906
+        },
+        {
+          "from": "obs_B1",
+          "to": "HOME",
+          "length_m": 4.0627815714571485
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "B1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-108",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 27,
+          "unknown_reason": null,
+          "last_seen_sim": 1206.627,
+          "last_decidable_sim": 1206.627,
+          "evidence": "patrol/obs_B1_a1_ffe0e8.jsonl",
+          "station": "obs_B1",
+          "viewpoint": "obs_B1",
+          "candidate_map": [
+            3.95,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L2-C1",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 1171.626,
+          "last_decidable_sim": 1171.626,
+          "evidence": "patrol/obs_B2_a1_04a755.jsonl",
+          "station": "obs_B2",
+          "viewpoint": "obs_B2",
+          "candidate_map": [
+            1.25,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.03446055716322611,
+        "yaw_rad": 0.04575
+      },
+      "duration": 82.75,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 7.352897649994702,
+      "vision_frames": 235,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1141.512,
+        "x": -2.667,
+        "y": 0.0269,
+        "z": 0.01,
+        "yaw": 0.02639
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1224.246,
+        "x": -2.6333,
+        "y": 0.0341,
+        "z": 0.01,
+        "yaw": -0.01936
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/ad263012bf0445809e796149391f1b5c",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 1,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.034195467535917304,
+        "yaw_rad": 0.04356
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "1879e1204f8e4d009bb8ed8555af4f7b",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 418,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "B1-L2-C2",
+        "B2-L2-C1"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_B2_0075",
+          "xy": [
+            1.85,
+            1.01
+          ],
+          "yaw": -1.6408
+        },
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 6.436503185218019,
+      "actual_distance": 6.949528750426368,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_B2_0075",
+          "length_m": 2.115312155691894
+        },
+        {
+          "from": "vp_B2_0075",
+          "to": "vp_B1_0035",
+          "length_m": 1.1278567100864776
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "B1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-108",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 27,
+          "unknown_reason": null,
+          "last_seen_sim": 1307.877,
+          "last_decidable_sim": 1307.877,
+          "evidence": "patrol/vp_B1_0035_a1_44698b.jsonl",
+          "station": "vp_B1_0035",
+          "viewpoint": "vp_B1_0035",
+          "candidate_map": [
+            2.99,
+            1.01
+          ],
+          "candidate_yaw": -1.37936,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L2-C1",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 1277.877,
+          "last_decidable_sim": 1277.877,
+          "evidence": "patrol/vp_B2_0075_a1_0610b9.jsonl",
+          "station": "vp_B2_0075",
+          "viewpoint": "vp_B2_0075",
+          "candidate_map": [
+            1.85,
+            1.01
+          ],
+          "candidate_yaw": -1.6408,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.01275343091093515,
+        "yaw_rad": 0.00672
+      },
+      "duration": 78.45,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 4.79523433400027,
+      "vision_frames": 244,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1245.198,
+        "x": -2.6333,
+        "y": 0.0327,
+        "z": 0.01,
+        "yaw": -0.01717
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1323.621,
+        "x": -2.6386,
+        "y": 0.0211,
+        "z": 0.01,
+        "yaw": -0.02389
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/1879e1204f8e4d009bb8ed8555af4f7b",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 1,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.034195467535917304,
+        "yaw_rad": 0.04356
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "20b39705e24746a797cd89056bd8a3b0",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 503,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A1-L1-C2",
+        "B1-L1-C1"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A1_0081",
+          "xy": [
+            1.85,
+            -0.01
+          ],
+          "yaw": 1.5008
+        },
+        {
+          "id": "vp_B1_0063",
+          "xy": [
+            4.55,
+            0.01
+          ],
+          "yaw": -1.6408
+        }
+      ],
+      "planned_distance": 9.088726190397006,
+      "actual_distance": 9.600863551965869,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A1_0081",
+          "length_m": 1.8373630757087045
+        },
+        {
+          "from": "vp_A1_0081",
+          "to": "vp_B1_0063",
+          "length_m": 2.6873630252812606
+        },
+        {
+          "from": "vp_B1_0063",
+          "to": "HOME",
+          "length_m": 4.564000089407041
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A1-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 1375.752,
+          "last_decidable_sim": 1375.752,
+          "evidence": "patrol/vp_A1_0081_a1_b9e032.jsonl",
+          "station": "vp_A1_0081",
+          "viewpoint": "vp_A1_0081",
+          "candidate_map": [
+            1.85,
+            -0.01
+          ],
+          "candidate_yaw": 1.5008,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-106",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 25,
+          "unknown_reason": null,
+          "last_seen_sim": 1413.876,
+          "last_decidable_sim": 1413.876,
+          "evidence": "patrol/vp_B1_0063_a1_ae4dd8.jsonl",
+          "station": "vp_B1_0063",
+          "viewpoint": "vp_B1_0063",
+          "candidate_map": [
+            4.55,
+            0.01
+          ],
+          "candidate_yaw": -1.6408,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.02741422988157792,
+        "yaw_rad": 0.04239
+      },
+      "duration": 85.64,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 5.377908959002525,
+      "vision_frames": 230,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1347.621,
+        "x": -2.6386,
+        "y": 0.0198,
+        "z": 0.01,
+        "yaw": -0.02249
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1433.289,
+        "x": -2.6361,
+        "y": -0.0075,
+        "z": 0.01,
+        "yaw": 0.0199
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/20b39705e24746a797cd89056bd8a3b0",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 2,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.02671722290957651,
+        "yaw_rad": 0.04239
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "970eb9b0cb6f4f6aa1e810819d5a3c22",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 503,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "fixed",
+      "target_bins": [
+        "A1-L1-C2",
+        "B1-L1-C1"
+      ],
+      "viewpoint_candidates": 2,
+      "selected_viewpoints": [
+        {
+          "id": "obs_A1",
+          "xy": [
+            1.25,
+            -0.6
+          ],
+          "yaw": 1.570796
+        },
+        {
+          "id": "obs_B1",
+          "xy": [
+            3.95,
+            0.6
+          ],
+          "yaw": -1.570796
+        }
+      ],
+      "planned_distance": 8.46232634536188,
+      "actual_distance": 9.00427162614034,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "obs_A1",
+          "length_m": 1.4323362344927433
+        },
+        {
+          "from": "obs_A1",
+          "to": "obs_B1",
+          "length_m": 2.9672085394119883
+        },
+        {
+          "from": "obs_B1",
+          "to": "HOME",
+          "length_m": 4.0627815714571485
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A1-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 1493.877,
+          "last_decidable_sim": 1493.877,
+          "evidence": "patrol/obs_A1_a1_1326ce.jsonl",
+          "station": "obs_A1",
+          "viewpoint": "obs_A1",
+          "candidate_map": [
+            1.25,
+            -0.6
+          ],
+          "candidate_yaw": 1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-106",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 25,
+          "unknown_reason": null,
+          "last_seen_sim": 1531.125,
+          "last_decidable_sim": 1531.125,
+          "evidence": "patrol/obs_B1_a1_6a77eb.jsonl",
+          "station": "obs_B1",
+          "viewpoint": "obs_B1",
+          "candidate_map": [
+            3.95,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.03212242207555338,
+        "yaw_rad": 0.03147
+      },
+      "duration": 84.88,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 6.3301107169972965,
+      "vision_frames": 227,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1464.15,
+        "x": -2.6361,
+        "y": -0.0068,
+        "z": 0.01,
+        "yaw": 0.0199
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1549.068,
+        "x": -2.6178,
+        "y": 0.0196,
+        "z": 0.01,
+        "yaw": -0.01157
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/970eb9b0cb6f4f6aa1e810819d5a3c22",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 2,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.02671722290957651,
+        "yaw_rad": 0.04239
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "861d768471aa458e843a33d0d4a29239",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 619,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "fixed",
+      "target_bins": [
+        "B2-L1-C1",
+        "B2-L2-C1"
+      ],
+      "viewpoint_candidates": 1,
+      "selected_viewpoints": [
+        {
+          "id": "obs_B2",
+          "xy": [
+            1.25,
+            0.6
+          ],
+          "yaw": -1.570796
+        }
+      ],
+      "planned_distance": 2.7810943615006716,
+      "actual_distance": null,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "obs_B2",
+          "length_m": 1.371875889627955
+        },
+        {
+          "from": "obs_B2",
+          "to": "HOME",
+          "length_m": 1.4092184718727168
+        }
+      ],
+      "observation_success": false,
+      "inventory_results": [],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": null,
+      "duration": null,
+      "duration_clock": "simulation",
+      "final_status": "FAILED",
+      "version": "R2",
+      "planning_seconds": 6.227699319002568,
+      "vision_frames": null,
+      "ground_start": null,
+      "ground_end": null,
+      "manager_home": null,
+      "home_gt_pass": null,
+      "duplicated_verified_slots": [],
+      "worker_exit": null,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 0,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/861d768471aa458e843a33d0d4a29239",
+      "pose_source": null,
+      "pair": 3,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": null
+    },
+    {
+      "experiment_id": "b50ff45907e44032971dac3f50ce6fcb",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 619,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "B2-L1-C1",
+        "B2-L2-C1"
+      ],
+      "viewpoint_candidates": 147,
+      "selected_viewpoints": [
+        {
+          "id": "vp_B2_0035",
+          "xy": [
+            1.49,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 3.604577605922611,
+      "actual_distance": null,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_B2_0035",
+          "length_m": 1.7833182220260966
+        },
+        {
+          "from": "vp_B2_0035",
+          "to": "HOME",
+          "length_m": 1.8212593838965145
+        }
+      ],
+      "observation_success": false,
+      "inventory_results": [],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": null,
+      "duration": null,
+      "duration_clock": "simulation",
+      "final_status": "FAILED",
+      "version": "R2",
+      "planning_seconds": 5.108070320995466,
+      "vision_frames": null,
+      "ground_start": null,
+      "ground_end": null,
+      "manager_home": null,
+      "home_gt_pass": null,
+      "duplicated_verified_slots": [],
+      "worker_exit": null,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 0,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/b50ff45907e44032971dac3f50ce6fcb",
+      "pose_source": null,
+      "pair": 3,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": null
+    },
+    {
+      "experiment_id": "e83c1ec40581419f846d14c63870aadc",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 731,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A1-L2-C2",
+        "B2-L2-C1"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_B2_0035",
+          "xy": [
+            1.49,
+            1.01
+          ],
+          "yaw": -1.37936
+        },
+        {
+          "id": "vp_A1_0027",
+          "xy": [
+            1.49,
+            -1.01
+          ],
+          "yaw": 1.37936
+        }
+      ],
+      "planned_distance": 5.637732074664337,
+      "actual_distance": 6.071079929209744,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_B2_0035",
+          "length_m": 1.7833182220260966
+        },
+        {
+          "from": "vp_B2_0035",
+          "to": "vp_A1_0027",
+          "length_m": 2.0260000821283257
+        },
+        {
+          "from": "vp_A1_0027",
+          "to": "HOME",
+          "length_m": 1.828413770509914
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-103",
+          "sku_id": "SKU-B-2001",
+          "marker_id": 22,
+          "unknown_reason": null,
+          "last_seen_sim": 1686.0,
+          "last_decidable_sim": 1686.0,
+          "evidence": "patrol/vp_A1_0027_a1_cfc82b.jsonl",
+          "station": "vp_A1_0027",
+          "viewpoint": "vp_A1_0027",
+          "candidate_map": [
+            1.49,
+            -1.01
+          ],
+          "candidate_yaw": 1.37936,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L2-C1",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 1656.627,
+          "last_decidable_sim": 1656.627,
+          "evidence": "patrol/vp_B2_0035_a1_d07e2e.jsonl",
+          "station": "vp_B2_0035",
+          "viewpoint": "vp_B2_0035",
+          "candidate_map": [
+            1.49,
+            1.01
+          ],
+          "candidate_yaw": -1.37936,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.045107094785632254,
+        "yaw_rad": 0.04158
+      },
+      "duration": 73.21,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 6.853886666001927,
+      "vision_frames": 213,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1624.398,
+        "x": -2.6178,
+        "y": 0.0188,
+        "z": 0.01,
+        "yaw": -0.01157
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1697.646,
+        "x": -2.6629,
+        "y": 0.018,
+        "z": 0.01,
+        "yaw": 0.03001
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/e83c1ec40581419f846d14c63870aadc",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 4,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.04520176987685318,
+        "yaw_rad": 0.04158
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "569c828a5ab847cfbec4ae195d02b81c",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 731,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "fixed",
+      "target_bins": [
+        "A1-L2-C2",
+        "B2-L2-C1"
+      ],
+      "viewpoint_candidates": 2,
+      "selected_viewpoints": [
+        {
+          "id": "obs_B2",
+          "xy": [
+            1.25,
+            0.6
+          ],
+          "yaw": -1.570796
+        },
+        {
+          "id": "obs_A1",
+          "xy": [
+            1.25,
+            -0.6
+          ],
+          "yaw": 1.570796
+        }
+      ],
+      "planned_distance": 4.0016823076676635,
+      "actual_distance": 4.490061327598631,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "obs_B2",
+          "length_m": 1.371875889627955
+        },
+        {
+          "from": "obs_B2",
+          "to": "obs_A1",
+          "length_m": 1.2140000581145762
+        },
+        {
+          "from": "obs_A1",
+          "to": "HOME",
+          "length_m": 1.4158063599251325
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-103",
+          "sku_id": "SKU-B-2001",
+          "marker_id": 22,
+          "unknown_reason": null,
+          "last_seen_sim": 1779.0,
+          "last_decidable_sim": 1779.0,
+          "evidence": "patrol/obs_A1_a1_3af233.jsonl",
+          "station": "obs_A1",
+          "viewpoint": "obs_A1",
+          "candidate_map": [
+            1.25,
+            -0.6
+          ],
+          "candidate_yaw": 1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L2-C1",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 1748.751,
+          "last_decidable_sim": 1748.751,
+          "evidence": "patrol/obs_B2_a1_0b0d3b.jsonl",
+          "station": "obs_B2",
+          "viewpoint": "obs_B2",
+          "candidate_map": [
+            1.25,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.01585496767577905,
+        "yaw_rad": 0.008369999999999999
+      },
+      "duration": 69.94,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 2.125821592999273,
+      "vision_frames": 217,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1719.513,
+        "x": -2.663,
+        "y": 0.0184,
+        "z": 0.01,
+        "yaw": 0.03001
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1789.44,
+        "x": -2.6523,
+        "y": 0.0301,
+        "z": 0.01,
+        "yaw": 0.03838
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/569c828a5ab847cfbec4ae195d02b81c",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 4,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.04520176987685318,
+        "yaw_rad": 0.04158
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "76198335b87f47ca86efb64c5d1fe511",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 853,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "fixed",
+      "target_bins": [
+        "B1-L1-C1",
+        "B2-L2-C2"
+      ],
+      "viewpoint_candidates": 2,
+      "selected_viewpoints": [
+        {
+          "id": "obs_B2",
+          "xy": [
+            1.25,
+            0.6
+          ],
+          "yaw": -1.570796
+        },
+        {
+          "id": "obs_B1",
+          "xy": [
+            3.95,
+            0.6
+          ],
+          "yaw": -1.570796
+        }
+      ],
+      "planned_distance": 8.167840471141897,
+      "actual_distance": 8.728587674142963,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "obs_B2",
+          "length_m": 1.4190589399178428
+        },
+        {
+          "from": "obs_B2",
+          "to": "obs_B1",
+          "length_m": 2.685999959766906
+        },
+        {
+          "from": "obs_B1",
+          "to": "HOME",
+          "length_m": 4.0627815714571485
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "B1-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-106",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 25,
+          "unknown_reason": null,
+          "last_seen_sim": 1878.252,
+          "last_decidable_sim": 1878.252,
+          "evidence": "patrol/obs_B1_a1_23a909.jsonl",
+          "station": "obs_B1",
+          "viewpoint": "obs_B1",
+          "candidate_map": [
+            3.95,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-110",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 29,
+          "unknown_reason": null,
+          "last_seen_sim": 1843.752,
+          "last_decidable_sim": 1843.752,
+          "evidence": "patrol/obs_B2_a1_341628.jsonl",
+          "station": "obs_B2",
+          "viewpoint": "obs_B2",
+          "candidate_map": [
+            1.25,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.008653323061113655,
+        "yaw_rad": 0.04451
+      },
+      "duration": 82.1,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 2.391764300999057,
+      "vision_frames": 223,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1813.701,
+        "x": -2.6522,
+        "y": 0.0316,
+        "z": 0.01,
+        "yaw": 0.02205
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1895.823,
+        "x": -2.645,
+        "y": 0.0268,
+        "z": 0.01,
+        "yaw": -0.02246
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/76198335b87f47ca86efb64c5d1fe511",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 5,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.0093605555390695,
+        "yaw_rad": 0.04239
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "605d0a2725b94ceca99f09f47acecb49",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 853,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "B1-L1-C1",
+        "B2-L2-C2"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_B2_0075",
+          "xy": [
+            0.65,
+            1.01
+          ],
+          "yaw": -1.6408
+        },
+        {
+          "id": "vp_B1_0063",
+          "xy": [
+            4.55,
+            0.01
+          ],
+          "yaw": -1.6408
+        }
+      ],
+      "planned_distance": 9.79315283056783,
+      "actual_distance": 10.30894356358112,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_B2_0075",
+          "length_m": 1.185547342206783
+        },
+        {
+          "from": "vp_B2_0075",
+          "to": "vp_B1_0063",
+          "length_m": 4.043605398954007
+        },
+        {
+          "from": "vp_B1_0063",
+          "to": "HOME",
+          "length_m": 4.564000089407041
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "B1-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-106",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 25,
+          "unknown_reason": null,
+          "last_seen_sim": 1988.751,
+          "last_decidable_sim": 1988.751,
+          "evidence": "patrol/vp_B1_0063_a1_eda8d4.jsonl",
+          "station": "vp_B1_0063",
+          "viewpoint": "vp_B1_0063",
+          "candidate_map": [
+            4.55,
+            0.01
+          ],
+          "candidate_yaw": -1.6408,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-110",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 29,
+          "unknown_reason": null,
+          "last_seen_sim": 1951.125,
+          "last_decidable_sim": 1951.125,
+          "evidence": "patrol/vp_B2_0075_a1_335c6a.jsonl",
+          "station": "vp_B2_0075",
+          "viewpoint": "vp_B2_0075",
+          "candidate_map": [
+            0.65,
+            1.01
+          ],
+          "candidate_yaw": -1.6408,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.019686543627564255,
+        "yaw_rad": 0.04116
+      },
+      "duration": 89.08,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 4.830644836998545,
+      "vision_frames": 276,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1918.893,
+        "x": -2.6451,
+        "y": 0.0255,
+        "z": 0.01,
+        "yaw": -0.02034
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2007.99,
+        "x": -2.6267,
+        "y": 0.0185,
+        "z": 0.01,
+        "yaw": 0.02082
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/605d0a2725b94ceca99f09f47acecb49",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 5,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.0093605555390695,
+        "yaw_rad": 0.04239
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "b7efaac9cf764e688e0f843bff786e26",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 907,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L2-C1",
+        "B1-L1-C1"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A2_0027",
+          "xy": [
+            2.99,
+            -1.01
+          ],
+          "yaw": 1.37936
+        },
+        {
+          "id": "vp_B1_0063",
+          "xy": [
+            4.55,
+            0.01
+          ],
+          "yaw": -1.6408
+        }
+      ],
+      "planned_distance": 9.61114665166525,
+      "actual_distance": 10.118289635240735,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A2_0027",
+          "length_m": 3.1898561496970532
+        },
+        {
+          "from": "vp_A2_0027",
+          "to": "vp_B1_0063",
+          "length_m": 1.8572904125611553
+        },
+        {
+          "from": "vp_B1_0063",
+          "to": "HOME",
+          "length_m": 4.564000089407041
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L2-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-105",
+          "sku_id": "SKU-A-1001",
+          "marker_id": 24,
+          "unknown_reason": null,
+          "last_seen_sim": 2067.0,
+          "last_decidable_sim": 2067.0,
+          "evidence": "patrol/vp_A2_0027_a1_9978b4.jsonl",
+          "station": "vp_A2_0027",
+          "viewpoint": "vp_A2_0027",
+          "candidate_map": [
+            2.99,
+            -1.01
+          ],
+          "candidate_yaw": 1.37936,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-106",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 25,
+          "unknown_reason": null,
+          "last_seen_sim": 2100.252,
+          "last_decidable_sim": 2100.252,
+          "evidence": "patrol/vp_B1_0063_a1_45461a.jsonl",
+          "station": "vp_B1_0063",
+          "viewpoint": "vp_B1_0063",
+          "candidate_map": [
+            4.55,
+            0.01
+          ],
+          "candidate_yaw": -1.6408,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.012965338406690423,
+        "yaw_rad": 0.00753
+      },
+      "duration": 86.8,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 6.544336390004901,
+      "vision_frames": 266,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2032.701,
+        "x": -2.6267,
+        "y": 0.0205,
+        "z": 0.01,
+        "yaw": 0.00967
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2119.512,
+        "x": -2.6226,
+        "y": 0.0082,
+        "z": 0.01,
+        "yaw": 0.0172
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/b7efaac9cf764e688e0f843bff786e26",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 6,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.011833004690272111,
+        "yaw_rad": 0.0075000000000000015
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "d960e7b821044432aa643b63757b82fe",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 907,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "fixed",
+      "target_bins": [
+        "A2-L2-C1",
+        "B1-L1-C1"
+      ],
+      "viewpoint_candidates": 2,
+      "selected_viewpoints": [
+        {
+          "id": "obs_A2",
+          "xy": [
+            3.95,
+            -0.6
+          ],
+          "yaw": 1.570796
+        },
+        {
+          "id": "obs_B1",
+          "xy": [
+            3.95,
+            0.6
+          ],
+          "yaw": -1.570796
+        }
+      ],
+      "planned_distance": 9.366390819859046,
+      "actual_distance": 9.718668360846268,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "obs_A2",
+          "length_m": 4.089609150054128
+        },
+        {
+          "from": "obs_A2",
+          "to": "obs_B1",
+          "length_m": 1.2140000983477695
+        },
+        {
+          "from": "obs_B1",
+          "to": "HOME",
+          "length_m": 4.0627815714571485
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L2-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-105",
+          "sku_id": "SKU-A-1001",
+          "marker_id": 24,
+          "unknown_reason": null,
+          "last_seen_sim": 2178.252,
+          "last_decidable_sim": 2178.252,
+          "evidence": "patrol/obs_A2_a1_5e08bf.jsonl",
+          "station": "obs_A2",
+          "viewpoint": "obs_A2",
+          "candidate_map": [
+            3.95,
+            -0.6
+          ],
+          "candidate_yaw": 1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-106",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 25,
+          "unknown_reason": null,
+          "last_seen_sim": 2209.752,
+          "last_decidable_sim": 2209.752,
+          "evidence": "patrol/obs_B1_a1_c9825a.jsonl",
+          "station": "obs_B1",
+          "viewpoint": "obs_B1",
+          "candidate_map": [
+            3.95,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.031019509989682302,
+        "yaw_rad": 0.03986
+      },
+      "duration": 86.52,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 4.1780188779957825,
+      "vision_frames": 232,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2140.839,
+        "x": -2.6226,
+        "y": 0.0094,
+        "z": 0.01,
+        "yaw": 0.01717
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2227.38,
+        "x": -2.6237,
+        "y": 0.0404,
+        "z": 0.01,
+        "yaw": -0.02269
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/d960e7b821044432aa643b63757b82fe",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 6,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.011833004690272111,
+        "yaw_rad": 0.0075000000000000015
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "03bdcb53fb2f4e939c592469433b2a87",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 1009,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "fixed",
+      "target_bins": [
+        "A2-L2-C1",
+        "B1-L1-C2",
+        "B2-L2-C2"
+      ],
+      "viewpoint_candidates": 3,
+      "selected_viewpoints": [
+        {
+          "id": "obs_B2",
+          "xy": [
+            1.25,
+            0.6
+          ],
+          "yaw": -1.570796
+        },
+        {
+          "id": "obs_B1",
+          "xy": [
+            3.95,
+            0.6
+          ],
+          "yaw": -1.570796
+        },
+        {
+          "id": "obs_A2",
+          "xy": [
+            3.95,
+            -0.6
+          ],
+          "yaw": 1.570796
+        }
+      ],
+      "planned_distance": 9.371040703553895,
+      "actual_distance": 10.016496169026114,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "obs_B2",
+          "length_m": 1.3939330173160869
+        },
+        {
+          "from": "obs_B2",
+          "to": "obs_B1",
+          "length_m": 2.685999959766906
+        },
+        {
+          "from": "obs_B1",
+          "to": "obs_A2",
+          "length_m": 1.2140000983477113
+        },
+        {
+          "from": "obs_A2",
+          "to": "HOME",
+          "length_m": 4.0771076281231915
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L2-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-105",
+          "sku_id": "SKU-A-1001",
+          "marker_id": 24,
+          "unknown_reason": null,
+          "last_seen_sim": 2342.127,
+          "last_decidable_sim": 2342.127,
+          "evidence": "patrol/obs_A2_a1_0002a7.jsonl",
+          "station": "obs_A2",
+          "viewpoint": "obs_A2",
+          "candidate_map": [
+            3.95,
+            -0.6
+          ],
+          "candidate_yaw": 1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 2311.626,
+          "last_decidable_sim": 2311.626,
+          "evidence": "patrol/obs_B1_a1_b04c7f.jsonl",
+          "station": "obs_B1",
+          "viewpoint": "obs_B1",
+          "candidate_map": [
+            3.95,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-110",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 29,
+          "unknown_reason": null,
+          "last_seen_sim": 2278.752,
+          "last_decidable_sim": 2278.752,
+          "evidence": "patrol/obs_B2_a1_4f1fb7.jsonl",
+          "station": "obs_B2",
+          "viewpoint": "obs_B2",
+          "candidate_map": [
+            1.25,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.053662090902237496,
+        "yaw_rad": 0.04843
+      },
+      "duration": 110.85,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 4.598812563002866,
+      "vision_frames": 348,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2249.199,
+        "x": -2.6238,
+        "y": 0.0391,
+        "z": 0.01,
+        "yaw": -0.0216
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2360.043,
+        "x": -2.6459,
+        "y": -0.0098,
+        "z": 0.01,
+        "yaw": 0.02683
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 3,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/03bdcb53fb2f4e939c592469433b2a87",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 7,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.05211765535785355,
+        "yaw_rad": 0.04193
+      },
+      "paired_start_pass": false
+    },
+    {
+      "experiment_id": "3ddf4557409d4b03a0ca92704b522558",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 1009,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L2-C1",
+        "B1-L1-C2",
+        "B2-L2-C2"
+      ],
+      "viewpoint_candidates": 441,
+      "selected_viewpoints": [
+        {
+          "id": "vp_B2_0075",
+          "xy": [
+            0.65,
+            1.01
+          ],
+          "yaw": -1.6408
+        },
+        {
+          "id": "vp_B1_0063",
+          "xy": [
+            3.35,
+            0.01
+          ],
+          "yaw": -1.6408
+        },
+        {
+          "id": "vp_A2_0027",
+          "xy": [
+            2.99,
+            -1.01
+          ],
+          "yaw": 1.37936
+        }
+      ],
+      "planned_distance": 8.41593774742631,
+      "actual_distance": 8.88401854734413,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_B2_0075",
+          "length_m": 1.2297023608447384
+        },
+        {
+          "from": "vp_B2_0075",
+          "to": "vp_B1_0063",
+          "length_m": 2.8771786193057194
+        },
+        {
+          "from": "vp_B1_0063",
+          "to": "vp_A2_0027",
+          "length_m": 1.0993350526334176
+        },
+        {
+          "from": "vp_A2_0027",
+          "to": "HOME",
+          "length_m": 3.209721714642435
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L2-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-105",
+          "sku_id": "SKU-A-1001",
+          "marker_id": 24,
+          "unknown_reason": null,
+          "last_seen_sim": 2481.375,
+          "last_decidable_sim": 2481.375,
+          "evidence": "patrol/vp_A2_0027_a1_8b4702.jsonl",
+          "station": "vp_A2_0027",
+          "viewpoint": "vp_A2_0027",
+          "candidate_map": [
+            2.99,
+            -1.01
+          ],
+          "candidate_yaw": 1.37936,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 2449.875,
+          "last_decidable_sim": 2449.875,
+          "evidence": "patrol/vp_B1_0063_a1_2a6db2.jsonl",
+          "station": "vp_B1_0063",
+          "viewpoint": "vp_B1_0063",
+          "candidate_map": [
+            3.35,
+            0.01
+          ],
+          "candidate_yaw": -1.6408,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-110",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 29,
+          "unknown_reason": null,
+          "last_seen_sim": 2415.252,
+          "last_decidable_sim": 2415.252,
+          "evidence": "patrol/vp_B2_0075_a1_9ba24f.jsonl",
+          "station": "vp_B2_0075",
+          "viewpoint": "vp_B2_0075",
+          "candidate_map": [
+            0.65,
+            1.01
+          ],
+          "candidate_yaw": -1.6408,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.023312228550698418,
+        "yaw_rad": 0.01054
+      },
+      "duration": 113.35,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 4.23369350899884,
+      "vision_frames": 358,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2383.347,
+        "x": -2.6459,
+        "y": -0.0081,
+        "z": 0.01,
+        "yaw": 0.02033
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2496.72,
+        "x": -2.6234,
+        "y": -0.002,
+        "z": 0.01,
+        "yaw": 0.03087
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 3,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/3ddf4557409d4b03a0ca92704b522558",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 7,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.05211765535785355,
+        "yaw_rad": 0.04193
+      },
+      "paired_start_pass": false
+    },
+    {
+      "experiment_id": "bf4c6b2b21b8431fa60f15a682b70d38",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 1123,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A1-L2-C1",
+        "A1-L2-C2",
+        "B1-L2-C1"
+      ],
+      "viewpoint_candidates": 588,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A1_0217",
+          "xy": [
+            1.25,
+            -1.01
+          ],
+          "yaw": 1.5708
+        },
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            4.19,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 9.535156105144074,
+      "actual_distance": 10.141741188086087,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A1_0217",
+          "length_m": 1.601343673275359
+        },
+        {
+          "from": "vp_A1_0217",
+          "to": "vp_B1_0035",
+          "length_m": 3.571397434035304
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 4.362414997833411
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A1-L2-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-102",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 21,
+          "unknown_reason": null,
+          "last_seen_sim": 2562.876,
+          "last_decidable_sim": 2562.876,
+          "evidence": "patrol/vp_A1_0217_a1_ad6b61.jsonl",
+          "station": "vp_A1_0217",
+          "viewpoint": "vp_A1_0217",
+          "candidate_map": [
+            1.25,
+            -1.01
+          ],
+          "candidate_yaw": 1.5708,
+          "attempt": 1
+        },
+        {
+          "slot_id": "A1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-103",
+          "sku_id": "SKU-B-2001",
+          "marker_id": 22,
+          "unknown_reason": null,
+          "last_seen_sim": 2562.876,
+          "last_decidable_sim": 2562.876,
+          "evidence": "patrol/vp_A1_0217_a1_ad6b61.jsonl",
+          "station": "vp_A1_0217",
+          "viewpoint": "vp_A1_0217",
+          "candidate_map": [
+            1.25,
+            -1.01
+          ],
+          "candidate_yaw": 1.5708,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L2-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-107",
+          "sku_id": "SKU-B-2001",
+          "marker_id": 26,
+          "unknown_reason": null,
+          "last_seen_sim": 2602.377,
+          "last_decidable_sim": 2602.377,
+          "evidence": "patrol/vp_B1_0035_a1_6c76ed.jsonl",
+          "station": "vp_B1_0035",
+          "viewpoint": "vp_B1_0035",
+          "candidate_map": [
+            4.19,
+            1.01
+          ],
+          "candidate_yaw": -1.37936,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.03830469945058961,
+        "yaw_rad": 0.05223
+      },
+      "duration": 89.16,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 8.068911089998437,
+      "vision_frames": 209,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2531.754,
+        "x": -2.6234,
+        "y": -0.0004,
+        "z": 0.01,
+        "yaw": 0.02311
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2620.878,
+        "x": -2.6617,
+        "y": 0.0002,
+        "z": 0.01,
+        "yaw": -0.02912
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 3,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/bf4c6b2b21b8431fa60f15a682b70d38",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 8,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.03840468721393239,
+        "yaw_rad": 0.0437
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "3f7c6e7fdd154161bad9615a87d068e6",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 1123,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "fixed",
+      "target_bins": [
+        "A1-L2-C1",
+        "A1-L2-C2",
+        "B1-L2-C1"
+      ],
+      "viewpoint_candidates": 2,
+      "selected_viewpoints": [
+        {
+          "id": "obs_A1",
+          "xy": [
+            1.25,
+            -0.6
+          ],
+          "yaw": 1.570796
+        },
+        {
+          "id": "obs_B1",
+          "xy": [
+            3.95,
+            0.6
+          ],
+          "yaw": -1.570796
+        }
+      ],
+      "planned_distance": 8.46232634536188,
+      "actual_distance": 8.974264097087257,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "obs_A1",
+          "length_m": 1.4323362344927433
+        },
+        {
+          "from": "obs_A1",
+          "to": "obs_B1",
+          "length_m": 2.9672085394119883
+        },
+        {
+          "from": "obs_B1",
+          "to": "HOME",
+          "length_m": 4.0627815714571485
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A1-L2-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-102",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 21,
+          "unknown_reason": null,
+          "last_seen_sim": 2679.252,
+          "last_decidable_sim": 2679.252,
+          "evidence": "patrol/obs_A1_a1_895f6c.jsonl",
+          "station": "obs_A1",
+          "viewpoint": "obs_A1",
+          "candidate_map": [
+            1.25,
+            -0.6
+          ],
+          "candidate_yaw": 1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "A1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-103",
+          "sku_id": "SKU-B-2001",
+          "marker_id": 22,
+          "unknown_reason": null,
+          "last_seen_sim": 2679.252,
+          "last_decidable_sim": 2679.252,
+          "evidence": "patrol/obs_A1_a1_895f6c.jsonl",
+          "station": "obs_A1",
+          "viewpoint": "obs_A1",
+          "candidate_map": [
+            1.25,
+            -0.6
+          ],
+          "candidate_yaw": 1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L2-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-107",
+          "sku_id": "SKU-B-2001",
+          "marker_id": 26,
+          "unknown_reason": null,
+          "last_seen_sim": 2715.0,
+          "last_decidable_sim": 2715.0,
+          "evidence": "patrol/obs_B1_a1_36c5e7.jsonl",
+          "station": "obs_B1",
+          "viewpoint": "obs_B1",
+          "candidate_map": [
+            3.95,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.026967387711827055,
+        "yaw_rad": 0.01182
+      },
+      "duration": 83.01,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 3.494681935997505,
+      "vision_frames": 227,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2650.245,
+        "x": -2.6618,
+        "y": -0.001,
+        "z": 0.01,
+        "yaw": -0.02059
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2733.255,
+        "x": -2.6648,
+        "y": 0.0258,
+        "z": 0.01,
+        "yaw": -0.00877
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 3,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/3f7c6e7fdd154161bad9615a87d068e6",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 8,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.03840468721393239,
+        "yaw_rad": 0.0437
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "3608af1b225143beb8be54c6f0a5eb2d",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 1201,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "fixed",
+      "target_bins": [
+        "A2-L1-C1",
+        "B1-L1-C1",
+        "B2-L1-C2"
+      ],
+      "viewpoint_candidates": 3,
+      "selected_viewpoints": [
+        {
+          "id": "obs_B2",
+          "xy": [
+            1.25,
+            0.6
+          ],
+          "yaw": -1.570796
+        },
+        {
+          "id": "obs_B1",
+          "xy": [
+            3.95,
+            0.6
+          ],
+          "yaw": -1.570796
+        },
+        {
+          "id": "obs_A2",
+          "xy": [
+            3.95,
+            -0.6
+          ],
+          "yaw": 1.570796
+        }
+      ],
+      "planned_distance": 9.371040703553895,
+      "actual_distance": 9.994913887560768,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "obs_B2",
+          "length_m": 1.3939330173160869
+        },
+        {
+          "from": "obs_B2",
+          "to": "obs_B1",
+          "length_m": 2.685999959766906
+        },
+        {
+          "from": "obs_B1",
+          "to": "obs_A2",
+          "length_m": 1.2140000983477113
+        },
+        {
+          "from": "obs_A2",
+          "to": "HOME",
+          "length_m": 4.0771076281231915
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-104",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 23,
+          "unknown_reason": null,
+          "last_seen_sim": 2852.502,
+          "last_decidable_sim": 2852.502,
+          "evidence": "patrol/obs_A2_a1_70727d.jsonl",
+          "station": "obs_A2",
+          "viewpoint": "obs_A2",
+          "candidate_map": [
+            3.95,
+            -0.6
+          ],
+          "candidate_yaw": 1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-106",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 25,
+          "unknown_reason": null,
+          "last_seen_sim": 2822.001,
+          "last_decidable_sim": 2822.001,
+          "evidence": "patrol/obs_B1_a1_0bef0a.jsonl",
+          "station": "obs_B1",
+          "viewpoint": "obs_B1",
+          "candidate_map": [
+            3.95,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 2788.5,
+          "last_decidable_sim": 2788.5,
+          "evidence": "patrol/obs_B2_a1_1cbd32.jsonl",
+          "station": "obs_B2",
+          "viewpoint": "obs_B2",
+          "candidate_map": [
+            1.25,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.050312026395286216,
+        "yaw_rad": 0.03471
+      },
+      "duration": 112.76,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 6.163180504001502,
+      "vision_frames": 332,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2757.567,
+        "x": -2.6649,
+        "y": 0.0244,
+        "z": 0.01,
+        "yaw": -0.00422
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2870.343,
+        "x": -2.624,
+        "y": -0.0049,
+        "z": 0.01,
+        "yaw": 0.03049
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 3,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/3608af1b225143beb8be54c6f0a5eb2d",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 9,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": true
+    },
+    {
+      "experiment_id": "3c5330e93b79424aaa46cd1e5a00d17b",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": 1201,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C1",
+        "B1-L1-C1",
+        "B2-L1-C2"
+      ],
+      "viewpoint_candidates": 441,
+      "selected_viewpoints": [
+        {
+          "id": "vp_B2_0063",
+          "xy": [
+            0.65,
+            0.01
+          ],
+          "yaw": -1.6408
+        },
+        {
+          "id": "vp_A2_0081",
+          "xy": [
+            3.35,
+            -0.01
+          ],
+          "yaw": 1.5008
+        },
+        {
+          "id": "vp_B1_0063",
+          "xy": [
+            4.55,
+            0.01
+          ],
+          "yaw": -1.6408
+        }
+      ],
+      "planned_distance": 9.076089209903238,
+      "actual_distance": 6.112661315915776,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_B2_0063",
+          "length_m": 0.637363050728281
+        },
+        {
+          "from": "vp_B2_0063",
+          "to": "vp_A2_0081",
+          "length_m": 2.6873630668383974
+        },
+        {
+          "from": "vp_A2_0081",
+          "to": "vp_B1_0063",
+          "length_m": 1.1873630029295188
+        },
+        {
+          "from": "vp_B1_0063",
+          "to": "HOME",
+          "length_m": 4.564000089407041
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-104",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 23,
+          "unknown_reason": null,
+          "last_seen_sim": 2961.375,
+          "last_decidable_sim": 2961.375,
+          "evidence": "patrol/vp_A2_0081_a1_df2d71.jsonl",
+          "station": "vp_A2_0081",
+          "viewpoint": "vp_A2_0081",
+          "candidate_map": [
+            3.35,
+            -0.01
+          ],
+          "candidate_yaw": 1.5008,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-106",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 25,
+          "unknown_reason": null,
+          "last_seen_sim": 2993.877,
+          "last_decidable_sim": 2993.877,
+          "evidence": "patrol/vp_B1_0063_a1_67ab94.jsonl",
+          "station": "vp_B1_0063",
+          "viewpoint": "vp_B1_0063",
+          "candidate_map": [
+            4.55,
+            0.01
+          ],
+          "candidate_yaw": -1.6408,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 2926.125,
+          "last_decidable_sim": 2926.125,
+          "evidence": "patrol/vp_B2_0063_a1_f7a4b1.jsonl",
+          "station": "vp_B2_0063",
+          "viewpoint": "vp_B2_0063",
+          "candidate_map": [
+            0.65,
+            0.01
+          ],
+          "candidate_yaw": -1.6408,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": "STOP_UNVERIFIED",
+      "return_home_error": {
+        "position_m": 3.66189880389942,
+        "yaw_rad": 3.114715307179586
+      },
+      "duration": 101.14,
+      "duration_clock": "simulation",
+      "final_status": "FAILED",
+      "version": "R2",
+      "planning_seconds": 5.844432170997607,
+      "vision_frames": 362,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2898.843,
+        "x": -2.624,
+        "y": -0.0037,
+        "z": 0.01,
+        "yaw": 0.02917
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 2999.994,
+        "x": 1.0378,
+        "y": 0.0232,
+        "z": 0.01,
+        "yaw": -3.1393
+      },
+      "manager_home": null,
+      "home_gt_pass": null,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 3,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/3c5330e93b79424aaa46cd1e5a00d17b",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl",
+      "pair": 9,
+      "replication": 1,
+      "seed_attempt": 1,
+      "released": null
+    },
+    {
+      "experiment_id": "ceb8b0bc546349a29dba9c61394fbc8a",
+      "run_id": "w260_20261127_013405_w211r2_1549",
+      "random_seed": 619,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "fixed",
+      "target_bins": [
+        "B2-L1-C1",
+        "B2-L2-C1"
+      ],
+      "viewpoint_candidates": 1,
+      "selected_viewpoints": [
+        {
+          "id": "obs_B2",
+          "xy": [
+            1.25,
+            0.6
+          ],
+          "yaw": -1.570796
+        }
+      ],
+      "planned_distance": 2.803151489188804,
+      "actual_distance": 3.097296942908084,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "obs_B2",
+          "length_m": 1.3939330173160869
+        },
+        {
+          "from": "obs_B2",
+          "to": "HOME",
+          "length_m": 1.4092184718727168
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "B2-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-109",
+          "sku_id": "SKU-A-1001",
+          "marker_id": 28,
+          "unknown_reason": null,
+          "last_seen_sim": 106.251,
+          "last_decidable_sim": 106.251,
+          "evidence": "patrol/obs_B2_a1_c0aa4a.jsonl",
+          "station": "obs_B2",
+          "viewpoint": "obs_B2",
+          "candidate_map": [
+            1.25,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L2-C1",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 106.251,
+          "last_decidable_sim": 106.251,
+          "evidence": "patrol/obs_B2_a1_c0aa4a.jsonl",
+          "station": "obs_B2",
+          "viewpoint": "obs_B2",
+          "candidate_map": [
+            1.25,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.05402082931610732,
+        "yaw_rad": 0.04121
+      },
+      "duration": 38.87,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 3.3669743680002284,
+      "vision_frames": 109,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 77.583,
+        "x": -2.6005,
+        "y": -0.0,
+        "z": 0.01,
+        "yaw": -1e-05
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 116.421,
+        "x": -2.6428,
+        "y": 0.0336,
+        "z": 0.01,
+        "yaw": -0.04122
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/ceb8b0bc546349a29dba9c61394fbc8a",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_013405_w211r2_1549/gt/robot.jsonl",
+      "pair": 3,
+      "replication": 2,
+      "seed_attempt": 2,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.05290037807048282,
+        "yaw_rad": 0.01863
+      },
+      "paired_start_pass": false
+    },
+    {
+      "experiment_id": "62e1dc4a7b964f599ba2a936336b448a",
+      "run_id": "w260_20261127_013405_w211r2_1549",
+      "random_seed": 619,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "B2-L1-C1",
+        "B2-L2-C1"
+      ],
+      "viewpoint_candidates": 147,
+      "selected_viewpoints": [
+        {
+          "id": "vp_B2_0035",
+          "xy": [
+            1.49,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 3.6283837824665275,
+      "actual_distance": 3.8606174536418334,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_B2_0035",
+          "length_m": 1.8071243985700132
+        },
+        {
+          "from": "vp_B2_0035",
+          "to": "HOME",
+          "length_m": 1.8212593838965145
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "B2-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-109",
+          "sku_id": "SKU-A-1001",
+          "marker_id": 28,
+          "unknown_reason": null,
+          "last_seen_sim": 174.627,
+          "last_decidable_sim": 174.627,
+          "evidence": "patrol/vp_B2_0035_a1_8c652a.jsonl",
+          "station": "vp_B2_0035",
+          "viewpoint": "vp_B2_0035",
+          "candidate_map": [
+            1.49,
+            1.01
+          ],
+          "candidate_yaw": -1.37936,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L2-C1",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 174.627,
+          "last_decidable_sim": 174.627,
+          "evidence": "patrol/vp_B2_0035_a1_8c652a.jsonl",
+          "station": "vp_B2_0035",
+          "viewpoint": "vp_B2_0035",
+          "candidate_map": [
+            1.49,
+            1.01
+          ],
+          "candidate_yaw": -1.37936,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.0241085047234373,
+        "yaw_rad": 0.006319999999999999
+      },
+      "duration": 44.36,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 3.5226794789996347,
+      "vision_frames": 100,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 142.029,
+        "x": -2.6427,
+        "y": 0.0319,
+        "z": 0.01,
+        "yaw": -0.01864
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 186.381,
+        "x": -2.6496,
+        "y": 0.0088,
+        "z": 0.01,
+        "yaw": -0.02496
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/62e1dc4a7b964f599ba2a936336b448a",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_013405_w211r2_1549/gt/robot.jsonl",
+      "pair": 3,
+      "replication": 2,
+      "seed_attempt": 2,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.05290037807048282,
+        "yaw_rad": 0.01863
+      },
+      "paired_start_pass": false
+    },
+    {
+      "experiment_id": "1c7ae4c8268f4c0a805290e96b445f67",
+      "run_id": "w260_20261127_013405_w211r2_1549",
+      "random_seed": 1201,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "fixed",
+      "target_bins": [
+        "A2-L1-C1",
+        "B1-L1-C1",
+        "B2-L1-C2"
+      ],
+      "viewpoint_candidates": 3,
+      "selected_viewpoints": [
+        {
+          "id": "obs_B2",
+          "xy": [
+            1.25,
+            0.6
+          ],
+          "yaw": -1.570796
+        },
+        {
+          "id": "obs_B1",
+          "xy": [
+            3.95,
+            0.6
+          ],
+          "yaw": -1.570796
+        },
+        {
+          "id": "obs_A2",
+          "xy": [
+            3.95,
+            -0.6
+          ],
+          "yaw": 1.570796
+        }
+      ],
+      "planned_distance": 9.371040703553895,
+      "actual_distance": 9.811263990222246,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "obs_B2",
+          "length_m": 1.3939330173160869
+        },
+        {
+          "from": "obs_B2",
+          "to": "obs_B1",
+          "length_m": 2.685999959766906
+        },
+        {
+          "from": "obs_B1",
+          "to": "obs_A2",
+          "length_m": 1.2140000983477113
+        },
+        {
+          "from": "obs_A2",
+          "to": "HOME",
+          "length_m": 4.0771076281231915
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-104",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 23,
+          "unknown_reason": null,
+          "last_seen_sim": 310.875,
+          "last_decidable_sim": 310.875,
+          "evidence": "patrol/obs_A2_a1_608bc8.jsonl",
+          "station": "obs_A2",
+          "viewpoint": "obs_A2",
+          "candidate_map": [
+            3.95,
+            -0.6
+          ],
+          "candidate_yaw": 1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-106",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 25,
+          "unknown_reason": null,
+          "last_seen_sim": 277.752,
+          "last_decidable_sim": 277.752,
+          "evidence": "patrol/obs_B1_a1_32f4e4.jsonl",
+          "station": "obs_B1",
+          "viewpoint": "obs_B1",
+          "candidate_map": [
+            3.95,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 244.002,
+          "last_decidable_sim": 244.002,
+          "evidence": "patrol/obs_B2_a1_180af7.jsonl",
+          "station": "obs_B2",
+          "viewpoint": "obs_B2",
+          "candidate_map": [
+            1.25,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.026900743484149243,
+        "yaw_rad": 0.054669999999999996
+      },
+      "duration": 114.51,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 5.423341104993597,
+      "vision_frames": 337,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 213.921,
+        "x": -2.6497,
+        "y": 0.0076,
+        "z": 0.01,
+        "yaw": -0.02355
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 328.422,
+        "x": -2.6291,
+        "y": 0.0249,
+        "z": 0.01,
+        "yaw": 0.03112
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 3,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/1c7ae4c8268f4c0a805290e96b445f67",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_013405_w211r2_1549/gt/robot.jsonl",
+      "pair": 9,
+      "replication": 2,
+      "seed_attempt": 2,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.02816558183315244,
+        "yaw_rad": 0.04178
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "799c67b48a654d298ecde95e308116ba",
+      "run_id": "w260_20261127_013405_w211r2_1549",
+      "random_seed": 1201,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C1",
+        "B1-L1-C1",
+        "B2-L1-C2"
+      ],
+      "viewpoint_candidates": 441,
+      "selected_viewpoints": [
+        {
+          "id": "vp_B2_0063",
+          "xy": [
+            0.65,
+            0.01
+          ],
+          "yaw": -1.6408
+        },
+        {
+          "id": "vp_A2_0081",
+          "xy": [
+            3.35,
+            -0.01
+          ],
+          "yaw": 1.5008
+        },
+        {
+          "id": "vp_B1_0063",
+          "xy": [
+            4.55,
+            0.01
+          ],
+          "yaw": -1.6408
+        }
+      ],
+      "planned_distance": 9.076089209903238,
+      "actual_distance": 9.82612314028005,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_B2_0063",
+          "length_m": 0.637363050728281
+        },
+        {
+          "from": "vp_B2_0063",
+          "to": "vp_A2_0081",
+          "length_m": 2.6873630668383974
+        },
+        {
+          "from": "vp_A2_0081",
+          "to": "vp_B1_0063",
+          "length_m": 1.1873630029295188
+        },
+        {
+          "from": "vp_B1_0063",
+          "to": "HOME",
+          "length_m": 4.564000089407041
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-104",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 23,
+          "unknown_reason": null,
+          "last_seen_sim": 417.75,
+          "last_decidable_sim": 417.75,
+          "evidence": "patrol/vp_A2_0081_a1_e3d987.jsonl",
+          "station": "vp_A2_0081",
+          "viewpoint": "vp_A2_0081",
+          "candidate_map": [
+            3.35,
+            -0.01
+          ],
+          "candidate_yaw": 1.5008,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-106",
+          "sku_id": "SKU-A-1002",
+          "marker_id": 25,
+          "unknown_reason": null,
+          "last_seen_sim": 447.375,
+          "last_decidable_sim": 447.375,
+          "evidence": "patrol/vp_B1_0063_a1_7bb622.jsonl",
+          "station": "vp_B1_0063",
+          "viewpoint": "vp_B1_0063",
+          "candidate_map": [
+            4.55,
+            0.01
+          ],
+          "candidate_yaw": -1.6408,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 384.375,
+          "last_decidable_sim": 384.375,
+          "evidence": "patrol/vp_B2_0063_a1_c51d1c.jsonl",
+          "station": "vp_B2_0063",
+          "viewpoint": "vp_B2_0063",
+          "candidate_map": [
+            0.65,
+            0.01
+          ],
+          "candidate_yaw": -1.6408,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.031939004367700606,
+        "yaw_rad": 0.0265
+      },
+      "duration": 109.91,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 5.670269175003341,
+      "vision_frames": 358,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 356.421,
+        "x": -2.629,
+        "y": 0.0267,
+        "z": 0.01,
+        "yaw": 0.01823
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 466.344,
+        "x": -2.6329,
+        "y": -0.005,
+        "z": 0.01,
+        "yaw": 0.04473
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 3,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/799c67b48a654d298ecde95e308116ba",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_013405_w211r2_1549/gt/robot.jsonl",
+      "pair": 9,
+      "replication": 2,
+      "seed_attempt": 2,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.02816558183315244,
+        "yaw_rad": 0.04178
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "ec6a98b3f2ad4137ac9b8e07a1309140",
+      "run_id": "w260_20261127_013405_w211r2_1549",
+      "random_seed": 1327,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C1",
+        "A2-L2-C1",
+        "B2-L1-C1"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A2_0027",
+          "xy": [
+            2.99,
+            -1.01
+          ],
+          "yaw": 1.37936
+        },
+        {
+          "id": "vp_B2_0063",
+          "xy": [
+            1.85,
+            0.01
+          ],
+          "yaw": -1.6408
+        }
+      ],
+      "planned_distance": 6.625609103193997,
+      "actual_distance": 7.144808054470671,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A2_0027",
+          "length_m": 3.218060483362952
+        },
+        {
+          "from": "vp_A2_0027",
+          "to": "vp_B2_0063",
+          "length_m": 1.54354857065714
+        },
+        {
+          "from": "vp_B2_0063",
+          "to": "HOME",
+          "length_m": 1.8640000491739057
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-104",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 23,
+          "unknown_reason": null,
+          "last_seen_sim": 523.5,
+          "last_decidable_sim": 523.5,
+          "evidence": "patrol/vp_A2_0027_a1_121438.jsonl",
+          "station": "vp_A2_0027",
+          "viewpoint": "vp_A2_0027",
+          "candidate_map": [
+            2.99,
+            -1.01
+          ],
+          "candidate_yaw": 1.37936,
+          "attempt": 1
+        },
+        {
+          "slot_id": "A2-L2-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-105",
+          "sku_id": "SKU-A-1001",
+          "marker_id": 24,
+          "unknown_reason": null,
+          "last_seen_sim": 523.5,
+          "last_decidable_sim": 523.5,
+          "evidence": "patrol/vp_A2_0027_a1_121438.jsonl",
+          "station": "vp_A2_0027",
+          "viewpoint": "vp_A2_0027",
+          "candidate_map": [
+            2.99,
+            -1.01
+          ],
+          "candidate_yaw": 1.37936,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-109",
+          "sku_id": "SKU-A-1001",
+          "marker_id": 28,
+          "unknown_reason": null,
+          "last_seen_sim": 553.626,
+          "last_decidable_sim": 553.626,
+          "evidence": "patrol/vp_B2_0063_a1_ae2776.jsonl",
+          "station": "vp_B2_0063",
+          "viewpoint": "vp_B2_0063",
+          "candidate_map": [
+            1.85,
+            0.01
+          ],
+          "candidate_yaw": -1.6408,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.04229763586774088,
+        "yaw_rad": 0.07483000000000001
+      },
+      "duration": 74.67,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 4.804129491996719,
+      "vision_frames": 231,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 490.983,
+        "x": -2.633,
+        "y": -0.0037,
+        "z": 0.01,
+        "yaw": 0.04293
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 565.62,
+        "x": -2.6208,
+        "y": 0.0368,
+        "z": 0.01,
+        "yaw": -0.0319
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 3,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/ec6a98b3f2ad4137ac9b8e07a1309140",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_013405_w211r2_1549/gt/robot.jsonl",
+      "pair": 10,
+      "replication": 2,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.04083393196840105,
+        "yaw_rad": 0.07087
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "5208477b36d44c49ba9b272105d23573",
+      "run_id": "w260_20261127_013405_w211r2_1549",
+      "random_seed": 1327,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "A_clear",
+      "planner_type": "fixed",
+      "target_bins": [
+        "A2-L1-C1",
+        "A2-L2-C1",
+        "B2-L1-C1"
+      ],
+      "viewpoint_candidates": 2,
+      "selected_viewpoints": [
+        {
+          "id": "obs_B2",
+          "xy": [
+            1.25,
+            0.6
+          ],
+          "yaw": -1.570796
+        },
+        {
+          "id": "obs_A2",
+          "xy": [
+            3.95,
+            -0.6
+          ],
+          "yaw": 1.570796
+        }
+      ],
+      "planned_distance": 8.432042678345788,
+      "actual_distance": 8.859557143950017,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "obs_B2",
+          "length_m": 1.3939330173160869
+        },
+        {
+          "from": "obs_B2",
+          "to": "obs_A2",
+          "length_m": 2.9610020329065097
+        },
+        {
+          "from": "obs_A2",
+          "to": "HOME",
+          "length_m": 4.0771076281231915
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-104",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 23,
+          "unknown_reason": null,
+          "last_seen_sim": 654.501,
+          "last_decidable_sim": 654.501,
+          "evidence": "patrol/obs_A2_a1_ec6dd5.jsonl",
+          "station": "obs_A2",
+          "viewpoint": "obs_A2",
+          "candidate_map": [
+            3.95,
+            -0.6
+          ],
+          "candidate_yaw": 1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "A2-L2-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-105",
+          "sku_id": "SKU-A-1001",
+          "marker_id": 24,
+          "unknown_reason": null,
+          "last_seen_sim": 654.501,
+          "last_decidable_sim": 654.501,
+          "evidence": "patrol/obs_A2_a1_ec6dd5.jsonl",
+          "station": "obs_A2",
+          "viewpoint": "obs_A2",
+          "candidate_map": [
+            3.95,
+            -0.6
+          ],
+          "candidate_yaw": 1.570796,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-109",
+          "sku_id": "SKU-A-1001",
+          "marker_id": 28,
+          "unknown_reason": null,
+          "last_seen_sim": 619.002,
+          "last_decidable_sim": 619.002,
+          "evidence": "patrol/obs_B2_a1_becbb5.jsonl",
+          "station": "obs_B2",
+          "viewpoint": "obs_B2",
+          "candidate_map": [
+            1.25,
+            0.6
+          ],
+          "candidate_yaw": -1.570796,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.049613707783232645,
+        "yaw_rad": 0.04917
+      },
+      "duration": 81.47,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": 4.406539410003461,
+      "vision_frames": 233,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 590.736,
+        "x": -2.6209,
+        "y": 0.0353,
+        "z": 0.01,
+        "yaw": -0.02794
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 672.201,
+        "x": -2.6163,
+        "y": -0.0141,
+        "z": 0.01,
+        "yaw": 0.02123
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 3,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/5208477b36d44c49ba9b272105d23573",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_013405_w211r2_1549/gt/robot.jsonl",
+      "pair": 10,
+      "replication": 2,
+      "seed_attempt": 1,
+      "released": true,
+      "report_pair": true,
+      "paired_start_error": {
+        "position_m": 0.04083393196840105,
+        "yaw_rad": 0.07087
+      },
+      "paired_start_pass": true
+    },
+    {
+      "experiment_id": "0cda300dc95242389b2810b223abbfcf",
+      "run_id": "w260_20261127_015420_w211r2_30636",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "R2_stop",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "B1-L1-C1",
+        "B1-L1-C2"
+      ],
+      "viewpoint_candidates": 441,
+      "selected_viewpoints": [
+        {
+          "id": "vp_B1_0214",
+          "xy": [
+            3.95,
+            0.26
+          ],
+          "yaw": -1.5708
+        }
+      ],
+      "planned_distance": 8.08122085457981,
+      "actual_distance": 1.0760217112719992,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_B1_0214",
+          "length_m": 4.061865114340107
+        },
+        {
+          "from": "vp_B1_0214",
+          "to": "HOME",
+          "length_m": 4.019355740239702
+        }
+      ],
+      "observation_success": false,
+      "inventory_results": [],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": "STOPPED_SETTLED",
+      "return_home_error": {
+        "position_m": 1.0759532053021637,
+        "yaw_rad": 0.01338
+      },
+      "duration": 10.22,
+      "duration_clock": "simulation",
+      "final_status": "STOPPED",
+      "version": "R2",
+      "planning_seconds": null,
+      "vision_frames": 0,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 227.133,
+        "x": -2.646,
+        "y": 0.0191,
+        "z": 0.01,
+        "yaw": 0.00316
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 237.363,
+        "x": -1.5701,
+        "y": 0.0298,
+        "z": 0.01,
+        "yaw": -0.01022
+      },
+      "manager_home": null,
+      "home_gt_pass": null,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 0,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/0cda300dc95242389b2810b223abbfcf",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_015420_w211r2_30636/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "0edcd8752eee490cacb4866820d644a1",
+      "run_id": "w260_20261127_013405_w211r2_1549",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "R2_invalidation_final",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C2",
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A2_0081",
+          "xy": [
+            4.55,
+            -0.01
+          ],
+          "yaw": 1.5008
+        },
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 9.616733891362646,
+      "actual_distance": 9.146200018793033,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A2_0081",
+          "length_m": 4.5373630771765106
+        },
+        {
+          "from": "vp_A2_0081",
+          "to": "vp_B1_0035",
+          "length_m": 1.8860364947464883
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 741.501,
+          "last_decidable_sim": 741.501,
+          "evidence": "patrol/vp_A2_0081_r2_1_a1_89cf19.jsonl",
+          "station": "vp_A2_0081",
+          "viewpoint": "vp_A2_0081_r2_1",
+          "candidate_map": [
+            3.9,
+            -0.01
+          ],
+          "candidate_yaw": 1.17905,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-108",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 27,
+          "unknown_reason": null,
+          "last_seen_sim": 773.376,
+          "last_decidable_sim": 773.376,
+          "evidence": "patrol/vp_B1_0035_a1_228e9e.jsonl",
+          "station": "vp_B1_0035",
+          "viewpoint": "vp_B1_0035",
+          "candidate_map": [
+            2.99,
+            1.01
+          ],
+          "candidate_yaw": -1.37936,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 1,
+      "recovery_duration_s": [
+        7.94149312099762
+      ],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.06254542349364986,
+        "yaw_rad": 0.07164999999999999
+      },
+      "duration": 93.36,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": null,
+      "vision_frames": 240,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 695.985,
+        "x": -2.6163,
+        "y": -0.0133,
+        "z": 0.01,
+        "yaw": 0.02123
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 789.309,
+        "x": -2.6515,
+        "y": 0.0384,
+        "z": 0.01,
+        "yaw": -0.05042
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/0edcd8752eee490cacb4866820d644a1",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_013405_w211r2_1549/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "2d8878def00b44618e59baf201fe9496",
+      "run_id": "w260_20261127_013405_w211r2_1549",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "R2_transient",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C2",
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A2_0092",
+          "xy": [
+            4.71,
+            -1.01
+          ],
+          "yaw": 1.69498
+        },
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 10.991860488866974,
+      "actual_distance": 11.063610770421155,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A2_0092",
+          "length_m": 4.867682730761749
+        },
+        {
+          "from": "vp_A2_0092",
+          "to": "vp_B1_0035",
+          "length_m": 2.930843438665578
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 848.376,
+          "last_decidable_sim": 848.376,
+          "evidence": "patrol/vp_A2_0092_a1_300ee7.jsonl",
+          "station": "vp_A2_0092",
+          "viewpoint": "vp_A2_0092",
+          "candidate_map": [
+            4.71,
+            -1.01
+          ],
+          "candidate_yaw": 1.69498,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-108",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 27,
+          "unknown_reason": null,
+          "last_seen_sim": 879.627,
+          "last_decidable_sim": 879.627,
+          "evidence": "patrol/vp_B1_0035_a1_73fe09.jsonl",
+          "station": "vp_B1_0035",
+          "viewpoint": "vp_B1_0035",
+          "candidate_map": [
+            2.99,
+            1.01
+          ],
+          "candidate_yaw": -1.37936,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.008402380615039964,
+        "yaw_rad": 0.02299
+      },
+      "duration": 84.48,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": null,
+      "vision_frames": 223,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 810.879,
+        "x": -2.6516,
+        "y": 0.037,
+        "z": 0.01,
+        "yaw": -0.04716
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 895.326,
+        "x": -2.66,
+        "y": 0.0368,
+        "z": 0.01,
+        "yaw": -0.02417
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/2d8878def00b44618e59baf201fe9496",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_013405_w211r2_1549/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "388757ebf438450a8e4f57aef2460a75",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "R2_transient",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C2",
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A2_0081",
+          "xy": [
+            4.55,
+            -0.01
+          ],
+          "yaw": 1.5008
+        },
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 9.666733892107704,
+      "actual_distance": 10.042724056302752,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A2_0081",
+          "length_m": 4.587363077921569
+        },
+        {
+          "from": "vp_A2_0081",
+          "to": "vp_B1_0035",
+          "length_m": 1.8860364947464883
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 560.376,
+          "last_decidable_sim": 560.376,
+          "evidence": "patrol/vp_A2_0081_a1_44bb4d.jsonl",
+          "station": "vp_A2_0081",
+          "viewpoint": "vp_A2_0081",
+          "candidate_map": [
+            4.55,
+            -0.01
+          ],
+          "candidate_yaw": 1.5008,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-108",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 27,
+          "unknown_reason": null,
+          "last_seen_sim": 592.377,
+          "last_decidable_sim": 592.377,
+          "evidence": "patrol/vp_B1_0035_a1_19325b.jsonl",
+          "station": "vp_B1_0035",
+          "viewpoint": "vp_B1_0035",
+          "candidate_map": [
+            2.99,
+            1.01
+          ],
+          "candidate_yaw": -1.37936,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.014822280526288725,
+        "yaw_rad": 0.009150000000000002
+      },
+      "duration": 88.09,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": null,
+      "vision_frames": 248,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 519.879,
+        "x": -2.6559,
+        "y": 0.0327,
+        "z": 0.01,
+        "yaw": -0.02306
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 607.983,
+        "x": -2.6632,
+        "y": 0.0198,
+        "z": 0.01,
+        "yaw": -0.03221
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/388757ebf438450a8e4f57aef2460a75",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "3cd6ca09cccf410a833a39d0d938ebb8",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "R2_detour",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C2",
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A2_0027",
+          "xy": [
+            4.19,
+            -1.01
+          ],
+          "yaw": 1.37936
+        },
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 9.936053958729529,
+      "actual_distance": 12.225534727464698,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A2_0027",
+          "length_m": 4.342752568615946
+        },
+        {
+          "from": "vp_A2_0027",
+          "to": "vp_B1_0035",
+          "length_m": 2.3999670706739344
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 441.375,
+          "last_decidable_sim": 441.375,
+          "evidence": "patrol/vp_A2_0027_a1_7579a5.jsonl",
+          "station": "vp_A2_0027",
+          "viewpoint": "vp_A2_0027",
+          "candidate_map": [
+            4.19,
+            -1.01
+          ],
+          "candidate_yaw": 1.37936,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-108",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 27,
+          "unknown_reason": null,
+          "last_seen_sim": 477.126,
+          "last_decidable_sim": 477.126,
+          "evidence": "patrol/vp_B1_0035_a1_82a9f9.jsonl",
+          "station": "vp_B1_0035",
+          "viewpoint": "vp_B1_0035",
+          "candidate_map": [
+            2.99,
+            1.01
+          ],
+          "candidate_yaw": -1.37936,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.01634900608599811,
+        "yaw_rad": 0.00119
+      },
+      "duration": 101.41,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": null,
+      "vision_frames": 261,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 391.821,
+        "x": -2.6506,
+        "y": 0.0186,
+        "z": 0.01,
+        "yaw": -0.02555
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 493.245,
+        "x": -2.6558,
+        "y": 0.0341,
+        "z": 0.01,
+        "yaw": -0.02674
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/3cd6ca09cccf410a833a39d0d938ebb8",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "5ef69a58820b414bb1118ef5e176ddfc",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "R2_other_formal",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C2",
+        "B2-L1-C1"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_B2_0063",
+          "xy": [
+            1.85,
+            0.01
+          ],
+          "yaw": -1.6408
+        },
+        {
+          "id": "vp_A2_0081",
+          "xy": [
+            4.55,
+            -0.01
+          ],
+          "yaw": 1.5008
+        }
+      ],
+      "planned_distance": 9.138726191142089,
+      "actual_distance": 18.54951967492848,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_B2_0063",
+          "length_m": 1.8873630521256854
+        },
+        {
+          "from": "vp_B2_0063",
+          "to": "vp_A2_0081",
+          "length_m": 2.687363049609363
+        },
+        {
+          "from": "vp_A2_0081",
+          "to": "HOME",
+          "length_m": 4.564000089407041
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 1092.126,
+          "last_decidable_sim": 1092.126,
+          "evidence": "patrol/vp_A2_0078_a1_2acac1.jsonl",
+          "station": "vp_A2_0081",
+          "viewpoint": "vp_A2_0078",
+          "candidate_map": [
+            4.55,
+            -0.26
+          ],
+          "candidate_yaw": 1.5008,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B2-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-109",
+          "sku_id": "SKU-A-1001",
+          "marker_id": 28,
+          "unknown_reason": null,
+          "last_seen_sim": 666.252,
+          "last_decidable_sim": 666.252,
+          "evidence": "patrol/vp_B2_0063_a1_944de1.jsonl",
+          "station": "vp_B2_0063",
+          "viewpoint": "vp_B2_0063",
+          "candidate_map": [
+            1.85,
+            0.01
+          ],
+          "candidate_yaw": -1.6408,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 2,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.007529276193632441,
+        "yaw_rad": 0.06374
+      },
+      "duration": 477.69,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": null,
+      "vision_frames": 273,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 633.459,
+        "x": -2.6632,
+        "y": 0.0191,
+        "z": 0.01,
+        "yaw": -0.03221
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 1111.152,
+        "x": -2.667,
+        "y": 0.0256,
+        "z": 0.01,
+        "yaw": 0.03153
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/5ef69a58820b414bb1118ef5e176ddfc",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "6770ad148fc84ae197528c70d5760cd5",
+      "run_id": "w260_20261127_020311_w211r2_17049",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "R2_other_formal",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 147,
+      "selected_viewpoints": [
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 6.388606189309335,
+      "actual_distance": 6.601970223226283,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_B1_0035",
+          "length_m": 3.195271869869687
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "B1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-108",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 27,
+          "unknown_reason": null,
+          "last_seen_sim": 111.375,
+          "last_decidable_sim": 111.375,
+          "evidence": "patrol/vp_B1_0035_a1_7515dc.jsonl",
+          "station": "vp_B1_0035",
+          "viewpoint": "vp_B1_0035",
+          "candidate_map": [
+            2.99,
+            1.01
+          ],
+          "candidate_yaw": -1.37936,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.0615552597265254,
+        "yaw_rad": 0.019110000000000002
+      },
+      "duration": 49.31,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": null,
+      "vision_frames": 106,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 78.036,
+        "x": -2.6005,
+        "y": -0.0,
+        "z": 0.01,
+        "yaw": -1e-05
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 127.344,
+        "x": -2.6529,
+        "y": 0.0323,
+        "z": 0.01,
+        "yaw": -0.01912
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 1,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/6770ad148fc84ae197528c70d5760cd5",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_020311_w211r2_17049/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "81284cd4c97d42a5b7bba2861d042ba3",
+      "run_id": "w260_20261127_021251_w211r2_9646",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "R2_fault-vision-approach",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 147,
+      "selected_viewpoints": [
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 6.388606189309335,
+      "actual_distance": 6.610498905248474,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_B1_0035",
+          "length_m": 3.195271869869687
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "B1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-108",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 27,
+          "unknown_reason": null,
+          "last_seen_sim": 117.252,
+          "last_decidable_sim": 117.252,
+          "evidence": "patrol/vp_B1_0035_a1_d500fb.jsonl",
+          "station": "vp_B1_0035",
+          "viewpoint": "vp_B1_0035",
+          "candidate_map": [
+            2.99,
+            1.01
+          ],
+          "candidate_yaw": -1.37936,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.054094084704337124,
+        "yaw_rad": 0.02535
+      },
+      "duration": 55.68,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": null,
+      "vision_frames": 95,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 77.223,
+        "x": -2.6005,
+        "y": -0.0,
+        "z": 0.01,
+        "yaw": -1e-05
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 132.879,
+        "x": -2.6449,
+        "y": 0.0309,
+        "z": 0.01,
+        "yaw": -0.02536
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 1,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/81284cd4c97d42a5b7bba2861d042ba3",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_021251_w211r2_9646/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "8f5f3105e04c4c23ba51792514805f32",
+      "run_id": "w260_20261127_020311_w211r2_17049",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "R2_fault-worker",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 147,
+      "selected_viewpoints": [
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 6.388606189309335,
+      "actual_distance": null,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_B1_0035",
+          "length_m": 3.195271869869687
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": false,
+      "inventory_results": [],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": "STOPPED_SETTLED",
+      "return_home_error": null,
+      "duration": null,
+      "duration_clock": "simulation",
+      "final_status": "STOPPED",
+      "version": "R2",
+      "planning_seconds": null,
+      "vision_frames": 0,
+      "ground_start": null,
+      "ground_end": null,
+      "manager_home": null,
+      "home_gt_pass": null,
+      "duplicated_verified_slots": [],
+      "worker_exit": -9,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 0,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/8f5f3105e04c4c23ba51792514805f32",
+      "pose_source": null
+    },
+    {
+      "experiment_id": "8f7dcdb242d94819a4e9e156f38cf116",
+      "run_id": "w260_20261127_020909_w211r2_4150",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "R2_fault-vision",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 147,
+      "selected_viewpoints": [
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 6.388606189309335,
+      "actual_distance": 3.2953933312834573,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_B1_0035",
+          "length_m": 3.195271869869687
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": false,
+      "inventory_results": [],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 3.1758736892389154,
+        "yaw_rad": 1.3679599999999998
+      },
+      "duration": 38.21,
+      "duration_clock": "simulation",
+      "final_status": "REPLAN_REQUIRED",
+      "version": "R2",
+      "planning_seconds": null,
+      "vision_frames": 2,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 79.494,
+        "x": -2.6005,
+        "y": -0.0,
+        "z": 0.01,
+        "yaw": -1e-05
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 117.666,
+        "x": 0.42,
+        "y": 0.9812,
+        "z": 0.01,
+        "yaw": -1.36797
+      },
+      "manager_home": null,
+      "home_gt_pass": null,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 0,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/8f7dcdb242d94819a4e9e156f38cf116",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_020909_w211r2_4150/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "97a267030af74a809d18428fd0665780",
+      "run_id": "w260_20261127_003255_w211r2_3647",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "R2_invalidation",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C2",
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A2_0081",
+          "xy": [
+            4.55,
+            -0.01
+          ],
+          "yaw": 1.5008
+        },
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 9.616733891362646,
+      "actual_distance": 9.043309867412795,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A2_0081",
+          "length_m": 4.5373630771765106
+        },
+        {
+          "from": "vp_A2_0081",
+          "to": "vp_B1_0035",
+          "length_m": 1.8860364947464883
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 131.376,
+          "last_decidable_sim": 131.376,
+          "evidence": "patrol/vp_A2_0081_r2_1_a1_079d80.jsonl",
+          "station": "vp_A2_0081",
+          "viewpoint": "vp_A2_0081_r2_1",
+          "candidate_map": [
+            3.9,
+            -0.01
+          ],
+          "candidate_yaw": 1.17905,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-108",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 27,
+          "unknown_reason": null,
+          "last_seen_sim": 162.627,
+          "last_decidable_sim": 162.627,
+          "evidence": "patrol/vp_B1_0035_a1_bc18e6.jsonl",
+          "station": "vp_B1_0035",
+          "viewpoint": "vp_B1_0035",
+          "candidate_map": [
+            2.99,
+            1.01
+          ],
+          "candidate_yaw": -1.37936,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 1,
+      "recovery_duration_s": [
+        9.731455150998954
+      ],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.05374095272694769,
+        "yaw_rad": 0.0264
+      },
+      "duration": 94.06,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": null,
+      "vision_frames": 247,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 83.895,
+        "x": -2.6005,
+        "y": -0.0,
+        "z": 0.01,
+        "yaw": -1e-05
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 177.963,
+        "x": -2.6505,
+        "y": 0.0197,
+        "z": 0.01,
+        "yaw": -0.02641
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOP_FAILED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/97a267030af74a809d18428fd0665780",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_003255_w211r2_3647/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "9a20ab6a629842dfacb34f244f4b069a",
+      "run_id": "w260_20261127_013405_w211r2_1549",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "R2_pair-obstructed",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A1-L1-C2"
+      ],
+      "viewpoint_candidates": 147,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A1_0081",
+          "xy": [
+            1.85,
+            -0.01
+          ],
+          "yaw": 1.5008
+        }
+      ],
+      "planned_distance": 4.1819893522694995,
+      "actual_distance": 4.219035128853136,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A1_0081",
+          "length_m": 2.088157562157697
+        },
+        {
+          "from": "vp_A1_0081",
+          "to": "HOME",
+          "length_m": 2.0938317901118024
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A1-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 967.5,
+          "last_decidable_sim": 967.5,
+          "evidence": "patrol/vp_A1_0081_a1_e1b6af.jsonl",
+          "station": "vp_A1_0081",
+          "viewpoint": "vp_A1_0081",
+          "candidate_map": [
+            1.85,
+            -0.01
+          ],
+          "candidate_yaw": 1.5008,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.03580502757993611,
+        "yaw_rad": 0.004480000000000001
+      },
+      "duration": 43.58,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": null,
+      "vision_frames": 114,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 935.457,
+        "x": -2.6601,
+        "y": 0.0357,
+        "z": 0.01,
+        "yaw": -0.02312
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 979.038,
+        "x": -2.6259,
+        "y": 0.0463,
+        "z": 0.01,
+        "yaw": -0.01864
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 1,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/9a20ab6a629842dfacb34f244f4b069a",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_013405_w211r2_1549/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "e0a1d3a7ee49429bb439f345eece5da6",
+      "run_id": "w260_20261127_015420_w211r2_30636",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "R2_single",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A1-L1-C1",
+        "A1-L1-C2"
+      ],
+      "viewpoint_candidates": 441,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A1_0226",
+          "xy": [
+            1.25,
+            -0.26
+          ],
+          "yaw": 1.5708
+        }
+      ],
+      "planned_distance": 2.660322156901135,
+      "actual_distance": 2.9665015887625867,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A1_0226",
+          "length_m": 1.3445796195146447
+        },
+        {
+          "from": "vp_A1_0226",
+          "to": "HOME",
+          "length_m": 1.3157425373864904
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A1-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-101",
+          "sku_id": "SKU-A-1001",
+          "marker_id": 20,
+          "unknown_reason": null,
+          "last_seen_sim": 186.876,
+          "last_decidable_sim": 186.876,
+          "evidence": "patrol/vp_A1_0226_a1_ffe260.jsonl",
+          "station": "vp_A1_0226",
+          "viewpoint": "vp_A1_0226",
+          "candidate_map": [
+            1.25,
+            -0.26
+          ],
+          "candidate_yaw": 1.5708,
+          "attempt": 1
+        },
+        {
+          "slot_id": "A1-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 186.876,
+          "last_decidable_sim": 186.876,
+          "evidence": "patrol/vp_A1_0226_a1_ffe260.jsonl",
+          "station": "vp_A1_0226",
+          "viewpoint": "vp_A1_0226",
+          "candidate_map": [
+            1.25,
+            -0.26
+          ],
+          "candidate_yaw": 1.5708,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.015088074761214395,
+        "yaw_rad": 0.059370000000000006
+      },
+      "duration": 40.84,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "planning_seconds": null,
+      "vision_frames": 108,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 157.791,
+        "x": -2.6599,
+        "y": 0.0233,
+        "z": 0.01,
+        "yaw": -0.03869
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 198.621,
+        "x": -2.6461,
+        "y": 0.0172,
+        "z": 0.01,
+        "yaw": 0.02068
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "../w2_67_11R2/missions/e0a1d3a7ee49429bb439f345eece5da6",
+      "pose_source": "../w2_67_11R2/runtime-data/w260_20261127_015420_w211r2_30636/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "w266o_20261127_020132_9793e3eb1a",
+      "run_id": "w266o_20261127_020132_9793e3eb1a",
+      "random_seed": null,
+      "map_id": "sha256:f22211a6c1452b1f",
+      "scenario_id": "frontier_scna",
+      "planner_type": "frontier",
+      "target_bins": null,
+      "viewpoint_candidates": 39,
+      "selected_viewpoints": [
+        {
+          "x": 0.6069661655336556,
+          "y": 0.10483936258250104,
+          "yaw": -0.09065988720074511
+        },
+        {
+          "x": 0.10696615808307497,
+          "y": -0.29516064337796344,
+          "yaw": 0.3217505543966422
+        },
+        {
+          "x": -0.3930338493675056,
+          "y": -0.24516064263290538,
+          "yaw": -1.2490457723982544
+        },
+        {
+          "x": -0.3930338493675056,
+          "y": -0.24516064263290538,
+          "yaw": -1.2490457723982544
+        },
+        {
+          "x": 0.10696615808307497,
+          "y": 0.20483936407261716,
+          "yaw": -0.14189705460416394
+        }
+      ],
+      "planned_distance": null,
+      "actual_distance": null,
+      "observation_success": null,
+      "inventory_results": null,
+      "recovery_count": null,
+      "stop_result": "STOPPED_SETTLED",
+      "return_home_error": null,
+      "duration": 41.06412264399842,
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "initial_known": 1604,
+      "final_known": 1604,
+      "home_gt_pass": null,
+      "growth_known": 0,
+      "duration_clock": "monotonic",
+      "science_duration_wall_s": 41.06412264399842,
+      "stack_utc_elapsed_s": 95.154197,
+      "added_region_cells": {
+        "new_known_area_m2": 0.0,
+        "lost_known_area_m2": 0.0,
+        "method": "cell_rectangle_overlap_in_map_frame"
+      },
+      "map_coverage_fraction": 0.0823366356963195,
+      "known_area_delta_m2": 0.0,
+      "exploration_before_home_s": 31.043880447003176,
+      "max_tf_excursion_from_first_sample_m": 0.4326961546852356,
+      "map_update_waits": [],
+      "frontier_arrivals": 3,
+      "path_preflight_rejects": 0,
+      "navigation_failures": 2,
+      "repeated_dispatches": 1,
+      "repeated_arrivals": 0,
+      "manager_home": true,
+      "released": true,
+      "startup_failed_gates": null,
+      "evaluation_status": "NOT VERIFIED",
+      "source": "../w2_67_11R2/exploration/w266o_20261127_020132_9793e3eb1a"
+    },
+    {
+      "experiment_id": "w266o_20261127_020729_9c3030c3c8",
+      "run_id": "w266o_20261127_020729_9c3030c3c8",
+      "random_seed": null,
+      "map_id": "sha256:09772623ced2c80d",
+      "scenario_id": "frontier_scna",
+      "planner_type": "frontier",
+      "target_bins": null,
+      "viewpoint_candidates": 20,
+      "selected_viewpoints": [
+        {
+          "x": -0.19691974998297357,
+          "y": -0.5446605409520235,
+          "yaw": -1.3439974787410107
+        },
+        {
+          "x": 0.40308025895772315,
+          "y": -1.1446605498927203,
+          "yaw": -0.9097531579442097
+        }
+      ],
+      "planned_distance": null,
+      "actual_distance": null,
+      "observation_success": null,
+      "inventory_results": null,
+      "recovery_count": null,
+      "stop_result": "STOPPED_SETTLED",
+      "return_home_error": null,
+      "duration": 39.463520609002444,
+      "final_status": "COMPLETED",
+      "version": "R2",
+      "initial_known": 1574,
+      "final_known": 10363,
+      "home_gt_pass": null,
+      "growth_known": 8789,
+      "duration_clock": "monotonic",
+      "science_duration_wall_s": 39.463520609002444,
+      "stack_utc_elapsed_s": 94.224963,
+      "added_region_cells": {
+        "new_known_area_m2": 21.98025943617768,
+        "lost_known_area_m2": 0.007758781346147763,
+        "method": "cell_rectangle_overlap_in_map_frame"
+      },
+      "map_coverage_fraction": 0.531954211796109,
+      "known_area_delta_m2": 21.972500654831535,
+      "exploration_before_home_s": 19.552715473997523,
+      "max_tf_excursion_from_first_sample_m": 0.9728821136094382,
+      "map_update_waits": [],
+      "frontier_arrivals": 2,
+      "path_preflight_rejects": 0,
+      "navigation_failures": 0,
+      "repeated_dispatches": 0,
+      "repeated_arrivals": 0,
+      "manager_home": true,
+      "released": true,
+      "startup_failed_gates": null,
+      "evaluation_status": "NOT VERIFIED",
+      "source": "../w2_67_11R2/exploration/w266o_20261127_020729_9c3030c3c8"
+    },
+    {
+      "experiment_id": "w266o_20261127_035907_ef86da5368",
+      "run_id": "w266o_20261127_035907_ef86da5368",
+      "random_seed": null,
+      "map_id": "sha256:991a36603c25266c",
+      "scenario_id": "frontier_scna",
+      "planner_type": "frontier",
+      "target_bins": null,
+      "viewpoint_candidates": 20,
+      "selected_viewpoints": [
+        {
+          "x": 0.6064510307629283,
+          "y": -0.04869924438357209,
+          "yaw": 0.07677189126977804
+        },
+        {
+          "x": -0.09354897966788456,
+          "y": 0.5513007645571246,
+          "yaw": 2.6344941491974563
+        },
+        {
+          "x": -0.09354897966788456,
+          "y": 0.5513007645571246,
+          "yaw": 2.6344941491974563
+        }
+      ],
+      "planned_distance": null,
+      "actual_distance": 2.438492112646952,
+      "observation_success": null,
+      "inventory_results": null,
+      "recovery_count": null,
+      "stop_result": "STOPPED_SETTLED",
+      "return_home_error": {
+        "position_m": 0.03438037230746621,
+        "yaw_rad": 0.02107
+      },
+      "duration": 37.20237592099875,
+      "final_status": "COMPLETED",
+      "version": "R3",
+      "initial_known": 1564,
+      "final_known": 5022,
+      "home_gt_pass": true,
+      "growth_known": 3458,
+      "duration_clock": "monotonic",
+      "science_duration_wall_s": 37.20237592099875,
+      "stack_utc_elapsed_s": 94.111028,
+      "added_region_cells": {
+        "new_known_area_m2": 8.679099702752179,
+        "lost_known_area_m2": 0.03409944511109924,
+        "method": "cell_rectangle_overlap_in_map_frame"
+      },
+      "map_coverage_fraction": 0.25778964118885067,
+      "known_area_delta_m2": 8.64500025764108,
+      "exploration_before_home_s": 22.292644729997846,
+      "max_tf_excursion_from_first_sample_m": 0.5590428264497183,
+      "map_update_waits": [
+        {
+          "event": "map_publication_wait",
+          "monotonic": 55443.057559032,
+          "initial_sequence": 2,
+          "final_sequence": 3,
+          "map_stamp_sim_s": 44.202
+        },
+        {
+          "event": "map_publication_wait",
+          "monotonic": 55448.059922009,
+          "initial_sequence": 3,
+          "final_sequence": 4,
+          "map_stamp_sim_s": 48.6
+        },
+        {
+          "event": "map_publication_wait",
+          "monotonic": 55458.057578583,
+          "initial_sequence": 5,
+          "final_sequence": 6,
+          "map_stamp_sim_s": 57.402
+        },
+        {
+          "event": "map_publication_wait",
+          "monotonic": 55473.056771518,
+          "initial_sequence": 8,
+          "final_sequence": 9,
+          "map_stamp_sim_s": 70.602
+        }
+      ],
+      "frontier_arrivals": 2,
+      "path_preflight_rejects": 0,
+      "navigation_failures": 1,
+      "repeated_dispatches": 1,
+      "repeated_arrivals": 0,
+      "manager_home": true,
+      "released": true,
+      "startup_failed_gates": null,
+      "evaluation_status": "PASS",
+      "source": "exploration/w266o_20261127_035907_ef86da5368"
+    },
+    {
+      "experiment_id": "w266o_20261127_040046_394742cc61",
+      "run_id": "w266o_20261127_040046_394742cc61",
+      "random_seed": null,
+      "map_id": null,
+      "scenario_id": "frontier_scna",
+      "planner_type": "frontier",
+      "target_bins": null,
+      "viewpoint_candidates": 0,
+      "selected_viewpoints": [],
+      "planned_distance": null,
+      "actual_distance": null,
+      "observation_success": null,
+      "inventory_results": null,
+      "recovery_count": null,
+      "stop_result": null,
+      "return_home_error": null,
+      "duration": null,
+      "final_status": "BLOCKED",
+      "version": "R3",
+      "initial_known": null,
+      "final_known": null,
+      "home_gt_pass": null,
+      "growth_known": null,
+      "duration_clock": "monotonic",
+      "science_duration_wall_s": null,
+      "stack_utc_elapsed_s": 15.997639,
+      "added_region_cells": null,
+      "map_coverage_fraction": null,
+      "known_area_delta_m2": null,
+      "exploration_before_home_s": null,
+      "max_tf_excursion_from_first_sample_m": null,
+      "map_update_waits": [],
+      "frontier_arrivals": null,
+      "path_preflight_rejects": 0,
+      "navigation_failures": 0,
+      "repeated_dispatches": 0,
+      "repeated_arrivals": 0,
+      "manager_home": null,
+      "released": true,
+      "startup_failed_gates": [
+        "G7",
+        "G8"
+      ],
+      "evaluation_status": "BLOCKED",
+      "source": "exploration/w266o_20261127_040046_394742cc61"
+    },
+    {
+      "experiment_id": "w266o_20261127_040222_4b8fff4a5b",
+      "run_id": "w266o_20261127_040222_4b8fff4a5b",
+      "random_seed": null,
+      "map_id": "sha256:92ac3a07d367d634",
+      "scenario_id": "frontier_scna",
+      "planner_type": "frontier",
+      "target_bins": null,
+      "viewpoint_candidates": 20,
+      "selected_viewpoints": [
+        {
+          "x": 0.6057692610725498,
+          "y": 0.10738866498005928,
+          "yaw": -0.09065988720074511
+        },
+        {
+          "x": -0.09423074935826303,
+          "y": 0.5573886716855818,
+          "yaw": 1.4940244355251187
+        },
+        {
+          "x": -0.09423074935826303,
+          "y": 0.5573886716855818,
+          "yaw": 1.4940244355251187
+        }
+      ],
+      "planned_distance": null,
+      "actual_distance": 2.054783668857949,
+      "observation_success": null,
+      "inventory_results": null,
+      "recovery_count": null,
+      "stop_result": "STOPPED_SETTLED",
+      "return_home_error": {
+        "position_m": 0.22532716214429205,
+        "yaw_rad": 0.00981
+      },
+      "duration": 40.78568411999731,
+      "final_status": "COMPLETED",
+      "version": "R3",
+      "initial_known": 1594,
+      "final_known": 5014,
+      "home_gt_pass": false,
+      "growth_known": 3420,
+      "duration_clock": "monotonic",
+      "science_duration_wall_s": 40.78568411999731,
+      "stack_utc_elapsed_s": 94.366494,
+      "added_region_cells": {
+        "new_known_area_m2": 8.5957621084519,
+        "lost_known_area_m2": 0.04576185364204208,
+        "method": "cell_rectangle_overlap_in_map_frame"
+      },
+      "map_coverage_fraction": 0.25737898465171194,
+      "known_area_delta_m2": 8.550000254809857,
+      "exploration_before_home_s": 20.82751881999866,
+      "max_tf_excursion_from_first_sample_m": 0.6055620937037869,
+      "map_update_waits": [
+        {
+          "event": "map_publication_wait",
+          "monotonic": 55632.543699079,
+          "initial_sequence": 2,
+          "final_sequence": 3,
+          "map_stamp_sim_s": 39.6
+        },
+        {
+          "event": "map_publication_wait",
+          "monotonic": 55637.544770593,
+          "initial_sequence": 3,
+          "final_sequence": 4,
+          "map_stamp_sim_s": 44.001
+        },
+        {
+          "event": "map_publication_wait",
+          "monotonic": 55647.544025143,
+          "initial_sequence": 5,
+          "final_sequence": 6,
+          "map_stamp_sim_s": 52.8
+        },
+        {
+          "event": "map_publication_wait",
+          "monotonic": 55652.546071942,
+          "initial_sequence": 6,
+          "final_sequence": 7,
+          "map_stamp_sim_s": 57.201
+        },
+        {
+          "event": "map_publication_wait",
+          "monotonic": 55667.54389445,
+          "initial_sequence": 9,
+          "final_sequence": 10,
+          "map_stamp_sim_s": 70.401
+        }
+      ],
+      "frontier_arrivals": 2,
+      "path_preflight_rejects": 0,
+      "navigation_failures": 1,
+      "repeated_dispatches": 1,
+      "repeated_arrivals": 0,
+      "manager_home": true,
+      "released": true,
+      "startup_failed_gates": null,
+      "evaluation_status": "PARTIAL",
+      "source": "exploration/w266o_20261127_040222_4b8fff4a5b"
+    },
+    {
+      "experiment_id": "15284ce056c14d6287bd4a9d08da4984",
+      "run_id": "w260_20261127_033527_w211r3_29976",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "B_occupied",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A1-L1-C2"
+      ],
+      "viewpoint_candidates": 147,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A1_0081",
+          "xy": [
+            1.85,
+            -0.01
+          ],
+          "yaw": 1.5008
+        }
+      ],
+      "planned_distance": 4.12838755888804,
+      "actual_distance": 4.235585782265927,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A1_0081",
+          "length_m": 2.051800748546515
+        },
+        {
+          "from": "vp_A1_0081",
+          "to": "HOME",
+          "length_m": 2.0765868103415244
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A1-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 124.626,
+          "last_decidable_sim": 124.626,
+          "evidence": "patrol/vp_A1_0081_a1_ebc49f.jsonl",
+          "station": "vp_A1_0081",
+          "viewpoint": "vp_A1_0081",
+          "candidate_map": [
+            1.85,
+            -0.01
+          ],
+          "candidate_yaw": 1.5008,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.06497576471269914,
+        "yaw_rad": 0.01742
+      },
+      "duration": 42.73,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R3",
+      "planning_seconds": 3.7118621039990103,
+      "vision_frames": 123,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 93.495,
+        "x": -2.6005,
+        "y": -0.0,
+        "z": 0.01,
+        "yaw": -1e-05
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 136.251,
+        "x": -2.6493,
+        "y": 0.0429,
+        "z": 0.01,
+        "yaw": -0.01743
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 1,
+      "collision_count": null,
+      "source": "missions/15284ce056c14d6287bd4a9d08da4984",
+      "pose_source": "runtime-data/w260_20261127_033527_w211r3_29976/gt/robot.jsonl",
+      "obstacles": [
+        [
+          1.25,
+          -0.6
+        ]
+      ],
+      "fixture_center_distances": [
+        {
+          "fixture_map": [
+            1.25,
+            -0.6
+          ],
+          "nearest_actual_center_m": 0.9086036814805453,
+          "nearest_planned_center_m": 0.8414867794564571
+        }
+      ]
+    },
+    {
+      "experiment_id": "w260_20261127_033527_w211r3_29976-fixed-B-rejected",
+      "run_id": "w260_20261127_033527_w211r3_29976",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "B_occupied",
+      "planner_type": "fixed",
+      "target_bins": [
+        "A1-L1-C2"
+      ],
+      "viewpoint_candidates": 1,
+      "selected_viewpoints": [],
+      "planned_distance": null,
+      "actual_distance": null,
+      "observation_success": false,
+      "inventory_results": null,
+      "recovery_count": null,
+      "stop_result": null,
+      "return_home_error": null,
+      "duration": null,
+      "final_status": "PREVIEW_REJECTED",
+      "blocked_point": [
+        1.25,
+        -0.6
+      ],
+      "preflight_error": "A1 固定观察点已被代价地图拒绝",
+      "ground_start": {
+        "x": -2.600518336319042,
+        "y": -1.2424617396526327e-07,
+        "yaw": -6.282256332484843e-06,
+        "t_sim": 66.405
+      },
+      "source": "raw/live-B_occupied.jsonl",
+      "version": "R3"
+    },
+    {
+      "experiment_id": "0deeb1b9715f4b00a012b39351accabb",
+      "run_id": "w260_20261127_034453_w211r3_22122",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "C_dynamic",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C2",
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A2_0081",
+          "xy": [
+            4.55,
+            -0.01
+          ],
+          "yaw": 1.5008
+        },
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 9.783412120109348,
+      "actual_distance": 11.399079430865834,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A2_0081",
+          "length_m": 4.701576018856572
+        },
+        {
+          "from": "vp_A2_0081",
+          "to": "vp_B1_0035",
+          "length_m": 1.8860364947464883
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1957996065062892
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 121.377,
+          "last_decidable_sim": 121.377,
+          "evidence": "patrol/vp_A2_0081_a1_343575.jsonl",
+          "station": "vp_A2_0081",
+          "viewpoint": "vp_A2_0081",
+          "candidate_map": [
+            4.55,
+            -0.01
+          ],
+          "candidate_yaw": 1.5008,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-108",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 27,
+          "unknown_reason": null,
+          "last_seen_sim": 153.375,
+          "last_decidable_sim": 153.375,
+          "evidence": "patrol/vp_B1_0035_a1_dd5dbb.jsonl",
+          "station": "vp_B1_0035",
+          "viewpoint": "vp_B1_0035",
+          "candidate_map": [
+            2.99,
+            1.01
+          ],
+          "candidate_yaw": -1.37936,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.07278633113435531,
+        "yaw_rad": 0.041749999999999995
+      },
+      "duration": 89.28,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R3",
+      "planning_seconds": 4.579769347001275,
+      "vision_frames": 252,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 80.271,
+        "x": -2.6005,
+        "y": -0.0,
+        "z": 0.01,
+        "yaw": -1e-05
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 169.563,
+        "x": -2.6593,
+        "y": 0.0429,
+        "z": 0.01,
+        "yaw": -0.04176
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "missions/0deeb1b9715f4b00a012b39351accabb",
+      "pose_source": "runtime-data/w260_20261127_034453_w211r3_22122/gt/robot.jsonl",
+      "obstacles": [
+        [
+          2.16,
+          -0.42
+        ],
+        [
+          3.57,
+          0.54
+        ]
+      ],
+      "fixture_center_distances": [
+        {
+          "fixture_map": [
+            2.16,
+            -0.42
+          ],
+          "nearest_actual_center_m": 0.8584066751837381,
+          "nearest_planned_center_m": 0.8915734186359977
+        },
+        {
+          "fixture_map": [
+            3.57,
+            0.54
+          ],
+          "nearest_actual_center_m": 0.7202466591383815,
+          "nearest_planned_center_m": 0.06755945814985954
+        }
+      ]
+    },
+    {
+      "experiment_id": "de797a33e0834e0d979b25d87e550a99",
+      "run_id": "w260_20261127_034056_w211r3_18782",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "C_fixed",
+      "planner_type": "fixed",
+      "target_bins": [
+        "A2-L1-C2",
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 2,
+      "selected_viewpoints": [
+        {
+          "id": "obs_A2",
+          "xy": [
+            3.95,
+            -0.6
+          ],
+          "yaw": 1.570796
+        },
+        {
+          "id": "obs_B1",
+          "xy": [
+            3.95,
+            0.6
+          ],
+          "yaw": -1.570796
+        }
+      ],
+      "planned_distance": 9.589320420746255,
+      "actual_distance": 9.18271451577181,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "obs_A2",
+          "length_m": 4.320419376944255
+        },
+        {
+          "from": "obs_A2",
+          "to": "obs_B1",
+          "length_m": 1.2140000983477695
+        },
+        {
+          "from": "obs_B1",
+          "to": "HOME",
+          "length_m": 4.054900945454231
+        }
+      ],
+      "observation_success": false,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 124.875,
+          "last_decidable_sim": 124.875,
+          "evidence": "patrol/obs_A2_a1_9d0e9b.jsonl",
+          "station": "obs_A2",
+          "viewpoint": "obs_A2",
+          "candidate_map": [
+            3.95,
+            -0.6
+          ],
+          "candidate_yaw": 1.570796,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.05998008002662226,
+        "yaw_rad": 0.02919
+      },
+      "duration": 71.03,
+      "duration_clock": "simulation",
+      "final_status": "REPLAN_REQUIRED",
+      "version": "R3",
+      "planning_seconds": 4.536662351005361,
+      "vision_frames": 142,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 85.563,
+        "x": -2.6005,
+        "y": -0.0,
+        "z": 0.01,
+        "yaw": -1e-05
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 156.567,
+        "x": -2.6561,
+        "y": 0.0225,
+        "z": 0.01,
+        "yaw": -0.0292
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 1,
+      "collision_count": null,
+      "source": "missions/de797a33e0834e0d979b25d87e550a99",
+      "pose_source": "runtime-data/w260_20261127_034056_w211r3_18782/gt/robot.jsonl",
+      "obstacles": [
+        [
+          2.16,
+          -0.42
+        ],
+        [
+          3.57,
+          0.54
+        ]
+      ],
+      "fixture_center_distances": [
+        {
+          "fixture_map": [
+            2.16,
+            -0.42
+          ],
+          "nearest_actual_center_m": 0.8126439072558165,
+          "nearest_planned_center_m": 0.8290338539614143
+        },
+        {
+          "fixture_map": [
+            3.57,
+            0.54
+          ],
+          "nearest_actual_center_m": 0.8502221121565822,
+          "nearest_planned_center_m": 0.059085036482203146
+        }
+      ]
+    },
+    {
+      "experiment_id": "9311ecf023fd454eb2ac026e5a3a7300",
+      "run_id": "w260_20261127_035214_w211r3_14392",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "invalidation_final",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C2",
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A2_0081",
+          "xy": [
+            4.55,
+            -0.01
+          ],
+          "yaw": 1.5008
+        },
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 9.63318528489014,
+      "actual_distance": 9.315573558479032,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A2_0081",
+          "length_m": 4.553814470704004
+        },
+        {
+          "from": "vp_A2_0081",
+          "to": "vp_B1_0035",
+          "length_m": 1.8860364947464883
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": true,
+      "inventory_results": [
+        {
+          "slot_id": "A2-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "sku_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "last_seen_sim": 176.877,
+          "last_decidable_sim": 176.877,
+          "evidence": "patrol/vp_A2_0081_r2_1_a1_c343b7.jsonl",
+          "station": "vp_A2_0081",
+          "viewpoint": "vp_A2_0081_r2_1",
+          "candidate_map": [
+            3.9,
+            -0.01
+          ],
+          "candidate_yaw": 1.17905,
+          "attempt": 1
+        },
+        {
+          "slot_id": "B1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-108",
+          "sku_id": "SKU-H-8001",
+          "marker_id": 27,
+          "unknown_reason": null,
+          "last_seen_sim": 209.25,
+          "last_decidable_sim": 209.25,
+          "evidence": "patrol/vp_B1_0035_a1_1ec883.jsonl",
+          "station": "vp_B1_0035",
+          "viewpoint": "vp_B1_0035",
+          "candidate_map": [
+            2.99,
+            1.01
+          ],
+          "candidate_yaw": -1.37936,
+          "attempt": 1
+        }
+      ],
+      "recovery_count": 1,
+      "recovery_duration_s": [
+        7.810007407999365
+      ],
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.018804254837669166,
+        "yaw_rad": 0.010839999999999999
+      },
+      "duration": 93.64,
+      "duration_clock": "simulation",
+      "final_status": "COMPLETED",
+      "version": "R3",
+      "planning_seconds": 4.373061363003217,
+      "vision_frames": 238,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 131.004,
+        "x": -2.6808,
+        "y": 0.0268,
+        "z": 0.01,
+        "yaw": -0.02841
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 224.682,
+        "x": -2.6956,
+        "y": 0.0384,
+        "z": 0.01,
+        "yaw": -0.03925
+      },
+      "manager_home": true,
+      "home_gt_pass": true,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 2,
+      "collision_count": null,
+      "source": "missions/9311ecf023fd454eb2ac026e5a3a7300",
+      "pose_source": "runtime-data/w260_20261127_035214_w211r3_14392/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "4e0ba792e2d74fcca1d050faa6535bca",
+      "run_id": "w260_20261127_032219_w211r3_7654",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "long",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C2",
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A2_0081",
+          "xy": [
+            4.55,
+            -0.01
+          ],
+          "yaw": 1.5008
+        },
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 9.616733891362646,
+      "actual_distance": 2.0770774190581456,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A2_0081",
+          "length_m": 4.5373630771765106
+        },
+        {
+          "from": "vp_A2_0081",
+          "to": "vp_B1_0035",
+          "length_m": 1.8860364947464883
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": false,
+      "inventory_results": [],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": "STOPPED_SETTLED",
+      "return_home_error": {
+        "position_m": 2.07690278299202,
+        "yaw_rad": 0.02506
+      },
+      "duration": 9.13,
+      "duration_clock": "simulation",
+      "final_status": "STOPPED",
+      "version": "R3",
+      "planning_seconds": 6.45960675200331,
+      "vision_frames": 0,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 625.566,
+        "x": -2.6005,
+        "y": -0.0,
+        "z": 0.01,
+        "yaw": -1e-05
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 634.719,
+        "x": -0.5236,
+        "y": 0.0034,
+        "z": 0.01,
+        "yaw": 0.02505
+      },
+      "manager_home": null,
+      "home_gt_pass": null,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 0,
+      "collision_count": null,
+      "source": "missions/4e0ba792e2d74fcca1d050faa6535bca",
+      "pose_source": "runtime-data/w260_20261127_032219_w211r3_7654/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "b6881026d87e41d1b10353f7a939252e",
+      "run_id": "w260_20261127_031710_w211r3_11219",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "near_limit",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C2",
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A2_0081",
+          "xy": [
+            4.55,
+            -0.01
+          ],
+          "yaw": 1.5008
+        },
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 9.616733891362646,
+      "actual_distance": 2.0837910014315866,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A2_0081",
+          "length_m": 4.5373630771765106
+        },
+        {
+          "from": "vp_A2_0081",
+          "to": "vp_B1_0035",
+          "length_m": 1.8860364947464883
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": false,
+      "inventory_results": [],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": "STOPPED_SETTLED",
+      "return_home_error": {
+        "position_m": 2.083581486287493,
+        "yaw_rad": 0.02708
+      },
+      "duration": 11.16,
+      "duration_clock": "simulation",
+      "final_status": "STOPPED",
+      "version": "R3",
+      "planning_seconds": 6.35976877000212,
+      "vision_frames": 0,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 164.598,
+        "x": -2.6005,
+        "y": -0.0,
+        "z": 0.01,
+        "yaw": -1e-05
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 175.791,
+        "x": -0.5171,
+        "y": 0.0275,
+        "z": 0.01,
+        "yaw": 0.02707
+      },
+      "manager_home": null,
+      "home_gt_pass": null,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 0,
+      "collision_count": null,
+      "source": "missions/b6881026d87e41d1b10353f7a939252e",
+      "pose_source": "runtime-data/w260_20261127_031710_w211r3_11219/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "c8dcacd5c1b04f8f9bdb340fb51f2f22",
+      "run_id": "w260_20261127_031213_w211r3_1257",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "normal",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C2",
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A2_0081",
+          "xy": [
+            4.55,
+            -0.01
+          ],
+          "yaw": 1.5008
+        },
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 9.616733891362646,
+      "actual_distance": 1.456734996700628,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A2_0081",
+          "length_m": 4.5373630771765106
+        },
+        {
+          "from": "vp_A2_0081",
+          "to": "vp_B1_0035",
+          "length_m": 1.8860364947464883
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": false,
+      "inventory_results": [],
+      "recovery_count": 0,
+      "recovery_duration_s": [],
+      "stop_result": "STOPPED_SETTLED",
+      "return_home_error": {
+        "position_m": 1.456707582186624,
+        "yaw_rad": 0.00246
+      },
+      "duration": 9.4,
+      "duration_clock": "simulation",
+      "final_status": "STOPPED",
+      "version": "R3",
+      "planning_seconds": 5.532819860003656,
+      "vision_frames": 0,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 75.993,
+        "x": -2.6005,
+        "y": -0.0,
+        "z": 0.01,
+        "yaw": -1e-05
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 85.398,
+        "x": -1.1438,
+        "y": 0.0047,
+        "z": 0.01,
+        "yaw": 0.00245
+      },
+      "manager_home": null,
+      "home_gt_pass": null,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 0,
+      "collision_count": null,
+      "source": "missions/c8dcacd5c1b04f8f9bdb340fb51f2f22",
+      "pose_source": "runtime-data/w260_20261127_031213_w211r3_1257/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "f2999f1b81a24452a80e929b5b1d482f",
+      "run_id": "w260_20261127_031431_w211r3_25880",
+      "random_seed": null,
+      "map_id": "sha256:a260b3827beefb83",
+      "scenario_id": "recovery",
+      "planner_type": "dynamic",
+      "target_bins": [
+        "A2-L1-C2",
+        "B1-L2-C2"
+      ],
+      "viewpoint_candidates": 294,
+      "selected_viewpoints": [
+        {
+          "id": "vp_A2_0081",
+          "xy": [
+            4.55,
+            -0.01
+          ],
+          "yaw": 1.5008
+        },
+        {
+          "id": "vp_B1_0035",
+          "xy": [
+            2.99,
+            1.01
+          ],
+          "yaw": -1.37936
+        }
+      ],
+      "planned_distance": 9.616733891362646,
+      "actual_distance": 3.985507708507963,
+      "planned_legs": [
+        {
+          "from": "START",
+          "to": "vp_A2_0081",
+          "length_m": 4.5373630771765106
+        },
+        {
+          "from": "vp_A2_0081",
+          "to": "vp_B1_0035",
+          "length_m": 1.8860364947464883
+        },
+        {
+          "from": "vp_B1_0035",
+          "to": "HOME",
+          "length_m": 3.1933343194396477
+        }
+      ],
+      "observation_success": false,
+      "inventory_results": [],
+      "recovery_count": 1,
+      "recovery_duration_s": [
+        10.433043953999004
+      ],
+      "stop_result": "STOPPED_SETTLED",
+      "return_home_error": {
+        "position_m": 3.9301352203200337,
+        "yaw_rad": 0.66555
+      },
+      "duration": 27.85,
+      "duration_clock": "simulation",
+      "final_status": "STOPPED",
+      "version": "R3",
+      "planning_seconds": 8.27805345300294,
+      "vision_frames": 0,
+      "ground_start": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 77.307,
+        "x": -2.6005,
+        "y": -0.0,
+        "z": 0.01,
+        "yaw": -1e-05
+      },
+      "ground_end": {
+        "schema": "w257.gt.robot.v1",
+        "t_sim": 105.144,
+        "x": 1.3286,
+        "y": 0.0902,
+        "z": 0.01,
+        "yaw": 0.66554
+      },
+      "manager_home": null,
+      "home_gt_pass": null,
+      "duplicated_verified_slots": [],
+      "worker_exit": 0,
+      "stack_stop_result": "STOPPED_SETTLED",
+      "inventory_correct": 0,
+      "collision_count": null,
+      "source": "missions/f2999f1b81a24452a80e929b5b1d482f",
+      "pose_source": "runtime-data/w260_20261127_031431_w211r3_25880/gt/robot.jsonl"
+    },
+    {
+      "experiment_id": "w260_20261127_034934_w211r3_19646-mode",
+      "run_id": "w260_20261127_034934_w211r3_19646",
+      "random_seed": null,
+      "map_id": null,
+      "scenario_id": "checkpoint_auto",
+      "planner_type": "fixed",
+      "target_bins": null,
+      "viewpoint_candidates": null,
+      "selected_viewpoints": null,
+      "planned_distance": null,
+      "actual_distance": null,
+      "observation_success": null,
+      "inventory_results": null,
+      "recovery_count": null,
+      "stop_result": "STOPPED_SETTLED",
+      "return_home_error": null,
+      "duration": null,
+      "final_status": "STOPPED",
+      "version": "R3",
+      "source": "runs/w260_20261127_034934_w211r3_19646/logs/r3-mode-handoff.jsonl",
+      "mode_events": [
+        "auto_moving",
+        "takeover_denied_while_auto",
+        "auto_pause_settled",
+        "teleop_safety",
+        "keyboard_released_settled",
+        "teleop_safety",
+        "keyboard_released_settled",
+        "teleop_safety",
+        "keyboard_released_settled",
+        "auto_resumed",
+        "checkpoint_captured",
+        "auto_stop_while_moving",
+        "auto_stop_result"
+      ]
+    },
+    {
+      "experiment_id": "w260_20261127_035732_w211r3_4525-mode",
+      "run_id": "w260_20261127_035732_w211r3_4525",
+      "random_seed": null,
+      "map_id": null,
+      "scenario_id": "teleop_stop",
+      "planner_type": "teleop",
+      "target_bins": null,
+      "viewpoint_candidates": null,
+      "selected_viewpoints": null,
+      "planned_distance": null,
+      "actual_distance": null,
+      "observation_success": null,
+      "inventory_results": null,
+      "recovery_count": null,
+      "stop_result": "STOPPED_SETTLED",
+      "return_home_error": null,
+      "duration": null,
+      "final_status": "STOPPED",
+      "version": "R3",
+      "source": "runs/w260_20261127_035732_w211r3_4525/logs/r3-mode-handoff.jsonl",
+      "mode_events": [
+        "teleop_stop_while_moving",
+        "teleop_stop_result"
+      ]
+    },
+    {
+      "experiment_id": "w260_20261127_035214_w211r3_14392-resume-auto",
+      "run_id": "w260_20261127_035214_w211r3_14392",
+      "random_seed": null,
+      "map_id": null,
+      "scenario_id": "resume_auto",
+      "planner_type": "fixed",
+      "target_bins": null,
+      "viewpoint_candidates": null,
+      "selected_viewpoints": null,
+      "planned_distance": null,
+      "actual_distance": 8.453727816062488,
+      "observation_success": null,
+      "inventory_results": null,
+      "recovery_count": null,
+      "stop_result": null,
+      "return_home_error": {
+        "position_m": 0.08479156797701061,
+        "yaw_rad": 0.04144
+      },
+      "duration": 49.941,
+      "final_status": "COMPLETED",
+      "version": "R3",
+      "manager_home": true,
+      "duration_clock": "simulation",
+      "source": "raw/live-modes.jsonl",
+      "checkpoint_run": "w260_20261127_034934_w211r3_19646"
+    }
+  ]
+}

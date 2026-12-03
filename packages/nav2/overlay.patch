@@ -1,0 +1,537 @@
+diff --git a/nav2_costmap_2d/CMakeLists.txt b/nav2_costmap_2d/CMakeLists.txt
+index 46d795b..f9ecf6c 100644
+--- a/nav2_costmap_2d/CMakeLists.txt
++++ b/nav2_costmap_2d/CMakeLists.txt
+@@ -27,11 +27,13 @@ find_package(angles REQUIRED)
+ 
+ remove_definitions(-DDISABLE_LIBUSB-1.0)
+ find_package(Eigen3 3.3 REQUIRED)
++find_package(OpenSSL REQUIRED)
+ 
+ nav2_package()
+ 
+ add_library(nav2_costmap_2d_core SHARED
+   src/costmap_2d.cpp
++  src/cost_epoch_receipt.cpp
+   src/layer.cpp
+   src/layered_costmap.cpp
+   src/costmap_2d_ros.cpp
+@@ -78,7 +80,7 @@ set(dependencies
+ ament_target_dependencies(nav2_costmap_2d_core
+   ${dependencies}
+ )
+-target_link_libraries(nav2_costmap_2d_core Eigen3::Eigen)
++target_link_libraries(nav2_costmap_2d_core Eigen3::Eigen OpenSSL::Crypto)
+ 
+ add_library(layers SHARED
+   plugins/inflation_layer.cpp
+diff --git a/nav2_costmap_2d/package.xml b/nav2_costmap_2d/package.xml
+index de4cc9e..95f7e61 100644
+--- a/nav2_costmap_2d/package.xml
++++ b/nav2_costmap_2d/package.xml
+@@ -17,6 +17,8 @@
+   <license>Apache-2.0</license>
+ 
+   <buildtool_depend>ament_cmake</buildtool_depend>
++  <depend>openssl</depend>
++  <build_depend>nlohmann-json-dev</build_depend>
+   <build_depend>nav2_common</build_depend>
+ 
+   <depend>geometry_msgs</depend>
+diff --git a/nav2_costmap_2d/plugins/static_layer.cpp b/nav2_costmap_2d/plugins/static_layer.cpp
+index a046257..2183e74 100644
+--- a/nav2_costmap_2d/plugins/static_layer.cpp
++++ b/nav2_costmap_2d/plugins/static_layer.cpp
+@@ -38,6 +38,7 @@
+  *********************************************************************/
+ 
+ #include "nav2_costmap_2d/static_layer.hpp"
++#include "nav2_costmap_2d/cost_epoch_receipt.hpp"
+ 
+ #include <algorithm>
+ #include <string>
+@@ -242,6 +243,10 @@ StaticLayer::processMap(const nav_msgs::msg::OccupancyGrid & new_map)
+     }
+   }
+ 
++  if (const auto epoch = epoch_receipt::get(master)) {
++    epoch->map = std::make_shared<nav_msgs::msg::OccupancyGrid>(new_map);
++    epoch->map_pending = false;
++  }
+   map_frame_ = new_map.header.frame_id;
+ 
+   x_ = y_ = 0;
+@@ -290,6 +295,14 @@ StaticLayer::incomingMap(const nav_msgs::msg::OccupancyGrid::SharedPtr new_map)
+     RCLCPP_ERROR(logger_, "Received map message is malformed. Rejecting.");
+     return;
+   }
++  auto * master = layered_costmap_->getCostmap();
++  const auto epoch = epoch_receipt::get(master);
++  auto lock = std::unique_lock<Costmap2D::mutex_t>(*master->getMutex(), std::defer_lock);
++  if (epoch) {
++    lock.lock();
++    epoch_receipt::invalidate(*epoch);
++    epoch->map_pending = true;
++  }
+   if (!map_received_) {
+     processMap(*new_map);
+     map_received_ = true;
+@@ -302,6 +315,12 @@ StaticLayer::incomingMap(const nav_msgs::msg::OccupancyGrid::SharedPtr new_map)
+ void
+ StaticLayer::incomingUpdate(map_msgs::msg::OccupancyGridUpdate::ConstSharedPtr update)
+ {
++  auto * master = layered_costmap_->getCostmap();
++  if (const auto epoch = epoch_receipt::get(master)) {
++    std::lock_guard<Costmap2D::mutex_t> lock(*master->getMutex());
++    epoch_receipt::invalidate(*epoch);
++    epoch->unsupported = true;
++  }
+   std::lock_guard<Costmap2D::mutex_t> guard(*getMutex());
+   if (update->y < static_cast<int32_t>(y_) ||
+     y_ + height_ < update->y + update->height ||
+@@ -435,6 +454,9 @@ StaticLayer::updateCosts(
+     return;
+   }
+ 
++  if (const auto epoch = epoch_receipt::get(&master_grid)) {
++    epoch->static_applied = true;
++  }
+   if (footprint_clearing_enabled_) {
+     setConvexPolygonCost(transformed_footprint_, nav2_costmap_2d::FREE_SPACE);
+   }
+diff --git a/nav2_costmap_2d/src/costmap_2d_ros.cpp b/nav2_costmap_2d/src/costmap_2d_ros.cpp
+index 32735d8..1c49eae 100644
+--- a/nav2_costmap_2d/src/costmap_2d_ros.cpp
++++ b/nav2_costmap_2d/src/costmap_2d_ros.cpp
+@@ -37,6 +37,7 @@
+  *********************************************************************/
+ 
+ #include "nav2_costmap_2d/costmap_2d_ros.hpp"
++#include "nav2_costmap_2d/cost_epoch_receipt.hpp"
+ 
+ #include <memory>
+ #include <chrono>
+@@ -158,6 +159,14 @@ Costmap2DROS::on_configure(const rclcpp_lifecycle::State & /*state*/)
+   // Create the costmap itself
+   layered_costmap_ = std::make_unique<LayeredCostmap>(
+     global_frame_, rolling_window_, track_unknown_space_);
++  if (std::getenv("W26715_NAVFN_RECEIPTS") && std::string(get_name()) == "global_costmap" &&
++    global_frame_ == "map" && !rolling_window_ && filter_names_.empty() &&
++    plugin_types_ == std::vector<std::string>{
++      "nav2_costmap_2d::StaticLayer", "nav2_costmap_2d::ObstacleLayer",
++      "nav2_costmap_2d::InflationLayer"})
++  {
++    epoch_receipt::attach(layered_costmap_->getCostmap());
++  }
+ 
+   if (!layered_costmap_->isSizeLocked()) {
+     layered_costmap_->resizeMap(
+@@ -533,12 +542,17 @@ Costmap2DROS::mapUpdateLoop(double frequency)
+       // Lock while modifying layered costmap and publishing values
+       std::scoped_lock<std::mutex> lock(_dynamic_parameter_mutex);
+ 
+-      // Measure the execution time of the updateMap method
+-      timer.start();
+-      updateMap();
+-      timer.end();
++      // R2 freeze: while the trusted host collects one immutable epoch, keep
++      // the last committed grid and skip further map updates. Publishing below
++      // continues, so consumers still receive a complete costmap.
++      if (!epoch_receipt::frozen(*layered_costmap_->getCostmap())) {
++        // Measure the execution time of the updateMap method
++        timer.start();
++        updateMap();
++        timer.end();
+ 
+-      RCLCPP_DEBUG(get_logger(), "Map update time: %.9f", timer.elapsed_time_in_seconds());
++        RCLCPP_DEBUG(get_logger(), "Map update time: %.9f", timer.elapsed_time_in_seconds());
++      }
+       if (publish_cycle_ > rclcpp::Duration(0s) && layered_costmap_->isInitialized()) {
+         unsigned int x0, y0, xn, yn;
+         layered_costmap_->getBounds(&x0, &xn, &y0, &yn);
+@@ -688,6 +702,12 @@ void
+ Costmap2DROS::resetLayers()
+ {
+   Costmap2D * top = layered_costmap_->getCostmap();
++  const auto epoch = epoch_receipt::get(top);
++  auto lock = std::unique_lock<Costmap2D::mutex_t>(*top->getMutex(), std::defer_lock);
++  if (epoch) {
++    lock.lock();
++    epoch_receipt::invalidate(*epoch);
++  }
+   top->resetMap(0, 0, top->getSizeInCellsX(), top->getSizeInCellsY());
+ 
+   // Reset each of the plugins
+diff --git a/nav2_costmap_2d/src/layered_costmap.cpp b/nav2_costmap_2d/src/layered_costmap.cpp
+index 2d099a2..ac01685 100644
+--- a/nav2_costmap_2d/src/layered_costmap.cpp
++++ b/nav2_costmap_2d/src/layered_costmap.cpp
+@@ -36,6 +36,7 @@
+  *         David V. Lu!!
+  *********************************************************************/
+ #include "nav2_costmap_2d/layered_costmap.hpp"
++#include "nav2_costmap_2d/cost_epoch_receipt.hpp"
+ 
+ #include <algorithm>
+ #include <cstdio>
+@@ -84,6 +85,7 @@ LayeredCostmap::LayeredCostmap(std::string global_frame, bool rolling_window, bo
+ 
+ LayeredCostmap::~LayeredCostmap()
+ {
++  epoch_receipt::detach(&combined_costmap_);
+   while (plugins_.size() > 0) {
+     plugins_.pop_back();
+   }
+@@ -111,6 +113,9 @@ void LayeredCostmap::resizeMap(
+   bool size_locked)
+ {
+   std::unique_lock<Costmap2D::mutex_t> lock(*(combined_costmap_.getMutex()));
++  if (const auto epoch = epoch_receipt::get(&combined_costmap_)) {
++    epoch_receipt::invalidate(*epoch);
++  }
+   size_locked_ = size_locked;
+   primary_costmap_.resizeMap(size_x, size_y, resolution, origin_x, origin_y);
+   combined_costmap_.resizeMap(size_x, size_y, resolution, origin_x, origin_y);
+@@ -218,6 +223,11 @@ void LayeredCostmap::updateMap(double robot_x, double robot_y, double robot_yaw)
+     return;
+   }
+ 
++  const auto epoch = epoch_receipt::get(&combined_costmap_);
++  if (epoch) {
++    epoch->ready = false;
++    epoch->static_applied = false;
++  }
+   if (filters_.size() == 0) {
+     // If there are no filters enabled just update costmap sequentially by each plugin
+     combined_costmap_.resetMap(x0, y0, xn, yn);
+@@ -261,6 +271,9 @@ void LayeredCostmap::updateMap(double robot_x, double robot_y, double robot_yaw)
+   byn_ = yn;
+ 
+   initialized_ = true;
++  if (epoch) {
++    epoch_receipt::commit(combined_costmap_, *epoch);
++  }
+ }
+ 
+ bool LayeredCostmap::isCurrent()
+@@ -281,6 +294,12 @@ bool LayeredCostmap::isCurrent()
+ 
+ void LayeredCostmap::setFootprint(const std::vector<geometry_msgs::msg::Point> & footprint_spec)
+ {
++  const auto epoch = epoch_receipt::get(&combined_costmap_);
++  auto lock = std::unique_lock<Costmap2D::mutex_t>(*combined_costmap_.getMutex(), std::defer_lock);
++  if (epoch) {
++    lock.lock();
++    epoch_receipt::footprint(*epoch, footprint_spec);
++  }
+   std::pair<double, double> inside_outside = nav2_costmap_2d::calculateMinAndMaxDistances(
+     footprint_spec);
+   // use atomic store here since footprint is used by various planners/controllers
+diff --git a/nav2_navfn_planner/src/navfn_planner.cpp b/nav2_navfn_planner/src/navfn_planner.cpp
+index 0804ae6..2df4076 100644
+--- a/nav2_navfn_planner/src/navfn_planner.cpp
++++ b/nav2_navfn_planner/src/navfn_planner.cpp
+@@ -22,6 +22,7 @@
+ // #define BENCHMARK_TESTING
+ 
+ #include "nav2_navfn_planner/navfn_planner.hpp"
++#include "nav2_costmap_2d/cost_epoch_receipt.hpp"
+ 
+ #include <chrono>
+ #include <cmath>
+@@ -46,6 +47,7 @@ using std::placeholders::_1;
+ 
+ namespace nav2_navfn_planner
+ {
++namespace receipt = nav2_costmap_2d::epoch_receipt;
+ 
+ NavfnPlanner::NavfnPlanner()
+ : tf_(nullptr), costmap_(nullptr)
+@@ -91,6 +93,10 @@ NavfnPlanner::configure(
+     node, name + ".use_final_approach_orientation", rclcpp::ParameterValue(false));
+   node->get_parameter(name + ".use_final_approach_orientation", use_final_approach_orientation_);
+ 
++  if (const auto epoch = receipt::get(costmap_); epoch && name_ == "GridBased") {
++    std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> guard(*costmap_->getMutex());
++    receipt::configure(*epoch, tolerance_, use_astar_, allow_unknown_, use_final_approach_orientation_);
++  }
+   // Create a planner based on the new costmap size
+   planner_ = std::make_unique<NavFn>(
+     costmap_->getSizeInCellsX(),
+@@ -139,6 +145,13 @@ nav_msgs::msg::Path NavfnPlanner::createPlan(
+ #ifdef BENCHMARK_TESTING
+   steady_clock::time_point a = steady_clock::now();
+ #endif
++  const auto epoch = receipt::get(costmap_);
++  auto audit_lock = std::unique_lock<nav2_costmap_2d::Costmap2D::mutex_t>(
++    *costmap_->getMutex(), std::defer_lock);
++  if (epoch) {
++    // NavFn also reads live geometry during potential lookup and path extraction.
++    audit_lock.lock();
++  }
+   unsigned int mx_start, my_start, mx_goal, my_goal;
+   if (!costmap_->worldToMap(start.pose.position.x, start.pose.position.y, mx_start, my_start)) {
+     throw nav2_core::StartOutsideMapBounds(
+@@ -236,11 +249,18 @@ NavfnPlanner::makePlan(
+     start.position.x, start.position.y, goal.position.x, goal.position.y);
+ 
+   unsigned int mx, my;
+-  worldToMap(wx, wy, mx, my);
+-
+-  // clear the starting cell within the costmap because we know it can't be an obstacle
+-  clearRobotCell(mx, my);
++  const auto epoch = receipt::get(costmap_);
++  unsigned int gx, gy;
++  if (!worldToMap(wx, wy, mx, my) && epoch) {
++    throw nav2_core::StartOutsideMapBounds("Start rounds outside the NavFn grid");
++  }
++  if (epoch && !worldToMap(goal.position.x, goal.position.y, gx, gy)) {
++    throw nav2_core::GoalOutsideMapBounds("Goal rounds outside the NavFn grid");
++  }
+ 
++  if (!epoch) {
++    clearRobotCell(mx, my);
++  }
+   std::unique_lock<nav2_costmap_2d::Costmap2D::mutex_t> lock(*(costmap_->getMutex()));
+ 
+   // make sure to resize the underlying array that Navfn uses
+@@ -248,7 +268,19 @@ NavfnPlanner::makePlan(
+     costmap_->getSizeInCellsX(),
+     costmap_->getSizeInCellsY());
+ 
+-  planner_->setCostmap(costmap_->getCharMap(), true, allow_unknown_);
++  if (epoch) {
++    // Apply the existing start-cell clear to the private bytes actually consumed.
++    const auto width = costmap_->getSizeInCellsX();
++    const auto cells = size_t{width} * costmap_->getSizeInCellsY();
++    const auto * data = costmap_->getCharMap();
++    std::vector<unsigned char> input(data, data + cells);
++    input[size_t{my} * width + mx] = nav2_costmap_2d::FREE_SPACE;
++    receipt::record_input(*costmap_, *epoch, input, mx, my, name_);
++    planner_->setCostmap(input.data(), true, allow_unknown_);
++    receipt::consumed_input();
++  } else {
++    planner_->setCostmap(costmap_->getCharMap(), true, allow_unknown_);
++  }
+ 
+   lock.unlock();
+ 
+@@ -526,6 +558,10 @@ NavfnPlanner::clearRobotCell(unsigned int mx, unsigned int my)
+ rcl_interfaces::msg::SetParametersResult
+ NavfnPlanner::dynamicParametersCallback(std::vector<rclcpp::Parameter> parameters)
+ {
++  const auto epoch = receipt::get(costmap_);
++  auto lock = std::unique_lock<nav2_costmap_2d::Costmap2D::mutex_t>(
++    *costmap_->getMutex(), std::defer_lock);
++  if (epoch) {lock.lock();}
+   rcl_interfaces::msg::SetParametersResult result;
+   for (auto parameter : parameters) {
+     const auto & type = parameter.get_type();
+@@ -545,6 +581,9 @@ NavfnPlanner::dynamicParametersCallback(std::vector<rclcpp::Parameter> parameter
+       }
+     }
+   }
++  if (epoch && name_ == "GridBased") {
++    receipt::configure(*epoch, tolerance_, use_astar_, allow_unknown_, use_final_approach_orientation_);
++  }
+   result.successful = true;
+   return result;
+ }
+diff --git a/nav2_planner/CMakeLists.txt b/nav2_planner/CMakeLists.txt
+index 1971508..9790386 100644
+--- a/nav2_planner/CMakeLists.txt
++++ b/nav2_planner/CMakeLists.txt
+@@ -8,6 +8,7 @@ find_package(rclcpp_action REQUIRED)
+ find_package(rclcpp_lifecycle REQUIRED)
+ find_package(rclcpp_components REQUIRED)
+ find_package(std_msgs REQUIRED)
++find_package(std_srvs REQUIRED)
+ find_package(visualization_msgs REQUIRED)
+ find_package(nav2_util REQUIRED)
+ find_package(nav2_msgs REQUIRED)
+@@ -34,6 +35,7 @@ set(dependencies
+   rclcpp_lifecycle
+   rclcpp_components
+   std_msgs
++  std_srvs
+   visualization_msgs
+   nav2_util
+   nav2_msgs
+diff --git a/nav2_planner/include/nav2_planner/planner_server.hpp b/nav2_planner/include/nav2_planner/planner_server.hpp
+index 565d4c0..9bdb61b 100644
+--- a/nav2_planner/include/nav2_planner/planner_server.hpp
++++ b/nav2_planner/include/nav2_planner/planner_server.hpp
+@@ -31,6 +31,7 @@
+ #include "nav2_msgs/msg/costmap.hpp"
+ #include "nav2_util/robot_utils.hpp"
+ #include "nav2_util/simple_action_server.hpp"
++#include "std_srvs/srv/trigger.hpp"
+ #include "visualization_msgs/msg/marker.hpp"
+ #include "tf2_ros/transform_listener.h"
+ #include "tf2_ros/create_timer_ros.h"
+@@ -229,6 +230,10 @@ protected:
+ 
+   // Our action server implements the ComputePathToPose action
+   std::unique_ptr<ActionServerToPose> action_server_pose_;
++  rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr epoch_status_service_;
++  rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr epoch_snapshot_service_;
++  rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr costmap_freeze_service_;
++  rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr costmap_unfreeze_service_;
+   std::unique_ptr<ActionServerThroughPoses> action_server_poses_;
+ 
+   // Dynamic parameters handler
+diff --git a/nav2_planner/package.xml b/nav2_planner/package.xml
+index 26fed9e..ce4a0b6 100644
+--- a/nav2_planner/package.xml
++++ b/nav2_planner/package.xml
+@@ -8,6 +8,7 @@
+   <license>Apache-2.0</license>
+ 
+   <buildtool_depend>ament_cmake</buildtool_depend>
++  <depend>std_srvs</depend>
+ 
+   <depend>rclcpp</depend>
+   <depend>rclcpp_action</depend>
+diff --git a/nav2_planner/src/planner_server.cpp b/nav2_planner/src/planner_server.cpp
+index 680140a..9e10af8 100644
+--- a/nav2_planner/src/planner_server.cpp
++++ b/nav2_planner/src/planner_server.cpp
+@@ -32,6 +32,7 @@
+ #include "nav2_costmap_2d/cost_values.hpp"
+ 
+ #include "nav2_planner/planner_server.hpp"
++#include "nav2_costmap_2d/cost_epoch_receipt.hpp"
+ 
+ using namespace std::chrono_literals;
+ using rcl_interfaces::msg::ParameterType;
+@@ -39,6 +40,7 @@ using std::placeholders::_1;
+ 
+ namespace nav2_planner
+ {
++namespace receipt = nav2_costmap_2d::epoch_receipt;
+ 
+ PlannerServer::PlannerServer(const rclcpp::NodeOptions & options)
+ : nav2_util::LifecycleNode("planner_server", "", options),
+@@ -146,6 +148,53 @@ PlannerServer::on_configure(const rclcpp_lifecycle::State & state)
+     max_planner_duration_ = 0.0;
+   }
+ 
++  if (receipt::get(costmap_) && planner_ids_ == std::vector<std::string>{"GridBased"} &&
++    planner_types_ == std::vector<std::string>{"nav2_navfn_planner::NavfnPlanner"})
++  {
++    const auto build_service = [this](const std::string & name, bool full) {
++        return create_service<std_srvs::srv::Trigger>(name,
++          [this, full](const std_srvs::srv::Trigger::Request::SharedPtr,
++          std_srvs::srv::Trigger::Response::SharedPtr response) {
++            if (get_current_state().id() != lifecycle_msgs::msg::State::PRIMARY_STATE_ACTIVE) {
++              return;
++            }
++            const auto epoch = receipt::get(costmap_);
++            if (!epoch) {return;}
++            std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> guard(*costmap_->getMutex());
++            const auto current = receipt::snapshot(*costmap_, *epoch, full);
++            if (!current.is_null()) {
++              response->message = current.dump();
++              response->success = true;
++            }
++          });
++      };
++    epoch_status_service_ = build_service("~/cost_epoch_status", false);
++    epoch_snapshot_service_ = build_service("~/cost_epoch_snapshot", true);
++    // R2 freeze: refuse until the static layer, map and planner identity form a
++    // complete epoch; then stop the update loop on exactly that committed grid.
++    const auto build_freeze_service = [this](const std::string & name, bool frozen) {
++        return create_service<std_srvs::srv::Trigger>(name,
++          [this, frozen](const std_srvs::srv::Trigger::Request::SharedPtr,
++          std_srvs::srv::Trigger::Response::SharedPtr response) {
++            if (get_current_state().id() != lifecycle_msgs::msg::State::PRIMARY_STATE_ACTIVE) {
++              return;
++            }
++            const auto epoch = receipt::get(costmap_);
++            if (!epoch) {return;}
++            {
++              std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> guard(*costmap_->getMutex());
++              if (frozen && receipt::snapshot(*costmap_, *epoch, false).is_null()) {
++                return;
++              }
++              receipt::set_frozen(*costmap_, frozen);
++            }
++            response->message = frozen ? "frozen" : "unfrozen";
++            response->success = true;
++          });
++      };
++    costmap_freeze_service_ = build_freeze_service("~/costmap_freeze", true);
++    costmap_unfreeze_service_ = build_freeze_service("~/costmap_unfreeze", false);
++  }
+   // Initialize pubs & subs
+   plan_publisher_ = create_publisher<nav_msgs::msg::Path>("plan", 1);
+ 
+@@ -248,6 +297,8 @@ PlannerServer::on_deactivate(const rclcpp_lifecycle::State & /*state*/)
+ nav2_util::CallbackReturn
+ PlannerServer::on_cleanup(const rclcpp_lifecycle::State & /*state*/)
+ {
++  epoch_status_service_.reset();
++  epoch_snapshot_service_.reset();
+   RCLCPP_INFO(get_logger(), "Cleaning up");
+ 
+   action_server_pose_.reset();
+@@ -523,6 +574,27 @@ PlannerServer::computePlan()
+   auto result = std::make_shared<ActionToPose::Result>();
+ 
+   geometry_msgs::msg::PoseStamped start;
++  receipt::Capture capture;
++  const auto publish_receipt = [&](int status) {
++      if (capture.enabled && capture.uuid == action_server_pose_->get_current_goal_id() &&
++        !action_server_pose_->is_cancel_requested())
++      {
++        try {
++          const auto epoch = receipt::get(costmap_);
++          if (!epoch || !capture.consumed) {return;}
++          std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> costmap_guard(*costmap_->getMutex());
++          const auto current = receipt::snapshot(*costmap_, *epoch, false);
++          if (current.is_null() || current["cost_epoch"] != capture.input["cost_epoch"] ||
++            current["map_snapshot_digest"] != capture.input["map_snapshot_digest"])
++          {
++            return;
++          }
++          receipt::publish(capture, result->path, status, result->error_code);
++        } catch (const std::exception & error) {
++          RCLCPP_WARN(get_logger(), "NavFn receipt publication failed: %s", error.what());
++        }
++      }
++    };
+ 
+   try {
+     if (isServerInactive(action_server_pose_) || isCancelRequested(action_server_pose_)) {
+@@ -548,6 +620,15 @@ PlannerServer::computePlan()
+         return action_server_pose_->is_cancel_requested();
+       };
+ 
++    if (epoch_status_service_ && goal->use_start && goal->planner_id == "GridBased" &&
++      goal == action_server_pose_->get_current_goal() && start == goal->start &&
++      goal_pose == goal->goal && start.header.frame_id == costmap_ros_->getGlobalFrameID() &&
++      goal_pose.header.frame_id == costmap_ros_->getGlobalFrameID())
++    {
++      capture.uuid = action_server_pose_->get_current_goal_id();
++      capture.request_digest = receipt::request_digest(start, goal_pose);
++      capture.enabled = true;
++    }
+     result->path = getPlan(start, goal_pose, goal->planner_id, cancel_checker);
+ 
+     if (!validatePath<ActionThroughPoses>(goal_pose, result->path, goal->planner_id)) {
+@@ -566,6 +647,7 @@ PlannerServer::computePlan()
+         "Planner loop missed its desired rate of %.4f Hz. Current loop rate is %.4f Hz",
+         1 / max_planner_duration_, 1 / cycle_duration.seconds());
+     }
++    publish_receipt(4);  // action_msgs STATUS_SUCCEEDED
+     action_server_pose_->succeeded_current(result);
+   } catch (nav2_core::InvalidPlanner & ex) {
+     exceptionWarning(start, goal->goal, goal->planner_id, ex);
+@@ -582,6 +664,7 @@ PlannerServer::computePlan()
+   } catch (nav2_core::NoValidPathCouldBeFound & ex) {
+     exceptionWarning(start, goal->goal, goal->planner_id, ex);
+     result->error_code = ActionToPoseResult::NO_VALID_PATH;
++    publish_receipt(6);  // action_msgs STATUS_ABORTED
+     action_server_pose_->terminate_current(result);
+   } catch (nav2_core::PlannerTimedOut & ex) {
+     exceptionWarning(start, goal->goal, goal->planner_id, ex);

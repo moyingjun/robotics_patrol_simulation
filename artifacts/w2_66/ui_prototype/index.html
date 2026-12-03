@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>仓储巡检机器人控制中心 · W2.67 交互原型</title>
+  <link rel="stylesheet" href="css/console.css">
+</head>
+<body>
+  <div class="app" id="app" data-mode="b">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="5" y="11" width="30" height="21" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="14" cy="21" r="3" fill="currentColor"/>
+          <circle cx="26" cy="21" r="3" fill="currentColor"/>
+          <path d="M15 28h10M20 11V6M13 6h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M9 35h22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="brand-title">仓储巡检机器人</div>
+          <div class="brand-sub">控制中心 · W2.67 交互原型</div>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="控制模式">
+        <button id="modeBtnA" type="button" role="tab" data-mode="a">固定地图巡检</button>
+        <button id="modeBtnB" type="button" role="tab" data-mode="b" class="active">在线建图与导航</button>
+      </div>
+
+      <div class="top-right">
+        <span class="mock-badge" title="页面中的机器人、手柄、库存与任务数据均为演示数据">交互原型 · 模拟数据</span>
+        <span class="clock" id="clock">--:--:--</span>
+        <button id="btnGuide" class="ghost-btn" type="button">操作说明</button>
+        <button id="btnDiagnostics" class="ghost-btn" type="button">高级诊断</button>
+      </div>
+    </header>
+
+    <div class="statusbar" id="statusbar">
+      <div class="status-chip"><span class="chip-dot" id="chip1Dot"></span><span class="chip-label" id="chip1Label">建图</span><span class="chip-value" id="chip1Value">正在建图</span></div>
+      <div class="status-chip"><span class="chip-dot" id="chip2Dot"></span><span class="chip-label" id="chip2Label">导航</span><span class="chip-value" id="chip2Value">等待操作</span></div>
+      <div class="status-chip"><span class="chip-dot" id="chip3Dot"></span><span class="chip-label" id="chip3Label">手柄</span><span class="chip-value" id="chip3Value">未连接</span></div>
+      <div class="status-chip"><span class="chip-dot" id="chip4Dot"></span><span class="chip-label" id="chip4Label">网络</span><span class="chip-value" id="chip4Value">正常</span></div>
+      <div class="status-source">数据源：演示适配器 · 未连接 ROS</div>
+    </div>
+
+    <main class="workspace">
+      <!-- ============================ 模式 A ============================ -->
+      <section id="modeA" class="mode-view mode-a" hidden>
+        <div class="col-left">
+          <article class="panel task-panel">
+            <header class="panel-head">
+              <span>巡检任务</span>
+              <span class="pill ok" id="aMissionBadge">巡检中</span>
+            </header>
+            <div class="panel-body">
+              <div class="big-state" id="aStateRow"><span class="dot ok" id="aStateDot"></span><span id="aStateText">巡检中 · 观察 A2</span></div>
+              <div class="progress-line">
+                <div class="progress"><div class="progress-fill" id="aProgressBar"></div></div>
+                <span class="num" id="aProgressText">2 / 4</span>
+              </div>
+              <div class="kv-grid">
+                <div><span>已完成</span><b id="aDoneText">1 个观察位</b></div>
+                <div><span>已核验</span><b id="aVerifiedText">16 / 16 货位</b></div>
+                <div><span>预计剩余</span><b id="aEtaText">2 分 10 秒</b></div>
+                <div><span>运行时长</span><b id="aElapsedText">00:42</b></div>
+              </div>
+              <div class="station-list" id="aStationList"></div>
+              <div class="btn-row">
+                <button id="aStart" class="primary" type="button">开始巡检</button>
+                <button id="aPause" type="button">暂停</button>
+                <button id="aStop" class="danger" type="button">停止</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel panel-grow">
+            <header class="panel-head">
+              <span>异常与复核</span>
+              <span class="badge" id="aAnomalyCount">0</span>
+            </header>
+            <div class="panel-body scroll-body">
+              <div id="aAnomalyList" class="anomaly-list"></div>
+              <div class="demo-box">
+                <div class="demo-title">演示场景</div>
+                <select id="aScenario" aria-label="演示场景">
+                  <option value="SCN-A">正常巡检</option>
+                  <option value="SCN-B">货箱错位</option>
+                  <option value="SCN-C">货箱缺失</option>
+                  <option value="SCN-D">标记遮挡</option>
+                </select>
+                <p class="fine">场景口径对齐 W2.64 归档；数据为演示复刻，不是本轮识别结果。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-center">
+          <article class="panel map-panel">
+            <header class="panel-head map-head">
+              <div class="head-main"><span>固定地图 · 巡检路线</span><span class="pill" id="aMapBadge">静态地图</span></div>
+              <div class="head-meta"><span id="aMapMeta">4 观察位 · 16 货位</span></div>
+            </header>
+            <div class="map-body">
+              <canvas id="mapA" aria-label="固定地图巡检路线"></canvas>
+              <div class="map-tip" id="mapATip">固定地图 · 机器人 / 观察位 / 已走路线</div>
+              <div class="map-toolbar">
+                <button type="button" data-map="a" data-zoom="in" title="放大">+</button>
+                <button type="button" data-map="a" data-zoom="out" title="缩小">−</button>
+                <button type="button" data-map="a" data-zoom="reset" title="适应窗口">⌂</button>
+              </div>
+              <div class="map-legend">
+                <span><i class="sw free"></i>空闲</span>
+                <span><i class="sw occupied"></i>障碍</span>
+                <span><i class="sw unknown"></i>未扫描</span>
+              </div>
+              <div class="map-tooltip" id="mapTooltipA" hidden></div>
+            </div>
+            <footer class="map-foot"><span>W2.57 历史地图离线副本</span><span class="mono" id="aMapId">sha256:5c7c8de6e6db8f56</span></footer>
+          </article>
+        </div>
+
+        <div class="col-right">
+          <article class="panel camera-panel">
+            <header class="panel-head">
+              <span>观察相机</span>
+              <span class="pill amber">演示画面</span>
+            </header>
+            <div class="camera-body">
+              <canvas id="camA" aria-label="观察相机演示画面"></canvas>
+              <div class="camera-hud">
+                <span class="hud-rec"><i></i>REC</span>
+                <span class="hud-cam" id="aCamHud">CAM 01 · A2</span>
+                <span class="hud-corner tl"></span><span class="hud-corner tr"></span>
+                <span class="hud-corner bl"></span><span class="hud-corner br"></span>
+              </div>
+              <div class="camera-scan"></div>
+            </div>
+            <div class="camera-caption" id="aCamCaption">A2 观察位 · 正在识别货位标记</div>
+          </article>
+
+          <article class="panel panel-grow">
+            <header class="panel-head">
+              <span>库存状态</span>
+              <span class="pill" id="aInvSummary">10 占用 · 6 空置</span>
+            </header>
+            <div class="panel-body inv-body">
+              <div class="inv-grid" id="aInventoryGrid"></div>
+              <div class="inv-legend">
+                <span><i class="dot occ"></i>已占用</span>
+                <span><i class="dot emp"></i>空置</span>
+                <span><i class="dot unk"></i>未知</span>
+              </div>
+              <p class="fine">货位编号与 W2.57 路线一致；地图中货架内部为未扫描区域，不标注逐货位坐标。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="bottom-dock mode-a-dock">
+          <article class="dock-card voice-card">
+            <header class="dock-head"><span>中文语音</span><label class="switch"><input type="checkbox" id="aVoiceToggle"><span class="slider"></span></label></header>
+            <div class="voice-line"><span class="voice-icon">◖</span><span id="aVoiceText">语音就绪，等待巡检事件</span></div>
+            <button id="aReplayVoice" class="link-btn" type="button">重播最近一条</button>
+          </article>
+          <article class="dock-card log-card">
+            <header class="dock-head"><span>运行记录</span><span class="fine">演示</span></header>
+            <div class="log-list" id="aLog"></div>
+          </article>
+          <article class="dock-card actions-card">
+            <header class="dock-head"><span>归档</span></header>
+            <div class="btn-row">
+              <button id="aHistory" type="button">历史记录</button>
+              <button id="aReport" type="button">巡检报告</button>
+            </div>
+            <p class="fine">保留 W2.64 的库存、异常、语音、历史与报告能力。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================ 模式 B ============================ -->
+      <section id="modeB" class="mode-view mode-b">
+        <div class="col-left">
+          <article class="panel">
+            <header class="panel-head">
+              <span>机器人状态</span>
+              <span class="pill ok" id="bQuality">定位良好</span>
+            </header>
+            <div class="panel-body">
+              <div class="big-state"><span class="dot ok" id="bStateDot"></span><span id="bStateText">等待操作</span></div>
+              <div class="state-hint" id="bStateHint">点击地图选择导航目标</div>
+              <div class="kv-grid">
+                <div><span>位置</span><b class="mono" id="bPose">0.00, 0.00</b></div>
+                <div><span>朝向</span><b id="bYaw">正东</b></div>
+                <div><span>电量</span><b id="bBattery">86%</b></div>
+                <div><span>速度</span><b id="bSpeed">0.00 m/s</b></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <header class="panel-head">
+              <span>控制模式</span>
+              <span class="pill" id="bOwner">无控制权</span>
+            </header>
+            <div class="panel-body">
+              <div class="seg" id="bControlSeg">
+                <button type="button" data-ctl="nav" class="active">自主导航</button>
+                <button type="button" data-ctl="teleop">人工遥控</button>
+              </div>
+              <div class="input-switch" id="bInputSwitch">
+                <button type="button" data-input="gamepad">手柄</button>
+                <button type="button" data-input="keyboard">键盘 WASD</button>
+              </div>
+              <div class="key-hint" id="bKeyHint"><b id="bInputLabel">未选择</b><span id="bKeyKeys"> · <kbd>W</kbd><kbd>S</kbd> 前后 · <kbd>A</kbd><kbd>D</kbd> 转向 · 松开即停</span><span id="bPadKeys" hidden> · 左摇杆移动 / 转向 · LB 安全使能</span></div>
+              <div class="control-note" id="bControlNote">导航与人工控制互斥，仅一方拥有控制权。</div>
+              <button id="bStop" class="btn-stop" type="button">安全停止</button>
+              <button id="bReset" class="ghost-btn wide" type="button" hidden>解除安全停止（演示）</button>
+            </div>
+          </article>
+
+          <article class="panel gamepad-panel">
+            <header class="panel-head">
+              <span id="bPadTitle">游戏手柄</span>
+              <span class="pill muted" id="bPadBadge">未连接</span>
+            </header>
+            <div class="panel-body">
+              <div class="pad-row">
+                <svg class="pad-mini" viewBox="0 0 120 78" aria-hidden="true">
+                  <path d="M28 22h64c9 0 14 7 17 17l7 24c2 8-4 13-11 9l-17-11H32L15 72c-7 4-13-1-11-9l7-24c3-10 8-17 17-17z" fill="#16232e" stroke="#33495b" stroke-width="2"/>
+                  <circle cx="42" cy="42" r="9" fill="#0b141b" stroke="#466072" stroke-width="2"/>
+                  <circle cx="42" cy="42" r="3" fill="#7e94a5"/>
+                  <circle cx="79" cy="49" r="8" fill="#0b141b" stroke="#466072" stroke-width="2"/>
+                  <circle cx="79" cy="49" r="3" fill="#7e94a5"/>
+                  <g id="padMiniButtons" fill="#9fb2c0" font-size="7" font-family="Segoe UI, sans-serif" text-anchor="middle">
+                    <circle cx="93" cy="32" r="5.5" fill="#1d2e3c" stroke="#466072"/><text x="93" y="34.5" fill="#dce8f2">A</text>
+                    <circle cx="104" cy="24" r="5.5" fill="#1d2e3c" stroke="#466072"/><text x="104" y="26.5" fill="#dce8f2">B</text>
+                    <circle cx="82" cy="24" r="5.5" fill="#1d2e3c" stroke="#466072"/><text x="82" y="26.5" fill="#dce8f2">X</text>
+                    <circle cx="93" cy="17" r="5.5" fill="#1d2e3c" stroke="#466072"/><text x="93" y="19.5" fill="#dce8f2">Y</text>
+                  </g>
+                  <rect x="28" y="12" width="17" height="6" rx="2" fill="#263a49"/>
+                  <rect x="75" y="12" width="17" height="6" rx="2" fill="#263a49"/>
+                </svg>
+                <div class="pad-id">
+                  <div id="bPadName">未检测到手柄</div>
+                  <div class="fine" id="bPadHint">连接后自动识别；支持常见 Xbox / PS / 8BitDo 布局</div>
+                </div>
+              </div>
+              <div class="pad-live">
+                <div class="pad-live-row"><span id="bDeadmanLabel">安全使能 LB</span><b id="bDeadman" class="lamp off">未按下</b></div>
+                <div class="pad-live-row"><span>速度档位</span><b id="bTier">中速</b></div>
+                <div class="pad-live-row"><span>线速度 / 角速度</span><b><span id="bLinear">0.00</span> m/s · <span id="bAngular">0.00</span> rad/s</b></div>
+              </div>
+              <div class="mapping-mini">
+                <div><kbd>左摇杆</kbd><span>移动 / 转向</span></div>
+                <div><kbd>LB · LT/RB</kbd><span>Deadman · 低速 / 高速</span></div>
+                <div><kbd>A/B · X/Y</kbd><span>接管 / 交还 · 取消 / 相机</span></div>
+              </div>
+              <div class="btn-row tight">
+                <button id="bPadDemo" type="button">演示输入</button>
+                <button id="bPadMap" type="button">完整映射</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-center">
+          <article class="panel map-panel">
+            <header class="panel-head map-head">
+              <div class="head-main"><span>实时地图</span><span class="pill ok" id="bMapBadge">正在建图</span></div>
+              <div class="head-meta"><span id="bMapAge">刚刚更新</span><span class="fine" id="bMapVersion">演示地图</span></div>
+            </header>
+            <div class="map-body">
+              <canvas id="mapB" aria-label="在线建图实时地图"></canvas>
+              <div class="map-tip" id="bMapTip">点击地图选择导航目标 · 滚轮缩放 · 拖拽平移</div>
+              <div class="map-toolbar">
+                <button type="button" data-map="b" data-zoom="in" title="放大">+</button>
+                <button type="button" data-map="b" data-zoom="out" title="缩小">−</button>
+                <button type="button" data-map="b" data-zoom="reset" title="适应窗口">⌂</button>
+              </div>
+              <div class="map-legend">
+                <span><i class="sw free"></i>空闲</span>
+                <span><i class="sw occupied"></i>障碍</span>
+                <span><i class="sw unknown"></i>未建图</span>
+                <span><i class="sw path"></i>规划路径</span>
+              </div>
+              <div class="map-tooltip" id="mapTooltipB" hidden></div>
+            </div>
+            <footer class="map-foot"><span id="bMapFoot">W2.57 历史地图离线副本 · 目标校验使用 OccupancyGrid</span><span class="mono" id="bMapId">demo:live-01</span></footer>
+          </article>
+        </div>
+
+        <div class="col-right">
+          <article class="panel camera-panel">
+            <header class="panel-head">
+              <span>第一人称相机</span>
+              <span class="pill amber">演示画面</span>
+            </header>
+            <div class="camera-body">
+              <canvas id="camB" aria-label="第一人称相机演示画面"></canvas>
+              <div class="camera-hud">
+                <span class="hud-rec"><i></i>REC</span>
+                <span class="hud-cam" id="bCamHud">CAM 01 · 前视</span>
+                <span class="hud-corner tl"></span><span class="hud-corner tr"></span>
+                <span class="hud-corner bl"></span><span class="hud-corner br"></span>
+              </div>
+              <div class="camera-scan"></div>
+            </div>
+            <div class="camera-caption" id="bCamCaption">前视相机 · 按 Y 切换视角（演示）</div>
+          </article>
+
+          <article class="panel">
+            <header class="panel-head">
+              <span>当前观察</span>
+              <span class="pill" id="bVisionBadge">视觉识别</span>
+            </header>
+            <div class="panel-body" id="bVisionBody">
+              <div class="vision-empty">尚未到达观察位<br><span class="fine">接近货架后显示标记识别结果</span></div>
+            </div>
+          </article>
+
+          <article class="panel panel-grow">
+            <header class="panel-head"><span>操作提示</span></header>
+            <div class="panel-body tips">
+              <div><b>选点</b>点击空闲区域，先预览路径，再确认导航；单击可随时修改目标。</div>
+              <div><b>驾驶</b>切换到人工遥控，再选择手柄或键盘；键盘松开按键即停车。</div>
+              <div><b>安全</b>STOP 会显示请求停止、取消导航、确认停止或停止失败。</div>
+              <div><b>边界</b>障碍、未建图和贴墙点会被拒绝并给出中文原因。</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="bottom-dock mode-b-dock">
+          <article class="dock-card goal-card">
+            <header class="dock-head"><span>导航目标</span><span class="pill" id="bGoalState">未选择</span></header>
+            <div class="goal-text" id="bGoalText">点击地图上的空闲区域</div>
+            <div class="btn-row tight">
+              <button id="bStartNav" class="primary" type="button" disabled>开始导航</button>
+              <button id="bCancelNav" type="button" disabled>取消目标</button>
+            </div>
+            <div class="fine" id="bGoalMsg"></div>
+          </article>
+          <article class="dock-card path-card">
+            <header class="dock-head"><span>路径与进度</span><span class="fine" id="bPathMsg">等待目标</span></header>
+            <div class="path-stats">
+              <div><span>距离</span><b id="bDistance">—</b></div>
+              <div><span>预计</span><b id="bEta">—</b></div>
+              <div><span>进度</span><b id="bProgressPct">0%</b></div>
+            </div>
+            <div class="progress"><div class="progress-fill" id="bProgressBar"></div></div>
+            <div class="fine" id="bPathHint">路径预览由演示 OccupancyGrid 计算，正式版须由后端校验。</div>
+          </article>
+          <article class="dock-card log-card">
+            <header class="dock-head"><span>运行日志</span><span class="fine">演示</span></header>
+            <div class="log-list" id="bLog"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="tooltip" id="tooltip" hidden></div>
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- 诊断抽屉 -->
+  <aside class="drawer" id="drawer" hidden>
+    <header class="drawer-head">
+      <div><span class="eyebrow">ADVANCED</span><h2>高级诊断</h2></div>
+      <button id="drawerClose" class="icon-btn" type="button">×</button>
+    </header>
+    <div class="drawer-body">
+      <section>
+        <h4>数据源</h4>
+        <dl class="diag-list">
+          <div><dt>适配器</dt><dd>MockAdapter（演示）</dd></div>
+          <div><dt>后端</dt><dd>未连接 · API 契约待对齐</dd></div>
+          <div><dt>运行模式</dt><dd id="diagMode">在线建图与导航</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h4>地图事实</h4>
+        <dl class="diag-list">
+          <div><dt>map_id</dt><dd class="mono" id="diagMapId">—</dd></div>
+          <div><dt>尺寸 / 分辨率</dt><dd id="diagMapSize">162 × 122 @ 0.05 m</dd></div>
+          <div><dt>原点</dt><dd class="mono" id="diagOrigin">-1.436, -3.050, 0</dd></div>
+          <div><dt>来源</dt><dd id="diagMapSource">W2.57 历史地图离线副本</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h4>机器人 / 控制</h4>
+        <dl class="diag-list">
+          <div><dt>位姿</dt><dd class="mono" id="diagPose">—</dd></div>
+          <div><dt>控制权</dt><dd id="diagOwner">—</dd></div>
+          <div><dt>速度</dt><dd id="diagVel">0.00 m/s · 0.00 rad/s</dd></div>
+          <div><dt>地图版本</dt><dd class="mono" id="diagVersion">demo:live-01</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h4>接口适配层</h4>
+        <div class="endpoint-list" id="diagEndpoints"></div>
+      </section>
+      <section>
+        <h4>演示控制</h4>
+        <div class="diag-actions">
+          <button id="demoMapUpdate" type="button">模拟地图更新</button>
+          <button id="demoObstacle" type="button">模拟前方障碍</button>
+          <button id="demoFault" type="button">模拟定位异常</button>
+          <button id="demoStopFail" type="button">停止失败演示：关</button>
+          <button id="demoClear" type="button">清除模拟注入</button>
+        </div>
+        <p class="fine">这些按钮只改变本页面的演示状态，不启动 Gazebo / ROS 2 / Nav2，也不发送真实运动指令。</p>
+      </section>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- 通用弹窗 -->
+  <div class="modal-layer" id="modalLayer" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-head"><h2 id="modalTitle">标题</h2><button id="modalClose" class="icon-btn" type="button">×</button></header>
+      <div class="modal-body" id="modalBody"></div>
+      <footer class="modal-foot" id="modalFoot"></footer>
+    </div>
+  </div>
+
+  <!-- 安全停止过程（演示）：请求停止 → 取消导航 → 等待确认 → 成功/失败 -->
+  <div class="stop-layer" id="stopLayer" hidden data-state="idle">
+    <div class="stop-panel" role="alertdialog" aria-modal="true" aria-labelledby="stopTitle">
+      <header class="stop-head">
+        <div class="stop-head-main">
+          <span class="stop-mark">STOP</span>
+          <div>
+            <div class="eyebrow">SAFETY STOP · DEMO</div>
+            <h2 id="stopTitle">正在请求停止</h2>
+          </div>
+        </div>
+        <span class="pill amber" id="stopPhasePill">请求中</span>
+      </header>
+      <p class="stop-message" id="stopMessage">正在向运动控制端发送停止请求（演示适配器）。</p>
+      <div class="stop-steps">
+        <div class="stop-step" data-step="request">
+          <i></i>
+          <div><b>发送停止请求</b><span>将停止意图交给运动控制端</span></div>
+          <em id="stopStepRequest">进行中</em>
+        </div>
+        <div class="stop-step" data-step="cancel">
+          <i></i>
+          <div><b>取消自主导航</b><span>若正在导航，同时取消当前导航目标</span></div>
+          <em id="stopStepCancel">等待</em>
+        </div>
+        <div class="stop-step" data-step="confirm">
+          <i></i>
+          <div><b>等待停止确认</b><span>只有后端确认后才显示“已确认停止”</span></div>
+          <em id="stopStepConfirm">等待</em>
+        </div>
+        <div class="stop-step" data-step="result">
+          <i></i>
+          <div><b>最终结果</b><span>确认停止或明确报告停止失败</span></div>
+          <em id="stopStepResult">等待</em>
+        </div>
+      </div>
+      <div class="stop-actions">
+        <span class="fine" id="stopFootnote">本地运动输入已立即锁定；后端确认前不会恢复。</span>
+        <button id="stopRetry" class="danger" type="button" hidden>重试停止</button>
+        <button id="stopClose" class="primary" type="button" hidden>知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="selftest" hidden></div>
+  <div id="runtimeErrors" hidden></div>
+
+  <script>
+    /* Test-only collectors: included so a headless dump-dom run can prove that
+       no runtime exception or unhandled rejection occurred while exercising
+       the prototype.  They do not alter application behaviour. */
+    (function () {
+      var list = [];
+      window.__W267_ERRORS__ = list;
+      function record(kind, message) {
+        list.push({ kind: kind, message: String(message) });
+        var box = document.getElementById("runtimeErrors");
+        if (box) {
+          box.textContent = JSON.stringify(list);
+          box.setAttribute("data-count", String(list.length));
+        }
+      }
+      window.addEventListener("error", function (event) {
+        record("error", (event.message || "error") + " @ " + (event.filename || "") + ":" + (event.lineno || 0));
+      });
+      window.addEventListener("unhandledrejection", function (event) {
+        record("unhandledrejection", (event.reason && (event.reason.stack || event.reason.message)) || event.reason);
+      });
+      var prior = console.error;
+      console.error = function () {
+        try {
+          record("console.error", Array.prototype.map.call(arguments, String).join(" "));
+        } catch (err) { /* ignore */ }
+        return prior.apply(console, arguments);
+      };
+    })();
+  </script>
+
+  <script src="js/map-data.js"></script>
+  <script src="js/adapters.js"></script>
+  <script src="js/map-engine.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/gamepad.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

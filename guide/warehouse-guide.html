@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仓库货箱图鉴</title><link rel="stylesheet" href="/guide/warehouse-guide.css">
+</head>
+<body><main>
+<a class="back" href="/">返回巡检工作台</a>
+<h1>仓库货箱图鉴</h1>
+<p>每箱有一块 ArUco 标记。相机读出货箱身份并测量箱体颜色，再和实际货位、预期档案核对。</p>
+<section aria-labelledby="scene">
+<h2 id="scene">四个货架区</h2>
+<div class="examples">
+<article><h2><span class="swatch blue"></span>A 区 日用家居</h2><p>蓝色箱体，例如纸巾、毛巾。</p></article>
+<article><h2><span class="swatch yellow"></span>B 区 办公用品</h2><p>黄色箱体，例如笔记本、办公文具。</p></article>
+<article><h2><span class="swatch purple"></span>C 区 工具耗材</h2><p>紫色箱体，例如螺丝刀套装、扳手套装。</p></article>
+<article><h2><span class="swatch green"></span>D 区 常温食品</h2><p>绿色箱体，例如大米、罐头。</p></article>
+</div>
+</section>
+<section aria-labelledby="example">
+<h2 id="example">相机实测：A 区标准陈列</h2>
+<figure>
+<img class="box" src="/guide/box-101.png" alt="A 区仿真相机实拍。三只同色系蓝箱和一个空位标牌">
+<figcaption>三个蓝色箱体均核验正常，右下货位由空位标牌确认为空。</figcaption>
+</figure>
+</section>
+<section class="status-examples" aria-labelledby="meaning">
+<h2 id="meaning">怎么看核验结果</h2>
+<dl>
+<div><dt><span class="status normal">正常</span></dt><dd>货箱身份、货位和实测箱体颜色与台账一致。</dd></div>
+<div><dt><span class="status empty">空置</span></dt><dd>本次识别到有效的空位标牌。</dd></div>
+<div><dt><span class="status anomaly">异常</span></dt><dd>例如蓝色箱体变成紫色，或货箱摆在错误货位。</dd></div>
+<div><dt><span class="status review">待复核</span></dt><dd>例如有效颜色像素不足，尚不能确认是否错色。</dd></div>
+</dl>
+</section>
+</main></body></html>

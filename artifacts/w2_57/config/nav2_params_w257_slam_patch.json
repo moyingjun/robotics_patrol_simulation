@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "source": "artifacts/w2_45_amcl_nav2/config/nav2_params_w245.yaml",
+  "out": "w2_57/config/nav2_params_w257_slam.yaml",
+  "baseline_bytes": 14252,
+  "patched_bytes": 14389,
+  "initial_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "yaw": 0.0
+  }
+}

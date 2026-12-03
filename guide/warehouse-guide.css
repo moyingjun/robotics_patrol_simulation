@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f1f5f9; color: #18283b; font: 16px/1.55 system-ui, sans-serif; }
+main { max-width: 1200px; margin: auto; padding: 24px; }
+.back { color: #244d78; }
+h1 { margin: 12px 0 0; }
+h2 { margin: 0 0 10px; font-size: 20px; }
+h3,p { margin: 0; }
+h1 + p { margin: 4px 0 18px; }
+.examples { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+article { background: #fff; border: 1px solid #c9d5e0; border-radius: 8px; padding: 14px; }
+.box { width: 100%; display: block; border-radius: 5px; }
+.identity { display: flex; align-items: center; gap: 15px; margin-top: 8px; }
+.identity img { width: 108px; height: 108px; image-rendering: pixelated; }
+.swatch { display: inline-block; width: .75em; height: .75em; margin-right: .45em; border: 1px solid #536276; }
+.blue { background: #559eec; }.yellow { background: #f1cc5b; }.purple { background: #b69aec; }.green { background: #66bc97; }
+.note { margin-top: 12px; color: #384e67; }
+.scene figure { margin: 0; background: #fff; border: 1px solid #c9d5e0; border-radius: 8px; overflow: hidden; }
+.scene figure .box { border-radius: 0; }
+.scene figcaption { padding: 8px 10px; font-size: 14px; font-weight: 650; }
+.scene-explain { display: grid; gap: 6px; }
+.scene-explain div { display: flex; flex-wrap: wrap; gap: 3px 12px; }
+.scene-explain dt { font-weight: 700; }
+.scene-explain dd { margin: 0; }
+.examples-title { margin-top: 24px; }
+.status-examples { margin-top: 24px; }
+.status-examples dl { margin: 0; display: grid; gap: 8px; }
+.status-examples dl div { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; }
+.status-examples dd { margin: 0; }
+.status { display: inline-block; border-radius: 14px; padding: 1px 9px; font-weight: 650; }
+.status.normal { background: #127351; color: #fff; }
+.status.empty { background: #dce2e6; color: #273747; }
+.status.anomaly { background: #a73724; color: #fff; }
+.status.review { background: #f6bd51; color: #3d2600; }
+@media (max-width: 650px) { .examples { grid-template-columns: 1fr; } }

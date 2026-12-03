@@ -1,0 +1,434 @@
+{
+  "backend": {
+    "exit_code": 0,
+    "summary": "----------------------------------------------------------------------\nRan 19 tests in 0.962s\n\nOK"
+  },
+  "contract": {
+    "exit_code": 0,
+    "summary": "----------------------------------------------------------------------\nRan 39 tests in 0.011s\n\nOK"
+  },
+  "production_baseline": {
+    "exit_code": 0,
+    "summary": "{\"command\": \"baseline\", \"status\": \"INTACT\", \"root\": \"C:\\\\Users\\\\moyingjun\\\\Documents\\\\ChatGPT\\\\robotics_patrol_simulation\", \"files\": [{\"path\": \"indoor_patrol/warehouse/config/nav2_params.yaml\", \"state\": \"OK\", \"expected\": \"4a0e2741dfdb426dbc48a0785f3cd518851ac8bc4058256b54a27edc98854a00\", \"actual\": \"4a0e2741dfdb426dbc48a0785f3cd518851ac8bc4058256b54a27edc98854a00\", \"policy\": null}, {\"path\": \"indoor_patrol/warehouse/maps/warehouse.pgm\", \"state\": \"OK\", \"expected\": \"cab872bc2ddd347962c2153c03db0df8ec704cee7eec0e1604ea353f80a00c68\", \"actual\": \"cab872bc2ddd347962c2153c03db0df8ec704cee7eec0e1604ea353f80a00c68\", \"policy\": null}, {\"path\": \"indoor_patrol/warehouse/maps/warehouse.yaml\", \"state\": \"OK\", \"expected\": \"c4eb61034f51e50f1b37525e51ba6ee3da5d9cff93466e828a16d18c5805667c\", \"actual\": \"c4eb61034f51e50f1b37525e51ba6ee3da5d9cff93466e828a16d18c5805667c\", \"policy\": null}, {\"path\": \"indoor_patrol/warehouse/robot/gz_waffle_rgb.sdf.xacro\", \"state\": \"OK\", \"expected\": \"67b85fad5149113cde2e2b868b434747fabcdfe8c2a48aa508e2f4663da09304\", \"actual\": \"67b85fad5149113cde2e2b868b434747fabcdfe8c2a48aa508e2f4663da09304\", \"policy\": null}, {\"path\": \"indoor_patrol/warehouse/robot/turtlebot3_waffle.urdf\", \"state\": \"OK\", \"expected\": \"8dea8ed35d4bd60658a42ec7279d1e13b93d2790b59ece611f5bd138042d79b2\", \"actual\": \"8dea8ed35d4bd60658a42ec7279d1e13b93d2790b59ece611f5bd138042d79b2\", \"policy\": null}, {\"path\": \"indoor_patrol/warehouse/worlds/warehouse.sdf.xacro\", \"state\": \"OK\", \"expected\": \"01280e075952f1550f4dee93afcb93e995773e515cdcd69d91ffe4dd37c999ee\", \"actual\": \"01280e075952f1550f4dee93afcb93e995773e515cdcd69d91ffe4dd37c999ee\", \"policy\": null}], \"drift\": []}"
+  },
+  "app.js": {
+    "exit_code": 0,
+    "summary": ""
+  },
+  "mapview.js": {
+    "exit_code": 0,
+    "summary": ""
+  },
+  "task-results.js": {
+    "exit_code": 0,
+    "summary": ""
+  },
+  "archived_observations": {
+    "run_id": "w26717b_20261201T020652_60a0ed0d",
+    "task_id": "d9c67ae63c564180a3657ae34cd0a24d",
+    "counts": {
+      "OCCUPIED": 10,
+      "EMPTY": 6
+    },
+    "distinct_originals": 4,
+    "slots": [
+      {
+        "slot_id": "A1-L1-C1",
+        "status": "OCCUPIED",
+        "color": "blue",
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "A1-L1-C1",
+          "capture_id": "de8b915fdc30470f212591cc8a72bf1c5c68427e62967beda75ed2da58b248b7",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_A1_01_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=A1-L1-C1&capture_id=de8b915fdc30470f212591cc8a72bf1c5c68427e62967beda75ed2da58b248b7",
+          "station_id": "obs_A1",
+          "sim_time_s": 358.752,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            99,
+            186,
+            427,
+            308
+          ]
+        },
+        "original_sha256": "f2e5af95f363e5ea6a54992f9e4c2b372e512864b601c3079a4bd2c9016f4d69"
+      },
+      {
+        "slot_id": "A1-L1-C2",
+        "status": "EMPTY",
+        "color": null,
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "A1-L1-C2",
+          "capture_id": "de8b915fdc30470f212591cc8a72bf1c5c68427e62967beda75ed2da58b248b7",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_A1_01_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=A1-L1-C2&capture_id=de8b915fdc30470f212591cc8a72bf1c5c68427e62967beda75ed2da58b248b7",
+          "station_id": "obs_A1",
+          "sim_time_s": 358.752,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            472,
+            187,
+            789,
+            307
+          ]
+        },
+        "original_sha256": "f2e5af95f363e5ea6a54992f9e4c2b372e512864b601c3079a4bd2c9016f4d69"
+      },
+      {
+        "slot_id": "A1-L2-C1",
+        "status": "OCCUPIED",
+        "color": "orange",
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "A1-L2-C1",
+          "capture_id": "de8b915fdc30470f212591cc8a72bf1c5c68427e62967beda75ed2da58b248b7",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_A1_01_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=A1-L2-C1&capture_id=de8b915fdc30470f212591cc8a72bf1c5c68427e62967beda75ed2da58b248b7",
+          "station_id": "obs_A1",
+          "sim_time_s": 358.752,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            99,
+            42,
+            427,
+            193
+          ]
+        },
+        "original_sha256": "f2e5af95f363e5ea6a54992f9e4c2b372e512864b601c3079a4bd2c9016f4d69"
+      },
+      {
+        "slot_id": "A1-L2-C2",
+        "status": "OCCUPIED",
+        "color": "green",
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "A1-L2-C2",
+          "capture_id": "de8b915fdc30470f212591cc8a72bf1c5c68427e62967beda75ed2da58b248b7",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_A1_01_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=A1-L2-C2&capture_id=de8b915fdc30470f212591cc8a72bf1c5c68427e62967beda75ed2da58b248b7",
+          "station_id": "obs_A1",
+          "sim_time_s": 358.752,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            472,
+            47,
+            789,
+            194
+          ]
+        },
+        "original_sha256": "f2e5af95f363e5ea6a54992f9e4c2b372e512864b601c3079a4bd2c9016f4d69"
+      },
+      {
+        "slot_id": "A2-L1-C1",
+        "status": "OCCUPIED",
+        "color": "brown",
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "A2-L1-C1",
+          "capture_id": "c3b47eebd21bb97839413e69e7895fff0f1624111e338a6cf1750900c32aab6f",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_A2_02_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=A2-L1-C1&capture_id=c3b47eebd21bb97839413e69e7895fff0f1624111e338a6cf1750900c32aab6f",
+          "station_id": "obs_A2",
+          "sim_time_s": 401.376,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            81,
+            183,
+            419,
+            309
+          ]
+        },
+        "original_sha256": "db7d17d65ff7364c72c70cc58cec18cf6a53d32caa996cf9f31399e885de7589"
+      },
+      {
+        "slot_id": "A2-L1-C2",
+        "status": "EMPTY",
+        "color": null,
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "A2-L1-C2",
+          "capture_id": "c3b47eebd21bb97839413e69e7895fff0f1624111e338a6cf1750900c32aab6f",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_A2_02_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=A2-L1-C2&capture_id=c3b47eebd21bb97839413e69e7895fff0f1624111e338a6cf1750900c32aab6f",
+          "station_id": "obs_A2",
+          "sim_time_s": 401.376,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            465,
+            185,
+            789,
+            308
+          ]
+        },
+        "original_sha256": "db7d17d65ff7364c72c70cc58cec18cf6a53d32caa996cf9f31399e885de7589"
+      },
+      {
+        "slot_id": "A2-L2-C1",
+        "status": "OCCUPIED",
+        "color": "blue",
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "A2-L2-C1",
+          "capture_id": "c3b47eebd21bb97839413e69e7895fff0f1624111e338a6cf1750900c32aab6f",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_A2_02_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=A2-L2-C1&capture_id=c3b47eebd21bb97839413e69e7895fff0f1624111e338a6cf1750900c32aab6f",
+          "station_id": "obs_A2",
+          "sim_time_s": 401.376,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            81,
+            35,
+            419,
+            192
+          ]
+        },
+        "original_sha256": "db7d17d65ff7364c72c70cc58cec18cf6a53d32caa996cf9f31399e885de7589"
+      },
+      {
+        "slot_id": "A2-L2-C2",
+        "status": "EMPTY",
+        "color": null,
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "A2-L2-C2",
+          "capture_id": "c3b47eebd21bb97839413e69e7895fff0f1624111e338a6cf1750900c32aab6f",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_A2_02_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=A2-L2-C2&capture_id=c3b47eebd21bb97839413e69e7895fff0f1624111e338a6cf1750900c32aab6f",
+          "station_id": "obs_A2",
+          "sim_time_s": 401.376,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            465,
+            41,
+            789,
+            193
+          ]
+        },
+        "original_sha256": "db7d17d65ff7364c72c70cc58cec18cf6a53d32caa996cf9f31399e885de7589"
+      },
+      {
+        "slot_id": "B1-L1-C1",
+        "status": "OCCUPIED",
+        "color": "orange",
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "B1-L1-C1",
+          "capture_id": "a3173ae3a1c9741b5d920cc9526042064dd62e7a8952305baa94377f3464db97",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_B1_04_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=B1-L1-C1&capture_id=a3173ae3a1c9741b5d920cc9526042064dd62e7a8952305baa94377f3464db97",
+          "station_id": "obs_B1",
+          "sim_time_s": 583.251,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            179,
+            188,
+            491,
+            307
+          ]
+        },
+        "original_sha256": "f19d661432b4a9a8d5ac7b15f87492596e6560976736c1fe4aca3a9d108c6758"
+      },
+      {
+        "slot_id": "B1-L1-C2",
+        "status": "EMPTY",
+        "color": null,
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "B1-L1-C2",
+          "capture_id": "a3173ae3a1c9741b5d920cc9526042064dd62e7a8952305baa94377f3464db97",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_B1_04_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=B1-L1-C2&capture_id=a3173ae3a1c9741b5d920cc9526042064dd62e7a8952305baa94377f3464db97",
+          "station_id": "obs_B1",
+          "sim_time_s": 583.251,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            536,
+            187,
+            865,
+            307
+          ]
+        },
+        "original_sha256": "f19d661432b4a9a8d5ac7b15f87492596e6560976736c1fe4aca3a9d108c6758"
+      },
+      {
+        "slot_id": "B1-L2-C1",
+        "status": "OCCUPIED",
+        "color": "green",
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "B1-L2-C1",
+          "capture_id": "a3173ae3a1c9741b5d920cc9526042064dd62e7a8952305baa94377f3464db97",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_B1_04_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=B1-L2-C1&capture_id=a3173ae3a1c9741b5d920cc9526042064dd62e7a8952305baa94377f3464db97",
+          "station_id": "obs_B1",
+          "sim_time_s": 583.251,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            179,
+            48,
+            491,
+            194
+          ]
+        },
+        "original_sha256": "f19d661432b4a9a8d5ac7b15f87492596e6560976736c1fe4aca3a9d108c6758"
+      },
+      {
+        "slot_id": "B1-L2-C2",
+        "status": "OCCUPIED",
+        "color": "brown",
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "B1-L2-C2",
+          "capture_id": "a3173ae3a1c9741b5d920cc9526042064dd62e7a8952305baa94377f3464db97",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_B1_04_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=B1-L2-C2&capture_id=a3173ae3a1c9741b5d920cc9526042064dd62e7a8952305baa94377f3464db97",
+          "station_id": "obs_B1",
+          "sim_time_s": 583.251,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            536,
+            45,
+            865,
+            194
+          ]
+        },
+        "original_sha256": "f19d661432b4a9a8d5ac7b15f87492596e6560976736c1fe4aca3a9d108c6758"
+      },
+      {
+        "slot_id": "B2-L1-C1",
+        "status": "OCCUPIED",
+        "color": "blue",
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "B2-L1-C1",
+          "capture_id": "0d647d30af513db28c27831af05eba0a48b46f0cb4e1cf5feb992df55e9372c2",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_B2_05_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=B2-L1-C1&capture_id=0d647d30af513db28c27831af05eba0a48b46f0cb4e1cf5feb992df55e9372c2",
+          "station_id": "obs_B2",
+          "sim_time_s": 627.252,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            95,
+            185,
+            427,
+            308
+          ]
+        },
+        "original_sha256": "44a1089443e3509eecc4e7f1deaf6a9047663d955642e3cdb184b6ec93044db0"
+      },
+      {
+        "slot_id": "B2-L1-C2",
+        "status": "EMPTY",
+        "color": null,
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "B2-L1-C2",
+          "capture_id": "0d647d30af513db28c27831af05eba0a48b46f0cb4e1cf5feb992df55e9372c2",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_B2_05_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=B2-L1-C2&capture_id=0d647d30af513db28c27831af05eba0a48b46f0cb4e1cf5feb992df55e9372c2",
+          "station_id": "obs_B2",
+          "sim_time_s": 627.252,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            473,
+            186,
+            793,
+            307
+          ]
+        },
+        "original_sha256": "44a1089443e3509eecc4e7f1deaf6a9047663d955642e3cdb184b6ec93044db0"
+      },
+      {
+        "slot_id": "B2-L2-C1",
+        "status": "EMPTY",
+        "color": null,
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "B2-L2-C1",
+          "capture_id": "0d647d30af513db28c27831af05eba0a48b46f0cb4e1cf5feb992df55e9372c2",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_B2_05_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=B2-L2-C1&capture_id=0d647d30af513db28c27831af05eba0a48b46f0cb4e1cf5feb992df55e9372c2",
+          "station_id": "obs_B2",
+          "sim_time_s": 627.252,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            95,
+            40,
+            427,
+            193
+          ]
+        },
+        "original_sha256": "44a1089443e3509eecc4e7f1deaf6a9047663d955642e3cdb184b6ec93044db0"
+      },
+      {
+        "slot_id": "B2-L2-C2",
+        "status": "OCCUPIED",
+        "color": "orange",
+        "photo": {
+          "run_id": "w26717b_20261201T020652_60a0ed0d",
+          "slot_id": "B2-L2-C2",
+          "capture_id": "0d647d30af513db28c27831af05eba0a48b46f0cb4e1cf5feb992df55e9372c2",
+          "file": "d9c67ae63c564180a3657ae34cd0a24d_obs_B2_05_017.jpg",
+          "url": "/api/w2/slot-observations/photo?run_id=w26717b_20261201T020652_60a0ed0d&slot_id=B2-L2-C2&capture_id=0d647d30af513db28c27831af05eba0a48b46f0cb4e1cf5feb992df55e9372c2",
+          "station_id": "obs_B2",
+          "sim_time_s": 627.252,
+          "width": 960,
+          "height": 540,
+          "roi_xyxy": [
+            473,
+            44,
+            793,
+            194
+          ]
+        },
+        "original_sha256": "44a1089443e3509eecc4e7f1deaf6a9047663d955642e3cdb184b6ec93044db0"
+      }
+    ]
+  },
+  "p1_ui": {
+    "mock": {
+      "map_bars": 2,
+      "legend_colors": [
+        "blue",
+        "orange"
+      ],
+      "detail": "A1-L1-C1 有货 蓝色（演示值）",
+      "missing_photo": "暂无本次照片"
+    },
+    "archive": {
+      "map_bars": 10,
+      "legend_colors": [
+        "blue",
+        "orange",
+        "green",
+        "brown"
+      ],
+      "detail_text_excludes_bin": true,
+      "technical_folded_by_default": true,
+      "photo_natural_width": 960
+    },
+    "regressions": {
+      "backend": "19/19",
+      "contract": "39/39",
+      "js_syntax": "pass",
+      "production_baseline": "INTACT 6/6"
+    }
+  }
+}

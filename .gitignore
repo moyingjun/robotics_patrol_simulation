@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+artifacts/w2_67_22/evidence/
+artifacts/w2_67_22/logs/
+artifacts/w2_67_22/runs/
+artifacts/w2_67_22/reports/
