@@ -71,10 +71,11 @@ class Autonomy:
         if self.evidence_origin == 'LIVE':
             receipt = base.read_json(self.bench.run / 'telemetry/obstacle_demo.json', {}) or {}
             if (isinstance(receipt, dict) and receipt.get('run_id') == status.get('run_id')
-                    and receipt.get('source') == 'LIVE' and receipt.get('entity') == 'c6_dynamic_obstacle'
+                    and receipt.get('source') == 'LIVE' and receipt.get('entity') in ('c6_dynamic_obstacle', 'c6_dynamic_obstacle_2', 'c6_dynamic_obstacle_3')
                     and receipt.get('status') == obstacle.get('status')
                     and receipt.get('active') is obstacle.get('active')):
                 obstacle.update(source='LIVE', entity=receipt['entity'])
+                obstacle['instances'] = receipt.get('instances') or []
                 for field in ('pose_confirmed', 'lidar_confirmed', 'costmap_confirmed', 'verified_absent'):
                     obstacle[field] = receipt.get(field)
                 detour = base.read_json(self.bench.run / 'telemetry/obstacle_detour.json', {}) or {}
@@ -195,8 +196,7 @@ class Autonomy:
         if obstacle.get('source') != 'LIVE' or (status.get('system') or {}).get('stop_latched'):
             return {'ok': False, 'error': '障碍代理未就绪或 STOP 已锁存。'}
         if payload.get('op') == 'remove':
-            if (not isinstance(payload.get('entity'), str) or obstacle.get('active') is not True
-                    or payload['entity'] != obstacle.get('entity')):
+            if payload.get('entity') not in [row.get('entity') for row in obstacle.get('instances', [])]:
                 return {'ok': False, 'error': '当前障碍已变化，请重新选择。'}
         result = super().on_obstacle(payload)
         return {**result, 'source': self.evidence_origin}

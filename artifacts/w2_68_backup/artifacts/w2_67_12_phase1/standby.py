@@ -133,8 +133,9 @@ class Acceptance:
         # while the robot is at HOME, although the raw scan can already see them.
         global_scan = nav["global_costmap"]["global_costmap"]["ros__parameters"]["obstacle_layer"]["scan"]
         global_scan.update(obstacle_max_range=7.0, raytrace_max_range=8.0)
-        # Preserve the 8861 candidate's zero publication duration during physical STOP collection.
-        nav["collision_monitor"]["ros__parameters"]["stop_pub_timeout"] = 3600.0
+        # Keep the final zero-velocity stream alive throughout the workbench's
+        # long idle period so the arbiter can verify a fresh physical stop.
+        nav["collision_monitor"]["ros__parameters"]["stop_pub_timeout"] = 86400.0
         nav_file.write_text(yaml.safe_dump(nav, sort_keys=False), encoding="utf-8")
         paths = {"world": SCENE / "world/w257_scn_a.sdf", "map": SCENE / "maps/slam/w257_slam_map.yaml",
                  "map_image": SCENE / "maps/slam/w257_slam_map.pgm", "map_png": SCENE / "maps/slam/w257_slam_map.png",

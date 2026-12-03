@@ -1,9 +1,9 @@
 {
   "racks": {
     "A1": {"rack_id":"A","category":"日用家居","color":"blue","label":"蓝色"},
-    "B1": {"rack_id":"B","category":"常温食品","color":"green","label":"绿色"},
-    "A2": {"rack_id":"C","category":"办公用品","color":"yellow","label":"黄色"},
-    "B2": {"rack_id":"D","category":"工具耗材","color":"purple","label":"紫色"}
+    "A2": {"rack_id":"B","category":"办公用品","color":"yellow","label":"黄色"},
+    "B2": {"rack_id":"C","category":"工具耗材","color":"purple","label":"紫色"},
+    "B1": {"rack_id":"D","category":"常温食品","color":"green","label":"绿色"}
   },
   "bins": {
     "BIN-101":{"name":"纸巾","home":"A1-L1-C1","batch":"A-01","storage":"干燥"},

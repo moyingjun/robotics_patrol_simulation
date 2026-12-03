@@ -1,4 +1,5 @@
 // Normalized evidence is the only source for these counts and photo links.
+import { displaySlot } from "/static/mapview.js";
 const terminalLabels = Object.freeze({
   COMPLETED: "巡检完成", INCOMPLETE: "巡检结束，部分货位未完成",
   ABORTED_SAFE_HOME: "导航受阻，已安全中止", STOPPED: "巡检已停止",
@@ -71,7 +72,7 @@ export function mountPatrolSummary({host, onSelect, photoOf, stationLabel}) {
     if (!photos.length) host.append(element("p", "暂无本次照片"));
     const links = element("div", null, "brief-photos");
     for (const photo of photos) {
-      const button = element("button", `${photo.station} · ${photo.slot}`);
+      const button = element("button", `${photo.station} · ${displaySlot(photo.slot)}`);
       button.type = "button";
       button.addEventListener("click", () => onSelect(photo.slot));
       links.append(button);

@@ -121,10 +121,10 @@ def _place(value):
         return '未知地点'
     if text.upper() == 'HOME':
         return '出发点'
-    for prefix in ('obs_', 'OBS_', 'view:'):
+    for prefix in ('view:', 'obs_', 'OBS_'):
         if text.startswith(prefix):
             text = text[len(prefix):]
-            break
+    text = {'A1': 'A', 'A2': 'B', 'B2': 'C', 'B1': 'D'}.get(text, text)
     return f'{text.replace("_", " ")} 观察点'
 
 
@@ -311,7 +311,10 @@ def assess(documents):
     failures = _failure_texts(manifest)
     for task in inventory_tasks:
         for row in _rows(task.get('verification_anomalies')):
-            note = f'{row.get("slot_id")} {row.get("label")}'
+            slot = str(row.get('slot_id') or '')
+            rack, separator, suffix = slot.partition('-')
+            rack = {'A1': 'A', 'A2': 'B', 'B2': 'C', 'B1': 'D'}.get(rack, rack)
+            note = f'{rack}{separator}{suffix} {row.get("label")}'
             if note not in failures:
                 failures.append(note)
     source = str(manifest.get('source') or 'LIVE').upper()
@@ -478,6 +481,16 @@ def render_main(documents):
     lines += ['']
     lines += [line for line in result['result_lines']]
     mission = _object(documents.get('mission_summary.json'))
+    task_errors = _rows(mission.get('task_errors'))
+    if task_errors:
+        lines += ['', '**任务失败记录**', '']
+        lines += [f'- {row["reason"]}' for row in task_errors]
+    cleanup = _object(mission.get('cleanup'))
+    if result['verdict'] == 'FAILED':
+        for field in ('failure', 'stop_error'):
+            reason = cleanup.get(field)
+            if isinstance(reason, str) and reason.strip():
+                lines += ['', f'启动或收尾记录：{reason.strip()}']
     preview_failures = _rows(mission.get('preview_failures'))
     if preview_failures:
         lines += ['', '**路线预览失败记录**', '',

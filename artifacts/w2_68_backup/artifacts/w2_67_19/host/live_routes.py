@@ -111,8 +111,14 @@ def placement_inputs(context, status, live_grid):
         raise ValueError('货架或观察站保护区不可用')
     rects = [[r['footprint'][key] / 1000 for key in ('x_min_mm', 'y_min_mm', 'x_max_mm', 'y_max_mm')]
              for r in racks]
-    circles = [[*pose_m(context['home']), 0.6], [*pose_m(robot), 0.95]]
-    circles.extend([*pose_m(station['pose']), 0.55] for station in stations)
+    motion = status.get('robot') or {}
+    velocity = motion.get('velocity') or {}
+    stationary = ((status.get('system') or {}).get('restful') is True
+                  and motion.get('owner') is None
+                  and finite(velocity.get('linear')) and finite(velocity.get('angular'))
+                  and abs(velocity['linear']) < 0.01 and abs(velocity['angular']) < 0.02)
+    circles = [[*pose_m(context['home']), 0.4], [*pose_m(robot), 0.38 if stationary else 0.95]]
+    circles.extend([*pose_m(station['pose']), 0.4] for station in stations)
     grid = {'width': width, 'height': height, 'resolution_m': resolution, 'origin_xy': origin[:2],
             'cells': [value if value < 128 else value - 256 for value in raw]}
     return grid, {'rects': rects, 'circles': circles}
@@ -160,25 +166,32 @@ class ObstacleGate:
                     return {'ok': False, 'error': '障碍代理未就绪或 STOP 已锁存'}
                 if op != 'remove' and not readback.get('datum_valid'):
                     return {'ok': False, 'error': '代理 datum 与当前运行地图不一致'}
-                if op == 'remove' and payload.get('entity') != readback.get('entity'):
+                if op == 'remove' and payload.get('entity') not in [row.get('entity') for row in readback.get('instances', [])]:
                     return {'ok': False, 'error': '当前障碍已变化，请重新选择'}
             if self.pending or readback.get('status') in ('SPAWNING', 'REMOVING'):
                 return {'ok': False, 'error': '等待现有障碍操作完成'}
             if op == 'remove':
-                if readback.get('active') is not True:
+                entity = payload.get('entity')
+                if entity not in [row.get('entity') for row in readback.get('instances', [])]:
                     return {'ok': False, 'error': '当前没有可移除的障碍'}
-                answer = send({'run_id': status['run_id'], 'op': op})
+                answer = send({'run_id': status['run_id'], 'op': op, 'entity': entity})
             else:
                 pose = payload.get('pose_map')
                 if not isinstance(pose, list) or len(pose) != 2 or not all(map(finite, pose)):
                     return {'ok': False, 'error': '请在地图内选一个有效位置'}
                 if payload.get('yaw', 0) != 0:
                     return {'ok': False, 'error': '仅支持轴对齐的障碍占地'}
-                if readback.get('active') is not False or not readback.get('status'):
-                    return {'ok': False, 'error': '请先移除现有障碍，或等待障碍服务就绪'}
+                instances = readback.get('instances') or []
+                names = ('c6_dynamic_obstacle', 'c6_dynamic_obstacle_2', 'c6_dynamic_obstacle_3')
+                entity = next((name for name in names if name not in {row.get('entity') for row in instances}), None)
+                if not entity or not readback.get('status'):
+                    return {'ok': False, 'error': '障碍数量已满或服务尚未就绪'}
                 pose = [round(value, 3) for value in pose]
                 try:
                     grid, protected = placement_inputs(context_fn(), status, grid_fn())
+                    for item in instances:
+                        x, y = item['pose_map']
+                        protected['rects'].append([x - 0.20, y - 0.20, x + 0.20, y + 0.20])
                     result = validate_placement(pose, grid, protected)
                 except (ImportError, AttributeError, KeyError, OSError, TypeError, ValueError) as error:
                     return {'ok': False, 'error': f'无法验证放置区域：{error}'}
@@ -187,7 +200,7 @@ class ObstacleGate:
                     return {'ok': False, 'reason': reason, 'error': reason}
                 if op == 'check':
                     return {'ok': True, 'reason': None, 'pose_map': pose}
-                answer = send({'run_id': status['run_id'], 'op': op, 'pose_map': pose, 'yaw': 0.0})
+                answer = send({'run_id': status['run_id'], 'op': op, 'entity': entity, 'pose_map': pose, 'yaw': 0.0})
             requested_at = (answer.get('request') or {}).get('requested_at')
             if answer.get('ok') and finite(requested_at):
                 self.pending = status['run_id'], op, requested_at, self.clock() + self.timeout_s
@@ -249,7 +262,14 @@ class CandidateRoutes:
         def grid():
             return json.loads((self.bench.run / 'telemetry/map.json').read_text(encoding='utf-8'))
 
-        return self.obstacle_gate.perform(payload, self.status_today, self.bench.context_payload,
+        def status():
+            result = self.status_today()
+            receipt = json.loads((self.bench.run / 'telemetry/obstacle_demo.json').read_text(encoding='utf-8'))
+            if receipt.get('run_id') == result.get('run_id'):
+                result.setdefault('obstacle', {})['instances'] = receipt.get('instances') or []
+            return result
+
+        return self.obstacle_gate.perform(payload, status, self.bench.context_payload,
                                           grid, super().on_obstacle)
 
 

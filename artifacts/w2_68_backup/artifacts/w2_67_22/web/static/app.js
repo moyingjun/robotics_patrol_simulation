@@ -5,7 +5,7 @@
 // browser never publishes /cmd_vel and never computes a substitute path:
 // the orange route is the nav_msgs/Path returned by Nav2 ComputePathToPose.
 
-import { MapView } from "/static/mapview.js";
+import { MapView, displayRack, displaySlot } from "/static/mapview.js";
 import { createCameraView } from "/static/camera-view.mjs";
 import { mountCameraPip } from "/static/camera-pip.js";
 import { TaskResults } from "/static/task-results.js";
@@ -164,7 +164,7 @@ function setupSprint() {
   backup.id = "w268-backup-status";
   const verification = document.createElement("p");
   verification.id = "w268-verification-status";
-  categories.textContent = "货架类别 · A 蓝：日用家居 · B 绿：常温食品 · C 黄：办公用品 · D 紫：工具耗材";
+  categories.textContent = "货架类别 · A 蓝：日用家居 · B 黄：办公用品 · C 紫：工具耗材 · D 绿：常温食品";
   document.querySelector(".task-overview").after(categories);
   categories.after(backup);
   categories.after(verification);
@@ -958,6 +958,10 @@ function normalizeContext(context) {
   map.mapDigest = map.map_digest;
   for (const station of context.stations || []) {
     station.slotIds = station.slot_ids || [];
+    station.label = displayRack(station.rack_id);
+    if (typeof station.name === "string") {
+      station.name = station.name.replace(/^(A1|A2|B1|B2)(?=\s*·)/, displayRack);
+    }
   }
   for (const slot of context.slots || []) {
     slot.slotId = slot.slot_id;
@@ -968,6 +972,7 @@ function normalizeContext(context) {
   }
   for (const rack of context.racks || []) {
     rack.rackId = rack.rack_id;
+    rack.label = displayRack(rack.rack_id);
   }
   return context;
 }
@@ -1271,11 +1276,11 @@ function renderSlotDetail() {
   const idLine = document.createElement("p");
   idLine.className = "slot-detail-id";
   const idValue = document.createElement("b");
-  idValue.textContent = slotId;
+  idValue.textContent = displaySlot(slotId);
   idLine.append("货位 ", idValue);
   if (catalog) {
     const where = document.createElement("span");
-    where.textContent = ` · ${catalog.rack_id} 货架 · ${String(catalog.level ?? "").replace(/^L/i, "")} 层 · ${catalog.column ?? ""}`;
+    where.textContent = ` · ${displayRack(catalog.rack_id)} 货架 · ${String(catalog.level ?? "").replace(/^L/i, "")} 层 · ${catalog.column ?? ""}`;
     idLine.append(where);
   }
   host.append(idLine);
@@ -1301,7 +1306,7 @@ function renderSlotDetail() {
     ? `${observation.sim_time_s.toFixed(2)} s（仿真）` : "本次无观测时间"));
   meta.append(slotMetaRow("观察站", stationLabel(observation?.station_id)));
   if (goods?.rack_w268) {
-    meta.append(slotMetaRow("逻辑货架", `${goods.rack_w268.rack_id} · ${goods.rack_w268.category} · ${goods.rack_w268.label}`));
+    meta.append(slotMetaRow("货架", `${displayRack(catalog?.rack_id)} · ${goods.rack_w268.category} · ${goods.rack_w268.label}`));
   }
   if (checked) {
     const errors = { QR_UNREADABLE: "二维码未读出", UNKNOWN_IDENTITY: "未知身份", DUPLICATE_QR: "重复二维码",
@@ -1404,7 +1409,7 @@ function renderSlotDetail() {
     });
     const photoLabel = document.createElement("span");
     photoLabel.className = "slot-photo-identity";
-    photoLabel.textContent = slotId;
+  photoLabel.textContent = displaySlot(slotId);
     const target = document.createElement("span");
     target.className = "slot-photo-target";
     target.setAttribute("aria-hidden", "true");
@@ -1840,7 +1845,7 @@ function goalLabel(goal) {
   }
   if (goal.kind === "inspection") {
     const meta = (state.context?.slots || []).find((slot) => slot.slotId === goal.id);
-    return meta ? `货位 ${goal.id}（${meta.level} 层）` : `货位 ${goal.id}`;
+    return meta ? `货位 ${displaySlot(goal.id)}（${meta.level} 层）` : `货位 ${displaySlot(goal.id)}`;
   }
   return `点位 (${(goal.x_mm / 1000).toFixed(2)}, ${(goal.y_mm / 1000).toFixed(2)})`;
 }
@@ -2090,7 +2095,7 @@ async function poll() {
       const flagged = status.inventory?.verification_anomalies || [];
       const matched = found.filter(row => row.verification_w268.state === "MATCHED").length;
       verificationLine.textContent = found.length ? `三重核验 ${matched}/${found.length} 一致`
-        + (flagged.length ? ` · ${flagged.map(row => `${row.slot_id} ${row.label}`).join("；")}` : "") : "";
+        + (flagged.length ? ` · ${flagged.map(row => `${displaySlot(row.slot_id)} ${row.label}`).join("；")}` : "") : "";
     }
     gamepadModule?.updateStatus(status);
     // Safety state that arrives from the host always wins over local belief.

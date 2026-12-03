@@ -1,4 +1,5 @@
 // Read-only observed inventory and task reports. No scene inventory assertions.
+import { displayRack, displaySlot, displayStation } from "/static/mapview.js";
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STATE = {OCCUPIED: "有货", EMPTY: "空置", UNOBSERVED: "未观察", PENDING: "待确认", REVIEW_REQUIRED: "需复核", UNAVAILABLE: "数据不可用"};
 const COLOR_TEXT = {red: "红色", orange: "橙色", yellow: "黄色", green: "绿色", cyan: "青色",
@@ -73,7 +74,7 @@ export class TaskResults {
         const group = document.createElement("section");
         group.className = "observed-rack";
         const heading = document.createElement("h3");
-        heading.textContent = `${slot.rack_id} 货架`;
+        heading.textContent = `${displayRack(slot.rack_id)} 货架`;
         group.append(heading);
         groupByRack.set(slot.rack_id, group);
         box.append(group);
@@ -87,7 +88,7 @@ export class TaskResults {
       row.dataset.observationStatus = status;
       row.disabled = !record;
       const name = document.createElement("b");
-      name.textContent = slot.slot_id;
+      name.textContent = displaySlot(slot.slot_id);
       const tag = document.createElement("span");
       tag.className = "slot-ledger-status";
       tag.textContent = STATE[status] || STATE.UNAVAILABLE;
@@ -108,8 +109,8 @@ export class TaskResults {
       }
       row.append(name, tag, goods);
       row.setAttribute("aria-label",
-        `${slot.slot_id}，${STATE[status] || STATE.UNAVAILABLE}，${goods.textContent}`);
-      row.title = `${slot.slot_id} · ${STATE[status] || STATE.UNAVAILABLE} · ${goods.textContent}`;
+        `${displaySlot(slot.slot_id)}，${STATE[status] || STATE.UNAVAILABLE}，${goods.textContent}`);
+      row.title = `${displaySlot(slot.slot_id)} · ${STATE[status] || STATE.UNAVAILABLE} · ${goods.textContent}`;
       row.onclick = () => onSelect?.(slot.slot_id);
       groupByRack.get(slot.rack_id).append(row);
     }
@@ -145,7 +146,7 @@ export class TaskResults {
       group.className = "rack-group observed-rack";
       const heading = document.createElement("div");
       heading.className = "rack-heading";
-      heading.innerHTML = `<h3>${esc(rackId)} 货架</h3>`;
+      heading.innerHTML = `<h3>${esc(displayRack(rackId))} 货架</h3>`;
       const add = document.createElement("button");
       add.type = "button";
       add.className = "btn-small";
@@ -162,10 +163,10 @@ export class TaskResults {
         details.dataset.state = row?.state || "UNKNOWN";
         const label = row?.object_id ? `${row.object_id}${row.sku_id ? ` / ${row.sku_id}` : ""}`
           : row?.state === "EMPTY" ? "已见空位标牌" : "未取得货物身份";
-        details.innerHTML = `<summary><b>${esc(slot.slot_id)}</b><span>${observed ? STATE[row.state] || "未判定" : "未观测"}</span></summary>
+        details.innerHTML = `<summary><b>${esc(displaySlot(slot.slot_id))}</b><span>${observed ? STATE[row.state] || "未判定" : "未观测"}</span></summary>
           <p>${esc(label)}</p><dl class="observation-detail">
           <div><dt>观测时间</dt><dd>${esc(sim(row?.last_decidable_sim ?? row?.last_seen_sim))}</dd></div>
-          <div><dt>观察站</dt><dd>${esc(row?.stations?.join("、") || "—")}</dd></div>
+          <div><dt>观察站</dt><dd>${esc(row?.stations?.map(displayStation).join("、") || "—")}</dd></div>
           <div><dt>可判定帧</dt><dd>${row?.evidence?.frames_decidable ?? 0}</dd></div>
           <div><dt>状态标记</dt><dd>${esc(row?.marker_id ?? "—")}</dd></div>
           <div><dt>未知原因</dt><dd>${esc(row?.state && row.state !== "UNKNOWN" ? "—" : REASON[row?.unknown_reason] || row?.unknown_reason || "尚未取得可靠观测")}</dd></div>
@@ -219,7 +220,7 @@ export class TaskResults {
           if (rows.length) {
             const table = document.createElement("table");
             table.innerHTML = '<thead><tr><th>货位</th><th>状态</th><th>观测货箱 / 未知原因</th></tr></thead><tbody>'
-              + rows.map((r) => `<tr><td>${esc(r.slot_id)}</td><td>${esc(STATE[r.state] || r.state)}</td><td>${esc(r.object_id || REASON[r.unknown_reason] || r.unknown_reason || "—")}</td></tr>`).join("") + '</tbody>';
+              + rows.map((r) => `<tr><td>${esc(displaySlot(r.slot_id))}</td><td>${esc(STATE[r.state] || r.state)}</td><td>${esc(r.object_id || REASON[r.unknown_reason] || r.unknown_reason || "—")}</td></tr>`).join("") + '</tbody>';
             detail.append(table);
           } else {
             const note = document.createElement("p");

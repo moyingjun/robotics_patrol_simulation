@@ -66,6 +66,36 @@ def lethal_cells(row, center):
 
 
 class Agent(c6.ObstacleAgent):
+    def __init__(self, run):
+        self.instances = {}
+        self.command_requested_at = None
+        super().__init__(run)
+
+    def record(self, event, **fields):
+        if self.command_requested_at is not None:
+            fields.setdefault("requested_at", self.command_requested_at)
+        super().record(event, **fields)
+
+    def atomic(self, payload):
+        self.instances[self.entity] = dict(payload)
+        payload["instances"] = [
+            {key: value for key, value in row.items() if key != "instances"}
+            for row in self.instances.values() if row.get("active")
+        ]
+        super().atomic(payload)
+
+    def poll(self):
+        request = read(self.cmd_path)
+        self.command_requested_at = request.get("requested_at")
+        entity = request.get("entity")
+        if entity in ("c6_dynamic_obstacle", "c6_dynamic_obstacle_2", "c6_dynamic_obstacle_3") and entity != self.entity:
+            self.instances[self.entity] = dict(self.last or {})
+            self.entity = entity
+            self.last = self.instances.get(entity, {})
+            self.active = bool(self.last.get("active"))
+        super().poll()
+        self.poll_perception()
+
     def read_model(self):
         data = transport("topic", "-e", "-t", "/world/default/pose/info", "-n", "1")
         return bool(data.strip()), model_position(data, self.entity)
@@ -118,8 +148,7 @@ class Agent(c6.ObstacleAgent):
             pass
         return {}
 
-    def poll(self):
-        super().poll()
+    def poll_perception(self):
         if not self.active or not self.last.get("pose_confirmed"):
             return
         center = self.last["pose_map"]

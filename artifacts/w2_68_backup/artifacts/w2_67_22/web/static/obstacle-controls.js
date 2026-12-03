@@ -34,7 +34,8 @@ export function mountObstacleControls({host, post, drawFootprint, ready}) {
   const errorText = (r) => reasons[r.reason] || r.error || '无法完成操作';
   const allowed = () => ready() && ['LIVE','MOCK'].includes(current()?.source) && !!current()?.status;
   const prefix = () => current()?.source === 'MOCK' ? 'MOCK · ' : '';
-  const active = () => current()?.active === true;
+  const instances = () => current()?.instances || (current()?.active ? [current()] : []);
+  const active = () => instances().length > 0;
   const pendingStage = () => ['SPAWNING','REMOVING'].includes(current()?.status);
   const draw = () => drawFootprint(ghost || footprint);
   const request = async (body) => {
@@ -78,11 +79,11 @@ export function mountObstacleControls({host, post, drawFootprint, ready}) {
     const row=current(), stage=panel.dataset.obstacleState;
     const waiting=sending || Boolean(pending) || pendingStage();
     panel.dataset.origin = row?.source || 'OFFLINE';
-    select.disabled=!selecting && (!allowed() || waiting || active());
+    select.disabled=!selecting && (!allowed() || waiting || instances().length >= 3);
     select.textContent=selecting ? '取消选点' : '地图选点';
     select.setAttribute('aria-pressed',String(selecting));
-    confirm.disabled=!allowed() || !selecting || stage!=='valid' || Boolean(ghost) || active() || waiting;
-    remove.disabled=!allowed() || !active() || waiting || !row?.entity;
+    confirm.disabled=!allowed() || !selecting || stage!=='valid' || Boolean(ghost) || instances().length >= 3 || waiting;
+    remove.disabled=!allowed() || !active() || waiting || !(pickedEntity || (instances().length === 1 && instances()[0].entity));
     const point=(ghost || footprint)?.pose_map || row?.pose_map;
     coordinate.textContent=point ? `map (${coords(point)}) m · 0.30 × 0.30 m` : '占地 0.30 × 0.30 m';
     if (active() && row?.pose_world) coordinate.textContent+=` · world (${coords(row.pose_world)}) m`;
@@ -96,7 +97,7 @@ export function mountObstacleControls({host, post, drawFootprint, ready}) {
       : ghost ? '拖动中，松开检查占地'
       : waiting ? (pending && performance.now()-pending.since>10000 ? '尚未收到回执，不能确认成功' : '等待障碍回执')
       : stage==='checking' ? '正在校验占地与保护区'
-      : lastResult || (active() ? '移除当前障碍后即可重新选点' : selecting ? '点击地图预览占地' : '先选点，再校验和确认'));
+      : lastResult || (selecting ? '点击地图预览占地' : `已有 ${instances().length}/3 个障碍，点击障碍可选择移除`));
   }
   const watcher=new MutationObserver(render);
   watcher.observe(panel,{attributes:true,attributeFilter:['data-obstacle-state']});
@@ -122,31 +123,32 @@ export function mountObstacleControls({host, post, drawFootprint, ready}) {
     if (remove.disabled) return;
     sending=true; const generation=epoch;
     render();
-    const result=await request({op:'remove',entity:current()?.entity});
+    const result=await request({op:'remove',entity:pickedEntity || instances()[0]?.entity});
     if (generation!==epoch) return;
     sending=false; sendResponse('remove',result); render();
   };
   Object.assign(ui,{
     selectPoint(point) { return selecting && allowed() && obstacle.selectPoint(point); },
     selecting:()=>selecting,
-    canDrag:()=>selecting && allowed() && !sending && !pending && !active()
+    canDrag:()=>selecting && allowed() && !sending && !pending && instances().length < 3
       && Boolean(footprint) && ['valid','invalid'].includes(panel.dataset.obstacleState),
     dragPoint(point) { ghost={pose_map:[point.x_mm/1000,point.y_mm/1000],size_m:0.30,valid:false,dragging:true}; draw(); render(); },
     dropPoint(point) { ghost=null; draw(); ui.selectPoint(point); render(); },
     cancelDrag() { ghost=null; draw(); render(); },
     selectEntity(entity) {
-      if (!allowed() || !active() || current().entity!==entity) return false;
+      if (!allowed() || !instances().some(row=>row.entity===entity)) return false;
       pickedEntity=entity; lastResult='已选择地图上的障碍，可移除'; render(); return true;
     },
     update(next) {
       if (status && (status.run_id!==next.run_id || current()?.source!==next.obstacle?.source)) reset();
       status=next;
-      if (selecting && (!allowed() || active())) {
+      if (selecting && (!allowed() || instances().length >= 3)) {
         selecting=false; ghost=null; ui.onResetDrag?.(); obstacle.update({selecting:false}); obstacle.reset();
       }
       if (pending) {
         const row=current();
-        const ack=row?.timeline?.find(r=>done[pending.op].includes(r.event) && r.wall>=pending.wall);
+        const ack=row?.timeline?.find(r=>done[pending.op].includes(r.event)
+          && (r.requested_at === pending.wall || (r.requested_at == null && r.wall >= pending.wall)));
         if (ack) {
           lastResult=ack.event.endsWith('_unverified') ? '未取得 Gazebo 回读，请查看状态'
             : ack.event.endsWith('_failed') ? '障碍操作失败，请查看状态' : pending.op==='spawn'

@@ -352,7 +352,10 @@ class Handler(BaseHTTPRequestHandler):
         op = payload.get("op")
         if op not in ("spawn", "remove"):
             return {"ok": False, "error": f"unknown obstacle op {op}"}
-        request = {"op": op, "entity": "c6_dynamic_obstacle",
+        entity = payload.get("entity") or "c6_dynamic_obstacle"
+        if entity not in ("c6_dynamic_obstacle", "c6_dynamic_obstacle_2", "c6_dynamic_obstacle_3"):
+            return {"ok": False, "error": "invalid obstacle entity"}
+        request = {"op": op, "entity": entity,
                    "requested_at": epoch_time()}
         if op == "spawn":
             pose = payload.get("pose_map")

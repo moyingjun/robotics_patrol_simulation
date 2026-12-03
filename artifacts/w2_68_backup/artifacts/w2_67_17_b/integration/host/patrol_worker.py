@@ -303,6 +303,11 @@ class PatrolDriver(RosDriver):
         status = record["action"]["terminal_status"]
         paused = bool(pause_sent and status == 5 and state.get("restful") and state.get("owner") is None)
         obstacle = read_json(self.run / "telemetry/obstacle_demo.json", {})
+        if not obstacle.get("active"):
+            active_obstacles = [item for item in obstacle.get("instances", [])
+                                if item.get("active") and item.get("pose_confirmed")]
+            if active_obstacles:
+                obstacle = max(active_obstacles, key=lambda item: item.get("spawned_at") or 0)
         uuid = record["action"]["uuid"]
         if (obstacle_retry and status == 5 and not paused and uuid
                 and state.get("restful") is True and state.get("owner") is None

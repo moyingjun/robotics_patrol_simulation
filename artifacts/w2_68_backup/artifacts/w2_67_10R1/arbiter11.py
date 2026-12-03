@@ -112,7 +112,9 @@ class AsyncMotionIO(frozen.MotionIO):
                 self.evidence("admission_probe", run_id=self.run.name, probe_version=n,
                               probe_created_at=started, probe_complete_at=complete,
                               graph_s=graph_done-started, ownership_s=complete-graph_done,
-                              holds_stack_lock=owner, topology_verified=topology.verified())
+                              holds_stack_lock=owner, topology_verified=topology.verified(),
+                              publishers={topic: sorted(nodes) for topic, nodes in pubs.items()},
+                              subscriptions={topic: sorted(nodes) for topic, nodes in subs.items()})
             except Exception as exc:
                 self.probe = None
                 self.evidence("probe_error", exception=type(exc).__name__)

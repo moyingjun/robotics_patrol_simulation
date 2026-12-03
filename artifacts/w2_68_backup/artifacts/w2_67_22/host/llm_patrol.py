@@ -45,6 +45,8 @@ def preview(bench, text, interpret=None):
         interpret = client.interpret
     response = interpret(text, audit=lambda row: None)
     if not response.get('ok'):
+        if response.get('reason') == 'provider_http_error':
+            raise ValueError(f'模型服务返回 HTTP {response.get("http_status")}，请检查 API Key、模型权限和服务配置')
         raise ValueError('未配置模型服务或模型暂不可用，自动巡检按钮仍可使用')
     stations = stations_for(response.get('candidate'), bench.context_payload())
     if not stations:

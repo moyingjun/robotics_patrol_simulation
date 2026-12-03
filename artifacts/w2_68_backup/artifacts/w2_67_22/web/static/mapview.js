@@ -7,6 +7,16 @@
 
 const NS = "http://www.w3.org/2000/svg";
 const STATE_TEXT = { OCCUPIED: "占用", EMPTY: "空置", UNKNOWN: "未判定" };
+const DISPLAY_RACK = { A1: "A", A2: "B", B2: "C", B1: "D" };
+export function displayRack(id) {
+  return DISPLAY_RACK[id] || id || "";
+}
+export function displaySlot(id) {
+  return String(id || "").replace(/^(A1|A2|B1|B2)(?=-)/, rack => DISPLAY_RACK[rack]);
+}
+export function displayStation(id) {
+  return displayRack(String(id || "").replace(/^view:/, "").replace(/^obs_/i, ""));
+}
 
 function svgElement(name, attrs = {}, text = "") {
   const node = document.createElementNS(NS, name);
@@ -709,7 +719,7 @@ export class MapView {
     if (!layer || !this.context) return;
     const preview = this.obstaclePreview;
     const data = this.obstacleReceipt;
-    const signature = JSON.stringify([preview, this.layers.obstacle, data?.active, data?.entity, data?.pose_map, data?.source, data?.verified]);
+    const signature = JSON.stringify([preview, this.layers.obstacle, data]);
     if (this._obstacleLayer === layer && this._obstacleSignature === signature) return;
     this._obstacleLayer = layer;
     this._obstacleSignature = signature;
@@ -721,12 +731,14 @@ export class MapView {
         width: size, height: size, class: "obstacle-preview-mark", "data-valid": preview.valid,
         "data-obstacle-drag": "true", "data-dragging": Boolean(preview.dragging)}));
     }
-    if (!this.layers.obstacle || !data?.active || !data.entity || !data.pose_map) return;
-    const point = this.worldToMap({ x_mm: data.pose_map[0] * 1000, y_mm: data.pose_map[1] * 1000 });
+    if (!this.layers.obstacle) return;
+    for (const item of data?.instances || (data?.active ? [data] : [])) {
+    if (!item.entity || !item.pose_map) continue;
+    const point = this.worldToMap({ x_mm: item.pose_map[0] * 1000, y_mm: item.pose_map[1] * 1000 });
     const { map } = this.context;
     const halfCells = 150 / map.resolutionMm;       // 0.30 m cube footprint
     const group = svgElement("g", { "data-layer-role": "dynamic-obstacle",
-      "data-obstacle-entity": data.entity, "data-source": data.source });
+      "data-obstacle-entity": item.entity, "data-source": data.source });
     group.append(svgElement("circle", { cx: point.x, cy: point.y, r: halfCells * 1.9, class: "obstacle-halo" }));
     group.append(svgElement("rect", {
       x: point.x - halfCells, y: point.y - halfCells,
@@ -734,8 +746,9 @@ export class MapView {
     }));
     group.append(svgElement("text", { x: point.x + halfCells + 1.2, y: point.y - halfCells, class: "obstacle-label" },
       data.source === "MOCK" ? "MOCK 障碍" : data.verified === false ? "动态障碍 · 待核验" : "动态障碍"));
-    group.append(svgElement("title", {}, `${data.source === "MOCK" ? "样例" : "当前运行"} · map (${data.pose_map.join(", ")}) m`));
+    group.append(svgElement("title", {}, `${data.source === "MOCK" ? "样例" : "当前运行"} · map (${item.pose_map.join(", ")}) m`));
     layer.append(group);
+    }
   }
 
   // ---------------------------------------------------------------- slam ---
@@ -999,7 +1012,7 @@ export class MapView {
         slot.anomalyTypes?.length ? "is-anomaly" : "",
         this.selectedSlot === slot.slotId ? "is-selected" : "",
       ].filter(Boolean).join(" ");
-      const detail = [`货位 ${slot.slotId}`, label || "未判定", slot.skuName].filter(Boolean).join(" · ");
+      const detail = [`货位 ${displaySlot(slot.slotId)}`, label || "未判定", slot.skuName].filter(Boolean).join(" · ");
       const group = svgElement("g", {
         class: classes,
         transform: `translate(${point.x} ${point.y})`,
@@ -1021,7 +1034,7 @@ export class MapView {
           class: "slot-payload-swatch", "data-color": color.name,
         }));
       }
-      group.append(svgElement("text", { y: -2.1, "text-anchor": "middle", class: "slot-full-id" }, slot.slotId));
+      group.append(svgElement("text", { y: -2.1, "text-anchor": "middle", class: "slot-full-id" }, displaySlot(slot.slotId)));
       // data-tooltip already shows the map's hint; a title would add a native duplicate.
       layer.append(group);
     }

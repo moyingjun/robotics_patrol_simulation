@@ -284,6 +284,19 @@ def _task_verdict(result, observation, inventory, standstill, run_failures,
     completed = observation.get('completed_windows')
     observation_complete = (type(attempted) is int and type(completed) is int
                             and attempted > 0 and completed == attempted)
+    windows = (report.get('observation') or {}).get('windows')
+    if isinstance(windows, list) and windows:
+        last_windows = {}
+        for window in windows:
+            if isinstance(window, dict) and isinstance(window.get('station'), str):
+                last_windows[window['station']] = window
+        required_stations = set(station_final)
+        observation_complete = bool(required_stations) and all(
+            name in last_windows and last_windows[name].get('ok') is True
+            and last_windows[name].get('paused') is not True
+            and last_windows[name].get('stopped') is not True
+            for name in required_stations
+        )
     inventory_ok = inventory['state'] == 'PRESENT'
     expected = max([value for value in (requested, len(station_final)) if value is not None],
                    default=0)
@@ -524,8 +537,21 @@ def collect(run):
         and row.get('motion_dispatched') is False and row.get('complete') is False
         and isinstance(row.get('error'), str) and row['error']
     ][-10:]
+    task_errors = []
+    for result in reports:
+        report = result['report']
+        if report.get('state') in ('FAILED', 'INCOMPLETE', 'ABORTED_SAFE_HOME'):
+            error = report.get('error')
+            if isinstance(error, str) and error.strip():
+                task_errors.append({'task_id': result['task_id'], 'reason': error.strip()[:1000]})
+    if status.get('task_id') in {result['task_id'] for result in reports}:
+        for key in ('terminal_reason', 'terminal_note', 'error'):
+            reason = status.get(key)
+            if status.get('state') in ('FAILED', 'INCOMPLETE', 'ABORTED_SAFE_HOME') and isinstance(reason, str) and reason.strip():
+                task_errors.append({'task_id': status['task_id'], 'reason': reason.strip()[:1000]})
     mission = {'schema': SCHEMA + '.mission', 'run_id': run.name, 'status': outcome,
                'preview_failures': preview_failures,
+               'task_errors': task_errors,
                'run_state': status.get('state'), 'report_states': dict(Counter(
                    str(row['state']) for row in tasks)),
                'failed_run': failed_run,
