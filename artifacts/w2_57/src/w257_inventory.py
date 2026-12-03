@@ -181,7 +181,7 @@ def build(records_path, out_path, scenario, rules=None, rc=None, plan=None):
                 'attribution': {'observed': e['attributed_observed'],
                                 'table': e['attributed_table']},
                 'unattributed_markers': e['unresolved'],
-                'foreign_markers': dict(e['foreign']),
+                'foreign_markers': {str(marker_id): count for marker_id, count in e['foreign'].items()},
                 'bins': {k: {'frames': v['frames'], 'span_s': _span(v['stamps']),
                              'seen': v['seen'], 'weak_frames': v['weak'],
                              'min_side_px': None if v['min_side'] > 900 else round(v['min_side'], 2),
