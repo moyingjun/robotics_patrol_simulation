@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+modules/session_launch/evidence/
+modules/session_launch/logs/
+modules/session_launch/runs/
+modules/session_launch/reports/

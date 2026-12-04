@@ -1,0 +1,114 @@
+{
+  "schema": "w26717.task_report.v1",
+  "run_id": "w26717_b_mock_3bceb88cbd",
+  "task_id": "cccccccccccccccccccccccccccccccc",
+  "mode": "PATROL",
+  "state": "INCOMPLETE",
+  "source": "MOCK",
+  "generated_at": "2026-11-30T23:50:28+00:00",
+  "error": null,
+  "goals": [
+    {
+      "kind": "station",
+      "id": "view:A1"
+    },
+    {
+      "kind": "station",
+      "id": "view:B1"
+    }
+  ],
+  "return_home": false,
+  "navigation": {
+    "requested_visits": 2,
+    "legs": [
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      }
+    ],
+    "arrived_legs": 2
+  },
+  "observation": {
+    "windows": [
+      {
+        "station": "A1",
+        "ok": true
+      },
+      {
+        "station": "B1",
+        "ok": true
+      }
+    ],
+    "completed_windows": 2,
+    "attempted_windows": 2,
+    "coverage": {
+      "target_slots": 2,
+      "observed_slots": 2,
+      "decided_slots": 1,
+      "unknown_slots": 1
+    },
+    "marker_detection_rate": null,
+    "slot_state_accuracy": null,
+    "confidence": null
+  },
+  "inventory": {
+    "source": "MOCK",
+    "run_id": "w26717_b_mock_3bceb88cbd",
+    "task_id": "cccccccccccccccccccccccccccccccc",
+    "generated_at": "2026-11-30T23:50:28+00:00",
+    "counts": {
+      "OCCUPIED": 1,
+      "EMPTY": 0,
+      "UNKNOWN": 1
+    },
+    "anomalies": [],
+    "anomaly_counts": {},
+    "coverage": {
+      "target_slots": 2,
+      "observed_slots": 2,
+      "decided_slots": 1,
+      "unknown_slots": 1
+    },
+    "slots": [
+      {
+        "slot_id": "A1-L1-C1",
+        "state": "OCCUPIED",
+        "object_id": "MOCK_BIN_01",
+        "sku_id": "MOCK_SKU",
+        "marker_id": 10,
+        "last_decidable_sim": 21.2,
+        "stations": [
+          "A1"
+        ],
+        "evidence": {
+          "frames_decidable": 12
+        }
+      },
+      {
+        "slot_id": "B1-L1-C1",
+        "state": "UNKNOWN",
+        "object_id": null,
+        "unknown_reason": "OCCLUDED",
+        "last_decidable_sim": 40.5,
+        "stations": [
+          "B1"
+        ],
+        "evidence": {
+          "frames_decidable": 9
+        }
+      }
+    ]
+  },
+  "validation": {
+    "ground_truth_accuracy": "NOT_SCORED",
+    "recognition": "ARUCO_RULE_DETECTION",
+    "source": "MOCK",
+    "notes": [
+      "到站、采集窗口完成、货位状态可判定分别统计。",
+      "UNKNOWN / NOT_DETECTED 不算识别成功；没有标记不能推断为空。",
+      "标记检出率与状态准确率需要单独对照真值，本报告不虚构百分比。"
+    ]
+  }
+}

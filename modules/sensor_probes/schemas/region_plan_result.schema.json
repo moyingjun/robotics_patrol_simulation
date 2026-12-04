@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "w26715.p2.result.1",
+  "title": "W2.67-15-P2 region plan result (offline candidate, not frozen)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "pipeline_version", "offline_only", "nav2_invoked", "authorization",
+               "plan_status", "upstream", "map", "snapshot_digest", "input_digest",
+               "normalized_polygons", "dropped_rings", "region", "membership",
+               "association", "stations", "rejected_viewpoints", "occurrences",
+               "route", "cost_source", "issues", "result_digest"],
+  "properties": {
+    "schema": {"const": "w26715.p2.result.1"},
+    "pipeline_version": {"const": "w26715.p2.1.0.0"},
+    "offline_only": {"const": true},
+    "nav2_invoked": {"const": false},
+    "authorization": {"const": "NONE"},
+    "plan_status": {"enum": ["SOLVED", "PARTIAL", "UNRESOLVED"]},
+    "upstream": {
+      "type": "object",
+      "required": ["reuse_mode", "taskplan_package_imported", "region_geometry_version",
+                   "pins", "drift_allowed"],
+      "properties": {
+        "reuse_mode": {"type": "string"},
+        "taskplan_package_imported": {"const": false},
+        "region_geometry_version": {"type": "string"},
+        "pins": {"type": "object"},
+        "files": {"type": "object"},
+        "drift_allowed": {"type": "boolean"},
+        "drift": {"type": "array", "items": {"type": "string"}},
+        "inherited_pins_enforced_by": {"type": "string"}
+      }
+    },
+    "map": {
+      "type": "object", "additionalProperties": false,
+      "required": ["frame_id", "width", "height", "resolution_um", "origin_x_um",
+                   "origin_y_um", "origin_yaw_urad", "grid_epoch", "has_cost_grid"],
+      "properties": {
+        "frame_id": {"type": "string", "minLength": 1},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "resolution_um": {"type": "integer", "minimum": 1},
+        "origin_x_um": {"type": "integer"},
+        "origin_y_um": {"type": "integer"},
+        "origin_yaw_urad": {"type": "integer"},
+        "grid_epoch": {"type": ["string", "null"]},
+        "has_cost_grid": {"type": "boolean"}
+      }
+    },
+    "snapshot_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "input_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "normalized_polygons": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["x_mm", "y_mm"],
+          "properties": {
+            "x_mm": {"type": "integer"},
+            "y_mm": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "dropped_rings": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+    "region": {"type": "object"},
+    "membership": {
+      "type": "object", "additionalProperties": false,
+      "required": ["member_slot_ids", "outside_slot_ids", "boundary_hit_slot_ids", "member_count"],
+      "properties": {
+        "member_slot_ids": {"type": "array", "items": {"type": "string"}},
+        "outside_slot_ids": {"type": "array", "items": {"type": "string"}},
+        "boundary_hit_slot_ids": {"type": "array", "items": {"type": "string"}},
+        "member_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "eligibility": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["eligible_slot_ids", "dropped_by_selector", "whole_site"],
+          "properties": {
+            "eligible_slot_ids": {"type": "array", "items": {"type": "string"}},
+            "dropped_by_selector": {"type": "array", "items": {"type": "string"}},
+            "whole_site": {"type": "boolean"}
+          }
+        }
+      ]
+    },
+    "association": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "unresolved_slot_ids", "unresolved",
+                       "reliable_viewpoint_ids", "unreliable_viewpoints"],
+          "properties": {
+            "status": {"enum": ["RESOLVED", "UNRESOLVED"]},
+            "unresolved_slot_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+            "unresolved": {
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["slot_id", "rack_id", "reasons"],
+                "properties": {
+                  "slot_id": {"type": "string"},
+                  "rack_id": {"type": "string"},
+                  "reasons": {
+                    "type": "array",
+                    "items": {
+                      "type": "object", "additionalProperties": false,
+                      "required": ["viewpoint_id", "reason"],
+                      "properties": {
+                        "viewpoint_id": {"type": ["string", "null"]},
+                        "reason": {"type": "string"}
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "reliable_viewpoint_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+            "unreliable_viewpoints": {
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["pose_id", "reason"],
+                "properties": {
+                  "pose_id": {"type": "string"},
+                  "reason": {"type": "string"}
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "stations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "kind", "group_id", "pose", "slot_ids", "checks",
+                     "outside_region", "region_class"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "kind": {"const": "OBSERVE"},
+          "group_id": {"type": "string"},
+          "pose": {
+            "type": "object", "additionalProperties": false,
+            "required": ["x_mm", "y_mm", "yaw_urad"],
+            "properties": {
+              "x_mm": {"type": "integer"},
+              "y_mm": {"type": "integer"},
+              "yaw_urad": {"type": "integer"}
+            }
+          },
+          "slot_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "checks": {"type": "array", "items": {"type": "string"}},
+          "outside_region": {"type": "boolean"},
+          "region_class": {"enum": ["INSIDE_REGION", "OUTSIDE_REGION"]},
+          "occurrence_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "rejected_viewpoints": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["viewpoint_id", "reason", "class"],
+        "properties": {
+          "viewpoint_id": {"type": "string"},
+          "reason": {"type": "string"},
+          "class": {"type": "string"}
+        }
+      }
+    },
+    "sampling": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["algorithm", "seed_u64", "replacement", "population",
+                       "population_digest", "resolved_count", "selected_count", "occurrences"],
+          "properties": {
+            "algorithm": {"const": "w213b_sha256_v1"},
+            "seed_u64": {"type": "string"},
+            "replacement": {"type": "boolean"},
+            "mode": {"enum": ["COUNT", "PROPORTION"]},
+            "count": {"type": "integer", "minimum": 1},
+            "numerator": {"type": "integer", "minimum": 1},
+            "denominator": {"type": "integer", "minimum": 1},
+            "rule": {"type": "string"},
+            "population": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+            "population_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+            "resolved_count": {"type": "integer", "minimum": 1},
+            "selected_count": {"type": "integer", "minimum": 1},
+            "occurrences": {
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["id", "slot_id", "counter"],
+                "properties": {
+                  "id": {"type": "string"},
+                  "slot_id": {"type": "string"},
+                  "counter": {"type": "integer", "minimum": 0}
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "occurrences": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "slot_id"],
+        "properties": {
+          "id": {"type": "string"},
+          "slot_id": {"type": "string"},
+          "counter": {"type": "integer"}
+        }
+      }
+    },
+    "route": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["policy", "method", "order", "legs", "total_cost_mm",
+                       "route_status", "unavailable_edges", "cost_basis", "estimated",
+                       "nav2_invoked", "unresolved_reasons", "nodes"],
+          "properties": {
+            "policy": {"enum": ["HOME", "STAY"]},
+            "method": {"enum": ["FIXED", "EXACT_DP", "GREEDY", null]},
+            "order": {
+              "oneOf": [
+                {"type": "null"},
+                {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+              ]
+            },
+            "legs": {
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["index", "from", "to", "status"],
+                "properties": {
+                  "index": {"type": "integer", "minimum": 0},
+                  "from": {"type": "string"},
+                  "to": {"type": "string"},
+                  "status": {"enum": ["OK", "NO_PATH", "UNKNOWN", "NOT_COMPUTED"]},
+                  "cost_mm": {"type": "integer", "minimum": 0},
+                  "basis": {"enum": ["NAV2_MEASURED", "EUCLIDEAN_ESTIMATE", "EXTERNAL_DECLARED"]}
+                }
+              }
+            },
+            "total_cost_mm": {"type": ["integer", "null"], "minimum": 0},
+            "route_status": {"enum": ["SOLVED", "UNRESOLVED"]},
+            "unavailable_edges": {"type": "array", "items": {"type": "string"}},
+            "cost_basis": {"enum": ["NAV2_MEASURED", "EUCLIDEAN_ESTIMATE",
+                                    "EXTERNAL_DECLARED", null]},
+            "estimated": {"type": ["boolean", "null"]},
+            "nav2_invoked": {"const": false},
+            "unresolved_reasons": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["code"],
+                "properties": {
+                  "code": {"type": "string"},
+                  "edge": {"type": "string"},
+                  "status": {"type": "string"},
+                  "message": {"type": "string"}
+                }
+              }
+            },
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["id"],
+                "properties": {
+                  "id": {"type": "string"},
+                  "pose": {
+                    "type": "object", "additionalProperties": false,
+                    "properties": {
+                      "x_mm": {"type": "integer"},
+                      "y_mm": {"type": "integer"},
+                      "yaw_urad": {"type": "integer"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "cost_source": {"enum": ["EUCLIDEAN_ESTIMATE", "EXTERNAL_MATRIX", "UNAVAILABLE"]},
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["code", "message", "field", "retryable"],
+        "properties": {
+          "code": {"type": "string"},
+          "message": {"type": "string"},
+          "field": {"type": "string"},
+          "retryable": {"type": "boolean"}
+        }
+      }
+    },
+    "result_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  }
+}

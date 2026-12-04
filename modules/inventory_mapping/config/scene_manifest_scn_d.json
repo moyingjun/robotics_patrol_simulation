@@ -1,0 +1,712 @@
+{
+  "schema": "w257.scene_manifest.v1",
+  "world": "world/w257_scn_d.sdf",
+  "scene_id": "SCN-D",
+  "models_built": [
+    "w257_low_rack_2x2",
+    "w257_placard_1",
+    "w257_placard_3",
+    "w257_placard_5",
+    "w257_placard_7",
+    "w257_placard_9",
+    "w257_placard_12",
+    "w257_placard_13",
+    "w257_placard_14",
+    "w257_bin_101",
+    "w257_bin_102",
+    "w257_bin_103",
+    "w257_bin_104",
+    "w257_bin_105",
+    "w257_bin_106",
+    "w257_bin_107",
+    "w257_bin_108",
+    "w257_bin_109",
+    "w257_bin_110"
+  ],
+  "models_reused": [
+    "modules/w2_54_b2_d_assets (visuals only, read-only)"
+  ],
+  "room": {
+    "x_min": -4.0,
+    "x_max": 4.0,
+    "y_min": -3.0,
+    "y_max": 3.0,
+    "wall_height": 2.2,
+    "wall_thickness": 0.1
+  },
+  "racks": [
+    {
+      "rack_id": "A1",
+      "pose": [
+        -1.35,
+        2.4,
+        0.0
+      ],
+      "yaw": 1.5707963267948966
+    },
+    {
+      "rack_id": "A2",
+      "pose": [
+        1.35,
+        2.4,
+        0.0
+      ],
+      "yaw": 1.5707963267948966
+    },
+    {
+      "rack_id": "B1",
+      "pose": [
+        1.35,
+        -2.4,
+        0.0
+      ],
+      "yaw": -1.5707963267948966
+    },
+    {
+      "rack_id": "B2",
+      "pose": [
+        -1.35,
+        -2.4,
+        0.0
+      ],
+      "yaw": -1.5707963267948966
+    }
+  ],
+  "bins": [
+    {
+      "object_id": "BIN-101",
+      "sku_id": "SKU-A-1001",
+      "marker_id": 20,
+      "entity": "bin_101",
+      "model": "w257_bin_101",
+      "slot_id": "A1-L1-C1",
+      "plan_slot": "A1-L1-C1",
+      "pose_world_m": [
+        -1.95,
+        2.15,
+        0.58
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "size_m": [
+        0.42,
+        0.55,
+        0.3
+      ],
+      "marker_size_m": 0.24,
+      "plate_center_world": [
+        -1.95,
+        1.935,
+        0.58
+      ],
+      "pattern_center_world": [
+        -1.95,
+        1.9305,
+        0.58
+      ],
+      "outward_world": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "right_world": [
+        1.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "object_id": "BIN-102",
+      "sku_id": "SKU-A-1002",
+      "marker_id": 21,
+      "entity": "bin_102",
+      "model": "w257_bin_102",
+      "slot_id": "A1-L2-C1",
+      "plan_slot": "A1-L2-C1",
+      "pose_world_m": [
+        -1.95,
+        2.15,
+        1.03
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "size_m": [
+        0.42,
+        0.55,
+        0.3
+      ],
+      "marker_size_m": 0.24,
+      "plate_center_world": [
+        -1.95,
+        1.935,
+        1.03
+      ],
+      "pattern_center_world": [
+        -1.95,
+        1.9305,
+        1.03
+      ],
+      "outward_world": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "right_world": [
+        1.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "object_id": "BIN-103",
+      "sku_id": "SKU-B-2001",
+      "marker_id": 22,
+      "entity": "bin_103",
+      "model": "w257_bin_103",
+      "slot_id": "A1-L2-C2",
+      "plan_slot": "A1-L2-C2",
+      "pose_world_m": [
+        -0.75,
+        2.15,
+        1.03
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "size_m": [
+        0.42,
+        0.55,
+        0.3
+      ],
+      "marker_size_m": 0.24,
+      "plate_center_world": [
+        -0.75,
+        1.935,
+        1.03
+      ],
+      "pattern_center_world": [
+        -0.75,
+        1.9305,
+        1.03
+      ],
+      "outward_world": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "right_world": [
+        1.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "object_id": "BIN-104",
+      "sku_id": "SKU-H-8001",
+      "marker_id": 23,
+      "entity": "bin_104",
+      "model": "w257_bin_104",
+      "slot_id": "A2-L1-C1",
+      "plan_slot": "A2-L1-C1",
+      "pose_world_m": [
+        0.75,
+        2.215,
+        0.605
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "size_m": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "marker_size_m": 0.2,
+      "plate_center_world": [
+        0.75,
+        1.935,
+        0.605
+      ],
+      "pattern_center_world": [
+        0.75,
+        1.9305,
+        0.605
+      ],
+      "outward_world": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "right_world": [
+        1.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "object_id": "BIN-105",
+      "sku_id": "SKU-A-1001",
+      "marker_id": 24,
+      "entity": "bin_105",
+      "model": "w257_bin_105",
+      "slot_id": "A2-L2-C1",
+      "plan_slot": "A2-L2-C1",
+      "pose_world_m": [
+        0.75,
+        2.15,
+        1.03
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "size_m": [
+        0.42,
+        0.55,
+        0.3
+      ],
+      "marker_size_m": 0.24,
+      "plate_center_world": [
+        0.75,
+        1.935,
+        1.03
+      ],
+      "pattern_center_world": [
+        0.75,
+        1.9305,
+        1.03
+      ],
+      "outward_world": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "right_world": [
+        1.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "object_id": "BIN-106",
+      "sku_id": "SKU-A-1002",
+      "marker_id": 25,
+      "entity": "bin_106",
+      "model": "w257_bin_106",
+      "slot_id": "B1-L1-C1",
+      "plan_slot": "B1-L1-C1",
+      "pose_world_m": [
+        1.95,
+        -2.15,
+        0.58
+      ],
+      "yaw_rad": -1.5707963267948966,
+      "size_m": [
+        0.42,
+        0.55,
+        0.3
+      ],
+      "marker_size_m": 0.24,
+      "plate_center_world": [
+        1.95,
+        -1.935,
+        0.58
+      ],
+      "pattern_center_world": [
+        1.95,
+        -1.9305,
+        0.58
+      ],
+      "outward_world": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "right_world": [
+        -1.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "object_id": "BIN-107",
+      "sku_id": "SKU-B-2001",
+      "marker_id": 26,
+      "entity": "bin_107",
+      "model": "w257_bin_107",
+      "slot_id": "B1-L2-C1",
+      "plan_slot": "B1-L2-C1",
+      "pose_world_m": [
+        1.95,
+        -2.15,
+        1.03
+      ],
+      "yaw_rad": -1.5707963267948966,
+      "size_m": [
+        0.42,
+        0.55,
+        0.3
+      ],
+      "marker_size_m": 0.24,
+      "plate_center_world": [
+        1.95,
+        -1.935,
+        1.03
+      ],
+      "pattern_center_world": [
+        1.95,
+        -1.9305,
+        1.03
+      ],
+      "outward_world": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "right_world": [
+        -1.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "object_id": "BIN-108",
+      "sku_id": "SKU-H-8001",
+      "marker_id": 27,
+      "entity": "bin_108",
+      "model": "w257_bin_108",
+      "slot_id": "B1-L2-C2",
+      "plan_slot": "B1-L2-C2",
+      "pose_world_m": [
+        0.75,
+        -2.215,
+        1.055
+      ],
+      "yaw_rad": -1.5707963267948966,
+      "size_m": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "marker_size_m": 0.2,
+      "plate_center_world": [
+        0.75,
+        -1.935,
+        1.055
+      ],
+      "pattern_center_world": [
+        0.75,
+        -1.9305,
+        1.055
+      ],
+      "outward_world": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "right_world": [
+        -1.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "object_id": "BIN-109",
+      "sku_id": "SKU-A-1001",
+      "marker_id": 28,
+      "entity": "bin_109",
+      "model": "w257_bin_109",
+      "slot_id": "B2-L1-C1",
+      "plan_slot": "B2-L1-C1",
+      "pose_world_m": [
+        -0.75,
+        -2.15,
+        0.58
+      ],
+      "yaw_rad": -1.5707963267948966,
+      "size_m": [
+        0.42,
+        0.55,
+        0.3
+      ],
+      "marker_size_m": 0.24,
+      "plate_center_world": [
+        -0.75,
+        -1.935,
+        0.58
+      ],
+      "pattern_center_world": [
+        -0.75,
+        -1.9305,
+        0.58
+      ],
+      "outward_world": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "right_world": [
+        -1.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "object_id": "BIN-110",
+      "sku_id": "SKU-A-1002",
+      "marker_id": 29,
+      "entity": "bin_110",
+      "model": "w257_bin_110",
+      "slot_id": "B2-L2-C2",
+      "plan_slot": "B2-L2-C2",
+      "pose_world_m": [
+        -1.95,
+        -2.15,
+        1.03
+      ],
+      "yaw_rad": -1.5707963267948966,
+      "size_m": [
+        0.42,
+        0.55,
+        0.3
+      ],
+      "marker_size_m": 0.24,
+      "plate_center_world": [
+        -1.95,
+        -1.935,
+        1.03
+      ],
+      "pattern_center_world": [
+        -1.95,
+        -1.9305,
+        1.03
+      ],
+      "outward_world": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "right_world": [
+        -1.0,
+        -0.0,
+        0.0
+      ]
+    }
+  ],
+  "placards": [
+    {
+      "marker_id": 1,
+      "slot_id": "A1-L1-C2",
+      "entity": "placard_1",
+      "model": "w257_placard_1",
+      "pose_world_m": [
+        -0.75,
+        1.885,
+        0.58
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "marker_size_m": 0.24,
+      "plate_center_world": [
+        -0.75,
+        1.885,
+        0.58
+      ],
+      "pattern_center_world": [
+        -0.75,
+        1.8805,
+        0.58
+      ],
+      "outward_world": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "right_world": [
+        1.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "marker_id": 5,
+      "slot_id": "A2-L1-C2",
+      "entity": "placard_5",
+      "model": "w257_placard_5",
+      "pose_world_m": [
+        1.95,
+        1.885,
+        0.58
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "marker_size_m": 0.24,
+      "plate_center_world": [
+        1.95,
+        1.885,
+        0.58
+      ],
+      "pattern_center_world": [
+        1.95,
+        1.8805,
+        0.58
+      ],
+      "outward_world": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "right_world": [
+        1.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "marker_id": 7,
+      "slot_id": "A2-L2-C2",
+      "entity": "placard_7",
+      "model": "w257_placard_7",
+      "pose_world_m": [
+        1.95,
+        1.885,
+        1.03
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "marker_size_m": 0.24,
+      "plate_center_world": [
+        1.95,
+        1.885,
+        1.03
+      ],
+      "pattern_center_world": [
+        1.95,
+        1.8805,
+        1.03
+      ],
+      "outward_world": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "right_world": [
+        1.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "marker_id": 9,
+      "slot_id": "B1-L1-C2",
+      "entity": "placard_9",
+      "model": "w257_placard_9",
+      "pose_world_m": [
+        0.75,
+        -1.885,
+        0.58
+      ],
+      "yaw_rad": -1.5707963267948966,
+      "marker_size_m": 0.24,
+      "plate_center_world": [
+        0.75,
+        -1.885,
+        0.58
+      ],
+      "pattern_center_world": [
+        0.75,
+        -1.8805,
+        0.58
+      ],
+      "outward_world": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "right_world": [
+        -1.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "marker_id": 13,
+      "slot_id": "B2-L1-C2",
+      "entity": "placard_13",
+      "model": "w257_placard_13",
+      "pose_world_m": [
+        -1.95,
+        -1.885,
+        0.58
+      ],
+      "yaw_rad": -1.5707963267948966,
+      "marker_size_m": 0.24,
+      "plate_center_world": [
+        -1.95,
+        -1.885,
+        0.58
+      ],
+      "pattern_center_world": [
+        -1.95,
+        -1.8805,
+        0.58
+      ],
+      "outward_world": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "right_world": [
+        -1.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "marker_id": 14,
+      "slot_id": "B2-L2-C1",
+      "entity": "placard_14",
+      "model": "w257_placard_14",
+      "pose_world_m": [
+        -0.75,
+        -1.885,
+        1.03
+      ],
+      "yaw_rad": -1.5707963267948966,
+      "marker_size_m": 0.24,
+      "plate_center_world": [
+        -0.75,
+        -1.885,
+        1.03
+      ],
+      "pattern_center_world": [
+        -0.75,
+        -1.8805,
+        1.03
+      ],
+      "outward_world": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "right_world": [
+        -1.0,
+        -0.0,
+        0.0
+      ]
+    }
+  ],
+  "occluders": [
+    {
+      "id": "OCC-01",
+      "pose_m": [
+        -1.95,
+        1.55,
+        0.75
+      ],
+      "size_m": [
+        1.2,
+        0.5,
+        1.5
+      ],
+      "aabb_min": [
+        -2.55,
+        1.3,
+        0.0
+      ],
+      "aabb_max": [
+        -1.35,
+        1.8,
+        1.5
+      ]
+    }
+  ]
+}

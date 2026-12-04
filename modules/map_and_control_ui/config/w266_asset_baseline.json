@@ -1,0 +1,64 @@
+{
+  "schema": "w266-asset-baseline/1",
+  "description": "W2.66 A1 read-only baseline. Production six are checked against the P0.1 frozen baseline; W2.57 key assets use hashes recorded in W2.66/W2.63/W2.64 reports. W2.60/W2.61 source hashes are an A1 snapshot because those directories have no pre-existing SHA256SUMS; the test proves A1/A2 did not modify them.",
+  "production_baseline": "modules/pi_to_claude_migration/verification/production_baseline.json",
+  "w257_root": "modules/inventory_mapping",
+  "a1_started_utc": "2026-11-23T13:30:00+00:00",
+  "w257": {
+    "world/w257_scn_a.sdf": "a299f0671b00ea9766be7fa44424f95923f041c35d7be1fce9b6d4f7471764d9",
+    "world/w257_scn_b.sdf": "ac9884bfcf3f50906ed3b756596075b286cde95f7fef8748873b3cd665b9f2fb",
+    "world/w257_scn_c.sdf": "d30067b7b2b74882c2d4fbbfbc512ea9089cf4ce4e65dd5daad24113d87996c3",
+    "world/w257_scn_d.sdf": "5a92d086b5110621951aea715916bf7cec376c4fc6f3a142ec021af496961ebd",
+    "maps/slam/w257_slam_map.yaml": "9ef0d0fadcb861cee86f23251703b02a682a8f23611f4c9cb793865780b8cec2",
+    "maps/slam/w257_slam_map.pgm": "e72f715ad159dda5dba4449fc70eda4e8209f5fe7328f09978f232ba14d120fd",
+    "maps/slam/w257_slam_map.png": "065e3d8941bfb59bda1a6c8ce719e0ac722f0718a1d10cf2dd8265d3968c5a58",
+    "config/nav2_params_w257_slam.yaml": "4841f84d0db610c6e74b4afba230fff0a4c9aa4914e35be272cc81935a32a350",
+    "config/nav2_params_w257_slam_patch.json": "fa87e3032e0b9c7dc6831d437468b398c8a43f995cd9cc84a5116ce1e224cd84",
+    "routes/w257_patrol_slam.json": "f1bd68080af8bbcdb102e7d1d88959989a322a5e6dfecbe76042e479cd32fb8a",
+    "routes/w257_patrol_world.json": "b4519fb60c222d1233b0583b5a2898caaddd734813683ad30327f830b6d73a46",
+    "src/w257_vision_node.py": "9dbed1bf303e0cee62e34236c5b2d839c693a760b45e227025247d304bb28e96",
+    "src/w257_inventory.py": "c498185dc2a69c1c3b775dee7b641395db695cec69409062965424b77248e05c",
+    "design/inventory_rules.yaml": "e7265d3dd2dfa72a020e21d22f58c14e9492ff60580a7ea0f83b88d5dde89be9",
+    "design/rack_layout.yaml": "c7684ac43f4b1e6dd1dcaae48b9886ea3b7ee2a128140da57ec52ea6d80ae876",
+    "design/plan_w257.yaml": "162ca85c117753c161da449a98912ec56cb35b5352cc2847224eb2c7d6f9dac7"
+  },
+  "readonly_sources": {
+    "w2_60": {
+      "root": "modules/mission_manager",
+      "files": {
+        "src/w260_manager.py": "ad8aa18531e1ad75297fc7598af0944d0e3dd988dcfbafa1efc8cd31af8717d5",
+        "src/w260_patrol_node.py": "c1e831c5cf8684daf4c5065e8de04d2a3920c7372ec871964706b23c7b4790f6",
+        "web/server_w260.py": "dd074f37f1234c308e3a3cb8f95d67de4f37e57f3e5461470a1ad184e9607eea"
+      }
+    },
+    "w2_61": {
+      "root": "../毕业设计/modules/w2_61_final_console",
+      "files": {
+        "web/server.py": "c97f9e5b9cd5684848a90e7f5c55a330ba3477cc4139e8cda650b1c866f506fd",
+        "web/archive.py": "60f860901e52d8b3b4267822d09e03d26e6356d2ee024727f87ec08ed9d8cfdd"
+      }
+    },
+    "w2_64": {
+      "root": "../毕业设计/modules/w2_64_final_demo",
+      "files": {
+        "demo.py": "a86d54a9373f50495283a35cf1a72aa886f50ff2b37bc20a08b2447bcc66fed2",
+        "adapter.js": "10ccf10c20a9f5a6f7df639392148cd8330e3735e5340e54075a56a8ba9101e6",
+        "run_loader.mjs": "957a5f079f85ef947995ff34b66168ceb4a16e81471ce243a5458404aac687db",
+        "web/announcer.mjs": "d8c37807f2cc031a4ccdf56986b18fa714989fc7125dbf028f1371797aca3d0a",
+        "web/speech.mjs": "05a327ef69a196acc36d1c38d8da3e3bd635173f03eae8ff39a3ef814a2c2539",
+        "web/voice.mjs": "e7e2427443b9ec285deaaedb89fca5e7482d95293cad769854eb79e8d0a3ad68",
+        "SHA256SUMS": "cc2b64e76d48dbb9c127d4ae505be3cba7b180d4d4601ac67ce4a4aa294d0ad6"
+      }
+    },
+    "reports": {
+      "root": ".",
+      "files": {
+        "modules/inventory_mapping/W2_57_REPORT.md": "519267e2962031d201497de06a2b5dea98621fe4396520f38fcbcf38787bb4f7",
+        "modules/mission_manager/W2_60_REPORT.md": "8e4c24a1cdc978ac9a3b8a6ad4a4ecd876f5fe75e3c26108be3477d92d728749",
+        "modules/w2_63_live/W2_63_CLAUDE_REPORT.md": "ef737622994c3ee1590fb84ab3b291a9206cba060877f40e580f9df02e3948bb",
+        "modules/w2_65_a_slam_research/W2.65_TECHNICAL_RESEARCH.md": "582a33624d2ebeaa998c88514d209384ae203427570cb766782fc3eee49ee3fb",
+        "../毕业设计/modules/w2_64_final_demo/W2_64_FINAL_DEMO_REPORT.md": "611df9b04ae51e0182b556d95c2b7d33d069cd00387ebe67e1a86aaf8c6bd36e"
+      }
+    }
+  }
+}

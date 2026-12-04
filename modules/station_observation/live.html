@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>仓库自主巡检 · C3 LIVE</title>
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/live.css">
+  <script type="module" src="/live.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <strong class="brand">仓库自主巡检</strong>
+    <div class="status-group">
+      <span id="connection" class="connection">等待仿真</span>
+      <span id="mission">等待任务</span>
+      <span id="owner">控制权 —</span>
+      <span id="speed">速度 —</span>
+    </div>
+    <small id="run-id"></small>
+  </header>
+  <main class="c3-grid">
+    <section class="card">
+      <div class="card-head">
+        <div><h1>仓库地图</h1><p class="muted" id="position">等待定位</p></div>
+        <button id="show-plan" type="button" aria-pressed="true">审核路线</button>
+      </div>
+      <div class="map-panel"><canvas id="map" aria-label="ROS 地图与机器人实走轨迹"></canvas></div>
+      <div class="key"><span>实走轨迹</span><span>机器人位置与朝向</span><span id="map-version"></span></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>车载相机</h2><p class="muted" id="camera-status">等待相机画面</p></div></div>
+      <div class="camera-panel"><img id="camera" alt="Gazebo TurtleBot3 车载相机画面" hidden></div>
+      <div class="card-head station-head"><h2>观察进度</h2><strong id="progress-count">0 / 4</strong></div>
+      <ol id="stations"></ol>
+      <p id="home-status" class="muted">等待返航</p>
+    </section>
+    <section class="card inventory">
+      <div class="card-head">
+        <div><h2>库存核验</h2><p class="muted" id="inventory-counts">等待第一站完成</p></div>
+        <strong id="identity-count"></strong>
+      </div>
+      <div class="invent-grid">
+        <table><caption>货位状态</caption><thead><tr><th>货位</th><th>状态</th><th>已识别货物</th></tr></thead><tbody id="slots"></tbody></table>
+        <div>
+          <table><caption>货物身份</caption><thead><tr><th>货物</th><th>ArUco</th><th>核验结果</th></tr></thead><tbody id="identities"></tbody></table>
+          <h3>异常</h3><ul id="anomalies"><li>等待核验</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

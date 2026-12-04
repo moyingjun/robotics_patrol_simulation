@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 自主任务 · 仓储巡检</title><link rel="stylesheet" href="/desk.css"><link rel="stylesheet" href="/mission.css">
+<link rel="icon" type="image/png" href="/api/auto/map">
+<script src="/mission-ui.js" defer></script></head>
+<body><main class="mission-page">
+<header class="mission-head"><div><a href="/">巡检控制台</a><h1>AI 自主任务</h1></div><strong id="source">LIVE</strong></header>
+<div class="mission-grid">
+<section class="mission-card" aria-label="任务规划">
+  <h2>巡检指令</h2>
+  <form id="draft">
+    <label for="instruction">用自然语言描述要检查的货位</label>
+    <textarea id="instruction" maxlength="200" rows="3">巡检 A 区所有第二层货位，完成后返回 HOME。</textarea>
+    <details class="mission-options"><summary>巡检选项</summary>
+      <div class="option-grid">
+        <label>区域 <select id="area"><option value="">按指令</option></select></label>
+        <label>楼层 <select id="level"><option value="">按指令</option></select></label>
+        <label>目标数量 <input id="quantity" type="number" min="1" max="10000" placeholder="按指令"></label>
+        <label>优先巡检 <select id="priority"><option value="">按指令</option><option value="nearest">最近目标</option><option value="anomaly">库存异常</option><option value="failed">上次失败</option><option value="anomaly_failed">异常及失败</option></select></label>
+        <label>随机种子 <input id="seed" type="number" min="0" max="9007199254740991" placeholder="自动"></label>
+      </div>
+      <div class="actions"><label><input type="checkbox" id="random-targets">随机抽取货位</label><label><input type="checkbox" id="random-order">随机选择近似成本路线</label></div>
+    </details>
+    <div class="actions"><label><input type="checkbox" id="allow-recovery">允许在预览范围内自主换位</label><button type="submit" id="plan">生成完整路线</button></div>
+  </form>
+  <p id="message" role="status"></p>
+  <div id="plan-info" hidden>
+    <h2>任务预览</h2><p id="authority"></p>
+    <p id="route-summary"></p><p id="checks"></p><p id="plan-notes"></p><ol id="route-legs"></ol>
+    <fieldset id="slots"><legend>目标货位</legend></fieldset>
+    <dl><dt>地图版本</dt><dd id="map-version"></dd><dt>库存版本</dt><dd id="stock-version"></dd></dl>
+    <div class="actions"><button type="button" id="select-plan">按所选货位重新规划</button><button type="button" id="confirm">确认并执行</button></div>
+  </div>
+</section>
+<section class="mission-card" aria-label="地图路线与执行">
+  <h2>仓库路线</h2>
+  <canvas id="map" width="800" height="600" aria-label="到观察位和返回 HOME 的路线"></canvas>
+  <div class="legend"><span>确认路线</span><span>计划返回 HOME</span></div>
+  <div class="legend trace-key" id="path-key" hidden><span>Nav2 规划路径</span><span>AMCL 实际轨迹</span></div>
+  <h2>执行进度</h2>
+  <p id="progress">等待任务</p><p id="revision" role="status"></p>
+  <div class="actions"><button type="button" id="pause" disabled>暂停</button><button type="button" id="resume" disabled>恢复</button><button type="button" id="stop" class="warn" disabled>安全停止</button><button type="button" id="revise" disabled>暂停并调整任务</button><button type="button" id="continue" hidden>调整剩余任务</button></div>
+  <h2>观察位与恢复</h2>
+  <p id="viewpoint">等待观察位</p>
+  <p id="replacement-points"></p>
+  <p id="coverage"></p>
+  <p id="remaining"></p>
+  <p id="frontier"></p>
+  <ol id="recovery-events" aria-label="恢复事件"></ol>
+  <div id="results" hidden><h2>巡检结果</h2><ul id="result-rows"></ul><p id="result-note"></p></div>
+</section>
+</div>
+<section class="mission-card"><h2>历史记录</h2><ul id="history"></ul></section>
+</main></body></html>

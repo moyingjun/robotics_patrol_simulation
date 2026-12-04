@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>仓库全区域巡检控制台</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">仓</div>
+      <div>
+        <h1>仓库全区域巡检控制台</h1>
+        <p>四站观察 · 16 个货位 · 自主返回 HOME</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span id="evidence-badge" class="badge badge-source">正在读取数据源</span>
+      <span id="connection" class="connection" data-online="false">正在连接巡检服务</span>
+      <span id="live-stamp" class="live-stamp">等待实时数据</span>
+    </div>
+  </header>
+
+  <div id="readonly-banner" class="readonly-banner" role="status">
+    W2.67-15-S2-C1 只读联调预检：当前页面连接真实 Gazebo/ROS 2 待命栈；六个写操作按钮全部禁用，服务端对任何 POST 返回 405。
+  </div>
+
+  <main class="shell">
+    <section class="status-strip" aria-label="任务概览">
+      <div class="status-item status-primary">
+        <span>任务状态</span>
+        <strong id="task-state">等待地图</strong>
+        <small id="task-phase"></small>
+      </div>
+      <div class="status-item">
+        <span>当前站点</span>
+        <strong id="current-station">—</strong>
+        <small>按优化顺序执行</small>
+      </div>
+      <div class="status-item">
+        <span>站点进度</span>
+        <strong id="progress-stations">0/4</strong>
+        <small>已完成观察站</small>
+      </div>
+      <div class="status-item">
+        <span>货位检查</span>
+        <strong id="progress-slots">0/16</strong>
+        <small>已形成结论的货位</small>
+      </div>
+      <div class="status-item">
+        <span>地图版本</span>
+        <strong id="map-revision">—</strong>
+        <small id="status-source">正在读取</small>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <div class="left-column">
+        <section class="card map-card" aria-labelledby="map-title">
+          <div class="card-head">
+            <div>
+              <h2 id="map-title">仓库地图与巡检区域</h2>
+              <p id="map-meta" class="subtext">正在读取 SLAM 栅格地图</p>
+            </div>
+            <div class="map-tools" role="group" aria-label="巡检区域编辑">
+              <button id="region-example" type="button" disabled>载入示例区域</button>
+              <button id="region-draw" type="button" data-active="false">绘制区域</button>
+              <button id="region-undo" type="button" disabled>撤销顶点</button>
+              <button id="region-clear" type="button" disabled>清空</button>
+            </div>
+          </div>
+          <p id="map-help" class="hint">拖动白色顶点可调整巡检区域；点击“绘制区域”后在地图上依次点击添加顶点。</p>
+          <div id="map-stage" class="map-stage">
+            <canvas id="map-canvas" hidden aria-label="仓库占据栅格地图"></canvas>
+            <svg id="map-overlay" viewBox="0 0 100 100" role="application" tabindex="0"
+              aria-label="仓库地图：可拖动白色顶点调整巡检区域"></svg>
+            <div id="map-empty" class="map-empty">正在读取 SLAM 占据栅格…</div>
+            <div id="map-tooltip" class="map-tooltip" hidden></div>
+          </div>
+          <div class="map-underbar">
+            <ul class="legend" aria-label="地图图例">
+              <li><i class="legend-region"></i>巡检区域</li>
+              <li><i class="legend-route"></i>Nav2 规划路径</li>
+              <li><i class="legend-home"></i>回程</li>
+              <li><i class="legend-station"></i>观察站</li>
+              <li><i class="legend-slot"></i>货位</li>
+              <li><i class="legend-robot"></i>机器人</li>
+            </ul>
+            <div class="map-stats">
+              <span id="region-vertices">0 个顶点</span>
+              <span id="cursor-info"></span>
+            </div>
+          </div>
+
+          <div class="route-preview" aria-labelledby="route-preview-title">
+            <div class="route-preview-head">
+              <h3 id="route-preview-title">路径预览</h3>
+              <span id="preview-status" class="pill preview-status" data-status="NONE">未预览</span>
+            </div>
+            <div id="route-summary" class="route-summary">尚未生成路径预览。</div>
+            <div id="route-strip" class="route-strip" aria-label="优化访问顺序与每段规划长度"></div>
+            <p id="route-note" class="footnote">点击“开始预览”后，将显示四个观察站的优化访问顺序、Nav2 规划折线与每段规划长度。</p>
+          </div>
+        </section>
+
+        <section class="card inventory-card" aria-labelledby="inventory-title">
+          <div class="card-head">
+            <div>
+              <h2 id="inventory-title">货位与库存</h2>
+              <p class="subtext">16 个货位，按货架分组；未观察与未判定分开标识。</p>
+            </div>
+            <div id="inventory-counts" class="count-chips"></div>
+          </div>
+          <p id="inventory-empty" class="empty-note" hidden></p>
+          <div id="inventory-racks" class="inventory-racks"></div>
+        </section>
+      </div>
+
+      <aside class="right-rail" aria-label="任务与站点信息">
+        <section class="card task-card" aria-labelledby="task-title">
+          <div class="card-head">
+            <h2 id="task-title">任务操作</h2>
+            <span id="task-state-badge" class="state-badge" data-status="IDLE">待命</span>
+          </div>
+          <p id="task-hint" class="hint">正在读取地图与任务上下文。</p>
+          <div class="progress-block">
+            <div class="progress-label"><span>站点进度</span><b id="station-progress-text">0/4</b></div>
+            <progress id="mission-progress" max="4" value="0">0/4</progress>
+          </div>
+          <dl class="task-meta">
+            <div><dt>地图版本</dt><dd id="task-map-revision">—</dd></div>
+            <div><dt>路线方案</dt><dd id="task-route-algorithm">—</dd></div>
+            <div><dt>确认状态</dt><dd id="task-confirm-state">未预览</dd></div>
+            <div><dt>执行状态</dt><dd id="task-execution-state">未启动</dd></div>
+          </dl>
+          <div class="action-grid">
+            <button id="preview-button" type="button" class="btn-primary" disabled>开始预览</button>
+            <button id="confirm-button" type="button" disabled>确认执行</button>
+            <button id="pause-button" type="button" disabled>暂停</button>
+            <button id="resume-button" type="button" disabled>恢复</button>
+            <button id="stop-button" type="button" class="btn-danger" disabled>安全停止</button>
+            <button id="archive-button" type="button" disabled>查看归档</button>
+          </div>
+          <div id="alert" class="alert" role="alert" hidden>
+            <span id="alert-text"></span>
+            <small id="alert-code" class="mono"></small>
+          </div>
+          <p id="notice" class="notice" role="status" hidden></p>
+          <details id="binding-details" hidden>
+            <summary>任务与路径绑定（内部）</summary>
+            <pre id="binding"></pre>
+          </details>
+          <details id="stop-details" hidden>
+            <summary>安全停止回执</summary>
+            <pre id="stop-json"></pre>
+          </details>
+        </section>
+
+        <section class="card preflight-card" aria-labelledby="preflight-title">
+          <div class="card-head">
+            <div>
+              <h2 id="preflight-title">只读联调预检</h2>
+              <p class="subtext">Phase A · W2.60 · Motion Arbiter · R3</p>
+            </div>
+            <span id="preflight-badge" class="pill preflight-badge">等待实时数据</span>
+          </div>
+          <dl id="preflight-grid" class="preflight-grid"></dl>
+          <p id="preflight-note" class="footnote">正在读取 Phase A 待命证明。</p>
+        </section>
+
+        <section class="card stations-card" aria-labelledby="stations-title">
+          <div class="card-head">
+            <h2 id="stations-title">四站巡检进度</h2>
+            <span class="subtext">地图标记与列表一一对应</span>
+          </div>
+          <ol id="station-list" class="station-list"></ol>
+        </section>
+
+        <section class="card camera-card" aria-labelledby="camera-title">
+          <div class="card-head">
+            <h2 id="camera-title">当前观察画面</h2>
+            <span class="subtext">最近一帧</span>
+          </div>
+          <div class="camera-wrap">
+            <img id="camera-image" alt="观察站相机画面" hidden>
+            <div id="camera-empty" class="camera-empty">任务开始后显示观察画面。</div>
+          </div>
+          <p id="camera-caption" class="footnote"></p>
+        </section>
+
+        <section class="card perception-card" aria-labelledby="perception-title">
+          <div class="card-head">
+            <h2 id="perception-title">感知记录与异常</h2>
+            <span class="subtext">按站点汇总</span>
+          </div>
+          <div id="perception-list" class="perception-list"></div>
+          <h3 class="subheading">库存异常</h3>
+          <div id="anomaly-box" class="anomaly-box"></div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <span>接口：W2.67-15-S2 契约 v1 · map 坐标 · 整数毫米</span>
+      <span>本页为 W2.67-15-S2-C1 只读联调候选；不发起预览 / 确认 / 执行 / 停止，不发送运动命令。</span>
+    </footer>
+  </main>
+
+  <dialog id="confirm-dialog" class="modal" aria-labelledby="confirm-title">
+    <form method="dialog" class="dialog-content">
+      <header class="dialog-head">
+        <div>
+          <h2 id="confirm-title">确认执行本次巡检？</h2>
+          <p>请核对地图版本与规划路线。确认后将调用后端确认接口并启动任务。</p>
+        </div>
+        <button id="confirm-cancel" type="submit" value="cancel" class="icon-button" aria-label="关闭">关闭</button>
+      </header>
+      <dl id="confirm-summary" class="confirm-summary"></dl>
+      <label class="checkline">
+        <input id="confirm-check" type="checkbox">
+        我已核对地图版本与规划路线
+      </label>
+      <div class="dialog-actions">
+        <button id="confirm-execute" type="button" class="btn-primary" disabled>确认并执行</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="stop-dialog" class="modal" aria-labelledby="stop-title">
+    <form method="dialog" class="dialog-content">
+      <header class="dialog-head">
+        <div>
+          <h2 id="stop-title">确认安全停止？</h2>
+          <p>该操作调用现有后端安全停止接口；回执仅表示请求已受理。</p>
+        </div>
+        <button id="stop-cancel" type="submit" value="cancel" class="icon-button" aria-label="关闭">关闭</button>
+      </header>
+      <pre id="stop-summary" class="stop-summary"></pre>
+      <div class="dialog-actions">
+        <button id="stop-confirm" type="button" class="btn-danger">确认安全停止</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="archive-dialog" class="modal modal-wide" aria-labelledby="archive-title">
+    <div class="dialog-content archive-shell">
+      <header class="dialog-head">
+        <div>
+          <h2 id="archive-title">巡检归档</h2>
+          <p>当前运行的四站记录、16 个货位结果、实际路线与 HOME 证据。</p>
+        </div>
+        <button id="archive-close" type="button" class="icon-button" aria-label="关闭归档">关闭</button>
+      </header>
+      <div id="archive-content" class="archive-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>

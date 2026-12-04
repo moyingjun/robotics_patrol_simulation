@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-11-30T01:59:37.0634031+08:00",
+  "windows_os": "Microsoft Windows 11 企业版",
+  "windows_version": "10.0.26200",
+  "chrome_version": "158.0.8127.38",
+  "gazebo_version": [
+    "8.15.0"
+  ],
+  "chrome_capture_pids_after": [],
+  "c3_ui_pids_stopped": [
+    39368
+  ],
+  "loopback_before": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 8875,
+      "OwningProcess": 39368
+    }
+  ],
+  "loopback_after": [],
+  "wsl_c3_or_navigation_pids_after": [],
+  "lock_acquired": true
+}

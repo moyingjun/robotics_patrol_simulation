@@ -1,0 +1,79 @@
+{
+  "schema": "w257.route.v1",
+  "description": "HOME -> obs_A1 -> obs_A2 -> obs_B1 -> obs_B2 -> HOME (W2.57, world frame)",
+  "frame": "world",
+  "stations": [
+    {
+      "name": "obs_A1",
+      "target": "A1",
+      "world": [
+        -1.35,
+        -0.6
+      ],
+      "yaw": 1.570796,
+      "observe_s": 18.0,
+      "slots": [
+        "A1-L1-C1",
+        "A1-L1-C2",
+        "A1-L2-C1",
+        "A1-L2-C2"
+      ]
+    },
+    {
+      "name": "obs_A2",
+      "target": "A2",
+      "world": [
+        1.35,
+        -0.6
+      ],
+      "yaw": 1.570796,
+      "observe_s": 18.0,
+      "slots": [
+        "A2-L1-C1",
+        "A2-L1-C2",
+        "A2-L2-C1",
+        "A2-L2-C2"
+      ]
+    },
+    {
+      "name": "obs_B1",
+      "target": "B1",
+      "world": [
+        1.35,
+        0.6
+      ],
+      "yaw": -1.570796,
+      "observe_s": 18.0,
+      "slots": [
+        "B1-L1-C1",
+        "B1-L1-C2",
+        "B1-L2-C1",
+        "B1-L2-C2"
+      ]
+    },
+    {
+      "name": "obs_B2",
+      "target": "B2",
+      "world": [
+        -1.35,
+        0.6
+      ],
+      "yaw": -1.570796,
+      "observe_s": 18.0,
+      "slots": [
+        "B2-L1-C1",
+        "B2-L1-C2",
+        "B2-L2-C1",
+        "B2-L2-C2"
+      ]
+    }
+  ],
+  "home": {
+    "name": "HOME",
+    "world": [
+      -2.6,
+      0.0
+    ],
+    "yaw": 0.0
+  }
+}

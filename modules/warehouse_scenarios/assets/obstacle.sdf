@@ -1,0 +1,13 @@
+<sdf version="1.9">
+  <model name="c6_dynamic_obstacle">
+    <static>true</static>
+    <link name="box">
+      <pose>0 0 0.45 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.30 0.30 0.90</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>0.30 0.30 0.90</size></box></geometry>
+        <material><ambient>0.85 0.32 0.05 1</ambient><diffuse>0.85 0.32 0.05 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

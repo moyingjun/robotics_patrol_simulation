@@ -1,0 +1,20 @@
+/* W2.67-21 feedback; the W2.67-19 map and tooltip styling are reused. */
+#camera-stamp[data-state="STALE"] {
+  background: #fff0d5;
+  color: #723a00;
+  border-color: #c97719;
+  font-weight: 700;
+}
+#camera-stamp[data-state="DISCONNECTED"], #camera-stamp[data-state="NOT_AVAILABLE"] {
+  background: #edf1f4;
+  color: #455563;
+}
+#evidence-badge[data-level="ARCHIVE"] {
+  background: #edf1f4;
+  color: #455563;
+}
+.fresh-chip:is([data-state="STATIC"], [data-state="ARCHIVE"], [data-state="MOCK"])::before {
+  background: #748b9c;
+}
+#voice-state[data-playback="failed"] { color: #8a2717; }
+#voice-state[data-playback="playing"] { color: #17594e; }

@@ -1,0 +1,120 @@
+# =============================================================================
+# W2.57 小型仓储场景布局 / Small-warehouse layout
+# =============================================================================
+# 结构：4 组货架（A1 / A2 / B1 / B2）× 2 列（C1 / C2）× 2 层（L1 / L2）
+#       = 16 个货位。
+#
+# 两排货架，中间为东西向中央主通道：
+#   * 北排 A1 / A2：货架正面朝南（yaw = +90°），面向通道；
+#   * 南排 B1 / B2：货架正面朝北（yaw = -90°），面向通道。
+#   每排两架之间留 0.30 m 缝，房间东西两端各留 1.45 m 通行/转弯空间。
+#   HOME 位于西端中央通道（world (-2.60, 0.00)，与 W2.55 相同，
+#   因此 SLAM map 仍满足 map = world + (2.6, 0)）。
+#
+# 坐标系：frame_id = w257_world = Gazebo world 坐标。
+#   x 向东、y 向北、z 向上（右手系，单位 m，角度 rad）。
+#
+# 货位编号：<rack>-<level>-<column>，例 A1-L1-C1。
+#   L1 = 下层，L2 = 上层；C1 = 机器人面对货架时的左手侧，向右递增。
+#   机器人朝 +x 看货架（yaw=0）时 C1 是 y 较大的一列；本场景货架旋转 ±90°，
+#   具体世界坐标由 tools/build_scene_w257.py 统一换算并写入
+#   config/scene_resolved.json（所有消费方只读该文件，不各自重算）。
+#
+# 货架模型完全复用 W2.55 的矮两层货架（2.40 × 1.00 × 1.34 m，层板 0.43/0.88）。
+# =============================================================================
+
+schema_version: "w257.rack_layout.v1"
+date: "2026-11-21"
+frame_id: "w257_world"
+units: {length: m, angle: rad}
+
+scene:
+  name: "w257_small_warehouse"
+  room:
+    x_min: -4.00
+    x_max: 4.00
+    y_min: -3.00
+    y_max: 3.00
+    wall_height: 2.20
+    wall_thickness: 0.10
+  floor_z: 0.00
+  # 中央主通道：两排货架正面之间 y ∈ [-1.90, +1.90]，净宽 3.80 m；
+  # 东西两端 x ∈ [-4.00,-2.55] / [2.55,4.00]，净宽 1.45 m。
+  aisle:
+    clear_y_range: [-1.90, 1.90]
+    clear_width_m: 3.80
+    west_end_clear_m: 1.45
+    east_end_clear_m: 1.45
+  home_pose:
+    pose_m: [-2.60, 0.00, 0.00]
+    yaw_rad: 0.0
+    note: "机器人出生/待命点，面向 +x；与 W2.55 相同，保持 SLAM 地图偏移 2.6"
+  receive_zone:
+    pose_m: [-3.45, 2.30, 0.0]
+    size_m: [1.00, 1.00]
+    note: "收货区：地面色块（视觉标记，不参与碰撞与导航）"
+  ship_zone:
+    pose_m: [3.45, -2.30, 0.0]
+    size_m: [1.00, 1.00]
+    note: "出货区：地面色块（视觉标记，不参与碰撞与导航）"
+  route_hint:
+    sequence: [HOME, obs_A1, obs_A2, obs_B1, obs_B2, HOME]
+    approx_length_m: 10.5
+
+# -----------------------------------------------------------------------------
+# 货架模型（与 W2.55 w255_low_rack_2x2 完全相同的几何，只改名 w257_low_rack_2x2）
+# 局部坐标：原点落地中心，+x 指向货架背面，正面为 x = -0.50，宽度沿 y ±1.20
+# -----------------------------------------------------------------------------
+rack_model:
+  model_name: "w257_low_rack_2x2"
+  footprint_m: {depth_x: 1.00, width_y: 2.40, height_z: 1.34}
+  front_face_local_x: -0.50
+  back_face_local_x: 0.50
+  parts:
+    - {name: plinth,  size: [1.00, 2.40, 0.40], center: [0.00, 0.00, 0.20]}
+    - {name: posts,   size: [0.08, 0.08, 0.94], center_z_range: [0.40, 1.34], at_xy: [[-0.46,-1.16], [-0.46,0.00], [-0.46,1.16], [0.46,-1.16], [0.46,0.00], [0.46,1.16]]}
+    - {name: deck_L1, size: [0.96, 2.40, 0.03], center: [0.00, 0.00, 0.415]}
+    - {name: deck_L2, size: [0.96, 2.40, 0.03], center: [0.00, 0.00, 0.865]}
+    - {name: top_beam_front, size: [0.06, 2.40, 0.04], center: [-0.46, 0.00, 1.32]}
+    - {name: top_beam_back,  size: [0.06, 2.40, 0.04], center: [0.46, 0.00, 1.32]}
+  levels:
+    - {level_id: L1, deck_top_z: 0.43, clear_z: [0.43, 0.85], clear_height: 0.42}
+    - {level_id: L2, deck_top_z: 0.88, clear_z: [0.88, 1.30], clear_height: 0.42}
+  bays:
+    - {column: C1, local_y: 0.60, usable_half_width: 0.52}
+    - {column: C2, local_y: -0.60, usable_half_width: 0.52}
+  max_bin_height_m: 0.36
+
+# -----------------------------------------------------------------------------
+# 4 组货架实例。A 排正面朝 -y（南），B 排正面朝 +y（北）。
+# C1 世界坐标：A 排 = rack_x - local_y；B 排 = rack_x + local_y（见生成器）。
+# -----------------------------------------------------------------------------
+racks:
+  - {rack_id: A1, model: w257_low_rack_2x2, pose_world_m: [-1.35, 2.40, 0.00], yaw_rad: 1.5707963267948966, row: A}
+  - {rack_id: A2, model: w257_low_rack_2x2, pose_world_m: [ 1.35, 2.40, 0.00], yaw_rad: 1.5707963267948966, row: A}
+  - {rack_id: B1, model: w257_low_rack_2x2, pose_world_m: [ 1.35, -2.40, 0.00], yaw_rad: -1.5707963267948966, row: B}
+  - {rack_id: B2, model: w257_low_rack_2x2, pose_world_m: [-1.35, -2.40, 0.00], yaw_rad: -1.5707963267948966, row: B}
+
+# -----------------------------------------------------------------------------
+# 观察位：每个货架一个，位于中央通道内，距货架正面 2.50 m（相机 2.42 m）。
+# 机器人 yaw = 货架 yaw，即面向该货架。
+# -----------------------------------------------------------------------------
+observation_poses:
+  - {pose_id: obs_A1, rack_id: A1, pose_m: [-1.35, -0.60, 0.00], yaw_rad: 1.5707963267948966, distance_to_front_face_m: 2.50}
+  - {pose_id: obs_A2, rack_id: A2, pose_m: [ 1.35, -0.60, 0.00], yaw_rad: 1.5707963267948966, distance_to_front_face_m: 2.50}
+  - {pose_id: obs_B1, rack_id: B1, pose_m: [ 1.35,  0.60, 0.00], yaw_rad: -1.5707963267948966, distance_to_front_face_m: 2.50}
+  - {pose_id: obs_B2, rack_id: B2, pose_m: [-1.35,  0.60, 0.00], yaw_rad: -1.5707963267948966, distance_to_front_face_m: 2.50}
+
+camera:
+  sensor: "inspection_rgb"
+  mount_in_base_link_m: [0.08, 0.00, 0.55]
+  calibrated_height_m: 0.567
+  image: {width: 960, height: 540}
+  hfov_rad: 1.1
+  vfov_rad: 0.6642
+  intrinsics: {fx: 782.9, fy: 782.9, cx: 480.0, cy: 270.0}
+  pitch_rad: 0.0
+  notes:
+    - "话题 /inspection/camera/image 必须用 BEST_EFFORT（qos_profile_sensor_data）"
+    - "2.42 m 处画面半宽 1.48 m > 货架半宽 1.20 m，两列与整面 1.34 m 高均入画"
+    - "同排两架之间留 0.30 m 缝，邻近货架最近货位在画面外（>1.48 m）"

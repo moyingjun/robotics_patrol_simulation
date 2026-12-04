@@ -1,0 +1,8 @@
+{
+  "description": "测试场景真值，仅供场景生成和验收；识别程序不读取本文件。B点故意放错颜色。",
+  "cards": [
+    {"station": "inspection_a", "qr": "WH:A:001", "actual_color": "red", "x": -4.53, "y": 1.0, "z": 0.58},
+    {"station": "inspection_b", "qr": "WH:B:001", "actual_color": "green", "x": -0.53, "y": 1.0, "z": 0.58},
+    {"station": "inspection_c", "qr": "WH:C:001", "actual_color": "green", "x": 3.47, "y": 1.0, "z": 0.58}
+  ]
+}

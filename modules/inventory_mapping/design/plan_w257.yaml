@@ -1,0 +1,219 @@
+# =============================================================================
+# W2.57 摆放计划 / Placement plan — 正常 + 三种异常场景
+# =============================================================================
+# 16 个货位 = 4 架 × 2 层 × 2 列。参考计划（WMS 期望）= SCN-A。
+#
+# 世界位姿不在这里硬编码：tools/build_scene_w257.py 按 rack_layout.yaml 的
+# 旋转关系，把每个场景的 slot_assignment 换算成货箱/标牌/遮挡物的位姿，写入
+# config/scene_entities_scn_<x>.json，并生成 world/w257_scn_<x>.sdf。
+#
+# 识别链路只读 config/scene_resolved.json（参考场景 SCN-A 的几何与身份表）：
+#   * 货箱身份来自自身标记 20–29，标记属于“在哪一格被观测到”，不是计划格；
+#   * 空位只由本货位标牌（0–15）正向证明；
+#   * 异常层事后把观测结果与参考计划 SCN-A 比较，识别层不读答案。
+#
+# 场景：
+#   SCN-A  正常库存（10 占用 / 6 空位）
+#   SCN-B  货物错位：BIN-103 从 A1-L2-C2 移到 A1-L1-C2；原格挂 3 号空位牌
+#   SCN-C  货物缺失：BIN-109 从 B2-L1-C1 移走；该格挂 12 号空位牌
+#   SCN-D  货位遮挡：A1 的 C1 列前放 1.20×0.50×1.50 m 托盘垛，
+#          遮住 A1-L1-C1 / A1-L2-C1；物理摆放与 SCN-A 相同
+# =============================================================================
+
+schema_version: "w257.placement_scenarios.v1"
+date: "2026-11-21"
+frame_id: "w257_world"
+default_scene: SCN-A
+reference_plan: SCN-A
+
+scenarios:
+
+  # ---------------------------------------------------------------------------
+  - scenario_id: SCN-A
+    name: "正常库存（10 占用 / 6 空位）"
+    description: >-
+      4 种 SKU、10 个物理货箱分布在 16 个货位中的 10 个；其余 6 个空位各自挂本货位标牌。
+      货箱身份只由自身 ArUco 标记（20–29）决定；空位只由本货位标牌（0–15）正向证明。
+    slot_assignment:
+      # ---- RACK A1 (north-west) ----
+      A1-L1-C1: {state: OCCUPIED, object_id: BIN-101, marker_id: 20, placard_marker_id: null}
+      A1-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 1}
+      A1-L2-C1: {state: OCCUPIED, object_id: BIN-102, marker_id: 21, placard_marker_id: null}
+      A1-L2-C2: {state: OCCUPIED, object_id: BIN-103, marker_id: 22, placard_marker_id: null}
+      # ---- RACK A2 (north-east) ----
+      A2-L1-C1: {state: OCCUPIED, object_id: BIN-104, marker_id: 23, placard_marker_id: null}
+      A2-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 5}
+      A2-L2-C1: {state: OCCUPIED, object_id: BIN-105, marker_id: 24, placard_marker_id: null}
+      A2-L2-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 7}
+      # ---- RACK B1 (south-east) ----
+      B1-L1-C1: {state: OCCUPIED, object_id: BIN-106, marker_id: 25, placard_marker_id: null}
+      B1-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 9}
+      B1-L2-C1: {state: OCCUPIED, object_id: BIN-107, marker_id: 26, placard_marker_id: null}
+      B1-L2-C2: {state: OCCUPIED, object_id: BIN-108, marker_id: 27, placard_marker_id: null}
+      # ---- RACK B2 (south-west) ----
+      B2-L1-C1: {state: OCCUPIED, object_id: BIN-109, marker_id: 28, placard_marker_id: null}
+      B2-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 13}
+      B2-L2-C1: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 14}
+      B2-L2-C2: {state: OCCUPIED, object_id: BIN-110, marker_id: 29, placard_marker_id: null}
+
+    expected_observation:
+      A1-L1-C1: {state: OCCUPIED, object_id: BIN-101}
+      A1-L1-C2: {state: EMPTY}
+      A1-L2-C1: {state: OCCUPIED, object_id: BIN-102}
+      A1-L2-C2: {state: OCCUPIED, object_id: BIN-103}
+      A2-L1-C1: {state: OCCUPIED, object_id: BIN-104}
+      A2-L1-C2: {state: EMPTY}
+      A2-L2-C1: {state: OCCUPIED, object_id: BIN-105}
+      A2-L2-C2: {state: EMPTY}
+      B1-L1-C1: {state: OCCUPIED, object_id: BIN-106}
+      B1-L1-C2: {state: EMPTY}
+      B1-L2-C1: {state: OCCUPIED, object_id: BIN-107}
+      B1-L2-C2: {state: OCCUPIED, object_id: BIN-108}
+      B2-L1-C1: {state: OCCUPIED, object_id: BIN-109}
+      B2-L1-C2: {state: EMPTY}
+      B2-L2-C1: {state: EMPTY}
+      B2-L2-C2: {state: OCCUPIED, object_id: BIN-110}
+    expected_anomalies: []
+    counts: {occupied: 10, empty: 6, unknown: 0}
+
+  # ---------------------------------------------------------------------------
+  - scenario_id: SCN-B
+    name: "异常：货物错位放置"
+    description: >-
+      绿箱 BIN-103 按计划应在 A1-L2-C2，实际被放到 A1-L1-C2；原货位补挂 3 号空位标牌。
+      识别层只报“在哪一格观测到 BIN-103”；异常由观测 vs 参考计划 SCN-A 比较得出。
+    deviations_from_plan:
+      - {type: WRONG_LOCATION, object_id: BIN-103, plan_slot: A1-L2-C2, actual_slot: A1-L1-C2}
+      - {type: OCCUPANCY_MISMATCH, slot_id: A1-L2-C2, plan_state: OCCUPIED, actual_state: EMPTY}
+      - {type: OCCUPANCY_MISMATCH, slot_id: A1-L1-C2, plan_state: EMPTY, actual_state: OCCUPIED}
+    slot_assignment:
+      A1-L1-C1: {state: OCCUPIED, object_id: BIN-101, marker_id: 20, placard_marker_id: null}
+      A1-L1-C2: {state: OCCUPIED, object_id: BIN-103, marker_id: 22, placard_marker_id: null}
+      A1-L2-C1: {state: OCCUPIED, object_id: BIN-102, marker_id: 21, placard_marker_id: null}
+      A1-L2-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 3}
+      A2-L1-C1: {state: OCCUPIED, object_id: BIN-104, marker_id: 23, placard_marker_id: null}
+      A2-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 5}
+      A2-L2-C1: {state: OCCUPIED, object_id: BIN-105, marker_id: 24, placard_marker_id: null}
+      A2-L2-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 7}
+      B1-L1-C1: {state: OCCUPIED, object_id: BIN-106, marker_id: 25, placard_marker_id: null}
+      B1-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 9}
+      B1-L2-C1: {state: OCCUPIED, object_id: BIN-107, marker_id: 26, placard_marker_id: null}
+      B1-L2-C2: {state: OCCUPIED, object_id: BIN-108, marker_id: 27, placard_marker_id: null}
+      B2-L1-C1: {state: OCCUPIED, object_id: BIN-109, marker_id: 28, placard_marker_id: null}
+      B2-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 13}
+      B2-L2-C1: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 14}
+      B2-L2-C2: {state: OCCUPIED, object_id: BIN-110, marker_id: 29, placard_marker_id: null}
+    expected_observation:
+      A1-L1-C1: {state: OCCUPIED, object_id: BIN-101}
+      A1-L1-C2: {state: OCCUPIED, object_id: BIN-103}
+      A1-L2-C1: {state: OCCUPIED, object_id: BIN-102}
+      A1-L2-C2: {state: EMPTY}
+      A2-L1-C1: {state: OCCUPIED, object_id: BIN-104}
+      A2-L1-C2: {state: EMPTY}
+      A2-L2-C1: {state: OCCUPIED, object_id: BIN-105}
+      A2-L2-C2: {state: EMPTY}
+      B1-L1-C1: {state: OCCUPIED, object_id: BIN-106}
+      B1-L1-C2: {state: EMPTY}
+      B1-L2-C1: {state: OCCUPIED, object_id: BIN-107}
+      B1-L2-C2: {state: OCCUPIED, object_id: BIN-108}
+      B2-L1-C1: {state: OCCUPIED, object_id: BIN-109}
+      B2-L1-C2: {state: EMPTY}
+      B2-L2-C1: {state: EMPTY}
+      B2-L2-C2: {state: OCCUPIED, object_id: BIN-110}
+    expected_anomalies: [WRONG_LOCATION, OCCUPANCY_MISMATCH]
+    counts: {occupied: 10, empty: 6, unknown: 0}
+
+  # ---------------------------------------------------------------------------
+  - scenario_id: SCN-C
+    name: "异常：货物缺失"
+    description: >-
+      BIN-109 原计划在 B2-L1-C1，现场被移走，该货位挂 12 号空位标牌。
+      系统应由“本货位标牌正向解码”判 EMPTY，并与计划比较得到 OCCUPANCY_MISMATCH
+      与 MISSING_ITEM；未观测到的货位不得直接判空。
+    deviations_from_plan:
+      - {type: OCCUPANCY_MISMATCH, slot_id: B2-L1-C1, plan_state: OCCUPIED, actual_state: EMPTY}
+      - {type: MISSING_ITEM, object_id: BIN-109, plan_slot: B2-L1-C1}
+    slot_assignment:
+      A1-L1-C1: {state: OCCUPIED, object_id: BIN-101, marker_id: 20, placard_marker_id: null}
+      A1-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 1}
+      A1-L2-C1: {state: OCCUPIED, object_id: BIN-102, marker_id: 21, placard_marker_id: null}
+      A1-L2-C2: {state: OCCUPIED, object_id: BIN-103, marker_id: 22, placard_marker_id: null}
+      A2-L1-C1: {state: OCCUPIED, object_id: BIN-104, marker_id: 23, placard_marker_id: null}
+      A2-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 5}
+      A2-L2-C1: {state: OCCUPIED, object_id: BIN-105, marker_id: 24, placard_marker_id: null}
+      A2-L2-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 7}
+      B1-L1-C1: {state: OCCUPIED, object_id: BIN-106, marker_id: 25, placard_marker_id: null}
+      B1-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 9}
+      B1-L2-C1: {state: OCCUPIED, object_id: BIN-107, marker_id: 26, placard_marker_id: null}
+      B1-L2-C2: {state: OCCUPIED, object_id: BIN-108, marker_id: 27, placard_marker_id: null}
+      B2-L1-C1: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 12}
+      B2-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 13}
+      B2-L2-C1: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 14}
+      B2-L2-C2: {state: OCCUPIED, object_id: BIN-110, marker_id: 29, placard_marker_id: null}
+    expected_observation:
+      A1-L1-C1: {state: OCCUPIED, object_id: BIN-101}
+      A1-L1-C2: {state: EMPTY}
+      A1-L2-C1: {state: OCCUPIED, object_id: BIN-102}
+      A1-L2-C2: {state: OCCUPIED, object_id: BIN-103}
+      A2-L1-C1: {state: OCCUPIED, object_id: BIN-104}
+      A2-L1-C2: {state: EMPTY}
+      A2-L2-C1: {state: OCCUPIED, object_id: BIN-105}
+      A2-L2-C2: {state: EMPTY}
+      B1-L1-C1: {state: OCCUPIED, object_id: BIN-106}
+      B1-L1-C2: {state: EMPTY}
+      B1-L2-C1: {state: OCCUPIED, object_id: BIN-107}
+      B1-L2-C2: {state: OCCUPIED, object_id: BIN-108}
+      B2-L1-C1: {state: EMPTY}
+      B2-L1-C2: {state: EMPTY}
+      B2-L2-C1: {state: EMPTY}
+      B2-L2-C2: {state: OCCUPIED, object_id: BIN-110}
+    expected_anomalies: [OCCUPANCY_MISMATCH, MISSING_ITEM]
+    counts: {occupied: 9, empty: 7, unknown: 0}
+
+  # ---------------------------------------------------------------------------
+  - scenario_id: SCN-D
+    name: "异常：货位被遮挡"
+    description: >-
+      物理摆放与 SCN-A 相同；在 A1 的 C1 列前 0.10 m 处（紧贴货架正面 y=1.90）
+      放一个 1.20×0.50×1.50 m 托盘垛，真实几何遮挡 A1-L1-C1 / A1-L2-C1 的开口。
+      可见比例由相机-货位射线与场景 AABB 计算；低于 0.90 的货位必须弃权
+      UNKNOWN(OCCLUDED)，不得判空。
+    occluders:
+      - {id: OCC-01, pose_m: [-1.95, 1.55, 0.75], size_m: [1.20, 0.50, 1.50],
+         note: "静态托盘垛（箱体近似）；位于 A1 C1 列前方 0.10 m（紧贴货架正面），挡住上下两层开口"}
+    slot_assignment:
+      A1-L1-C1: {state: OCCUPIED, object_id: BIN-101, marker_id: 20, placard_marker_id: null}
+      A1-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 1}
+      A1-L2-C1: {state: OCCUPIED, object_id: BIN-102, marker_id: 21, placard_marker_id: null}
+      A1-L2-C2: {state: OCCUPIED, object_id: BIN-103, marker_id: 22, placard_marker_id: null}
+      A2-L1-C1: {state: OCCUPIED, object_id: BIN-104, marker_id: 23, placard_marker_id: null}
+      A2-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 5}
+      A2-L2-C1: {state: OCCUPIED, object_id: BIN-105, marker_id: 24, placard_marker_id: null}
+      A2-L2-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 7}
+      B1-L1-C1: {state: OCCUPIED, object_id: BIN-106, marker_id: 25, placard_marker_id: null}
+      B1-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 9}
+      B1-L2-C1: {state: OCCUPIED, object_id: BIN-107, marker_id: 26, placard_marker_id: null}
+      B1-L2-C2: {state: OCCUPIED, object_id: BIN-108, marker_id: 27, placard_marker_id: null}
+      B2-L1-C1: {state: OCCUPIED, object_id: BIN-109, marker_id: 28, placard_marker_id: null}
+      B2-L1-C2: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 13}
+      B2-L2-C1: {state: EMPTY,    object_id: null,    marker_id: null, placard_marker_id: 14}
+      B2-L2-C2: {state: OCCUPIED, object_id: BIN-110, marker_id: 29, placard_marker_id: null}
+    expected_observation:
+      A1-L1-C1: {state: UNKNOWN, unknown_reason: OCCLUDED}
+      A1-L1-C2: {state: EMPTY}
+      A1-L2-C1: {state: UNKNOWN, unknown_reason: OCCLUDED}
+      A1-L2-C2: {state: OCCUPIED, object_id: BIN-103}
+      A2-L1-C1: {state: OCCUPIED, object_id: BIN-104}
+      A2-L1-C2: {state: EMPTY}
+      A2-L2-C1: {state: OCCUPIED, object_id: BIN-105}
+      A2-L2-C2: {state: EMPTY}
+      B1-L1-C1: {state: OCCUPIED, object_id: BIN-106}
+      B1-L1-C2: {state: EMPTY}
+      B1-L2-C1: {state: OCCUPIED, object_id: BIN-107}
+      B1-L2-C2: {state: OCCUPIED, object_id: BIN-108}
+      B2-L1-C1: {state: OCCUPIED, object_id: BIN-109}
+      B2-L1-C2: {state: EMPTY}
+      B2-L2-C1: {state: EMPTY}
+      B2-L2-C2: {state: OCCUPIED, object_id: BIN-110}
+    expected_anomalies: []
+    counts: {occupied: 8, empty: 6, unknown: 2}

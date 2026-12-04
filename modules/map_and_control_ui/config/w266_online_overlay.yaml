@@ -1,0 +1,16 @@
+# W2.66 online SLAM overlay.
+#
+# This file is merged over the unmodified W2.57 Nav2 parameter file by
+# tools/w266_make_derived_params.py.  It is the only allowed difference for
+# the online-SLAM mode:
+#   * the static layer must follow the online map;
+#   * the static layer must read the SLAM Toolbox /map topic.
+#
+# Do not add other keys here.  U-15A asserts that exactly these two leaves
+# differ from the source file.
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      static_layer:
+        subscribe_to_updates: true
+        map_topic: /map

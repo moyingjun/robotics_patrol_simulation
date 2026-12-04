@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="default">
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <physics name="3ms" type="ode">
+      <max_step_size>0.003</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <scene><ambient>0.62 0.62 0.62 1</ambient><shadows>false</shadows></scene>
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse><specular>0.15 0.15 0.15 1</specular>
+      <direction>-0.3 0.2 -0.9</direction>
+    </light>
+    <light type="directional" name="fill">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 8 0 0 0</pose>
+      <diffuse>0.35 0.35 0.38 1</diffuse><specular>0.05 0.05 0.05 1</specular>
+      <direction>0.65 -0.35 -0.67</direction>
+    </light>
+    <model name="floor"><static>true</static><pose>0.0 0.0 -0.05 0 0 0</pose><link name="link"><collision name="c"><geometry><box><size>8.2 6.2 0.1</size></box></geometry></collision><visual name="v"><geometry><box><size>8.2 6.2 0.1</size></box></geometry><material><ambient>0.5500 0.5700 0.5800 1.0</ambient><diffuse>0.5500 0.5700 0.5800 1.0</diffuse><specular>0.15 0.15 0.15 1</specular><emissive>0 0 0 1</emissive></material></visual></link></model>
+    <model name="south_wall"><static>true</static><pose>0.0 -3.05 1.1 0 0 0</pose><link name="link"><collision name="c"><geometry><box><size>8.2 0.1 2.2</size></box></geometry></collision><visual name="v"><geometry><box><size>8.2 0.1 2.2</size></box></geometry><material><ambient>0.4200 0.4400 0.4600 1.0</ambient><diffuse>0.4200 0.4400 0.4600 1.0</diffuse><specular>0.15 0.15 0.15 1</specular><emissive>0 0 0 1</emissive></material></visual></link></model>
+    <model name="north_wall"><static>true</static><pose>0.0 3.05 1.1 0 0 0</pose><link name="link"><collision name="c"><geometry><box><size>8.2 0.1 2.2</size></box></geometry></collision><visual name="v"><geometry><box><size>8.2 0.1 2.2</size></box></geometry><material><ambient>0.4200 0.4400 0.4600 1.0</ambient><diffuse>0.4200 0.4400 0.4600 1.0</diffuse><specular>0.15 0.15 0.15 1</specular><emissive>0 0 0 1</emissive></material></visual></link></model>
+    <model name="west_wall"><static>true</static><pose>-4.05 0.0 1.1 0 0 0</pose><link name="link"><collision name="c"><geometry><box><size>0.1 6.2 2.2</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 6.2 2.2</size></box></geometry><material><ambient>0.4200 0.4400 0.4600 1.0</ambient><diffuse>0.4200 0.4400 0.4600 1.0</diffuse><specular>0.15 0.15 0.15 1</specular><emissive>0 0 0 1</emissive></material></visual></link></model>
+    <model name="east_wall"><static>true</static><pose>4.05 0.0 1.1 0 0 0</pose><link name="link"><collision name="c"><geometry><box><size>0.1 6.2 2.2</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 6.2 2.2</size></box></geometry><material><ambient>0.4200 0.4400 0.4600 1.0</ambient><diffuse>0.4200 0.4400 0.4600 1.0</diffuse><specular>0.15 0.15 0.15 1</specular><emissive>0 0 0 1</emissive></material></visual></link></model>
+    <model name="receive_pad"><static>true</static><pose>-3.45 2.3 0.002 0 0 0</pose><link name="link"><visual name="v"><geometry><box><size>1.0 1.0 0.004</size></box></geometry><material><ambient>0.1000 0.4200 0.1800 1.0</ambient><diffuse>0.1000 0.4200 0.1800 1.0</diffuse><specular>0.05 0.05 0.05 1</specular><emissive>0 0 0 1</emissive></material></visual></link></model>
+    <model name="ship_pad"><static>true</static><pose>3.45 -2.3 0.002 0 0 0</pose><link name="link"><visual name="v"><geometry><box><size>1.0 1.0 0.004</size></box></geometry><material><ambient>0.7200 0.5500 0.0800 1.0</ambient><diffuse>0.7200 0.5500 0.0800 1.0</diffuse><specular>0.05 0.05 0.05 1</specular><emissive>0 0 0 1</emissive></material></visual></link></model>
+    <include><uri>model://w257_low_rack_2x2</uri><name>a1_rack</name><pose>-1.35 2.4 0.0 0 0 1.5707963267948966</pose></include>
+    <include><uri>model://w257_low_rack_2x2</uri><name>a2_rack</name><pose>1.35 2.4 0.0 0 0 1.5707963267948966</pose></include>
+    <include><uri>model://w257_low_rack_2x2</uri><name>b1_rack</name><pose>1.35 -2.4 0.0 0 0 -1.5707963267948966</pose></include>
+    <include><uri>model://w257_low_rack_2x2</uri><name>b2_rack</name><pose>-1.35 -2.4 0.0 0 0 -1.5707963267948966</pose></include>
+    <include><uri>model://w257_bin_101</uri><name>bin_101</name><pose>-1.95 2.15 0.58 0 0 1.5707963267948966</pose></include>
+    <include><uri>model://w257_bin_102</uri><name>bin_102</name><pose>-1.95 2.15 1.03 0 0 1.5707963267948966</pose></include>
+    <include><uri>model://w257_bin_103</uri><name>bin_103</name><pose>-0.75 2.15 1.03 0 0 1.5707963267948966</pose></include>
+    <include><uri>model://w257_bin_104</uri><name>bin_104</name><pose>0.75 2.215 0.605 0 0 1.5707963267948966</pose></include>
+    <include><uri>model://w257_bin_105</uri><name>bin_105</name><pose>0.75 2.15 1.03 0 0 1.5707963267948966</pose></include>
+    <include><uri>model://w257_bin_106</uri><name>bin_106</name><pose>1.95 -2.15 0.58 0 0 -1.5707963267948966</pose></include>
+    <include><uri>model://w257_bin_107</uri><name>bin_107</name><pose>1.95 -2.15 1.03 0 0 -1.5707963267948966</pose></include>
+    <include><uri>model://w257_bin_108</uri><name>bin_108</name><pose>0.75 -2.215 1.055 0 0 -1.5707963267948966</pose></include>
+    <include><uri>model://w257_bin_109</uri><name>bin_109</name><pose>-0.75 -2.15 0.58 0 0 -1.5707963267948966</pose></include>
+    <include><uri>model://w257_bin_110</uri><name>bin_110</name><pose>-1.95 -2.15 1.03 0 0 -1.5707963267948966</pose></include>
+    <include><uri>model://w257_placard_1</uri><name>placard_1</name><pose>-0.75 1.885 0.58 0 0 1.5707963267948966</pose></include>
+    <include><uri>model://w257_placard_5</uri><name>placard_5</name><pose>1.95 1.885 0.58 0 0 1.5707963267948966</pose></include>
+    <include><uri>model://w257_placard_7</uri><name>placard_7</name><pose>1.95 1.885 1.03 0 0 1.5707963267948966</pose></include>
+    <include><uri>model://w257_placard_9</uri><name>placard_9</name><pose>0.75 -1.885 0.58 0 0 -1.5707963267948966</pose></include>
+    <include><uri>model://w257_placard_13</uri><name>placard_13</name><pose>-1.95 -1.885 0.58 0 0 -1.5707963267948966</pose></include>
+    <include><uri>model://w257_placard_14</uri><name>placard_14</name><pose>-0.75 -1.885 1.03 0 0 -1.5707963267948966</pose></include>
+    <model name="occ_01"><static>true</static><pose>-1.95 1.55 0.75 0 0 0</pose><link name="link"><collision name="c"><geometry><box><size>1.2 0.5 1.5</size></box></geometry></collision><visual name="v"><geometry><box><size>1.2 0.5 1.5</size></box></geometry><material><ambient>0.5500 0.4200 0.2600 1.0</ambient><diffuse>0.5500 0.4200 0.2600 1.0</diffuse><specular>0.15 0.15 0.15 1</specular><emissive>0 0 0 1</emissive></material></visual></link></model>
+  </world>
+</sdf>

@@ -1,0 +1,44 @@
+.c5-gamepad {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .55rem;
+  padding-block: .75rem;
+  font-size: .9rem;
+}
+.c5-gamepad__summary,
+.c5-gamepad__message {
+  margin: 0;
+}
+.c5-gamepad__device {
+  display: grid;
+  gap: .3rem;
+  min-width: 0;
+  padding: .55rem .65rem;
+  border: 1px solid var(--line, #cbd5e1);
+  border-radius: .4rem;
+  overflow-wrap: anywhere;
+}
+.c5-gamepad__device[data-connected="false"] {
+  background: var(--surface-muted, #f1f5f9);
+  color: #475569;
+}
+.c5-gamepad__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+}
+.c5-gamepad__buttons span {
+  min-width: 1.9rem;
+  padding: .1rem .3rem;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  text-align: center;
+}
+.c5-gamepad__buttons span[data-pressed="true"] {
+  background: #14532d;
+  color: #fff;
+  font-weight: 700;
+}
+.c5-gamepad__message {
+  color: var(--danger, #9f1239);
+}

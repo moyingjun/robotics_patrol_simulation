@@ -1,0 +1,21 @@
+
+.mission-page{max-width:1240px;margin:auto;padding:clamp(16px,3vw,42px);color:#193132}
+.mission-head,.actions,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mission-head{justify-content:space-between;margin-bottom:20px}
+.mission-head h1{margin:8px 0 0;font-size:34px}.mission-head a{color:#126c64}.mission-head strong{background:#dcf0e9;padding:8px 13px;border-radius:5px}
+.mission-grid{display:grid;grid-template-columns:minmax(340px,.82fr) minmax(400px,1.18fr);gap:18px;margin-bottom:18px}
+.mission-card{background:#fff;border:1px solid #d8e4e2;border-radius:10px;padding:20px;box-shadow:0 8px 24px #2543430d}
+.mission-card h2{font-size:18px;margin:0 0 14px}.mission-card h2:not(:first-child){margin-top:16px}
+.mission-card textarea{box-sizing:border-box;width:100%;margin:8px 0;font:inherit;padding:10px;border:1px solid #8da9a4;border-radius:5px;resize:vertical}
+.mission-card button{font:inherit;font-weight:600;border:0;background:#196b61;color:white;border-radius:6px;padding:9px 12px;cursor:pointer}
+.mission-card button:disabled{opacity:.45;cursor:default}.mission-card button.warn{background:#993232}
+.mission-card p{margin:10px 0}.mission-card fieldset{margin:14px 0;padding:8px;border:1px solid #b3cbc6}.mission-card fieldset label{display:block}
+.mission-card dl{font-size:12px;overflow-wrap:anywhere;margin:14px 0}.mission-card dd{margin:0 0 8px;color:#415f5b}
+#map{width:100%;height:auto;display:block;background:#e8f1ee;border-radius:6px}.legend{font-size:12px;margin:8px 0}
+.legend span:before{content:"";display:inline-block;background:#087d72;width:18px;height:3px;margin-right:6px;vertical-align:middle}.legend span+span:before{background:#a2500c}
+.trace-key[hidden]{display:none}.trace-key span:before{background:#5f42b1}.trace-key span+span:before{background:#bd541d}
+@media(max-width:780px){.mission-grid{grid-template-columns:1fr}.mission-page{padding:14px}.mission-card{padding:14px}}
+
+.mission-options{margin:0.85rem 0}.mission-options summary{cursor:pointer;font-weight:650}
+.option-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.65rem;margin-top:.7rem}
+.option-grid label{display:grid;gap:.25rem}.option-grid input,.option-grid select{min-width:0;padding:.42rem .45rem}
+#route-legs{padding-left:1.2rem;font-variant-numeric:tabular-nums}

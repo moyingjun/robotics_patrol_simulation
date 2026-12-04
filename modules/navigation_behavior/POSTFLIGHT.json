@@ -1,0 +1,13 @@
+{
+  "lock_available": true,
+  "p2_listeners": [],
+  "p2_processes": [],
+  "archive_8861": {
+    "phase": "ARCHIVED",
+    "run_id": "w260_20261127_104240_w211r3_28687",
+    "stop": {
+      "phase": "STOPPED_SETTLED"
+    }
+  },
+  "archive_8861_stop_sha256": "eaa280d0d5e5c5e2ebce5eceb38ff90f6407f28fb2ba9f6e8ba1366b56a8ed04"
+}

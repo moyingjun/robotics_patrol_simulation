@@ -1,0 +1,43 @@
+/* W2.67-19: preserve the workbench hierarchy; make photo evidence legible. */
+#map-tooltip {
+  width: max-content;
+  max-width: min(320px, calc(100% - 16px));
+  padding: 9px 12px;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+#patrol-brief, #w26719-voice, #w26719-obstacle {
+  padding: 0.85rem 1rem;
+  border: 1px solid #bdcad4;
+  border-radius: 0.45rem;
+  background: #f6f9fb;
+  color: #152b3b;
+}
+#patrol-brief { border-inline-start: 0.25rem solid #365e78; }
+#patrol-brief h2, #patrol-brief h3 { margin: 0 0 0.4rem; }
+#patrol-brief p { margin: 0.4rem 0; }
+#patrol-brief .brief-outcome { font-size: 1rem; font-weight: 700; }
+.brief-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.3rem, 1fr)); gap: 0.45rem; margin: 0.65rem 0; }
+.brief-counts > div { border-top: 1px solid #bdcad4; padding-top: 0.4rem; }
+.brief-counts dd { margin: 0; font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.brief-photos { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+#w26719-voice, #w26719-obstacle { margin-block: 0.55rem; }
+.slot-photo-identity {
+  position: absolute; top: 0.45rem; left: 0.45rem; z-index: 2;
+  border: 1px solid #edf4f9; border-radius: 0.25rem;
+  padding: 0.2rem 0.4rem; max-width: calc(100% - 0.9rem); overflow-wrap: anywhere;
+  background: #142c3c; color: #fff; font: 700 clamp(0.875rem, 2.5vw, 1rem)/1.3 system-ui, sans-serif;
+  pointer-events: none;
+}
+.slot-photo-target {
+  position: absolute; z-index: 1; outline: 2px solid #fff; outline-offset: -2px;
+  box-shadow: inset 0 0 0 4px #142c3c; pointer-events: none;
+}
+.obstacle-preview-mark {
+  fill: #235b80; fill-opacity: 0.24; stroke: #235b80; stroke-width: 2.5;
+  stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; pointer-events: none;
+}
+.obstacle-preview-mark[data-valid="false"] { fill: #ab431d; stroke: #ab431d; }
+#patrol-brief :focus-visible, #w26719-voice :focus-visible, #w26719-obstacle :focus-visible {
+  outline: 2px solid #235b80; outline-offset: 2px;
+}

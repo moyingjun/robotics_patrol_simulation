@@ -1,0 +1,370 @@
+{
+  "schema": "w257.build_checks.v1",
+  "reference_scene": "SCN-A",
+  "scenarios": {
+    "SCN-A": {
+      "checks": 13,
+      "failed": 0,
+      "results": [
+        {
+          "id": "S01",
+          "status": "PASS",
+          "detail": "slots=16 racks=4 unique placard ids"
+        },
+        {
+          "id": "S02",
+          "status": "PASS",
+          "detail": "bins inside slot volumes: ok"
+        },
+        {
+          "id": "S03",
+          "status": "PASS",
+          "detail": "no bin intersections: ok"
+        },
+        {
+          "id": "S04",
+          "status": "PASS",
+          "detail": "racks disjoint: ok"
+        },
+        {
+          "id": "S05",
+          "status": "PASS",
+          "detail": "observation distance 2.50 m: ok"
+        },
+        {
+          "id": "S06",
+          "status": "PASS",
+          "detail": "responsible slots fully in frame: ok"
+        },
+        {
+          "id": "S07",
+          "status": "PASS",
+          "detail": "other racks not fully in frame: ok"
+        },
+        {
+          "id": "S08",
+          "status": "PASS",
+          "detail": "min marker side px per pose: {'obs_A1': 73.3, 'obs_A2': 62.1, 'obs_B1': 60.9, 'obs_B2': 73.3} (reliable floor 45 px)"
+        },
+        {
+          "id": "S09",
+          "status": "PASS",
+          "detail": "bin markers face outward, protrude <= 3 cm: ok"
+        },
+        {
+          "id": "S10",
+          "status": "PASS",
+          "detail": "slot volumes disjoint: ok"
+        },
+        {
+          "id": "S11",
+          "status": "PASS",
+          "detail": "marker corners TL-TR-BR-BL from facing pose: ok"
+        },
+        {
+          "id": "S12",
+          "status": "PASS",
+          "detail": "visibility pattern matches scenario: ok (min visible 1.00)"
+        },
+        {
+          "id": "S13",
+          "status": "PASS",
+          "detail": "occluders clear of racks/bins and route >= 0.55 m: ok {}"
+        }
+      ],
+      "visibility": {
+        "obs_A1:A1-L1-C1": 1.0,
+        "obs_A1:A1-L1-C2": 1.0,
+        "obs_A1:A1-L2-C1": 1.0,
+        "obs_A1:A1-L2-C2": 1.0,
+        "obs_A2:A2-L1-C1": 1.0,
+        "obs_A2:A2-L1-C2": 1.0,
+        "obs_A2:A2-L2-C1": 1.0,
+        "obs_A2:A2-L2-C2": 1.0,
+        "obs_B1:B1-L1-C1": 1.0,
+        "obs_B1:B1-L1-C2": 1.0,
+        "obs_B1:B1-L2-C1": 1.0,
+        "obs_B1:B1-L2-C2": 1.0,
+        "obs_B2:B2-L1-C1": 1.0,
+        "obs_B2:B2-L1-C2": 1.0,
+        "obs_B2:B2-L2-C1": 1.0,
+        "obs_B2:B2-L2-C2": 1.0
+      },
+      "occluder_clearances": {}
+    },
+    "SCN-B": {
+      "checks": 13,
+      "failed": 0,
+      "results": [
+        {
+          "id": "S01",
+          "status": "PASS",
+          "detail": "slots=16 racks=4 unique placard ids"
+        },
+        {
+          "id": "S02",
+          "status": "PASS",
+          "detail": "bins inside slot volumes: ok"
+        },
+        {
+          "id": "S03",
+          "status": "PASS",
+          "detail": "no bin intersections: ok"
+        },
+        {
+          "id": "S04",
+          "status": "PASS",
+          "detail": "racks disjoint: ok"
+        },
+        {
+          "id": "S05",
+          "status": "PASS",
+          "detail": "observation distance 2.50 m: ok"
+        },
+        {
+          "id": "S06",
+          "status": "PASS",
+          "detail": "responsible slots fully in frame: ok"
+        },
+        {
+          "id": "S07",
+          "status": "PASS",
+          "detail": "other racks not fully in frame: ok"
+        },
+        {
+          "id": "S08",
+          "status": "PASS",
+          "detail": "min marker side px per pose: {'obs_A1': 73.3, 'obs_A2': 62.1, 'obs_B1': 60.9, 'obs_B2': 73.3} (reliable floor 45 px)"
+        },
+        {
+          "id": "S09",
+          "status": "PASS",
+          "detail": "bin markers face outward, protrude <= 3 cm: ok"
+        },
+        {
+          "id": "S10",
+          "status": "PASS",
+          "detail": "slot volumes disjoint: ok"
+        },
+        {
+          "id": "S11",
+          "status": "PASS",
+          "detail": "marker corners TL-TR-BR-BL from facing pose: ok"
+        },
+        {
+          "id": "S12",
+          "status": "PASS",
+          "detail": "visibility pattern matches scenario: ok (min visible 1.00)"
+        },
+        {
+          "id": "S13",
+          "status": "PASS",
+          "detail": "occluders clear of racks/bins and route >= 0.55 m: ok {}"
+        }
+      ],
+      "visibility": {
+        "obs_A1:A1-L1-C1": 1.0,
+        "obs_A1:A1-L1-C2": 1.0,
+        "obs_A1:A1-L2-C1": 1.0,
+        "obs_A1:A1-L2-C2": 1.0,
+        "obs_A2:A2-L1-C1": 1.0,
+        "obs_A2:A2-L1-C2": 1.0,
+        "obs_A2:A2-L2-C1": 1.0,
+        "obs_A2:A2-L2-C2": 1.0,
+        "obs_B1:B1-L1-C1": 1.0,
+        "obs_B1:B1-L1-C2": 1.0,
+        "obs_B1:B1-L2-C1": 1.0,
+        "obs_B1:B1-L2-C2": 1.0,
+        "obs_B2:B2-L1-C1": 1.0,
+        "obs_B2:B2-L1-C2": 1.0,
+        "obs_B2:B2-L2-C1": 1.0,
+        "obs_B2:B2-L2-C2": 1.0
+      },
+      "occluder_clearances": {}
+    },
+    "SCN-C": {
+      "checks": 13,
+      "failed": 0,
+      "results": [
+        {
+          "id": "S01",
+          "status": "PASS",
+          "detail": "slots=16 racks=4 unique placard ids"
+        },
+        {
+          "id": "S02",
+          "status": "PASS",
+          "detail": "bins inside slot volumes: ok"
+        },
+        {
+          "id": "S03",
+          "status": "PASS",
+          "detail": "no bin intersections: ok"
+        },
+        {
+          "id": "S04",
+          "status": "PASS",
+          "detail": "racks disjoint: ok"
+        },
+        {
+          "id": "S05",
+          "status": "PASS",
+          "detail": "observation distance 2.50 m: ok"
+        },
+        {
+          "id": "S06",
+          "status": "PASS",
+          "detail": "responsible slots fully in frame: ok"
+        },
+        {
+          "id": "S07",
+          "status": "PASS",
+          "detail": "other racks not fully in frame: ok"
+        },
+        {
+          "id": "S08",
+          "status": "PASS",
+          "detail": "min marker side px per pose: {'obs_A1': 73.3, 'obs_A2': 62.1, 'obs_B1': 60.9, 'obs_B2': 73.3} (reliable floor 45 px)"
+        },
+        {
+          "id": "S09",
+          "status": "PASS",
+          "detail": "bin markers face outward, protrude <= 3 cm: ok"
+        },
+        {
+          "id": "S10",
+          "status": "PASS",
+          "detail": "slot volumes disjoint: ok"
+        },
+        {
+          "id": "S11",
+          "status": "PASS",
+          "detail": "marker corners TL-TR-BR-BL from facing pose: ok"
+        },
+        {
+          "id": "S12",
+          "status": "PASS",
+          "detail": "visibility pattern matches scenario: ok (min visible 1.00)"
+        },
+        {
+          "id": "S13",
+          "status": "PASS",
+          "detail": "occluders clear of racks/bins and route >= 0.55 m: ok {}"
+        }
+      ],
+      "visibility": {
+        "obs_A1:A1-L1-C1": 1.0,
+        "obs_A1:A1-L1-C2": 1.0,
+        "obs_A1:A1-L2-C1": 1.0,
+        "obs_A1:A1-L2-C2": 1.0,
+        "obs_A2:A2-L1-C1": 1.0,
+        "obs_A2:A2-L1-C2": 1.0,
+        "obs_A2:A2-L2-C1": 1.0,
+        "obs_A2:A2-L2-C2": 1.0,
+        "obs_B1:B1-L1-C1": 1.0,
+        "obs_B1:B1-L1-C2": 1.0,
+        "obs_B1:B1-L2-C1": 1.0,
+        "obs_B1:B1-L2-C2": 1.0,
+        "obs_B2:B2-L1-C1": 1.0,
+        "obs_B2:B2-L1-C2": 1.0,
+        "obs_B2:B2-L2-C1": 1.0,
+        "obs_B2:B2-L2-C2": 1.0
+      },
+      "occluder_clearances": {}
+    },
+    "SCN-D": {
+      "checks": 13,
+      "failed": 0,
+      "results": [
+        {
+          "id": "S01",
+          "status": "PASS",
+          "detail": "slots=16 racks=4 unique placard ids"
+        },
+        {
+          "id": "S02",
+          "status": "PASS",
+          "detail": "bins inside slot volumes: ok"
+        },
+        {
+          "id": "S03",
+          "status": "PASS",
+          "detail": "no bin intersections: ok"
+        },
+        {
+          "id": "S04",
+          "status": "PASS",
+          "detail": "racks disjoint: ok"
+        },
+        {
+          "id": "S05",
+          "status": "PASS",
+          "detail": "observation distance 2.50 m: ok"
+        },
+        {
+          "id": "S06",
+          "status": "PASS",
+          "detail": "responsible slots fully in frame: ok"
+        },
+        {
+          "id": "S07",
+          "status": "PASS",
+          "detail": "other racks not fully in frame: ok"
+        },
+        {
+          "id": "S08",
+          "status": "PASS",
+          "detail": "min marker side px per pose: {'obs_A1': 73.3, 'obs_A2': 62.1, 'obs_B1': 60.9, 'obs_B2': 73.3} (reliable floor 45 px)"
+        },
+        {
+          "id": "S09",
+          "status": "PASS",
+          "detail": "bin markers face outward, protrude <= 3 cm: ok"
+        },
+        {
+          "id": "S10",
+          "status": "PASS",
+          "detail": "slot volumes disjoint: ok"
+        },
+        {
+          "id": "S11",
+          "status": "PASS",
+          "detail": "marker corners TL-TR-BR-BL from facing pose: ok"
+        },
+        {
+          "id": "S12",
+          "status": "PASS",
+          "detail": "visibility pattern matches scenario: ok (min visible 0.00)"
+        },
+        {
+          "id": "S13",
+          "status": "PASS",
+          "detail": "occluders clear of racks/bins and route >= 0.55 m: ok {'OCC-01': 0.7}"
+        }
+      ],
+      "visibility": {
+        "obs_A1:A1-L1-C1": 0.0,
+        "obs_A1:A1-L1-C2": 1.0,
+        "obs_A1:A1-L2-C1": 0.0,
+        "obs_A1:A1-L2-C2": 1.0,
+        "obs_A2:A2-L1-C1": 1.0,
+        "obs_A2:A2-L1-C2": 1.0,
+        "obs_A2:A2-L2-C1": 1.0,
+        "obs_A2:A2-L2-C2": 1.0,
+        "obs_B1:B1-L1-C1": 1.0,
+        "obs_B1:B1-L1-C2": 1.0,
+        "obs_B1:B1-L2-C1": 1.0,
+        "obs_B1:B1-L2-C2": 1.0,
+        "obs_B2:B2-L1-C1": 1.0,
+        "obs_B2:B2-L1-C2": 1.0,
+        "obs_B2:B2-L2-C1": 1.0,
+        "obs_B2:B2-L2-C2": 1.0
+      },
+      "occluder_clearances": {
+        "OCC-01": 0.7
+      }
+    }
+  },
+  "failed": 0,
+  "checks": 52
+}

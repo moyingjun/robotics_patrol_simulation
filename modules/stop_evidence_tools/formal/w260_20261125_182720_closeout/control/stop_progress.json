@@ -1,0 +1,14 @@
+{
+  "run_id": "w260_20261125_182720_closeout",
+  "request_id": "8f8432c52d7a45a08b4874d219fd508a",
+  "phase": "STOPPED_SETTLED",
+  "updated_utc": "2026-11-25T10:28:44.869466+00:00",
+  "action_outcomes": [
+    {
+      "action": "/navigate_to_pose",
+      "uuid": "48a3d73a177a468d983c7b8835e6841f",
+      "status": 5,
+      "outcome": "CANCELED"
+    }
+  ]
+}

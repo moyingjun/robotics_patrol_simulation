@@ -1,0 +1,258 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="b2d_shelf_bay">
+    <static>true</static>
+    <link name="link">
+      <visual name="plinth">
+        <pose>0 0 0.2 0 0 0</pose>
+        <geometry><box><size>1 1.2 0.4</size></box></geometry>
+        <material><ambient>0.18 0.19 0.2 1</ambient><diffuse>0.18 0.19 0.2 1</diffuse><specular>0.1 0.1 0.1 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="plinth_c">
+        <pose>0 0 0.2 0 0 0</pose>
+        <geometry><box><size>1 1.2 0.4</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="post_-1_-1">
+        <pose>-0.46 -0.56 1.1 0 0 0</pose>
+        <geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="post_-1_-1_c">
+        <pose>-0.46 -0.56 1.1 0 0 0</pose>
+        <geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="post_-1_1">
+        <pose>-0.46 0.56 1.1 0 0 0</pose>
+        <geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="post_-1_1_c">
+        <pose>-0.46 0.56 1.1 0 0 0</pose>
+        <geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="post_1_-1">
+        <pose>0.46 -0.56 1.1 0 0 0</pose>
+        <geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="post_1_-1_c">
+        <pose>0.46 -0.56 1.1 0 0 0</pose>
+        <geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="post_1_1">
+        <pose>0.46 0.56 1.1 0 0 0</pose>
+        <geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="post_1_1_c">
+        <pose>0.46 0.56 1.1 0 0 0</pose>
+        <geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="deck_0">
+        <pose>0 0 0.415 0 0 0</pose>
+        <geometry><box><size>0.96 1.16 0.03</size></box></geometry>
+        <material><ambient>0.55 0.57 0.6 1</ambient><diffuse>0.55 0.57 0.6 1</diffuse><specular>0.3 0.3 0.3 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="deck_0_c">
+        <pose>0 0 0.415 0 0 0</pose>
+        <geometry><box><size>0.96 1.16 0.03</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="beam_0_x-1">
+        <pose>-0.46 0 0.385 0 0 0</pose>
+        <geometry><box><size>0.08 1.2 0.09</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="beam_0_x-1_c">
+        <pose>-0.46 0 0.385 0 0 0</pose>
+        <geometry><box><size>0.08 1.2 0.09</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="beam_0_x1">
+        <pose>0.46 0 0.385 0 0 0</pose>
+        <geometry><box><size>0.08 1.2 0.09</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="beam_0_x1_c">
+        <pose>0.46 0 0.385 0 0 0</pose>
+        <geometry><box><size>0.08 1.2 0.09</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="beam_0_y-1">
+        <pose>0 -0.56 0.385 0 0 0</pose>
+        <geometry><box><size>1 0.08 0.09</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="beam_0_y-1_c">
+        <pose>0 -0.56 0.385 0 0 0</pose>
+        <geometry><box><size>1 0.08 0.09</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="beam_0_y1">
+        <pose>0 0.56 0.385 0 0 0</pose>
+        <geometry><box><size>1 0.08 0.09</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="beam_0_y1_c">
+        <pose>0 0.56 0.385 0 0 0</pose>
+        <geometry><box><size>1 0.08 0.09</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="lip_0">
+        <pose>0.48 0 0.44 0 0 0</pose>
+        <geometry><box><size>0.02 1.16 0.02</size></box></geometry>
+        <material><ambient>0.38 0.4 0.43 1</ambient><diffuse>0.38 0.4 0.43 1</diffuse><specular>0.2 0.2 0.2 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="lip_0_c">
+        <pose>0.48 0 0.44 0 0 0</pose>
+        <geometry><box><size>0.02 1.16 0.02</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="deck_1">
+        <pose>0 0 1.315 0 0 0</pose>
+        <geometry><box><size>0.96 1.16 0.03</size></box></geometry>
+        <material><ambient>0.55 0.57 0.6 1</ambient><diffuse>0.55 0.57 0.6 1</diffuse><specular>0.3 0.3 0.3 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="deck_1_c">
+        <pose>0 0 1.315 0 0 0</pose>
+        <geometry><box><size>0.96 1.16 0.03</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="beam_1_x-1">
+        <pose>-0.46 0 1.285 0 0 0</pose>
+        <geometry><box><size>0.08 1.2 0.09</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="beam_1_x-1_c">
+        <pose>-0.46 0 1.285 0 0 0</pose>
+        <geometry><box><size>0.08 1.2 0.09</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="beam_1_x1">
+        <pose>0.46 0 1.285 0 0 0</pose>
+        <geometry><box><size>0.08 1.2 0.09</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="beam_1_x1_c">
+        <pose>0.46 0 1.285 0 0 0</pose>
+        <geometry><box><size>0.08 1.2 0.09</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="beam_1_y-1">
+        <pose>0 -0.56 1.285 0 0 0</pose>
+        <geometry><box><size>1 0.08 0.09</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="beam_1_y-1_c">
+        <pose>0 -0.56 1.285 0 0 0</pose>
+        <geometry><box><size>1 0.08 0.09</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="beam_1_y1">
+        <pose>0 0.56 1.285 0 0 0</pose>
+        <geometry><box><size>1 0.08 0.09</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="beam_1_y1_c">
+        <pose>0 0.56 1.285 0 0 0</pose>
+        <geometry><box><size>1 0.08 0.09</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="lip_1">
+        <pose>0.48 0 1.34 0 0 0</pose>
+        <geometry><box><size>0.02 1.16 0.02</size></box></geometry>
+        <material><ambient>0.38 0.4 0.43 1</ambient><diffuse>0.38 0.4 0.43 1</diffuse><specular>0.2 0.2 0.2 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="lip_1_c">
+        <pose>0.48 0 1.34 0 0 0</pose>
+        <geometry><box><size>0.02 1.16 0.02</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="deck_2">
+        <pose>0 0 2.215 0 0 0</pose>
+        <geometry><box><size>0.96 1.16 0.03</size></box></geometry>
+        <material><ambient>0.55 0.57 0.6 1</ambient><diffuse>0.55 0.57 0.6 1</diffuse><specular>0.3 0.3 0.3 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="deck_2_c">
+        <pose>0 0 2.215 0 0 0</pose>
+        <geometry><box><size>0.96 1.16 0.03</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="beam_2_x-1">
+        <pose>-0.46 0 2.185 0 0 0</pose>
+        <geometry><box><size>0.08 1.2 0.09</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="beam_2_x-1_c">
+        <pose>-0.46 0 2.185 0 0 0</pose>
+        <geometry><box><size>0.08 1.2 0.09</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="beam_2_x1">
+        <pose>0.46 0 2.185 0 0 0</pose>
+        <geometry><box><size>0.08 1.2 0.09</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="beam_2_x1_c">
+        <pose>0.46 0 2.185 0 0 0</pose>
+        <geometry><box><size>0.08 1.2 0.09</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="beam_2_y-1">
+        <pose>0 -0.56 2.185 0 0 0</pose>
+        <geometry><box><size>1 0.08 0.09</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="beam_2_y-1_c">
+        <pose>0 -0.56 2.185 0 0 0</pose>
+        <geometry><box><size>1 0.08 0.09</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="beam_2_y1">
+        <pose>0 0.56 2.185 0 0 0</pose>
+        <geometry><box><size>1 0.08 0.09</size></box></geometry>
+        <material><ambient>0.3 0.32 0.35 1</ambient><diffuse>0.3 0.32 0.35 1</diffuse><specular>0.25 0.25 0.25 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="beam_2_y1_c">
+        <pose>0 0.56 2.185 0 0 0</pose>
+        <geometry><box><size>1 0.08 0.09</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="lip_2">
+        <pose>0.48 0 2.24 0 0 0</pose>
+        <geometry><box><size>0.02 1.16 0.02</size></box></geometry>
+        <material><ambient>0.38 0.4 0.43 1</ambient><diffuse>0.38 0.4 0.43 1</diffuse><specular>0.2 0.2 0.2 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <collision name="lip_2_c">
+        <pose>0.48 0 2.24 0 0 0</pose>
+        <geometry><box><size>0.02 1.16 0.02</size></box></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+      <visual name="foot_-1_-1">
+        <pose>-0.46 -0.56 0.005 0 0 0</pose>
+        <geometry><box><size>0.12 0.12 0.01</size></box></geometry>
+        <material><ambient>0.38 0.4 0.43 1</ambient><diffuse>0.38 0.4 0.43 1</diffuse><specular>0.2 0.2 0.2 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="foot_-1_1">
+        <pose>-0.46 0.56 0.005 0 0 0</pose>
+        <geometry><box><size>0.12 0.12 0.01</size></box></geometry>
+        <material><ambient>0.38 0.4 0.43 1</ambient><diffuse>0.38 0.4 0.43 1</diffuse><specular>0.2 0.2 0.2 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="foot_1_-1">
+        <pose>0.46 -0.56 0.005 0 0 0</pose>
+        <geometry><box><size>0.12 0.12 0.01</size></box></geometry>
+        <material><ambient>0.38 0.4 0.43 1</ambient><diffuse>0.38 0.4 0.43 1</diffuse><specular>0.2 0.2 0.2 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+      <visual name="foot_1_1">
+        <pose>0.46 0.56 0.005 0 0 0</pose>
+        <geometry><box><size>0.12 0.12 0.01</size></box></geometry>
+        <material><ambient>0.38 0.4 0.43 1</ambient><diffuse>0.38 0.4 0.43 1</diffuse><specular>0.2 0.2 0.2 1</specular><emissive>0 0 0 1</emissive></material>
+      </visual>
+    </link>
+  </model>
+</sdf>
