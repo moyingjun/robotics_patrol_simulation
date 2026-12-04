@@ -14,6 +14,8 @@
 
 ## 按业务找源码
 
+从 [代码索引与答辩展示](docs/CODE_INDEX.md) 可以直接打开各模块的入口文件，查看对应的实现和讲解重点。
+
 `frontend/` 存放网页、静态资源和导览，`backend/` 存放工作台 API、轮次管理、台账和归档入口。`modules/` 存放 ROS 2、Gazebo、导航、巡检、识别和报告等业务实现。前后端继续通过既有 HTTP API 连接，由同一启动入口运行。
 
 Windows 双击 `start_demo.cmd`，Linux 或 WSL 从仓库根目录执行 `python3 -B serve_session.py qr`。浏览器打开本机 8944 端口。详细依赖和启动方式见 [安装说明](INSTALL.md)。
