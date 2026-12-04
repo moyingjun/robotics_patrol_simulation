@@ -231,6 +231,23 @@ class PatrolDriver(RosDriver):
                              "alternate": "AISLE_SIDE"}
         return alternates
 
+    def aisle_recovery_goal(self, home):
+        # This warehouse has a centre aisle parallel to the map X axis.
+        state = c2.read_state(self.run)
+        if not self.navigation_idle(state):
+            return None
+        pose = state["pose"]
+        x, y = pose.get("x"), pose.get("y")
+        if not all(type(v) in (int, float) and math.isfinite(v) for v in (x, y)):
+            return None
+        hx, hy = home["map"]
+        dx = max(-.65, min(.65, hx - x))
+        dy = max(-.30, min(.30, hy - y))
+        if math.hypot(dx, dy) < .35:
+            return None
+        return {"name": "AISLE_RECOVERY", "map": [x + dx, y + dy],
+                "yaw": math.atan2(dy, dx), "max_plan_length_m": 1.25}
+
     def plan(self, target):
         if self.first_plan is not None:
             plan, self.first_plan = self.first_plan, None
@@ -316,6 +333,13 @@ class PatrolDriver(RosDriver):
             return manager.NavOutcome(paused=True)
         if plan is None:
             return manager.NavOutcome(paused=True)
+        max_length = goal.get("max_plan_length_m")
+        if max_length is not None:
+            length = plan.get("length_m")
+            if type(length) not in (int, float) or not 0 < length <= max_length:
+                c2.write_json(path, {"to": name, "plan": plan, "ok": False,
+                                     "error": "AISLE_PATH_TOO_LONG"})
+                return manager.NavOutcome(rejected=True, detail={"reason": "AISLE_PATH_TOO_LONG"})
         if not self.navigation_idle(c2.read_state(self.run)):
             return manager.NavOutcome(rejected=True, detail={"reason": "EXECUTOR_NOT_IDLE"})
         try:

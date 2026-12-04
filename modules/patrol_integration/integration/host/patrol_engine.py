@@ -260,6 +260,20 @@ class RecoveryPatrolEngine(ObservationTolerantEngine):
         if attempt > len(targets):
             return manager.NavOutcome(detail={"reason": "NO_ALTERNATE_OBSERVATION_POSE"})
         target = targets[attempt - 1]
+        fault = self.stations_state[name].get("last_fault") or {}
+        if attempt == 2 and fault.get("reason") in {
+                "STALLED_STATIONARY", "STALLED_NO_DISPLACEMENT", "COLLISION_MONITOR_STOP",
+                "NAV_ABORTED"}:
+            nearby = self.driver.aisle_recovery_goal(self.home)
+            if nearby:
+                self._journal("NAV_RECOVERY", station=name, attempt=attempt,
+                              strategy="NEARBY_AISLE", target=nearby["map"])
+                transit = self.driver.navigate(nearby, watch=self.watch, timeout_s=18,
+                                               obstacle_retry=False)
+                self._journal("NAV_NEARBY_LEG", station=name, attempt=attempt,
+                              ok=bool(transit.ok), reason=None if transit.ok else transit.reason())
+                if transit.stopped or transit.paused:
+                    return transit
         if via_home and attempt == self.policy.nav.via_home_from_attempt:
             # Change the starting pose once before retrying the original observation point.
             home = {"name": "HOME", "map": self.home["map"], "yaw": self.home.get("yaw")}
@@ -275,7 +289,6 @@ class RecoveryPatrolEngine(ObservationTolerantEngine):
                 if transit.ok:
                     target = goal
         if attempt > 1:
-            fault = self.stations_state[name].get("last_fault") or {}
             self._journal("NAV_RECOVERY", station=name, attempt=attempt,
                           reason=fault.get("reason"), strategy=target.get("alternate", "REPLAN"),
                           target=target["map"])
