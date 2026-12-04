@@ -11,6 +11,7 @@ def main(archive, run_id, out):
         from evidence import emit
         archive = Path(archive).resolve()
         record = json.loads((archive / "launcher_result.json").read_text(encoding="utf-8"))
+        # 先核对归档目录、运行编号和启动器终态，避免报告串轮。
         if (archive.name != run_id or record.get("run_id") != run_id
                 or Path(record["dest"]).resolve() != archive
                 or record.get("state") not in {"FINISHED", "FAILED"}):
@@ -21,6 +22,7 @@ def main(archive, run_id, out):
         return 0
     except Exception as error:
         print(f"巡检报告生成失败：{error}", file=sys.stderr, flush=True)
+        # 报告写出失败时，仅在已确认归档归属的目录内生成兜底简报。
         if verified:
             try:
                 fallback(archive, error)

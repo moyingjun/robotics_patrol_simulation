@@ -10,7 +10,8 @@
 [data-observation-status="EMPTY"] { --slot-bg: #dce2e6; --slot-fg: #273747; --slot-edge: #687883; }
 [data-observation-status="UNOBSERVED"] { --slot-bg: #edf1f4; --slot-fg: #344556; --slot-edge: #657480; }
 [data-observation-status="PENDING"] { --slot-bg: #f6bd51; --slot-fg: #3d2600; --slot-edge: #8e5600; }
-[data-observation-status="REVIEW_REQUIRED"] { --slot-bg: #d85836; --slot-fg: #fff; --slot-edge: #8f2e1b; }
+[data-observation-status="ANOMALY"] { --slot-bg: #c52e35; --slot-fg: #fff; --slot-edge: #7d171d; }
+[data-observation-status="REVIEW_REQUIRED"] { --slot-bg: #f6c744; --slot-fg: #3d2600; --slot-edge: #895a00; }
 .observed-marker > rect:not(.slot-payload-swatch) { fill: var(--slot-bg, #aebbc7); stroke: var(--slot-edge, #657480); stroke-width: .23; }
 .observed-marker[data-observation-status="UNOBSERVED"] > rect { stroke-dasharray: .55 .4; }
 .observed-marker:is(:hover,:focus,.is-selected) > rect:not(.slot-payload-swatch) { stroke: #0876c3; stroke-width: .5; }

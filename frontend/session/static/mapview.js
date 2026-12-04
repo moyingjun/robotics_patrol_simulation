@@ -1002,7 +1002,7 @@ export class MapView {
       const checked = Boolean(slot.checked);
       const status = slot.observationStatus;
       const label = { OCCUPIED: "有货", EMPTY: "空置", UNOBSERVED: "未观察",
-        FAILED: "观察失败", PENDING: "待确认", REVIEW_REQUIRED: "识别异常或待复核", UNAVAILABLE: "观测数据不可用" }[status];
+        FAILED: "观察失败", PENDING: "待确认", ANOMALY: "已确认异常", REVIEW_REQUIRED: "待复核", UNAVAILABLE: "观测数据不可用" }[status];
       const stateClass = status ? "observed-marker" : checked
         ? { OCCUPIED: "is-occupied", EMPTY: "is-empty", UNKNOWN: "is-unknown" }[slot.state] ?? "is-unknown"
         : "is-unchecked";

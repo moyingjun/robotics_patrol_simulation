@@ -2,6 +2,17 @@
 
 运行演示从仓库根目录的 [start_demo.cmd](../start_demo.cmd) 开始。代码按实际运行职责存放，下面的链接直接打开原文件。
 
+## 答辩速览
+
+| 模块 | 一句话 | 展示入口 |
+| --- | --- | --- |
+| 启动与换轮 | 旧轮归档并停稳，新轮通过预检才允许巡检。 | [round_session.py](../backend/round_session.py) |
+| 导航与巡检 | Nav2 把机器人带到观察位，任务层处理补拍、跳站与返航。 | [patrol_worker.py](../modules/patrol_integration/integration/host/patrol_worker.py) |
+| 场景与识别 | 编辑下一轮摆放，相机用单 ArUco 和实际箱体颜色核验货箱。 | [round_stock.py](../modules/warehouse_scenarios/round_stock.py)、[warehouse_identity.py](../modules/warehouse_scenarios/warehouse_identity.py) |
+| 报告与历史 | 每轮保留独立报告，写明货位结论、HOME 和停稳情况。 | [acceptance_brief.py](../modules/patrol_integration/integration/host/acceptance_brief.py) |
+
+现场就讲一个例子：把蓝色 BIN-102 换到另一个货位，下一轮报告判为错放。下面的详细入口留给老师追问时查阅。
+
 ## 01 启动、工作台和轮次
 
 | 打开文件 | 看哪里 | 讲什么 |

@@ -89,6 +89,7 @@ controller_server:
       xy_goal_tolerance: 0.25
       yaw_goal_tolerance: 0.07
     FollowPath:
+      # 局部控制器根据机器人状态预测短时轨迹，并更新速度指令。
       plugin: nav2_mppi_controller::MPPIController
       time_steps: 56
       model_dt: 0.05
@@ -101,7 +102,7 @@ controller_server:
       vx_std: 0.2
       vy_std: 0.2
       wz_std: 0.4
-      vx_max: 0.40                     # W2.45: plugin limit is 0.46 (W2.43-C); 13% headroom
+      vx_max: 0.44                     # The simulated drive plugin caps linear speed at 0.46 m/s.
       vx_min: -0.35
       vy_max: 0.5
       wz_max: 1.9
@@ -273,6 +274,7 @@ planner_server:
     GridBased:
       plugin: nav2_navfn_planner::NavfnPlanner
       tolerance: 0.5
+      # NavFn 在全局代价地图上使用 Dijkstra 扩展。
       use_astar: false
       allow_unknown: true
 smoother_server:
@@ -355,7 +357,7 @@ velocity_smoother:
     scale_velocities: false
     feedback: OPEN_LOOP
     max_velocity:
-    - 0.40                            # W2.45: matches FollowPath vx_max
+    - 0.44                            # Match FollowPath vx_max.
     - 0.0
     - 1.9                             # = DiffDrive max_angular_velocity
     min_velocity:

@@ -30,6 +30,7 @@ def archived_ledger(archive, task):
     return ledger(archive, task)
 
 
+# 已经归档的轮次从独立目录读取，活动数据只针对当前运行查询。
 def archive_for(rid, state):
     if not RUN.fullmatch(rid):
         return None
@@ -76,6 +77,7 @@ def history(state):
     return records
 
 
+# 会话和历史接口由工作台后端处理，巡检与遥测请求沿用本地仿真网关。
 class Handler(Proxy):
     def reply(self, data, code=200):
         self.respond(json.dumps(data, ensure_ascii=False).encode(), code, "application/json; charset=utf-8")

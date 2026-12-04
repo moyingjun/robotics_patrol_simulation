@@ -205,6 +205,7 @@ function showHistory(records) {
   }
 }
 
+// 换轮请求带当前 round_id。按钮防连点，后端仍核对轮次和任务终态。
 next.onclick = async () => {
   if (pending || !view) return;
   if (!seed.hidden && !seed.reportValidity()) return;
@@ -239,6 +240,7 @@ async function refresh() {
   try {
     view = await request("/api/round/session");
     if (embedded && !pageRun && view.state === "READY") pageRun = view.run_id;
+    // 等新 run_id 已通过预检再刷新页面，地图和相机随新运行重新绑定。
     if (view.state === "READY" && (!embedded || (pageRun && pageRun !== view.run_id))) {
       location.reload();
       return;
@@ -261,6 +263,7 @@ async function refresh() {
       lastHistory = Date.now();
       const rounds = await request("/api/round/history");
       showHistory(rounds);
+      // 简报只绑定当前轮次的任务，其他轮次仍能从历史列表展开。
       const latest = rounds.find(round => round.run_id === view.run_id)?.tasks[0];
       const patrol = liveStatus?.patrol;
       const ended = Boolean(latest && liveStatus?.run_id === view.run_id && patrol?.task_id === latest.task_id

@@ -36,6 +36,7 @@ def write(path, content):
     temporary.replace(path)
 
 
+# 简报按观测证据和异常标记分组，保留未观测与待复核的差别。
 def category(row):
     check = row.get("verification_w268") or {}
     flags = set(check.get("flags", ()))

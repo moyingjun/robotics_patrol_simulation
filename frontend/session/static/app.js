@@ -39,11 +39,11 @@ const STATE_TEXT = {
 // ledger both render this one snapshot; the old inventory is never used as a
 // substitute when the contract is missing or stale.
 const SLOT_STATUS_TEXT = {
-  REVIEW_REQUIRED: "需复核", OCCUPIED: "有货", EMPTY: "空置",
+  ANOMALY: "异常", REVIEW_REQUIRED: "待复核", OCCUPIED: "有货", EMPTY: "空置",
   PENDING: "待确认", UNOBSERVED: "未观察",
 };
 const SLOT_STATUS_CLASS = {
-  REVIEW_REQUIRED: "is-status-review-required", OCCUPIED: "is-status-occupied",
+  ANOMALY: "is-status-anomaly", REVIEW_REQUIRED: "is-status-review-required", OCCUPIED: "is-status-occupied",
   EMPTY: "is-status-empty", PENDING: "is-status-pending",
   UNOBSERVED: "is-status-unobserved",
 };
@@ -313,7 +313,7 @@ function slotMapLegend() {
   const statusTitle = document.createElement("b");
   statusTitle.textContent = "货位状态";
   status.append(statusTitle);
-  for (const [value, label] of Object.entries({UNOBSERVED: "未观测", EMPTY: "确认空置", FAILED: "观察失败或受阻跳过", OCCUPIED: "正常有货", REVIEW_REQUIRED: "识别异常或待复核"})) {
+  for (const [value, label] of Object.entries({UNOBSERVED: "未观测", EMPTY: "确认空置", FAILED: "观察失败或受阻跳过", OCCUPIED: "正常有货", ANOMALY: "已确认异常", REVIEW_REQUIRED: "待复核"})) {
     const item = document.createElement("span");
     item.dataset.observationStatus = value;
     item.textContent = label;
@@ -1013,6 +1013,16 @@ async function loadContext() {
   }
 }
 
+function slotDisplayStatus(record, verification) {
+  const status = record && SLOT_STATUS_TEXT[record.status] ? record.status : "UNOBSERVED";
+  if (["OCCUPIED", "REVIEW_REQUIRED", "PENDING"].includes(status)) {
+    const flags = verification?.flags || [];
+    if (flags.some((flag) => ["WRONG_COLOR", "WRONG_SLOT", "WRONG_RACK"].includes(flag))) return "ANOMALY";
+    if (status === "PENDING" || flags.length) return "REVIEW_REQUIRED";
+  }
+  return status;
+}
+
 function slotRows() {
   // The frozen snapshot is the only source of slot state.  The legacy
   // status.inventory is deliberately not read here: missing contract data is
@@ -1030,10 +1040,7 @@ function slotRows() {
     const inventory = state.status?.inventory;
     const verification = snap && inventory?.task_id === snap.task_id && inventory?.run_id === snap.run_id
       ? inventory.slots?.find((row) => row.slot_id === slot.slot_id)?.verification_w268 : null;
-    let status = record && SLOT_STATUS_TEXT[record.status] ? record.status : "UNOBSERVED";
-    if (status === "PENDING" || (status === "OCCUPIED" && verification?.flags?.length)) {
-      status = "REVIEW_REQUIRED";
-    }
+    const status = slotDisplayStatus(record, verification);
     return {
       slotId: slot.slot_id,
       rackId: slot.rack_id,
@@ -1294,7 +1301,7 @@ function renderSlotDetail() {
   const goods = inventory?.task_id === snap.task_id && inventory?.run_id === snap.run_id
     ? inventory.slots?.find((slot) => slot.slot_id === slotId) : null;
   const checked = goods?.verification_w268;
-  const status = record && SLOT_STATUS_TEXT[record.status] ? record.status : "UNOBSERVED";
+  const status = slotDisplayStatus(record, checked);
   const photo = validSlotPhoto(record, snap);
   const origin = evidenceOrigin(state.status);
   const signature = JSON.stringify([snap.run_id, snap.task_id, origin, slotId, record, checked, photo?.capture_id]);

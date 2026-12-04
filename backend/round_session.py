@@ -153,6 +153,7 @@ class Session:
         metadata = read(EVIDENCE / "rounds" / f"{rid}.json")
         if metadata.get("run_id") == rid:
             write(archive / "round.json", json.dumps(metadata, ensure_ascii=False, indent=2) + "\n")
+        # 进程退出后还要验证同一运行的停稳、控制锁释放和资源清理回执。
         if not clean_receipt(stop, rid):
             raise RuntimeError(f"旧运行安全收栈未确认（{stop.get('stop_phase') or '缺少 STOP 回执'}）")
         report = STACK / "reports" / rid / "report_zh.md"
@@ -172,6 +173,7 @@ class Session:
         write(directory / f"{rid}.json", json.dumps(metadata, ensure_ascii=False))
 
     def start_round(self, scene, seed, edit=None):
+        # 保留旧运行编号，轮询时才能区分新启动器写出的身份和旧回执。
         self.previous_run = read(CURRENT).get("run_id")
         self.publish("STARTING", "正在加载场景并初始化定位、导航和相机",
                      round_id=uuid4().hex, run_id=None, scene=scene, seed=seed, recovery_allowed=False)
@@ -208,6 +210,7 @@ class Session:
                             and abs(pose["x_mm"]) <= 200 and abs(pose["y_mm"]) <= 200)
                     camera_fresh = any(row.get("check") == "camera" and row.get("state") == "PASS"
                                        for row in gate.get("checks", []))
+                    # 状态和预检必须同时属于这次运行。HOME、相机和全部门槛通过后才开放巡检。
                     if (gate.get("run_id") == status.get("run_id") == rid
                             and status.get("source") == "LIVE" and camera_fresh
                             and gate.get("status") == "READY" and not failed_checks and home
@@ -225,6 +228,7 @@ class Session:
         self.close_round()
 
     def rotate(self, scene, seed=None, edit=None):
+        # 旧轮收尾与新轮启动持有同一把操作锁，避免重复请求并发启动。
         with self.operation:
             self.rotate_locked(scene, seed, edit)
 
@@ -242,6 +246,7 @@ class Session:
             self.publish("STOPPING", f"{error}。正在安全收栈")
             try:
                 self.close_round()
+                # 只有失败的运行也完成安全收尾，工作台才允许重新尝试换轮。
                 self.publish("FAILED", str(error), recovery_allowed=True)
             except (OSError, RuntimeError, subprocess.TimeoutExpired) as close_error:
                 self.publish("FAILED", f"{error}。{close_error}", recovery_allowed=False)

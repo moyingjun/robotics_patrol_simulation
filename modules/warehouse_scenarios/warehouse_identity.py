@@ -24,6 +24,7 @@ def category_color(crop):
     if crop.size < 60:
         return None, 0.0
     h, s, v = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV).reshape(-1, 3).T
+    # 按整个采样区计算各色比例。低饱和或过暗像素不投票，背景占比过大时也难以达到 70%。
     votes = {name: float(((h >= low) & (h < high) & (s >= 65) & (v >= 40)).mean())
              for name, (low, high) in RANGES.items()}
     best = max(votes, key=votes.get)
@@ -38,12 +39,14 @@ def crop_at(image, cx, cy, dx, dy):
 
 
 def box_color(image, x, y, scale, width=.55, marker_size=.24):
+    # 用码和箱体的尺寸在码两侧定位采样区，尽量避开黑白码板以及箱体外的货架。
     inner = (marker_size + .112) / 2
     outer = width / 2
     center = (inner + outer) / 2
     half_width = (outer - inner) * .24
     samples = [category_color(crop_at(image, x + sign*center*scale, y,
                                       half_width*scale, .043*scale)) for sign in (-1, 1)]
+    # 单侧有可靠颜色时可用。两侧都未达阈值或结论冲突时留待复核。
     known = {color for color, _ in samples if color}
     if len(known) != 1:
         return None, 0.0
@@ -57,6 +60,7 @@ def annotate_frames(frames, raw, directory):
     indices = sorted(set(np.linspace(0, len(raw)-1, min(6, len(raw)), dtype=int)))
     for index in indices:
         item = raw[index]
+        # 把存档照片配到时间最接近的识别帧，避免用错另一张图上的码位置。
         frame = min(frames, key=lambda row: abs(row["sim_stamp"] - item["image_stamp_sim"]))
         if abs(frame["sim_stamp"] - item["image_stamp_sim"]) > .12 or "labels_w268" in frame:
             continue
@@ -112,6 +116,7 @@ def verify(inventory, windows):
         codes = Counter(code for row in rows for code in identities(row))
         code = codes.most_common(1)[0][0] if codes else (None if legacy else slot.get("object_id"))
         counts = Counter(row["color"] for row in rows if row["color"])
+        # 多帧的有效颜色结论需要一致。只要出现冲突，就保留颜色待确认。
         color = counts.most_common(1)[0][0] if counts and len(counts) == 1 else None
         score = max((r["color_confidence"] for r in rows if r["color"] == color and color), default=0.0)
         info = CATALOG["bins"].get(code)
@@ -132,6 +137,7 @@ def verify(inventory, windows):
                        "received_at": CATALOG["received_at"], "current_slot": slot_id}
             if len(by_identity[code]) > 1:
                 flags.append("DUPLICATE_QR" if legacy else "DUPLICATE_MARKER")
+            # 货位和颜色是两项独立核验，同色货箱放错格也会被记录。
             if rack["rack_id"] != expected["rack_id"]:
                 flags.append("WRONG_RACK")
             elif slot_id != info["home"]:

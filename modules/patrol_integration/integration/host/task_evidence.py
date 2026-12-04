@@ -106,6 +106,7 @@ class RecordTail:
 
 def select_window(rows, station, slots, start, end):
     """Keep the established image-time TF, pose and slot acceptance bounds."""
+    # 用图像时刻的 TF、位置、朝向和时间窗筛帧，避免移动途中观察混入站点结果。
     frames, stamps = [], set()
     finite = lambda value: type(value) in (int, float) and math.isfinite(value)
     try:
@@ -148,6 +149,7 @@ def bind_inventory(run, task_id, mode, inventory, windows, target_slots):
         "recognition_method": "ArUco markers with image-time TF and slot attribution",
         "target_slots": sorted(set(target_slots)),
         "evidence_path": str((root / "patrol/accepted_frames.jsonl").relative_to(run))})
+    # 只按已接收的图像证据记录观察站归属。
     observed_stations = {}
     for name, frames in windows.items():
         for frame in frames:

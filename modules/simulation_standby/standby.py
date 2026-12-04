@@ -116,6 +116,7 @@ class Acceptance:
             sleep(0.09)
         raise TimeoutError(label)
 
+    # 准备本轮场景和模型，启动 Gazebo、桥接与导航进程，交给上层做运行预检。
     def bringup(self):
         if self.meta["net"] == self.outside_net:
             raise RuntimeError("isolated network is required")

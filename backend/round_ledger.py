@@ -14,6 +14,7 @@ def _windows(root):
         return []
 
 
+# 台账从指定任务的观测窗与库存文件组装，证据查询按运行和任务隔离。
 def ledger(archive, task):
     root = archive / "tasks" / task
     inventory = read(root / "inventory.json")

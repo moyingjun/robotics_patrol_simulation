@@ -213,7 +213,9 @@ cleanup(){
     elif [ "$rc" -eq 0 ]; then
         rc=1
     fi
+    # 先记录启动器终态，再交接报告。Collector 依据该回执核对运行归属。
     write_current "$state" "$rc" || { [ "$rc" -ne 0 ] || rc=1; }
+    # 如果任务 worker 已退出，先从归档补写可能缺失的任务级简报。
     if ! (cd -- "$W26725_SOURCE_ROOT" && python3 -B -m backend.archive_task_fallback "$dest"); then
         echo "中断任务简报补写失败 run=$rid" >&2
     fi

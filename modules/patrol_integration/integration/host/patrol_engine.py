@@ -234,6 +234,7 @@ def station_notes(stations_state, gate_by_station=None):
     return notes
 
 
+# 任务层决定观察站顺序、有限重试和返航。路径规划和速度计算交给 Nav2。
 class RecoveryPatrolEngine(ObservationTolerantEngine):
     """Bounded recovery for the live patrol adapter."""
 
@@ -259,6 +260,20 @@ class RecoveryPatrolEngine(ObservationTolerantEngine):
         if attempt > len(targets):
             return manager.NavOutcome(detail={"reason": "NO_ALTERNATE_OBSERVATION_POSE"})
         target = targets[attempt - 1]
+        if via_home and attempt == self.policy.nav.via_home_from_attempt:
+            # Change the starting pose once before retrying the original observation point.
+            home = {"name": "HOME", "map": self.home["map"], "yaw": self.home.get("yaw")}
+            if not self.driver._at_station((*home["map"], home["yaw"])):
+                self._journal("NAV_RECOVERY", station=name, attempt=attempt,
+                              strategy="VIA_HOME", target=home["map"])
+                transit = self.driver.navigate(home, watch=self.watch, timeout_s=50,
+                                               via_home=True, obstacle_retry=False)
+                self._journal("NAV_VIA_HOME_LEG", station=name, attempt=attempt,
+                              ok=bool(transit.ok), reason=None if transit.ok else transit.reason())
+                if transit.stopped or transit.paused:
+                    return transit
+                if transit.ok:
+                    target = goal
         if attempt > 1:
             fault = self.stations_state[name].get("last_fault") or {}
             self._journal("NAV_RECOVERY", station=name, attempt=attempt,

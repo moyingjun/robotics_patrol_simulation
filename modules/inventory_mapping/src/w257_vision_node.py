@@ -350,10 +350,11 @@ class Vision256(Node):
                f"dets={result['counts']['detections']} assigned={result['counts']['assigned']}"
                f" markers={result['counts']['markers']} decidable={result['counts']['decidable']}"]
         annotated = draw_w257(bgr, result, hud)
-        ok, enc = cv2.imencode('.jpg', annotated, [cv2.IMWRITE_JPEG_QUALITY, 85])
+        # Encode once at the existing archive quality and reuse the bytes for HTTP.
+        ok, enc = cv2.imencode('.jpg', annotated, [cv2.IMWRITE_JPEG_QUALITY, 95])
         jpeg = enc.tobytes() if ok else None
         if jpeg:
-            cv2.imwrite(str(self.frames_dir / f'{self.seq:06d}.jpg'), annotated)
+            (self.frames_dir / f'{self.seq:06d}.jpg').write_bytes(jpeg)
         if self.seq == 1:
             cv2.imwrite(str(self.frames_dir / 'first_raw.jpg'), bgr)
         with self.lock:
@@ -465,6 +466,9 @@ def make_handler(node, map_png):
 
 
 def main():
+    # The camera pipeline already runs in its own worker. Keep OpenCV from
+    # competing for every WSL CPU on each frame.
+    cv2.setNumThreads(2)
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
     ap.add_argument('--topic', default='/inspection/camera/image')

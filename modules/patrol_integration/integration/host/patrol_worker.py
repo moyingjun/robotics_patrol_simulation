@@ -544,6 +544,7 @@ class PatrolDriver(RosDriver):
         auxiliary = patrol / "backup"
         auxiliary.mkdir(exist_ok=True)
 
+        # 备用观察只重查未确认或颜色待复核的货位，已提交的观测继续保留。
         def unresolved():
             rows = read_json(self.evidence_root / "inventory.json", {}).get("slots", [])
             return [row["slot_id"] for row in rows if row["slot_id"] in station["slots"]
@@ -563,6 +564,7 @@ class PatrolDriver(RosDriver):
             label, yaw = alternate["alternate"], alternate["yaw"]
             target = {**alternate, "name": station["name"] + "_backup_" + label}
             before = self.leg_number
+            # 备用位使用独立超时，避免在一次补拍尝试里再次触发绕障重试。
             nav = self.navigate(target, timeout_s=30, obstacle_retry=False)
             for number in range(before + 1, self.leg_number + 1):
                 leg = patrol / f"leg_{number:02d}_{target['name']}.json"
@@ -837,7 +839,6 @@ class Worker:
             policy = manager.load_policy(W260 / "config/w260_manager.yaml")
             policy.faults.max_consecutive = len(self.engine_route["stations"]) + 1
             policy.nav.max_attempts = 4  # primary, replan, two existing observation poses
-            policy.nav.via_home_from_attempt = policy.nav.max_attempts + 1
             self.engine = patrol_engine.RecoveryPatrolEngine(
                 self.engine_route, self.driver.evidence_root, policy=policy, driver=self.driver,
                 home_approach=base_route()["stations"][0])
@@ -955,6 +956,7 @@ class Worker:
         finally:
             write_status(self.run, self.status)
 
+    # 收尾时保留可核验的停稳结果，便于与任务完成状态分别写入报告。
     def safety_closeout(self, confirmed_stop_required=False):
         deadline = monotonic() + 12
         while monotonic() < deadline:
