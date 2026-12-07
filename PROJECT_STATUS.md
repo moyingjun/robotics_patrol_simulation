@@ -19,4 +19,16 @@ W2.69.1 主动观测和 W2.69.2 可靠性收尾均为待集成候选。候选、
 - **W2.70 历史资产迁移阶段已收尾**：三批核心历史资产 **W2.67-17-B**（`6.617 GiB`）、**W2.68.2 single**（`9.647 GiB`）与 **W2.60 Patrol Manager**（`3.938 GiB`）全部完成 D 盘归档、独立恢复、管理员句柄核查（`HANDLE_VERIFIED`）与 C 盘源释放（`SOURCE_RELEASED`），累计实测回收 **`20.202 GiB`**，C 盘可用空间恢复至 **`30.644 GiB`**；13 项历史消费者全部收口。本地 `main` 与 `origin/main` 均为 `e17b792`，治理改动留在 `governance/w2.70` 工作树，Ubuntu WSL 离线回归 **47 / 47 PASS**。
 - **W2.71-01（P0+P1）与 W2.71-02（P2 首批）已完成**：W2.71-01 收敛 17 个零差异重复文件（净减 3,879 行 / 176.6 KB，17/17 shim 校验已补齐）；W2.71-02 完成 143 处 `sys.path` 全量 AST 盘点、确立仓库根命名空间包 ADR、清零 `backend/` 的 `sys.path` 修改、迁移首批 7 处导入点（含 `formal_preview_context.py` 动态加载）并建立 `tools/check_import_architecture.py` 增量棘轮门禁（`sys.path ≤ 139`、0 循环依赖）。Ubuntu WSL 全量离线回归 **54 / 54 PASS**。详见 [W2.71-02 报告](docs/governance/W2.71-02_IMPORT_ARCHITECTURE_REPORT.md)。
 - **W2.71-03 核心运行架构收敛已完成（治理阶段收官）**：锁定 **13 个核心业务模块**的唯一正式实现与调用链，正式启动链零历史候选目录依赖，32 个核心文件 SHA256 基线、选型报告、测试报告（54/54 WSL 离线回归 + 导入棘轮门禁 + 启停脚本语法全通过）与明确暂缓的非关键技术债清单详见 [docs/governance/W2.71-03/](docs/governance/W2.71-03/CORE_ARCHITECTURE.md)。
-- **下一阶段建议（回归产品功能交付）**：停止继续清理非关键技术债；待 CTO 审核 W2.70/W2.71 治理提交并授权后，优先从本文件顶部路线图第 1–2 项恢复产品功能开发：**① 按差异清单评审并集成 W2.69.2 可靠性收尾候选**（`activity`/`nearby_used` 快照、近旁恢复上限、F8 分类）；**② 授权启动 Gazebo 调查 A1 相机 `raw=0` 并完成 W2.69.2 专项仿真验收**。归档 ACL 与远端 CI 首跑可并行排期。
+## 2026-12-08：治理合入 `main`、W2.69.2 选择性集成与真实仿真验收
+
+- **第一步（治理成果固化与远端 CI）— PASS**：
+  - `governance/w2.70` 经全量 diff 审查后提交（`dd28195`）并快进合入 `main`；修复 SHA-256 仓库检出（`443d551`）与 `ubuntu-24.04` 离线依赖（`a398dd3`），GitHub Actions `Offline regression` 远端 CI 全绿通过（Run `47913445871`）。
+- **第二步（W2.69.2 选择性集成）— PASS（OFFLINE 83/83 + W2.60 30/30）**：
+  - 按唯一模块所有者选择性集成 F5 观察失败分类/锚点重定位/12+ 证据字段（`patrol_worker.py`、`w2691/*`、`w2692_anchor.py`）、F6 近旁恢复次数限制（`patrol_engine.py` `NEARBY_RECOVERY_LIMIT=2`）、F8 统一指标（`modules/reporting/host/w2692_metrics.py`）以及共享状态遥测 `activity` / `nearby_used`（`patrol_backend.py`，保留 `map_navigation_admission()`）。
+  - 定位并修复 A1 相机 `raw=0` 根因（图像时刻 TF 竞争）：新增 6 帧环形缓冲 + 有界墙钟等待 `_pose_map_wait()` + `raw_diag` 诊断计数（不放宽图像时刻 TF 精度）。
+  - 导入架构门禁 PASS（`sys_path_count=139/139`、`backend_sys_path_count=0`、0 循环依赖）；WSL 全量单测 **83 / 83 PASS**，`test_w260_offline.py` **30 / 30（138 checks）PASS**。
+- **第三步（真实 Gazebo / ROS 2 / Nav2 单实例仿真验收）— 3 轮有效实跑（0 残留进程）**：
+  - **Run 1（S6 + A1 `raw=0` 修复，`w26717b_20261207T204456_10895e69`）— LIVE PASS**：`obs_A1` 首轮 `frames=139` / `raw_saved=17` / `tf_miss=0`；`obs_A2` 遇障触发 `NEARBY_ESCAPE` → `STATION_NAVIGATION (attempt=2)` 期间 `PAUSE`（`pause_ready=True`）→ `RESUME` 后完成 `obs_A2` / `obs_B1`（均含备用观测）并返航 `HOME`，F8 结论 `COMPLETE`（`12/12` 货位判定）。
+  - **Run 2（备用观察窗 `STOP`，`w26717b_20261207T205150_9f4107a8`）— LIVE PASS**：`obs_A1` 首轮 `raw_saved=17` / `tf_miss=0`；`obs_A2` 切入 `BACKUP_OBSERVATION` 时触发 `STOP`，终态 `STOPPED`，回执 `termination_reason=STOPPED`，已得 `6/8` 货位证据无覆盖。
+  - **Run 3（持续遮挡备用边界，`w26717b_20261207T205826_e2e17a47`）— LIVE PARTIAL（预算边界与 F8 分类验证通过）**：`obs_A2` 主窗 0 标记 → 4 次备用尝试有界终止（`attempts=4`，新确认 `2/4`，2 仍未决，`termination_reason=NAV_UNREACHABLE`），F8 正确判为 `EVIDENCE_INCOMPLETE`（不把 `COMPLETED` 误报为巡检完整）。
+- **主动观测最终验收判定**：**有条件通过（READY FOR RELEASE WITH 2 RESIDUAL OFFLINE-ONLY EDGE CASES）**——核心主干（A1 `raw>0`、F5 分类/证据/备用补拍、S4 锚点重定位、S6 导航恢复 PAUSE/RESUME、备用观察 STOP、F8 诚实分类）全部具备 **LIVE** 证据；仅“所有到达备用位均 0 新增的纯 `NO_GAIN` 终态”与“同站连续 2 次以上停滞触发 `NAV_RECOVERY_EXHAUSTED`”目前为 **OFFLINE_VERIFIED**（已在 `test_w2692.py` 覆盖）。
