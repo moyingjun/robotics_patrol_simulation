@@ -41,5 +41,7 @@ jobs:
           bash -n modules/session_launch/run_integrated.sh
           bash -n stop_session.sh
           bash -n modules/session_launch/request_stop.sh
+      - name: Install offline test dependencies
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-opencv python3-numpy
       - name: Run offline unit tests
         run: python3 -B -m unittest discover
