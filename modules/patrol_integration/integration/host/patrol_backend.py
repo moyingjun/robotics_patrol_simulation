@@ -1283,6 +1283,10 @@ class Workbench(TaskWorkflow):
                 "state": status.get("state"),
                 "phase": status.get("engine_phase"),
                 "label": status.get("label"),
+                # W2.69.2: driver phase telemetry, so an operator (or a test)
+                # can see primary window / backup navigation / nearby escape.
+                "activity": status.get("activity") or {},
+                "nearby_used": status.get("nearby_used") or {},
                 "route": status.get("route") or [],
                 "stations": status.get("stations") or {},
                 "station_order": status.get("station_order") or [],

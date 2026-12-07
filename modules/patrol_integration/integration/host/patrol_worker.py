@@ -20,6 +20,7 @@ import socket
 import shutil
 import sys
 from uuid import uuid4
+from collections import deque
 from copy import deepcopy
 from task_evidence import RecordTail, select_window, task_root, bind_inventory, save_report, atomic_json
 from status_json import json_safe, on_station
@@ -44,6 +45,32 @@ W257 = ART / "inventory_mapping"
 W260 = ART / "mission_manager"
 C2 = ART / "navigation_operator/host"
 C3 = ART / "station_observation"
+_SCORER_SCENE = None   # lazily built SceneW257 for F5 viewpoint scoring
+
+
+class _ViewpointScene:
+    """Minimal adapter: w2691_viewpoints expects one scene object, while
+    SceneW257 splits camera/projection (module function + CoreW257) from the
+    slot visibility method.  Scoring only; no perception, no motion."""
+
+    def __init__(self, scene, core):
+        import w257_scene
+        self._scene = scene
+        self._core = core
+        self._camera_from_robot = w257_scene.camera_from_robot
+
+    def camera_from_robot(self, pose_xy_yaw, z=None):
+        return (self._camera_from_robot(pose_xy_yaw) if z is None
+                else self._camera_from_robot(pose_xy_yaw, z))
+
+    def slot_rois(self, cam):
+        return self._core.slot_rois(self._scene, cam)
+
+    def slot_visible_fraction(self, slot_id, cam):
+        return self._scene.slot_visible_fraction(slot_id, cam)
+
+    def visible_with_occluders(self, slot_id, cam, occluders):
+        return self._scene.visible_with_occluders(slot_id, cam, occluders)
 sys.path[:0] = [str(W260 / "src"), str(W257 / "src"), str(C2), str(C3), str(HERE)]
 if os.environ.get("W268_SCENE") in {"qr", "qr-anomaly", "qr-backup", "qr-random", "stock"}:
     sys.path.insert(0, str(ART / "warehouse_scenarios"))
@@ -145,6 +172,8 @@ class CameraNode(Node):
 
     def on_image(self, message):
         self.driver.latest_image = message
+        with self.driver._image_lock:
+            self.driver._recent_images.append(message)
 
     def stop_requested(self):
         return self.stop_event.is_set() or (self.run_dir / "control/stop_state.json").exists()
@@ -175,6 +204,66 @@ class PatrolDriver(RosDriver):
         self.observations = []
         self.records = RecordTail(self.run / "vision/records.jsonl")
         self.capture_thread = None
+        self._image_lock = threading.Lock()
+        self._recent_images = deque(maxlen=6)
+        # W2.69.2: what the driver is doing *now* — telemetry only, so an
+        # operator/test can time a STOP or PAUSE against a known phase.  It
+        # never gates motion.
+        self.activity = {"phase": "IDLE", "since_wall": monotonic()}
+
+    def set_activity(self, current, **extra):
+        # The positional name must not be `phase`: callers pass a `phase` kwarg
+        # of their own (the reacquire detail), and a duplicate keyword would
+        # raise TypeError mid-mission (live S4 retry, run ...023740).  The
+        # activity name is written last so a caller's `phase` cannot replace
+        # the phase the test/workbench triggers on.
+        self.activity = {**extra, "since_wall": monotonic(), "phase": current}
+
+    def _pose_map_wait(self, stamp, wait_wall_s=0.45):
+        """Wait bounded wall time for image-time TF (same pattern as w257_vision_node)."""
+        deadline = monotonic() + wait_wall_s
+        while True:
+            pose = self._pose_map(stamp=stamp, timeout=0.05)
+            if pose:
+                return pose
+            if monotonic() >= deadline or self.node.stop_requested():
+                return None
+            sleep(0.05)
+
+    def _save_raw_message(self, station, index, message):
+        """Save a specific already-selected Image message with exact image-time TF."""
+        if message is None:
+            return None, "no_image"
+        stamp_s = message.header.stamp.sec + message.header.stamp.nanosec * 1e-9
+        if stamp_s <= self._last_raw_stamp:
+            return None, "duplicate_stamp"
+        pose = self._pose_map_wait(message.header.stamp, wait_wall_s=0.45)
+        if not pose:
+            return None, "tf_miss"
+        try:
+            from w260_patrol_node import decode_image
+            import cv2
+            bgr = decode_image(message)
+        except Exception:
+            return None, "decode_err"
+        self._last_raw_stamp = stamp_s
+        raw_dir = self.node.run_dir / "patrol" / "raw"
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        fname = "%s_%03d.jpg" % (station, index)
+        cv2.imwrite(str(raw_dir / fname), bgr, [cv2.IMWRITE_JPEG_QUALITY, 92])
+        rec = {"file": fname, "station": station,
+               "image_stamp_sim": round(stamp_s, 4),
+               "tf_map_at_image_stamp": pose,
+               "tf_age_sim_s": round(self.now() - stamp_s, 3)}
+        with open(raw_dir / "meta.jsonl", "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        if self.evidence_root != self.run:
+            folder = self.evidence_root / "patrol/raw"
+            folder.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(self.run / "patrol/raw" / rec["file"], folder / rec["file"])
+            with (folder / "meta.jsonl").open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        return rec, "saved"
 
     def _save_raw(self, station, index):
         saved = super()._save_raw(station, index)
@@ -231,7 +320,109 @@ class PatrolDriver(RosDriver):
                              "alternate": "AISLE_SIDE"}
         return alternates
 
-    def aisle_recovery_goal(self, home):
+    def _recovery_costmap(self):
+        """Read the live global costmap the telemetry bridge already writes.
+
+        W2.69.1 F6: the baseline picked the retreat with no costmap query at
+        all.  The C6 bridge streams `telemetry/costmap_global.json` into the
+        run directory every cycle (the worker is inside the launcher's private
+        net namespace, so the run file is the reliable source — no HTTP).
+        Returns None if the file is missing, stale, or unreadable; the caller
+        then falls back to the baseline clamp, never to an invented grid.
+        """
+        try:
+            import base64
+            path = self.run / "telemetry/costmap_global.json"
+            document = json.loads(path.read_text(encoding="utf-8"))
+            age = document.get("data_age_ms")
+            if age is not None and age > 3000:
+                return None
+            raw = base64.b64decode(document["cells_b64"])
+            width, height = int(document["width"]), int(document["height"])
+            if width <= 0 or height <= 0 or len(raw) != width * height:
+                return None
+            cells = [[raw[j * width + i] for i in range(width)]
+                     for j in range(height)]
+            static_free = [[cells[j][i] < 253 for i in range(width)]
+                           for j in range(height)]
+            cost_cells = {(i, j): value for j, row in enumerate(cells)
+                          for i, value in enumerate(row) if value}
+            grid = {"resolution": float(document["resolution_m"]),
+                    "origin_x": float(document["origin"][0]),
+                    "origin_y": float(document["origin"][1]),
+                    "width": width, "height": height}
+            return static_free, cost_cells, grid
+        except Exception:
+            return None
+
+    def _costmap_retreat(self, x, y, yaw, goal_xy, *, trace=()):
+        """Ranked retreat from w2691_recovery, filtered for this mission."""
+        got = self._recovery_costmap()
+        if got is None:
+            return None, "COSTMAP_UNAVAILABLE"
+        static_free, cost_cells, grid = got
+        try:
+            from w2691 import w2691_recovery as recovery
+        except Exception:
+            return None, "SCORER_UNAVAILABLE"
+        if yaw is None:
+            yaw = math.atan2(goal_xy[1] - y, goal_xy[0] - x)
+        try:
+            # No heading rejection: a retreat exists to reposition, and the
+            # baseline clamp itself demands a large turn back toward HOME.
+            # Clearance, cost, detour cap and the HOME-side rule still apply.
+            # W2.69.2: `trace` carries every point already tried for this
+            # station, so an exhausted recovery cannot pick the same point again.
+            rows = recovery.score_candidates(static_free, cost_cells, grid,
+                                             x, y, yaw, goal_xy, radius_m=0.75,
+                                             min_clearance_m=0.6,
+                                             max_yaw_delta_rad=math.pi,
+                                             trace=trace)
+        except Exception:
+            return None, "SCORER_ERROR"
+        for row in rows:
+            if not row["feasible"]:
+                continue
+            detour = math.hypot(row["x"] - x, row["y"] - y)
+            # Keep the approved 1.25 m detour cap and stay on the HOME side.
+            if detour > 1.25:
+                continue
+            if (row["x"] - x) * (goal_xy[0] - x) + (row["y"] - y) * (goal_xy[1] - y) <= 0:
+                continue
+            return {"name": "AISLE_RECOVERY",
+                    "map": [row["x"], row["y"]],
+                    "yaw": row["heading_to_goal_rad"],
+                    "max_plan_length_m": 1.25,
+                    "clearance_m": row["clearance_m"],
+                    "detour_m": round(detour, 3),
+                    "candidate_id": row["candidate_id"]}, "COSTMAP_CLEARED"
+        return None, "NO_CLEARED_CANDIDATE"
+
+    def _recovery_used(self):
+        """Points already used for a recovery, from this run's own events.
+
+        Lives in the driver so a retried attempt (or a resumed engine) cannot
+        cycle between the same two retreat points.  Read from the run's own
+        phase-a journal, so it survives a worker restart of the engine.
+        """
+        used = []
+        try:
+            for line in (self.run / "patrol/phase-a.jsonl").read_text(
+                    encoding="utf-8", errors="replace").splitlines()[-400:]:
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                if row.get("event") == "AISLE_RECOVERY_COSTMAP":
+                    target = row.get("target")
+                    if (isinstance(target, list) and len(target) == 2
+                            and all(type(v) in (int, float) for v in target)):
+                        used.append((float(target[0]), float(target[1])))
+        except OSError:
+            pass
+        return used
+
+    def aisle_recovery_goal(self, home, *, trace=None):
         # This warehouse has a centre aisle parallel to the map X axis.
         state = c2.read_state(self.run)
         if not self.navigation_idle(state):
@@ -241,10 +432,32 @@ class PatrolDriver(RosDriver):
         if not all(type(v) in (int, float) and math.isfinite(v) for v in (x, y)):
             return None
         hx, hy = home["map"]
+        if math.hypot(hx - x, hy - y) < .35:
+            return None
+        # W2.69.1 F6: prefer a retreat point the live costmap actually clears
+        # (>= 0.6 m structural clearance), still inside the 1.25 m plan cap
+        # and on the HOME side.  Falls back to the baseline clamp if the
+        # costmap is unavailable or no candidate qualifies.  W2.69.2: points
+        # already used in this run are passed as `trace` so a station whose
+        # recoveries keep failing does not repeat the same retreat.
+        seen = list(trace or [])
+        seen += [point for point in self._recovery_used() if point not in seen]
+        best, reason = self._costmap_retreat(x, y, pose.get("yaw"), (hx, hy),
+                                             trace=seen)
+        if best is not None:
+            self.event("AISLE_RECOVERY_COSTMAP", reason=reason,
+                       pose=[round(x, 3), round(y, 3)], goal=[hx, hy],
+                       target=best["map"], clearance_m=best["clearance_m"],
+                       detour_m=best["detour_m"], candidate=best["candidate_id"],
+                       trace_used=len(seen))
+            return best
+        self.event("AISLE_RECOVERY_COSTMAP", reason=reason or "FALLBACK_CLAMP",
+                   pose=[round(x, 3), round(y, 3)], goal=[hx, hy],
+                   target=[x + max(-.65, min(.65, hx - x)),
+                           y + max(-.30, min(.30, hy - y))],
+                   trace_used=len(seen))
         dx = max(-.65, min(.65, hx - x))
         dy = max(-.30, min(.30, hy - y))
-        if math.hypot(dx, dy) < .35:
-            return None
         return {"name": "AISLE_RECOVERY", "map": [x + dx, y + dy],
                 "yaw": math.atan2(dy, dx), "max_plan_length_m": 1.25}
 
@@ -558,11 +771,164 @@ class PatrolDriver(RosDriver):
         detail["reason"] = "ARRIVED_OFF_ANCHOR"
         return False, detail
 
+    def _window_verdict(self, result):
+        """W2.69.2 F5.1-C: name the primary-window outcome.
+
+        Same precedence as `w2691_observation.classify_window`, plus the
+        diagnostic counts `_observe` now records, so "no raw frames"
+        (camera/sensor), "raw frames but none passed the pose gate"
+        (TF/pose) and "frames but no decidable slot" (viewpoint/occlusion)
+        are three different verdicts rather than one generic failure.
+        """
+        detail = result.detail or {}
+        if result.stopped:
+            verdict = "STOPPED"
+        elif result.paused:
+            verdict = "PAUSED"
+        elif not result.vision_ok:
+            verdict = "VISION_STALE"
+        elif len((result.window or {}).get("raw_files") or []) < 1:
+            verdict = "INSUFFICIENT_RAW"
+        elif result.frames <= 0:
+            gate = detail.get("gate") or {}
+            if gate.get("tf_ok_frames") == 0:
+                verdict = "TF_POSE_INVALID"
+            elif gate.get("anchor_frames") == 0:
+                verdict = "TF_POSE_INVALID"
+            else:
+                verdict = "NO_DECIDABLE_FRAMES"
+        elif result.frames < 8:
+            verdict = "INSUFFICIENT_FRAMES"
+        elif (result.decidable_slots if isinstance(result.decidable_slots, int) else 0) <= 0:
+            verdict = "NO_DECIDABLE_FRAMES"
+        elif result.ok:
+            verdict = "OK"
+        else:
+            verdict = "SHORT_WINDOW"
+        return verdict
+
+    def _candidate_viewpoints(self, station, remaining):
+        """W2.69.1 F5: score candidate backups by what they can actually see.
+
+        Uses the frozen scene geometry (w257_scene); dynamic obstacles are not
+        in the map, so the scorer only guarantees "ROI in frame and
+        structurally unoccluded".  The live window's own decode result is the
+        proof that an obstacle is actually gone.  The nominal pose already
+        failed to decode these slots, so any pose that structurally sees at
+        least one unresolved slot adds evidence.
+
+        ROI completeness is a live constraint the offline frustum test only
+        approximates: at <2.9 m the A2 slot polygon ran off the top of the
+        image, so poses that keep every unresolved slot at >=2.9 m are ranked
+        first; 4.6 m is the decode range cap.
+        """
+        scene_dict = getattr(self, "scene", None)
+        if not isinstance(scene_dict, dict) or not remaining:
+            return []
+        try:
+            import w257_scene
+            import b2e_core
+            from w2691.w2691_viewpoints import candidate_poses, rank_viewpoints
+        except Exception:
+            return []
+        global _SCORER_SCENE
+        try:
+            if _SCORER_SCENE is None:
+                _SCORER_SCENE = _ViewpointScene(
+                    w257_scene.SceneW257(scene_dict),
+                    w257_scene.CoreW257(b2e_core))
+            scorer = _SCORER_SCENE
+        except Exception:
+            return []
+        try:
+            offset = scene_dict.get("map_offset") or {}
+            ox, oy = float(offset.get("x", 0.0)), float(offset.get("y", 0.0))
+            x, y, yaw = station["map"][0], station["map"][1], station["yaw"]
+            # SceneW257 works in the Gazebo world frame; the route is in the map.
+            poses = candidate_poses(x - ox, y - oy, yaw)
+            ranked = rank_viewpoints(scorer, list(remaining), poses,
+                                     current_gain=0, min_gain=1)
+        except Exception:
+            return []
+
+        def min_distance(row):
+            values = [row["slots"].get(slot) for slot in remaining]
+            return min((v["distance_m"] for v in values
+                        if v and v["distance_m"] is not None), default=99.0)
+
+        def margin_ok(row):
+            values = [row["slots"].get(slot) for slot in remaining]
+            return bool(values) and all(
+                v and v["in_frame"] and v["distance_m"] is not None
+                and 2.9 <= v["distance_m"] <= 4.2 for v in values)
+
+        rows = [row for row in ranked if row["offset_m"] <= 1.6]
+        rows.sort(key=lambda row: (0 if margin_ok(row) else 1, -row["gain"],
+                                   -min_distance(row), row["offset_m"]))
+        return [{"alternate": "GAIN_" + best["pose_id"],
+                 "map": [round(best["x"] + ox, 4), round(best["y"] + oy, 4)],
+                 "yaw": best["yaw"], "observe_s": 8.0,
+                 "slots": list(station.get("slots") or []),
+                 "nav_timeout_s": 30, "gain": best["gain"],
+                 "offset_m": best["offset_m"]} for best in rows[:5]]
+
+    def _ensure_anchor(self, station):
+        """W2.69.2 (S4): re-drive to the station's own pose before a window.
+
+        A pause/stop cancels the in-flight goal.  If the robot was moved (a
+        backup viewpoint, an obstacle recovery), the next window would accept
+        no frame and the station would be recorded as an evidence failure --
+        exactly the "pause misread as failure" defect S4 reproduced.  This
+        runs only when the operator is idle and no intent is active, uses the
+        frozen reacquire path, and records its own journal event.
+        """
+        try:
+            anchor = self._station_anchor(station)
+        except Exception:
+            return None
+        decision = "DEFER"
+        try:
+            import w2692_anchor
+            state = c2.read_state(self.run)
+            decision = w2692_anchor.anchor_decision(
+                anchor=anchor, pose=state.get("pose"),
+                navigation_idle=self.navigation_idle(state),
+                stopped=self.node.stop_requested(),
+                paused=self.node.pause_requested())
+        except Exception:
+            return None
+        self.event("anchor_check", station=station["name"], decision=decision,
+                   anchor=list(anchor) if anchor else None)
+        if decision != w2692_anchor.REDRIVE:
+            return decision
+        ok, detail = self.reacquire_station(station)
+        self.event("anchor_redrive", station=station["name"], ok=bool(ok),
+                   phase=(detail or {}).get("phase"))
+        self.set_activity("ANCHOR_REDRIVE", station=station["name"],
+                          ok=bool(ok), phase=(detail or {}).get("phase"))
+        return "REDRIVEN" if ok else "REDRIVE_FAILED"
+
     def observe(self, station, *, watch=None, attempt=1, cancel=None, ignore_pause=False):
+        self.set_activity("PRIMARY_OBSERVATION", station=station["name"], attempt=attempt)
+        anchor_state = self._ensure_anchor(station)
         result = self._observe(station, watch=watch, attempt=attempt, cancel=cancel,
                                ignore_pause=ignore_pause)
-        if not result.ok or verify_labels is None:
+        if anchor_state:
+            result.detail["anchor"] = anchor_state
+        if verify_labels is None:
             return result
+        verdict = self._window_verdict(result)
+        if verdict in ("STOPPED", "PAUSED"):
+            return result
+        # W2.69.2 F5.1-C: load the taxonomy from the same module the offline
+        # tests exercise; the worker never re-implements the admission rules.
+        try:
+            from w2691 import w2691_observation as obs_taxonomy
+        except Exception:
+            obs_taxonomy = None
+        no_move_verdicts = (obs_taxonomy.NO_MOVE if obs_taxonomy is not None
+                            else frozenset({"VISION_STALE", "INSUFFICIENT_RAW",
+                                            "TF_POSE_INVALID"}))
         receipt = self.run / "telemetry/backup_observation.json"
         patrol = self.evidence_root / "patrol"
         auxiliary = patrol / "backup"
@@ -575,22 +941,75 @@ class PatrolDriver(RosDriver):
                     and (row["state"] == "UNKNOWN" or "COLOR_UNCERTAIN" in
                          (row.get("verification_w268") or {}).get("flags", []))]
 
-        remaining = unresolved()
-        if not remaining:
+        before = set(unresolved())
+        remaining = list(before)
+        # Name *why* the backup is admitted: operator intent never admits one;
+        # a mechanically valid window whose slots could not be decided is an
+        # evidence failure (UNRESOLVED_SLOTS); otherwise the window verdict.
+        if verdict in ("STOPPED", "PAUSED"):
+            trigger = verdict
+        elif not before:
+            trigger = "OK"
+        elif verdict == "OK":
+            trigger = "UNRESOLVED_SLOTS"
+        else:
+            trigger = verdict
+        # W2.69.2 F5.1-C: a sensor or pose failure is not fixed by changing
+        # viewpoint.  Record it with an explicit termination and do not move;
+        # the engine's own retry/vision-recovery path is what handles it.
+        if verdict in no_move_verdicts:
+            payload = {"run_id": self.run.name, "task_id": self.task_id,
+                       "station": station["name"], "trigger_reason": trigger,
+                       "primary_window_verdict": verdict,
+                       "unresolved_before": sorted(before), "used": [],
+                       "unresolved": remaining, "attempts": 0,
+                       "newly_confirmed_slots": [],
+                       "candidate_viewpoints": [],
+                       "termination_reason": "SENSOR_FAULT_NO_MOVE",
+                       "reason": "传感器/位姿故障，备用视角无益：不移动",
+                       "gate": (result.window or {}).get("gate")}
+            write_json(auxiliary / (station["name"] + ".json"), payload)
+            write_json(receipt, payload)
+            result.window["backup"] = payload
             return result
-        used = []
+        # Recoverable failures may still have usable inventory from earlier
+        # stations; an empty unresolved set means nothing to re-observe.
         nominal = next((row for row in base_route()["stations"] if row["name"] == station["name"]), station)
-        for alternate in self.station_alternates(nominal):
-            if math.dist(alternate["map"], station["map"]) < .1:
-                continue
+        # An empty unresolved set must never move the robot: no backup window
+        # is meaningful when every slot is already decided.  After every
+        # failed backup the candidate list is re-scored against what is still
+        # unresolved, so the next pose targets the slots that actually remain.
+        used, tried, attempts = [], set(), 0
+
+        def fresh_candidates():
+            if not remaining:
+                return []
+            rows = [row for row in self._candidate_viewpoints(nominal, remaining)
+                    if tuple(row["map"]) not in tried]
+            if rows:
+                return rows
+            return [row for row in self.station_alternates(nominal)
+                    if tuple(row["map"]) not in tried
+                    and math.dist(row["map"], station["map"]) >= .1]
+
+        queue = fresh_candidates()
+        termination = ("ALL_CONFIRMED" if not remaining else
+                       ("NO_GAIN" if not queue else None))
+        gained_any = False
+        while queue and attempts < 4:
+            alternate = queue.pop(0)
+            tried.add(tuple(alternate["map"]))
+            attempts += 1
             if self.node.stop_requested() or self.node.pause_requested() or (cancel and cancel()):
+                termination = "STOPPED" if self.node.stop_requested() else "PAUSED"
                 break
             label, yaw = alternate["alternate"], alternate["yaw"]
             target = {**alternate, "name": station["name"] + "_backup_" + label}
-            before = self.leg_number
-            # 备用位使用独立超时，避免在一次补拍尝试里再次触发绕障重试。
+            self.set_activity("BACKUP_NAVIGATION", station=station["name"],
+                              viewpoint=label, map=target["map"])
+            before_leg = self.leg_number
             nav = self.navigate(target, timeout_s=30, obstacle_retry=False)
-            for number in range(before + 1, self.leg_number + 1):
+            for number in range(before_leg + 1, self.leg_number + 1):
                 leg = patrol / f"leg_{number:02d}_{target['name']}.json"
                 if leg.is_file():
                     leg.replace(auxiliary / leg.name)
@@ -598,23 +1017,79 @@ class PatrolDriver(RosDriver):
                          "target_map": target["map"], "reason": None if nav.ok else nav.reason()})
             if nav.stopped or nav.paused:
                 result.stopped, result.paused = nav.stopped, nav.paused
+                termination = "STOPPED" if nav.stopped else "PAUSED"
                 break
-            if nav.ok:
-                alternate = {**station, "map": target["map"], "yaw": yaw, "observe_s": 8.0,
-                             "slots": list(remaining)}
-                extra = self._observe(alternate, watch=watch, attempt=attempt, cancel=cancel,
-                                      ignore_pause=ignore_pause, backup=True)
-                used[-1]["window"] = extra.window
-                self.last_station = station["name"]
-                remaining = unresolved()
-                if extra.stopped or extra.paused:
-                    result.stopped, result.paused = extra.stopped, extra.paused
-                    break
-                if not remaining:
-                    break
-        payload = {"run_id": self.run.name, "task_id": self.task_id, "station": station["name"],
+            if not nav.ok:
+                termination = "NAV_UNREACHABLE"
+                queue = fresh_candidates()
+                continue
+            # Let the base settle: image-time TF must be stable or the 8 s
+            # backup window would reject every frame as moving.
+            try:
+                self.settle(watch=watch, max_s=6.0)
+            except Exception:
+                pass
+            self.set_activity("BACKUP_OBSERVATION", station=station["name"],
+                              viewpoint=label)
+            window = self._observe({**station, "map": [target["map"][0], target["map"][1]],
+                                    "yaw": yaw, "observe_s": 8.0,
+                                    "slots": list(remaining)},
+                                   watch=watch, attempt=attempt, cancel=cancel,
+                                   ignore_pause=ignore_pause, backup=True)
+            used[-1]["window"] = window.window
+            backup_verdict = self._window_verdict(window)
+            used[-1]["verdict"] = backup_verdict
+            self.last_station = station["name"]
+            after = unresolved()
+            newly = set(remaining) - set(after)
+            remaining = after
+            used[-1]["newly_confirmed_slots"] = sorted(newly)
+            gained_any = gained_any or bool(newly)
+            if window.stopped or window.paused:
+                result.stopped, result.paused = window.stopped, window.paused
+                termination = "STOPPED" if window.stopped else "PAUSED"
+                break
+            if backup_verdict in no_move_verdicts:
+                # A camera/pose fault at a backup pose moves no evidence
+                # either; further viewpoints would only spend navigation legs.
+                termination = "SENSOR_FAULT_NO_MOVE"
+                break
+            if not remaining:
+                termination = "ALL_CONFIRMED"
+                break
+            queue = fresh_candidates()
+            if not queue:
+                # Explicit stop conditions: no candidate promises evidence
+                # (NO_GAIN), or candidates existed but the budget ran out.
+                termination = ("NO_GAIN" if not gained_any else
+                               ("BUDGET_EXHAUSTED" if attempts >= 4
+                                else "CANDIDATES_EXHAUSTED"))
+                break
+            termination = None  # a further candidate exists; the loop decides
+        if termination is None:
+            termination = ("BUDGET_EXHAUSTED" if attempts >= 4
+                           else "CANDIDATES_EXHAUSTED")
+        reached = [row for row in used if row.get("reached")]
+        payload = {"run_id": self.run.name, "task_id": self.task_id,
+                   "station": station["name"], "station_id": station["name"],
+                   # W2.69.2 F5.1-F: every field the closeout audit requires.
+                   "observation_id": (result.window or {}).get("window_file"),
+                   "trigger_reason": trigger, "primary_window_verdict": verdict,
+                   "unresolved_slots": sorted(before),
+                   "unresolved_before": sorted(before),
                    "used": used, "unresolved": remaining,
-                   "reason": "备用视角仍未识别" if remaining else "备用视角已补充证据"}
+                   "remaining_unknown_slots": list(remaining),
+                   "attempts": attempts,
+                   "newly_confirmed_slots": sorted(before - set(remaining)),
+                   "candidate_viewpoints": [row["side"] for row in used] +
+                   [row["alternate"] for row in queue],
+                   "selected_viewpoint": (reached[-1]["target_map"] if reached else None),
+                   "navigation_result": [{k: row.get(k) for k in
+                                          ("side", "reached", "nav_status", "reason")}
+                                         for row in used],
+                   "termination_reason": termination,
+                   "reason": ("无需备用观察：本观察位已全部确认" if not before else
+                              ("备用视角仍未识别" if remaining else "备用视角已补充证据"))}
         write_json(receipt, payload)
         write_json(auxiliary / (station["name"] + ".json"), payload)
         result.window["backup"] = payload
@@ -634,6 +1109,8 @@ class PatrolDriver(RosDriver):
         end = start + station["observe_s"]
         next_raw = start
         raw = []
+        raw_diag = {"no_image": 0, "out_of_window": 0, "duplicate_stamp": 0,
+                    "tf_miss": 0, "decode_err": 0, "saved": 0}
         self.event("observation_start", station=name, attempt=attempt, sim=start)
         c2.write_json(folder / "active_window.json", {"station": name, "tag": tag, "start_sim": start,
                                                       "duration_sim": station["observe_s"]})
@@ -643,13 +1120,29 @@ class PatrolDriver(RosDriver):
                     break
                 current = self.now()
                 if current >= next_raw:
-                    message = self.latest_image
-                    stamp = message.header.stamp if message else None
-                    if stamp and start <= stamp.sec + stamp.nanosec / 1e9 <= end:
-                        saved = self._save_raw(tag, len(raw))
-                        if saved:
-                            raw.append(saved)
-                            next_raw = current + 1.0
+                    with self._image_lock:
+                        candidates = list(reversed(self._recent_images))
+                    if not candidates and self.latest_image is not None:
+                        candidates = [self.latest_image]
+                    if not candidates:
+                        raw_diag["no_image"] += 1
+                    else:
+                        in_win = [m for m in candidates
+                                  if start <= m.header.stamp.sec + m.header.stamp.nanosec / 1e9 <= end]
+                        if not in_win:
+                            raw_diag["out_of_window"] += 1
+                        else:
+                            # Prefer slightly older in-window frame if newest is ahead of /tf
+                            saved = None
+                            last_reason = "tf_miss"
+                            for cand in in_win:
+                                saved, last_reason = self._save_raw_message(tag, len(raw), cand)
+                                if saved:
+                                    break
+                            raw_diag[last_reason] = raw_diag.get(last_reason, 0) + 1
+                            if saved:
+                                raw.append(saved)
+                                next_raw = current + 1.0
                 sleep(0.06)
             actual_end = min(self.now(), end)
             # Let the perception writer catch up to the capture watermark, up to
@@ -672,6 +1165,10 @@ class PatrolDriver(RosDriver):
                 annotate_frames(frames, raw, self.evidence_root / "patrol/raw")
             scan_wall = monotonic() - scan_start
             health = self.vision_health()
+            # W2.69.2 F5.1-C: diagnostics for *why* a window has no frames.
+            # Counts only; the acceptance bounds are unchanged.
+            gate = self.window_gate_counts(station, start, actual_end)
+            out.detail["gate"] = gate
             out.frames = len(frames)
             out.raw_saved = len(raw)
             out.decidable_slots = len({sid for row in frames for sid, present in row["decidable_slots"].items()
@@ -687,6 +1184,8 @@ class PatrolDriver(RosDriver):
             out.window = {"t0_sim": start, "t1_sim": actual_end, "attempt": attempt,
                           "frames": len(frames), "raw_saved": len(raw), "window_file": window_name,
                           "raw_files": [r["file"] for r in raw],
+                          "raw_diag": raw_diag,
+                          "gate": gate,
                           "marker_ids": sorted({row["marker_id"] for frame in frames
                                                 for row in frame["markers"]})}
             commit_start = monotonic()
@@ -721,6 +1220,49 @@ class PatrolDriver(RosDriver):
 
     def window_frames(self, station, slots, start, end):
         return select_window(self.records.snapshot(), station, slots, start, end)
+
+    def window_gate_counts(self, station, start, end):
+        """W2.69.2 F5.1-C: per-window frame-gate diagnostics (counts only).
+
+        Answers *why* a window produced no usable frame:
+          * records_in_window — perception messages stamped inside the window
+          * tf_ok_frames      — of those, how many had a valid image-time TF
+          * anchor_frames     — of those, how many were inside 0.15 m/0.18 rad
+          * stamp_frames      — of those, how many had any decidable slot
+        A zero `records_in_window` is a vision-stream problem; zero
+        `tf_ok_frames`/`anchor_frames` is a pose problem; frames that pass the
+        gate but have no decidable slot is a viewpoint/occlusion problem.
+        Uses the same arithmetic as select_window; it never filters anything
+        itself and cannot change acceptance.
+        """
+        rows = self.records.snapshot()
+        finite = lambda value: type(value) in (int, float) and math.isfinite(value)
+        anchor = station["map"]
+        counts = {"records_in_window": 0, "tf_ok_frames": 0,
+                  "anchor_frames": 0, "stamp_frames": 0}
+        stamps = set()
+        for original in rows:
+            try:
+                stamp = original["sim_stamp"]
+                if not finite(stamp) or not start <= stamp <= end or stamp in stamps:
+                    continue
+                counts["records_in_window"] += 1
+                tf = original.get("tf") or {}
+                pose = tf.get("map") or {}
+                if (tf.get("ok") is not True
+                        or not all(finite(pose.get(k)) for k in ("x", "y", "yaw"))):
+                    continue
+                counts["tf_ok_frames"] += 1
+                if (math.dist([pose["x"], pose["y"]], anchor) > .15
+                        or abs(wrap(pose["yaw"] - station["yaw"])) > .18):
+                    continue
+                counts["anchor_frames"] += 1
+                stamps.add(stamp)
+                if original.get("decidable_slots"):
+                    counts["stamp_frames"] += 1
+            except (KeyError, TypeError, ValueError, AttributeError):
+                continue
+        return counts
 
 
 class Worker:
@@ -817,6 +1359,12 @@ class Worker:
             "label": self.status.get("label"),
             "updated_monotonic": monotonic(),
             "capture_active": bool(self.capture_thread and self.capture_thread.is_alive()),
+            # W2.69.2: telemetry only (what phase the driver is in).  It is
+            # published so an operator or a test can time a STOP/PAUSE against
+            # a known phase; nothing reads it back into a decision.
+            "activity": dict(self.driver.activity),
+            "nearby_used": {name: len(points) for name, points in
+                            (getattr(engine, "_nearby_used_cache", {}) or {}).items()},
         })
         write_status(self.run, self.status)
 
@@ -837,6 +1385,7 @@ class Worker:
                 self.engine_route = subset_route(command.get("stations"))
                 self.engine_mode = str(command.get("mode") or "PATROL")
                 self.driver.last_station = "HOME"
+                self.driver.set_activity("IDLE")
                 self.driver.windows = {}
                 self.driver.first_plan = command.get("first_plan")
                 self.status["task_id"] = command.get("task_id")

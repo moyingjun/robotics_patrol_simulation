@@ -24,11 +24,21 @@ No behaviour of the W2.60 file changes; this is a subclass imported by the B
 adapter.
 """
 
-import w260_manager as manager
+import json
+
+try:
+    from modules.mission_manager.src import w260_manager as manager
+except ImportError:
+    import w260_manager as manager
 
 REACQUIRE_MAX_ATTEMPTS = 2
 MAX_CONSECUTIVE_OBSERVATION_FAILURES = 2
 STATION_PHASE_NAV_FAILED = "NAV_FAILED"
+# W2.69.2 F6.1-E: a station may change its starting pose via a nearby-aisle
+# retreat at most twice.  After that the attempt ladder continues (original
+# goal, alternate pose, via-HOME) but no further retreat is searched, so the
+# robot cannot cycle around the same aisle indefinitely.
+NEARBY_RECOVERY_LIMIT = 2
 
 
 class ObservationTolerantEngine(manager.MissionEngine):
@@ -242,10 +252,54 @@ class RecoveryPatrolEngine(ObservationTolerantEngine):
         super().__init__(*args, **kwargs)
         self.home_approach = home_approach
         self.arrival_targets = {}
+        # W2.69.2 F6.1-E: nearby-aisle recoveries used per station, read from
+        # the run's own manager journal so the count survives an engine restart
+        # (pause/resume builds a new engine).  A station that keeps stalling
+        # must not cycle between the same retreat points forever.
+        self._nearby_used_cache = {}
 
     def _journal(self, event, **fields):
         super()._journal(event, run_id=self.driver.run.name,
                          task_id=self.driver.task_id, **fields)
+
+    def _activity(self, phase, **fields):
+        """Phase telemetry for the operator panel; a driver without the hook
+        (the offline simulator, an older adapter) simply reports nothing."""
+        setter = getattr(self.driver, "set_activity", None)
+        if setter is not None:
+            try:
+                setter(phase, **fields)
+            except Exception:
+                pass
+
+    def _nearby_used(self, name):
+        """Retreat points already used at `name`, from manager_events.jsonl.
+
+        The engine writes NAV_RECOVERY / NEARBY_AISLE before each retreat, so
+        the journal is the durable record (a resumed engine reads the same
+        file).  Only for reporting the count and passing `trace` to the driver;
+        if the journal is unreadable the engine falls back to its in-memory
+        cache instead of failing.
+        """
+        points = []
+        path = self.events_path
+        try:
+            for line in path.read_text(encoding='utf-8', errors='replace').splitlines()[-2000:]:
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                if (row.get('event') == 'NAV_RECOVERY'
+                        and row.get('strategy') == 'NEARBY_AISLE'
+                        and row.get('station') == name):
+                    target = row.get('target')
+                    if (isinstance(target, list) and len(target) == 2
+                            and all(type(v) in (int, float) for v in target)):
+                        points.append([float(target[0]), float(target[1])])
+        except OSError:
+            points = list(self._nearby_used_cache.get(name, []))
+        self._nearby_used_cache[name] = list(points)
+        return points
 
     def _navigate_station(self, st, rec):
         out = super()._navigate_station(st, rec)
@@ -261,19 +315,39 @@ class RecoveryPatrolEngine(ObservationTolerantEngine):
             return manager.NavOutcome(detail={"reason": "NO_ALTERNATE_OBSERVATION_POSE"})
         target = targets[attempt - 1]
         fault = self.stations_state[name].get("last_fault") or {}
+        used_nearby = self._nearby_used(name)
+        limit = NEARBY_RECOVERY_LIMIT
         if attempt == 2 and fault.get("reason") in {
                 "STALLED_STATIONARY", "STALLED_NO_DISPLACEMENT", "COLLISION_MONITOR_STOP",
                 "NAV_ABORTED"}:
-            nearby = self.driver.aisle_recovery_goal(self.home)
-            if nearby:
-                self._journal("NAV_RECOVERY", station=name, attempt=attempt,
-                              strategy="NEARBY_AISLE", target=nearby["map"])
-                transit = self.driver.navigate(nearby, watch=self.watch, timeout_s=18,
-                                               obstacle_retry=False)
-                self._journal("NAV_NEARBY_LEG", station=name, attempt=attempt,
-                              ok=bool(transit.ok), reason=None if transit.ok else transit.reason())
-                if transit.stopped or transit.paused:
-                    return transit
+            if len(used_nearby) >= limit:
+                # This station already used its nearby-aisle recoveries and did
+                # not reach the goal (typically a resumed engine): do not search
+                # a third retreat.  The normal attempt ladder continues — the
+                # original goal is still retried here — so this is a recorded
+                # limit, not a skip by itself.  If the ladder later exhausts,
+                # the usual STATION_SKIPPED records the final reason.
+                self._journal("NAV_RECOVERY_EXHAUSTED", station=name,
+                              attempt=attempt, used=list(used_nearby),
+                              limit=limit)
+            else:
+                # Phase telemetry only: lets an operator/test time a STOP or
+                # PAUSE against the recovery step; never read back by control.
+                self._activity("RECOVERY_SEARCH", station=name,
+                               attempt=attempt)
+                nearby = self.driver.aisle_recovery_goal(self.home, trace=list(used_nearby))
+                if nearby:
+                    self._journal("NAV_RECOVERY", station=name, attempt=attempt,
+                                  strategy="NEARBY_AISLE", target=nearby["map"],
+                                  count=len(used_nearby) + 1)
+                    self._activity("NEARBY_ESCAPE", station=name,
+                                   attempt=attempt, map=nearby["map"])
+                    transit = self.driver.navigate(nearby, watch=self.watch, timeout_s=18,
+                                                   obstacle_retry=False)
+                    self._journal("NAV_NEARBY_LEG", station=name, attempt=attempt,
+                                  ok=bool(transit.ok), reason=None if transit.ok else transit.reason())
+                    if transit.stopped or transit.paused:
+                        return transit
         if via_home and attempt == self.policy.nav.via_home_from_attempt:
             # Change the starting pose once before retrying the original observation point.
             home = {"name": "HOME", "map": self.home["map"], "yaw": self.home.get("yaw")}
@@ -295,6 +369,8 @@ class RecoveryPatrolEngine(ObservationTolerantEngine):
         self._journal("NAV_ATTEMPT", station=name, attempt=attempt,
                       strategy=target.get("alternate", "REPLAN" if attempt > 1 else "SAME_GOAL"),
                       target=target["map"])
+        self._activity("STATION_NAVIGATION", station=name,
+                       attempt=attempt, map=target["map"])
         out = self.driver.navigate(target, watch=self.watch,
                                    timeout_s=goal.get("nav_timeout_s") or 75,
                                    obstacle_retry=attempt == 1)
