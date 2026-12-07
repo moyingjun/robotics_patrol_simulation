@@ -17,12 +17,9 @@ EVIDENCE = STACK / "evidence"
 CURRENT = EVIDENCE / "current_run.json"
 HALT = EVIDENCE / "session.stop"
 HOST = ROOT / "modules/patrol_integration/integration/host"
-sys.path[:0] = [str(HOST), str(HOST.parent / "tools")]
-from acceptance_brief import brief, read, write
-from api_proxy import Handler as Proxy
-
-sys.path.insert(0, str(ROOT / "modules/warehouse_scenarios"))
-from round_stock import validate_edit
+from modules.patrol_integration.integration.host.acceptance_brief import brief, read, write
+from modules.patrol_integration.integration.tools.api_proxy import Handler as Proxy
+from modules.warehouse_scenarios.round_stock import validate_edit
 
 SCENES = ("qr", "qr-anomaly", "qr-backup", "qr-random", "stock")
 TERMINAL = {"COMPLETED", "INCOMPLETE", "FAILED", "STOPPED", "ABORTED_SAFE_HOME"}

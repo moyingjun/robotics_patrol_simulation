@@ -206,9 +206,8 @@ class Handler(Autonomy, previous.Handler):
     pass
 
 
-def main(path):
-    previous.baseline.Handler = Handler
-    previous.baseline.main(path)
+def main(path, *, handler_class=Handler, workbench_factory=base.Workbench):
+    previous.baseline.serve(path, handler_class=handler_class, workbench_factory=workbench_factory)
 
 
 if __name__ == '__main__':

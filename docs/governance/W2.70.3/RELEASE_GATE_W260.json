@@ -1,0 +1,23 @@
+{
+  "candidate": "W260",
+  "generated_at": "2026-12-07T12:35:59+00:00",
+  "source": "C:\\Users\\moyingjun\\Documents\\ChatGPT\\robotics_patrol_simulation\\artifacts\\w2_60_patrol_manager\\runs",
+  "target": "D:\\robotics_patrol_archive\\legacy_runs_20261203\\w2_60_patrol_manager\\runs",
+  "file_count": 34153,
+  "logical_bytes": 4403021775,
+  "allocated_single_link": 4465917024,
+  "unknown_consumer_count": 0,
+  "cto_accepted_residual_risks": [
+    "U-11:UNSUPPORTED_BY_POLICY/EXTERNAL_USAGE_UNKNOWN(CTO_ACCEPTED_2026-12-07)"
+  ],
+  "checks": {
+    "archive_verified": true,
+    "restore_verified": true,
+    "consumers_closed": true,
+    "unknown_consumers_zero": true,
+    "global_handles_verified": true
+  },
+  "decision": "RELEASE_READY",
+  "awaiting_final_delete_approval": true,
+  "note": "This tool never deletes source or archive data. UNKNOWN consumers always block release. CTO approval is required before any deletion."
+}

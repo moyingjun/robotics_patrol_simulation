@@ -57,6 +57,9 @@ from urllib.parse import parse_qs, urlparse
 HERE = Path(__file__).resolve().parent          # modules/mission_manager/web
 W260 = HERE.parent
 W257 = W260.parent / 'inventory_mapping'
+sys.path.insert(0, str(W260 / "tools"))
+from history_paths import archive_run, archive_runs, resume_run, valid_id
+
 RUNS = W260 / 'runs'
 STATIC = HERE / 'static'
 STATE = HERE / 'state'
@@ -385,7 +388,7 @@ def _sanitize_active():
         return
     # Inline the path check: _sanitize_active() runs at import time, before
     # discover_run_dir() is defined below.
-    if not (RUNS / rid).is_dir() and not (W257 / 'runs' / rid).is_dir():
+    if not valid_id(rid) or (not (RUNS / rid).is_dir() and archive_run(rid) is None):
         console_event(rid, '控制台启动：ACTIVE 指向不存在的运行目录，已清除')
         ACTIVE.clear()
         persist_active()
@@ -417,18 +420,17 @@ def active_alive():
 
 
 def _run_mtime(run_id):
-    for base in (RUNS, W257 / 'runs'):
-        try:
-            return (base / run_id).stat().st_mtime
-        except Exception:
-            continue
+    try:
+        return discover_run_dir(run_id).stat().st_mtime
+    except (AttributeError, OSError):
+        pass
     return 0.0
 
 
 def default_run_id():
     """Newest run with any recorded result (the console's fallback view)."""
     cands = []
-    for d in RUNS.glob('w260_*'):
+    for d in history_dirs():
         if ((d / 'vision' / 'records.jsonl').exists()
                 or (d / 'patrol' / 'summary.json').exists()
                 or (d / 'evaluation.json').exists()):
@@ -465,11 +467,27 @@ def current_run_id():
     return None
 
 
+def history_dirs():
+    archived = {entry.name: entry for entry in archive_runs()}
+    yield from archived.values()
+    for entry in RUNS.glob('w260_*'):
+        if entry.name not in archived and discover_run_dir(entry.name) == entry:
+            yield entry
+
+
 def discover_run_dir(run_id):
-    if not run_id:
+    if not valid_id(run_id):
         return None
-    d = RUNS / run_id
-    return d if d.exists() else None
+    if ACTIVE.get("run_id") == run_id and ACTIVE.get("resumed") and pid_is_this_run(ACTIVE.get("pid"), run_id):
+        try:
+            return resume_run(run_id, check_files=False)
+        except (OSError, ValueError):
+            pass
+    archive = archive_run(run_id)
+    if archive is not None:
+        return archive
+    path = RUNS / run_id
+    return path if path.is_dir() and path.resolve() == RUNS.resolve() / run_id else None
 
 
 def read_scenario(d):
@@ -540,7 +558,7 @@ def start_mission(body):
         run_id = body.get('run_id') or ('w260_%s_web%04x'
                                         % (time.strftime('%Y%m%d_%H%M%S'),
                                            int(time.time() * 997) & 0xffff))
-        if (RUNS / run_id).exists():
+        if (RUNS / run_id).exists() or archive_run(run_id):
             return 409, {'ok': False, 'error': f'运行目录已存在：{run_id}'}
         env = os.environ.copy()
         env['W260_SCENARIO'] = scenario
@@ -713,6 +731,10 @@ def load_manager(run_id):
                 row['state_before_interrupt'] = row['state']
                 row['state'] = 'PENDING'
                 row['state_zh'] = '待重做（中断）'
+    try:
+        copy_ready = bool(resume_run(run_id, check_files=False)) if not live else False
+    except (OSError, ValueError):
+        copy_ready = False
     return {
         'interrupted': interrupted,
         'run_id': run_id,
@@ -742,7 +764,7 @@ def load_manager(run_id):
         'checkpoint_updated_at': st.get('updated_at'),
         'pause_flag': PAUSE_FLAG.exists(),
         'stop_flag': STOP_FLAG.exists(),
-        'resumable': (not live
+        'resumable': (copy_ready
                       and (st.get('phase') not in
                            ('COMPLETED', 'INCOMPLETE', 'ABORTED_SAFE_HOME',
                             'STOPPED', 'FAILED')
@@ -777,10 +799,11 @@ def resume_mission(body):
     run_id = str(body.get('run_id') or '')
     if not run_id:
         return 400, {'ok': False, 'error': '缺少 run_id'}
-    d = discover_run_dir(run_id)
-    if not d:
-        return 404, {'ok': False, 'error': f'没有该运行目录：{run_id}'}
-    mgr = load_manager(run_id)
+    try:
+        d = resume_run(run_id)
+    except (OSError, ValueError) as error:
+        return 409, {'ok': False, 'error': str(error)}
+    mgr = load_json(d / "manager/mission_state.json")
     if not mgr:
         return 409, {'ok': False, 'error': '该运行没有任务管理器检查点，无法续跑'}
     with LOCK:
@@ -953,7 +976,10 @@ def inventory_for(run_id):
     if not cands:
         # fall back to the newest completed run that has an inventory
         for rid in recent_run_ids(8):
-            p = RUNS / rid / 'inventory.json'
+            d = discover_run_dir(rid)
+            if d is None:
+                continue
+            p = d / 'inventory.json'
             if p.exists():
                 return trim_inventory(load_json(p) or {}, rid, 'last_run')
         return None
@@ -965,7 +991,7 @@ def inventory_for(run_id):
 
 def recent_run_ids(limit=10):
     ids = []
-    for d in RUNS.glob('w260_*'):
+    for d in history_dirs():
         # Same admission rule as default_run_id(): the task log and the
         # run-results panel must never disagree about which runs exist (D1).
         if ((d / 'patrol' / 'summary.json').exists()
@@ -1154,7 +1180,9 @@ def build_state():
 
 
 def run_summary(run_id):
-    d = RUNS / run_id
+    d = discover_run_dir(run_id)
+    if d is None:
+        return {"id": run_id, "state": None}
     ps = load_json(d / 'patrol' / 'summary.json') or {}
     ev = load_json(d / 'evaluation.json') or {}
     inv = load_json(d / 'inventory.json') or {}
@@ -1476,6 +1504,18 @@ class Handler(BaseHTTPRequestHandler):
                 run_id = (q.get('id') or [''])[0]
                 code, obj = run_detail(run_id)
                 return self._json(code, obj)
+            if p == '/api/run/artifact':
+                root = archive_run((q.get('id') or [''])[0])
+                relative = Path((q.get('file') or [''])[0])
+                if root is not None and not relative.is_absolute() and '..' not in relative.parts:
+                    asset = (root / relative).resolve()
+                    mime = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
+                            '.json': 'application/json', '.md': 'text/plain; charset=utf-8',
+                            '.html': 'text/plain; charset=utf-8'}.get(asset.suffix.lower())
+                    if (mime and asset.is_relative_to(root.resolve()) and asset.is_file()
+                            and asset.stat().st_size <= 16 * 1024 * 1024):
+                        return self._send(200, mime, asset.read_bytes())
+                return self._json(404, {'ok': False, 'error': '找不到归档文件'})
             if p == '/api/manager':
                 run_id = (q.get('run') or [current_run_id()])[0]
                 mgr = load_manager(run_id)

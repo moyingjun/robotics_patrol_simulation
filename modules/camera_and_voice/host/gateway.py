@@ -82,8 +82,7 @@ class Handler(Presentation, baseline.Handler):
 
 
 def main(path):
-    baseline.Handler = Handler
-    baseline.main(path)
+    baseline.serve(path, handler_class=Handler, workbench_factory=baseline.base.Workbench)
 
 
 if __name__ == '__main__':

@@ -20,7 +20,7 @@ Design rules:
 
 from __future__ import annotations
 
-import importlib.util
+import importlib
 import json
 import sys
 from pathlib import Path
@@ -44,17 +44,13 @@ _HOST_MODULE_NAME = "w26717b_formal_host_context"
 
 
 def _host_module():
-    """Load ``integration/host/context.py`` once, under a private name."""
+    """Load ``modules.patrol_integration.integration.host.context`` lazily via package import."""
 
     module = sys.modules.get(_HOST_MODULE_NAME)
     if module is not None:
         return module
-    spec = importlib.util.spec_from_file_location(_HOST_MODULE_NAME, HOST_CONTEXT_PATH)
-    if spec is None or spec.loader is None:
-        raise RuntimeError("host context module is unavailable")
-    module = importlib.util.module_from_spec(spec)
+    module = importlib.import_module("modules.patrol_integration.integration.host.context")
     sys.modules[_HOST_MODULE_NAME] = module
-    spec.loader.exec_module(module)
     return module
 
 

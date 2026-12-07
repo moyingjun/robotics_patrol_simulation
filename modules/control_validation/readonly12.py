@@ -1,3 +1,15 @@
-import runpy
-from runtime12 import W10
-runpy.run_path(str(W10 / 'readonly10.py'), run_name='__main__')
+"""W2.71-01 compatibility forwarding shim -> modules/workbench_runtime/readonly12.py."""
+import importlib.util as _ilu
+from pathlib import Path as _Path
+import sys as _sys
+
+_CANONICAL = _Path(__file__).resolve().parents[2] / "modules/workbench_runtime/readonly12.py"
+_MOD_NAME = "_w271_canonical_wb_readonly12"
+_MOD = _sys.modules.get(_MOD_NAME)
+if _MOD is None:
+    _SPEC = _ilu.spec_from_file_location(_MOD_NAME, _CANONICAL)
+    _MOD = _ilu.module_from_spec(_SPEC)
+    _sys.modules[_MOD_NAME] = _MOD
+    _SPEC.loader.exec_module(_MOD)
+
+globals().update({k: v for k, v in vars(_MOD).items() if not (k.startswith("__") and k.endswith("__"))})

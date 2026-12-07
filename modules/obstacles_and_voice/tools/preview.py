@@ -1,6 +1,7 @@
 """Offline acceptance only: archived photographs, in-memory obstacle actions."""
 from http.server import ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 import sys
 from time import monotonic, time
@@ -12,7 +13,23 @@ from live_server import Handler as LiveHandler, base  # noqa: E402
 from live_routes import OBSTACLE_ROUTE, WAV_ROUTE, install, sprint_page, BASE_WEB  # noqa: E402
 from context import Catalog  # noqa: E402
 
-RUN = ROUND.parent / 'patrol_integration/integration/runs/w26717b_20261201T112450_b0b366de'
+PREVIEW_RUN_ID = 'w26717b_20261201T112450_b0b366de'
+
+
+def resolve_preview_run() -> Path:
+    override = os.environ.get('W26717B_ARCHIVE_RUN')
+    if override:
+        return Path(override)
+    archive_root = Path(
+        'D:/robotics_patrol_archive' if os.name == 'nt' else '/mnt/d/robotics_patrol_archive'
+    )
+    archived = archive_root / 'legacy_runs_20261203/w2_67_17_b/runs' / PREVIEW_RUN_ID
+    if archived.is_dir():
+        return archived
+    return ROUND.parent / 'patrol_integration/integration/runs' / PREVIEW_RUN_ID
+
+
+RUN = resolve_preview_run()
 
 
 def load(relative):

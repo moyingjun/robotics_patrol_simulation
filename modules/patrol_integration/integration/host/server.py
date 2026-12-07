@@ -20,7 +20,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "vendor" / "gamepad"))
 sys.path.insert(0, str(HERE.parent / "vendor" / "ai_task"))
 
-from backend import Workbench, read_json, write_json      # noqa: E402
+from patrol_backend import Workbench, read_json, write_json      # noqa: E402
 from task_evidence import task_root, list_reports
 from gamepad_actions import cancel_navigation              # noqa: E402
 from usb_status import read_usb_status, usb_heartbeat      # noqa: E402

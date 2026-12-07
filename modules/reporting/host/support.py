@@ -10,7 +10,6 @@ from uuid import uuid4
 ROUND = Path(__file__).resolve().parents[1]
 PROJECT = ROUND.parents[1].resolve()
 ARTIFACTS = PROJECT / 'modules'
-BASE_HOST = ARTIFACTS / 'patrol_integration/integration/host'
 TASK_ID = re.compile(r'[0-9a-f]{32}')
 RUN_ID = re.compile(r'[A-Za-z0-9_-]{1,120}')
 

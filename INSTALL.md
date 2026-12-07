@@ -14,7 +14,7 @@ sudo apt install ros-jazzy-desktop ros-jazzy-ros-gz ros-jazzy-navigation2 \
 
 通过 Windows 双击 `start_demo.cmd`，或在 Ubuntu/WSL 中从根目录执行 `python3 -B serve_session.py qr`。打开本地工作台 `http://127.0.0.1:8944/`。默认使用标准 QR 场景。用 `stop_demo.cmd` 或 `bash stop_session.sh` 安全停止。等控制台完成收尾再关闭启动窗口。
 
-通过 `python3 -B -m unittest test_round_session test_gt_tail` 可运行定向测试。完整安装的验证范围为原有本机仿真环境。本仓库的发布检出另做启动与界面验证，参见版本说明。
+在 Ubuntu 24.04 或 WSL 从根目录执行 `python3 -B -m unittest discover` 进行离线回归。只验证启动入口时运行 `python3 -B serve_session.py --help`。运行中的日志、证据与报告见 [项目地图](ARCHITECTURE.md)。Gazebo 启动和完整巡检需在已安装依赖的仿真环境内验收。
 
 - [ROS 2 Jazzy Ubuntu 安装](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html)
 - [项目演示说明](README_演示.md)

@@ -1,0 +1,571 @@
+{
+  "repository": "homerquan/ros2-amr-blueprint",
+  "commit": "94983bcb493a4a766510d68c2e3ae049871f5304",
+  "source_date": "2026-08-23",
+  "files": [
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_Bucket_01/.DS_Store",
+      "output": "assets/aws/models/aws_robomaker_warehouse_Bucket_01/.DS_Store",
+      "size": 6148,
+      "git_blob_sha1": "96f2a0555a6e12f234dae65f12cdadc11198e814"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_Bucket_01/materials/.DS_Store",
+      "output": "assets/aws/models/aws_robomaker_warehouse_Bucket_01/materials/.DS_Store",
+      "size": 6148,
+      "git_blob_sha1": "369de2429139441ff06944c0ab6b8840dc457b93"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_Bucket_01/materials/textures/aws_robomaker_warehouse_Bucket_01.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_Bucket_01/materials/textures/aws_robomaker_warehouse_Bucket_01.png",
+      "size": 228606,
+      "git_blob_sha1": "2738cccd78dd41c4f764e02877ce97865a286eb4"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_Bucket_01/meshes/aws_robomaker_warehouse_Bucket_01_collision.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_Bucket_01/meshes/aws_robomaker_warehouse_Bucket_01_collision.DAE",
+      "size": 8723,
+      "git_blob_sha1": "c8146dee840b9332cb20b6696d93c38e1e9a5e07"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_Bucket_01/meshes/aws_robomaker_warehouse_Bucket_01_visual.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_Bucket_01/meshes/aws_robomaker_warehouse_Bucket_01_visual.DAE",
+      "size": 27631,
+      "git_blob_sha1": "56318921b1084b7e07187e2f4d1f37963f7ffaf8"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_Bucket_01/model.config",
+      "output": "assets/aws/models/aws_robomaker_warehouse_Bucket_01/model.config",
+      "size": 262,
+      "git_blob_sha1": "cba57304b23779abe396e919d043f477756b213b"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_Bucket_01/model.sdf",
+      "output": "assets/aws/models/aws_robomaker_warehouse_Bucket_01/model.sdf",
+      "size": 1841,
+      "git_blob_sha1": "90b07d4a80c8636b52014439b884e76a28647396"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringA_01/.DS_Store",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringA_01/.DS_Store",
+      "size": 6148,
+      "git_blob_sha1": "95f864b8f13cd8333372eb8d802468cdf8a264c6"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringA_01/materials/.DS_Store",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringA_01/materials/.DS_Store",
+      "size": 6148,
+      "git_blob_sha1": "369de2429139441ff06944c0ab6b8840dc457b93"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringA_01/materials/textures/.DS_Store",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringA_01/materials/textures/.DS_Store",
+      "size": 6148,
+      "git_blob_sha1": "5008ddfcf53c02e82d7eee2e57c38e5672ef89f6"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringA_01/materials/textures/aws_robomaker_warehouse_ClutteringA_01.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringA_01/materials/textures/aws_robomaker_warehouse_ClutteringA_01.png",
+      "size": 211520,
+      "git_blob_sha1": "b28b28976dcfe8daa4a3c50df512e125179def13"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringA_01/materials/textures/aws_robomaker_warehouse_ClutteringA_02.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringA_01/materials/textures/aws_robomaker_warehouse_ClutteringA_02.png",
+      "size": 175157,
+      "git_blob_sha1": "4b7e6106c97a0411596a42ffa97f019ae61bcaad"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringA_01/materials/textures/aws_robomaker_warehouse_ClutteringA_03.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringA_01/materials/textures/aws_robomaker_warehouse_ClutteringA_03.png",
+      "size": 343100,
+      "git_blob_sha1": "a8f1e1ced51994993139fa57b37123cdadcabab6"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringA_01/meshes/aws_robomaker_warehouse_ClutteringA_01_collision.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringA_01/meshes/aws_robomaker_warehouse_ClutteringA_01_collision.DAE",
+      "size": 11934,
+      "git_blob_sha1": "553d82bcf40b784e74cd2188393cd17681b29056"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringA_01/meshes/aws_robomaker_warehouse_ClutteringA_01_visual.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringA_01/meshes/aws_robomaker_warehouse_ClutteringA_01_visual.DAE",
+      "size": 63002,
+      "git_blob_sha1": "4a3143c9b209a97c9c91bdbbd7591345f4ad52ac"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringA_01/model.config",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringA_01/model.config",
+      "size": 267,
+      "git_blob_sha1": "c3bf8614dbf12d5e8e53e5ef99404be161a397fe"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringA_01/model.sdf",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringA_01/model.sdf",
+      "size": 1579,
+      "git_blob_sha1": "629f0fc4a4133a532da91853ffe3b84b00d25f3e"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringC_01/materials/textures/aws_robomaker_warehouse_ClutteringC_01.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringC_01/materials/textures/aws_robomaker_warehouse_ClutteringC_01.png",
+      "size": 211520,
+      "git_blob_sha1": "b28b28976dcfe8daa4a3c50df512e125179def13"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringC_01/materials/textures/aws_robomaker_warehouse_ClutteringC_02.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringC_01/materials/textures/aws_robomaker_warehouse_ClutteringC_02.png",
+      "size": 175157,
+      "git_blob_sha1": "4b7e6106c97a0411596a42ffa97f019ae61bcaad"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringC_01/meshes/aws_robomaker_warehouse_ClutteringC_01_collision.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringC_01/meshes/aws_robomaker_warehouse_ClutteringC_01_collision.DAE",
+      "size": 5906,
+      "git_blob_sha1": "4f4fd107d0f1580eb3e24f96c582adecc995d937"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringC_01/meshes/aws_robomaker_warehouse_ClutteringC_01_visual.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringC_01/meshes/aws_robomaker_warehouse_ClutteringC_01_visual.DAE",
+      "size": 66702,
+      "git_blob_sha1": "0a1e7f52ac3bfc42c79e88cd40a78c9ce9335304"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringC_01/model.config",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringC_01/model.config",
+      "size": 267,
+      "git_blob_sha1": "b842e6c56ffea2a3dc827c5203ecf63e484f486b"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringC_01/model.sdf",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringC_01/model.sdf",
+      "size": 1570,
+      "git_blob_sha1": "334a416830e793afba9cb7c72433304c9baef9e6"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringD_01/materials/textures/aws_robomaker_warehouse_ClutteringD_01.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringD_01/materials/textures/aws_robomaker_warehouse_ClutteringD_01.png",
+      "size": 211520,
+      "git_blob_sha1": "b28b28976dcfe8daa4a3c50df512e125179def13"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringD_01/materials/textures/aws_robomaker_warehouse_ClutteringD_02.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringD_01/materials/textures/aws_robomaker_warehouse_ClutteringD_02.png",
+      "size": 175157,
+      "git_blob_sha1": "4b7e6106c97a0411596a42ffa97f019ae61bcaad"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringD_01/meshes/aws_robomaker_warehouse_ClutteringD_01_collision.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringD_01/meshes/aws_robomaker_warehouse_ClutteringD_01_collision.DAE",
+      "size": 5913,
+      "git_blob_sha1": "08d49558887d56d3e244de1051bd84fd7c808659"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringD_01/meshes/aws_robomaker_warehouse_ClutteringD_01_visual.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringD_01/meshes/aws_robomaker_warehouse_ClutteringD_01_visual.DAE",
+      "size": 47492,
+      "git_blob_sha1": "70f9c7503cf83be85e7007338366beca34a36650"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringD_01/model.config",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringD_01/model.config",
+      "size": 267,
+      "git_blob_sha1": "870fdd204a7203a83898831052bd6717b0c1097d"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ClutteringD_01/model.sdf",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ClutteringD_01/model.sdf",
+      "size": 1564,
+      "git_blob_sha1": "51ac2cd730ce89412ebb1223cac403ecf1899994"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_DeskC_01/materials/.DS_Store",
+      "output": "assets/aws/models/aws_robomaker_warehouse_DeskC_01/materials/.DS_Store",
+      "size": 6148,
+      "git_blob_sha1": "a4e009dc7227fd1d191d3c2e6409e07069978473"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_DeskC_01/materials/textures/aws_robomaker_warehouse_DeskC_01.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_DeskC_01/materials/textures/aws_robomaker_warehouse_DeskC_01.png",
+      "size": 675729,
+      "git_blob_sha1": "c4550df6a81b773077997d4cb52d9a17216ace65"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_DeskC_01/materials/textures/aws_robomaker_warehouse_DeskC_02.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_DeskC_01/materials/textures/aws_robomaker_warehouse_DeskC_02.png",
+      "size": 211520,
+      "git_blob_sha1": "b28b28976dcfe8daa4a3c50df512e125179def13"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_DeskC_01/materials/textures/aws_robomaker_warehouse_DeskC_03.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_DeskC_01/materials/textures/aws_robomaker_warehouse_DeskC_03.png",
+      "size": 175157,
+      "git_blob_sha1": "4b7e6106c97a0411596a42ffa97f019ae61bcaad"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_DeskC_01/materials/textures/aws_robomaker_warehouse_DeskC_04.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_DeskC_01/materials/textures/aws_robomaker_warehouse_DeskC_04.png",
+      "size": 57665,
+      "git_blob_sha1": "b9b6716cb73aee4c9c36f851c47588edae3cb541"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_DeskC_01/meshes/aws_robomaker_warehouse_DeskC_01_collision.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_DeskC_01/meshes/aws_robomaker_warehouse_DeskC_01_collision.DAE",
+      "size": 42466,
+      "git_blob_sha1": "198166625aed2ec207fffd30b337aef0a812178b"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_DeskC_01/meshes/aws_robomaker_warehouse_DeskC_01_visual.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_DeskC_01/meshes/aws_robomaker_warehouse_DeskC_01_visual.DAE",
+      "size": 164046,
+      "git_blob_sha1": "64b4054c506b5ef676120b0c9de66f51aebddd9d"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_DeskC_01/model.config",
+      "output": "assets/aws/models/aws_robomaker_warehouse_DeskC_01/model.config",
+      "size": 261,
+      "git_blob_sha1": "8e7c56532c1c021d6fe3314744d8133e42c6e017"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_DeskC_01/model.sdf",
+      "output": "assets/aws/models/aws_robomaker_warehouse_DeskC_01/model.sdf",
+      "size": 1217,
+      "git_blob_sha1": "0ae3ceea28740ac3d9d30aa9e591e4d41f4615e1"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_GroundB_01/materials/textures/aws_robomaker_warehouse_GroundB_01.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_GroundB_01/materials/textures/aws_robomaker_warehouse_GroundB_01.png",
+      "size": 1732493,
+      "git_blob_sha1": "7ee66a8e42e50faaf5c5868231275426f9090ebd"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_GroundB_01/materials/textures/aws_robomaker_warehouse_GroundB_02.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_GroundB_01/materials/textures/aws_robomaker_warehouse_GroundB_02.png",
+      "size": 58375,
+      "git_blob_sha1": "3e9d59aed2c43657dc810d2e0706a2aa08d269f8"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_GroundB_01/meshes/aws_robomaker_warehouse_GroundB_01_collision.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_GroundB_01/meshes/aws_robomaker_warehouse_GroundB_01_collision.DAE",
+      "size": 5847,
+      "git_blob_sha1": "3d2c3d5a3021f4014abe779ee5ae2380ba054c31"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_GroundB_01/meshes/aws_robomaker_warehouse_GroundB_01_visual.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_GroundB_01/meshes/aws_robomaker_warehouse_GroundB_01_visual.DAE",
+      "size": 25430,
+      "git_blob_sha1": "baf18d48e3ae3cf1c99a416d6334be7366aaedb4"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_GroundB_01/model.config",
+      "output": "assets/aws/models/aws_robomaker_warehouse_GroundB_01/model.config",
+      "size": 263,
+      "git_blob_sha1": "ab216e81986f8413edef0434bd897c19d272804f"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_GroundB_01/model.sdf",
+      "output": "assets/aws/models/aws_robomaker_warehouse_GroundB_01/model.sdf",
+      "size": 1048,
+      "git_blob_sha1": "464a37b04d5fe48d0e66819f0db3b72bcc7f65a0"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_Lamp_01/materials/textures/aws_robomaker_warehouse_Lamp_01.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_Lamp_01/materials/textures/aws_robomaker_warehouse_Lamp_01.png",
+      "size": 18682,
+      "git_blob_sha1": "9e4dd9c15fa8eb571d4149fcdeb2f9153dd5a7bb"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_Lamp_01/meshes/aws_robomaker_warehouse_Lamp_01_collision.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_Lamp_01/meshes/aws_robomaker_warehouse_Lamp_01_collision.DAE",
+      "size": 5730,
+      "git_blob_sha1": "672719c1dbe480ea9477af7098eb68e5f548aa88"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_Lamp_01/meshes/aws_robomaker_warehouse_Lamp_01_visual.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_Lamp_01/meshes/aws_robomaker_warehouse_Lamp_01_visual.DAE",
+      "size": 38157,
+      "git_blob_sha1": "edd8e960c43ecfecefb499a1304d71e752dea3d6"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_Lamp_01/model.config",
+      "output": "assets/aws/models/aws_robomaker_warehouse_Lamp_01/model.config",
+      "size": 260,
+      "git_blob_sha1": "8121b476cf4ce74f4cf65063fa5ec73b0ac15935"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_Lamp_01/model.sdf",
+      "output": "assets/aws/models/aws_robomaker_warehouse_Lamp_01/model.sdf",
+      "size": 1219,
+      "git_blob_sha1": "9ef1c09683c93ea29f10d67038418d94106defc4"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_PalletJackB_01/.DS_Store",
+      "output": "assets/aws/models/aws_robomaker_warehouse_PalletJackB_01/.DS_Store",
+      "size": 6148,
+      "git_blob_sha1": "90c2f9fc9b5526d36e411967d331539135ba858b"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_PalletJackB_01/materials/.DS_Store",
+      "output": "assets/aws/models/aws_robomaker_warehouse_PalletJackB_01/materials/.DS_Store",
+      "size": 6148,
+      "git_blob_sha1": "616b3e203eb5ae9bab550a1d3e5337614d876fdd"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_PalletJackB_01/materials/textures/aws_robomaker_warehouse_PalletJackB_01.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_PalletJackB_01/materials/textures/aws_robomaker_warehouse_PalletJackB_01.png",
+      "size": 623549,
+      "git_blob_sha1": "21c704c07e93816677adcc918be8398ee7414e60"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_PalletJackB_01/materials/textures/aws_robomaker_warehouse_PalletJackB_02.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_PalletJackB_01/materials/textures/aws_robomaker_warehouse_PalletJackB_02.png",
+      "size": 20607,
+      "git_blob_sha1": "9afb9b3ffbeadf29372caa2a9149122fa6647eb4"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_PalletJackB_01/meshes/aws_robomaker_warehouse_PalletJackB_01_collision.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_PalletJackB_01/meshes/aws_robomaker_warehouse_PalletJackB_01_collision.DAE",
+      "size": 125470,
+      "git_blob_sha1": "dc0c1a253aa7cbeb79d4185ac1546d17e83da28a"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_PalletJackB_01/meshes/aws_robomaker_warehouse_PalletJackB_01_visual.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_PalletJackB_01/meshes/aws_robomaker_warehouse_PalletJackB_01_visual.DAE",
+      "size": 534001,
+      "git_blob_sha1": "3c2d0a31e51347f3096644cb4820ea7bfcdaf6b4"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_PalletJackB_01/model.config",
+      "output": "assets/aws/models/aws_robomaker_warehouse_PalletJackB_01/model.config",
+      "size": 267,
+      "git_blob_sha1": "5838110c50cb5535c609e7c3f9f6ce4cad9ff2d2"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_PalletJackB_01/model.sdf",
+      "output": "assets/aws/models/aws_robomaker_warehouse_PalletJackB_01/model.sdf",
+      "size": 1247,
+      "git_blob_sha1": "72547b0aefaf0237e195342725e9ca1966e9ea29"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfD_01/materials/textures/aws_robomaker_warehouse_ShelfD_01.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfD_01/materials/textures/aws_robomaker_warehouse_ShelfD_01.png",
+      "size": 3402,
+      "git_blob_sha1": "d33ba54ec9b39a15b99aee925c890448a265ce86"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfD_01/materials/textures/aws_robomaker_warehouse_ShelfD_02.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfD_01/materials/textures/aws_robomaker_warehouse_ShelfD_02.png",
+      "size": 175157,
+      "git_blob_sha1": "4b7e6106c97a0411596a42ffa97f019ae61bcaad"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfD_01/materials/textures/aws_robomaker_warehouse_ShelfD_03.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfD_01/materials/textures/aws_robomaker_warehouse_ShelfD_03.png",
+      "size": 211520,
+      "git_blob_sha1": "b28b28976dcfe8daa4a3c50df512e125179def13"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfD_01/materials/textures/aws_robomaker_warehouse_ShelfD_04.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfD_01/materials/textures/aws_robomaker_warehouse_ShelfD_04.png",
+      "size": 344444,
+      "git_blob_sha1": "e76fcddc053fafd45646e02d295a697a77809ee4"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfD_01/meshes/aws_robomaker_warehouse_ShelfD_01_collision.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfD_01/meshes/aws_robomaker_warehouse_ShelfD_01_collision.DAE",
+      "size": 12011,
+      "git_blob_sha1": "0c5642a86c32ae49fde5f027b6baea4f24c15589"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfD_01/meshes/aws_robomaker_warehouse_ShelfD_01_visual.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfD_01/meshes/aws_robomaker_warehouse_ShelfD_01_visual.DAE",
+      "size": 132954,
+      "git_blob_sha1": "0f87b77dc8f41176e223feb816008f742e51f5fe"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfD_01/model.config",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfD_01/model.config",
+      "size": 262,
+      "git_blob_sha1": "c91fbb19977649d05fb006f87386cbda5c49fc65"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfD_01/model.sdf",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfD_01/model.sdf",
+      "size": 1229,
+      "git_blob_sha1": "17c326e315544568024ce6520e87bb6943467fe5"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfE_01/.DS_Store",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfE_01/.DS_Store",
+      "size": 6148,
+      "git_blob_sha1": "e0c25bd1a2ceffa001dfa25add61ef02d340c1be"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfE_01/materials/.DS_Store",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfE_01/materials/.DS_Store",
+      "size": 6148,
+      "git_blob_sha1": "616b3e203eb5ae9bab550a1d3e5337614d876fdd"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfE_01/materials/textures/aws_robomaker_warehouse_ShelfE_01.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfE_01/materials/textures/aws_robomaker_warehouse_ShelfE_01.png",
+      "size": 3402,
+      "git_blob_sha1": "d33ba54ec9b39a15b99aee925c890448a265ce86"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfE_01/materials/textures/aws_robomaker_warehouse_ShelfE_02.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfE_01/materials/textures/aws_robomaker_warehouse_ShelfE_02.png",
+      "size": 211520,
+      "git_blob_sha1": "b28b28976dcfe8daa4a3c50df512e125179def13"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfE_01/materials/textures/aws_robomaker_warehouse_ShelfE_03.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfE_01/materials/textures/aws_robomaker_warehouse_ShelfE_03.png",
+      "size": 175157,
+      "git_blob_sha1": "4b7e6106c97a0411596a42ffa97f019ae61bcaad"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfE_01/materials/textures/aws_robomaker_warehouse_ShelfE_04.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfE_01/materials/textures/aws_robomaker_warehouse_ShelfE_04.png",
+      "size": 344444,
+      "git_blob_sha1": "e76fcddc053fafd45646e02d295a697a77809ee4"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfE_01/meshes/aws_robomaker_warehouse_ShelfE_01_collision.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfE_01/meshes/aws_robomaker_warehouse_ShelfE_01_collision.DAE",
+      "size": 12011,
+      "git_blob_sha1": "5922d3179eebbc61e87339bc554a5f41451cb09c"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfE_01/meshes/aws_robomaker_warehouse_ShelfE_01_visual.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfE_01/meshes/aws_robomaker_warehouse_ShelfE_01_visual.DAE",
+      "size": 125778,
+      "git_blob_sha1": "bc2cee10985b38db3af50e77c5acca1c2d83908c"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfE_01/model.config",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfE_01/model.config",
+      "size": 262,
+      "git_blob_sha1": "cddf840960ad2e166d16284820fc8dc1a962f59a"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfE_01/model.sdf",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfE_01/model.sdf",
+      "size": 1229,
+      "git_blob_sha1": "d615c9e17c24a0152df1b0d58328ec0c15fce7a0"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfF_01/materials/textures/aws_robomaker_warehouse_ShelfF_01.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfF_01/materials/textures/aws_robomaker_warehouse_ShelfF_01.png",
+      "size": 16858,
+      "git_blob_sha1": "6a8add81c867be4bf5c9698d923b4044ab24704f"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfF_01/materials/textures/aws_robomaker_warehouse_ShelfF_02.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfF_01/materials/textures/aws_robomaker_warehouse_ShelfF_02.png",
+      "size": 211520,
+      "git_blob_sha1": "b28b28976dcfe8daa4a3c50df512e125179def13"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfF_01/materials/textures/aws_robomaker_warehouse_ShelfF_03.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfF_01/materials/textures/aws_robomaker_warehouse_ShelfF_03.png",
+      "size": 228606,
+      "git_blob_sha1": "2738cccd78dd41c4f764e02877ce97865a286eb4"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfF_01/meshes/aws_robomaker_warehouse_ShelfF_01_collision.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfF_01/meshes/aws_robomaker_warehouse_ShelfF_01_collision.DAE",
+      "size": 20869,
+      "git_blob_sha1": "cc88e550940f4bf45c22a2dbe4877f5514bd7219"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfF_01/meshes/aws_robomaker_warehouse_ShelfF_01_visual.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfF_01/meshes/aws_robomaker_warehouse_ShelfF_01_visual.DAE",
+      "size": 532530,
+      "git_blob_sha1": "9dfa27657f8a079760a083aaba46e1fac3cf80ce"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfF_01/model.config",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfF_01/model.config",
+      "size": 262,
+      "git_blob_sha1": "adb8eddd3288d0fd508606579ca8a61094e93c43"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_ShelfF_01/model.sdf",
+      "output": "assets/aws/models/aws_robomaker_warehouse_ShelfF_01/model.sdf",
+      "size": 1229,
+      "git_blob_sha1": "bcc9aef18c4f467c3a44ccb38c1b67f69ac0bfc4"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_TrashCanC_01/materials/textures/aws_robomaker_warehouse_TrashCanC_01.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_TrashCanC_01/materials/textures/aws_robomaker_warehouse_TrashCanC_01.png",
+      "size": 166994,
+      "git_blob_sha1": "252756a2efe95da78ead68c3078d2e7e140cd739"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_TrashCanC_01/meshes/aws_robomaker_warehouse_TrashCanC_01_collision.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_TrashCanC_01/meshes/aws_robomaker_warehouse_TrashCanC_01_collision.DAE",
+      "size": 25282,
+      "git_blob_sha1": "2bce35263f04e85ac1836a084687ae289315ae0b"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_TrashCanC_01/meshes/aws_robomaker_warehouse_TrashCanC_01_visual.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_TrashCanC_01/meshes/aws_robomaker_warehouse_TrashCanC_01_visual.DAE",
+      "size": 179157,
+      "git_blob_sha1": "c30f0e8f8f73674a0c6b56e55c2a16d87885c612"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_TrashCanC_01/model.config",
+      "output": "assets/aws/models/aws_robomaker_warehouse_TrashCanC_01/model.config",
+      "size": 265,
+      "git_blob_sha1": "28251bb8d442fd9f3703218d5800387173bba56b"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_TrashCanC_01/model.sdf",
+      "output": "assets/aws/models/aws_robomaker_warehouse_TrashCanC_01/model.sdf",
+      "size": 1237,
+      "git_blob_sha1": "483c0669545b13485365ae289b8d09c50560a553"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_WallB_01/materials/textures/aws_robomaker_warehouse_WallB_01.png",
+      "output": "assets/aws/models/aws_robomaker_warehouse_WallB_01/materials/textures/aws_robomaker_warehouse_WallB_01.png",
+      "size": 281453,
+      "git_blob_sha1": "f635537f84a1ee7dd6fbe0721e8eed9f6f39734b"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_WallB_01/meshes/aws_robomaker_warehouse_WallB_01_collision.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_WallB_01/meshes/aws_robomaker_warehouse_WallB_01_collision.DAE",
+      "size": 13127,
+      "git_blob_sha1": "eb18cdd3ed389a3bec430dd1e7369c694c01f17f"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_WallB_01/meshes/aws_robomaker_warehouse_WallB_01_visual.DAE",
+      "output": "assets/aws/models/aws_robomaker_warehouse_WallB_01/meshes/aws_robomaker_warehouse_WallB_01_visual.DAE",
+      "size": 12873,
+      "git_blob_sha1": "ab141a60c84bddf29dbf5512a6c432804d86fc45"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_WallB_01/model.config",
+      "output": "assets/aws/models/aws_robomaker_warehouse_WallB_01/model.config",
+      "size": 261,
+      "git_blob_sha1": "ba404b68a7151aeb92a503f4b38e70bbd2c20f10"
+    },
+    {
+      "path": "tb_worlds/models/aws_robomaker_warehouse_WallB_01/model.sdf",
+      "output": "assets/aws/models/aws_robomaker_warehouse_WallB_01/model.sdf",
+      "size": 1232,
+      "git_blob_sha1": "66af32fc7fb9e7dd7c09b947ce734f3eedf7df6a"
+    },
+    {
+      "path": "LICENSE",
+      "output": "licenses/blueprint-MIT.txt",
+      "size": 1078,
+      "git_blob_sha1": "b83a0fad1abd817d38ec039ab5c3421fc91e4296"
+    },
+    {
+      "path": "tb_worlds/worlds/warehouse_world.sdf.xacro",
+      "output": "upstream/warehouse_world.source.sdf.xacro",
+      "size": 10202,
+      "git_blob_sha1": "3c3c0de43291460edf8ca04b9a0f4bedb010a60c"
+    }
+  ]
+}

@@ -701,16 +701,19 @@ def test_resumable_flag_for_interrupted_run(c):
     """Req 4: an interrupted run is offered for resume; a finished one is not."""
     sys.path.insert(0, str(W260 / 'web'))
     import importlib
+    from unittest.mock import patch
     srv = importlib.import_module('server_w260')
+    import history_paths
     # interrupted
-    ctx = Ctx('resumable', script={'crash_at': ('obs', 'obs_B1', 1)})
+    ctx = Ctx('w260_resumable', script={'crash_at': ('obs', 'obs_B1', 1)})
     try:
         ctx.run()
     except SimCrash:
         pass
     ctx.engine.close()
     srv.RUNS = ctx.root
-    mgr = srv.load_manager(ctx.run_dir.name)
+    with patch.object(history_paths, 'WORKING', ctx.root.resolve()):
+        mgr = srv.load_manager(ctx.run_dir.name)
     c.ok('interrupted run loads manager snapshot', bool(mgr), mgr)
     c.ok('interrupted run is resumable', bool(mgr and mgr['resumable']),
          mgr and mgr['resumable'])
@@ -718,11 +721,12 @@ def test_resumable_flag_for_interrupted_run(c):
          mgr and set(x for x in [(s or {}).get('station') for s in mgr['stations']]
                      if x) >= {'obs_B1', 'obs_B2'})
     # finished
-    ctx2 = Ctx('finished')
+    ctx2 = Ctx('w260_finished')
     ctx2.run()
     ctx2.engine.close()
     srv.RUNS = ctx2.root
-    mgr2 = srv.load_manager(ctx2.run_dir.name)
+    with patch.object(history_paths, 'WORKING', ctx2.root.resolve()):
+        mgr2 = srv.load_manager(ctx2.run_dir.name)
     c.ok('COMPLETED run is not resumable', mgr2 and not mgr2['resumable'],
          mgr2 and mgr2['resumable'])
     ctx.cleanup()

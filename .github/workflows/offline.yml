@@ -1,0 +1,38 @@
+name: Offline regression
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tracked assets
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+
+          def git_paths(*args):
+              output = subprocess.check_output(["git", "ls-files", "-z", *args])
+              return [entry.decode() for entry in output.split(b"\0") if entry]
+
+          rejected = set(git_paths("-ci", "--exclude-standard"))
+          rejected.update(
+              name for name in git_paths()
+              if Path(name).stat().st_size > 10 * 1024 * 1024
+          )
+          if rejected:
+              raise SystemExit("Generated or oversized tracked paths:\n" + "\n".join(sorted(rejected)))
+          PY
+      - name: Check launch entry points
+        run: |
+          python3 -B serve_session.py --help
+          bash -n modules/session_launch/run_integrated.sh
+          bash -n stop_session.sh
+          bash -n modules/session_launch/request_stop.sh
+      - name: Run offline unit tests
+        run: python3 -B -m unittest discover

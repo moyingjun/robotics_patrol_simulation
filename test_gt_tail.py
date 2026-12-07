@@ -1,10 +1,7 @@
 from io import BytesIO
-from pathlib import Path
-import sys
 import unittest
 
-sys.path.insert(0, str(Path(__file__).parent / "modules/navigation_preview"))
-from gt_tail import complete_rows, seek_tail
+from modules.navigation_preview.gt_tail import complete_rows, seek_tail
 
 
 class GroundTruthTailTest(unittest.TestCase):

@@ -15,7 +15,7 @@ from threading import Thread
 from urllib.parse import parse_qs, urlsplit
 
 from backend.round_ledger import ledger
-from round_stock import catalog as stock_catalog
+from modules.warehouse_scenarios.round_stock import catalog as stock_catalog
 
 FRONTEND = ROOT / "frontend"
 

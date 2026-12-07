@@ -1,57 +1,15 @@
-"""Serialize the candidate's ROS submission with its existing run STOP latch."""
+"""W2.71-01 compatibility forwarding shim -> modules/stop_integration/candidate_8848/backend/src/stop_submission.py."""
+import importlib.util as _ilu
+from pathlib import Path as _Path
+import sys as _sys
 
-from contextlib import contextmanager
-import json
-import os
-from pathlib import Path
-from uuid import uuid4
+_CANONICAL = _Path(__file__).resolve().parents[2] / "modules/stop_integration/candidate_8848/backend/src/stop_submission.py"
+_MOD_NAME = "_w271_canonical_stop_submission"
+_MOD = _sys.modules.get(_MOD_NAME)
+if _MOD is None:
+    _SPEC = _ilu.spec_from_file_location(_MOD_NAME, _CANONICAL)
+    _MOD = _ilu.module_from_spec(_SPEC)
+    _sys.modules[_MOD_NAME] = _MOD
+    _SPEC.loader.exec_module(_MOD)
 
-from w266_stop_control import write_record
-
-
-@contextmanager
-def submission_lock(run_dir):
-    import fcntl
-
-    control = Path(run_dir) / "control"
-    control.mkdir(exist_ok=True)
-    with (control / "motion_submission.lock").open("ab") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        yield control
-
-
-def start_goal(run_dir, action, send):
-    with submission_lock(run_dir) as control:
-        run = control.parent
-        meta = json.loads((run / "run_meta.json").read_text(encoding="utf-8"))
-        if (meta.get("run_id") != run.name or meta.get("state") != "READY" or not meta.get("run_token")
-                or meta["run_token"] != os.environ.get("W266_RUN_TOKEN")):
-            raise RuntimeError("motion submission is outside the active run")
-        if (control / "stop_state.json").exists():
-            raise RuntimeError("STOP is latched for this run")
-        goal = uuid4()
-        record = control / "submissions" / f"{goal.hex}.json"
-        write_record(record, {"action": action, "uuid": goal.hex, "state": "PENDING"})
-        # A submission exception leaves an unresolved UUID for the verifier.
-        return record, send(goal)
-
-
-def update_goal(record, state):
-    goal = json.loads(record.read_text(encoding="utf-8"))
-    write_record(record, {**goal, "state": state})
-
-
-def outstanding(run_dir, actions):
-    pending, accepted = set(), set()
-    root = Path(run_dir) / "control" / "submissions"
-    for path in root.glob("*.json"):
-        goal = json.loads(path.read_text(encoding="utf-8"))
-        action, uuid, state = goal["action"], goal["uuid"], goal["state"]
-        if (action not in actions or uuid != path.stem or len(bytes.fromhex(uuid)) != 16
-                or state not in {"PENDING", "ACCEPTED", "REJECTED", "FINISHED"}):
-            raise ValueError("invalid Action submission record")
-        if state == "PENDING":
-            pending.add((action, uuid))
-        elif state == "ACCEPTED":
-            accepted.add((action, uuid))
-    return pending, accepted
+globals().update({k: v for k, v in vars(_MOD).items() if not (k.startswith("__") and k.endswith("__"))})

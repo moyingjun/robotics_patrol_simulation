@@ -1,12 +1,15 @@
-"""Map a Gamepad X edge to the existing operator cancellation path."""
+"""W2.71-01 compatibility forwarding shim -> modules/patrol_integration/integration/vendor/gamepad/gamepad_actions.py."""
+import importlib.util as _ilu
+from pathlib import Path as _Path
+import sys as _sys
 
+_CANONICAL = _Path(__file__).resolve().parents[5] / "modules/patrol_integration/integration/vendor/gamepad/gamepad_actions.py"
+_MOD_NAME = "_w271_canonical_vendor_gamepad_actions"
+_MOD = _sys.modules.get(_MOD_NAME)
+if _MOD is None:
+    _SPEC = _ilu.spec_from_file_location(_MOD_NAME, _CANONICAL)
+    _MOD = _ilu.module_from_spec(_SPEC)
+    _sys.modules[_MOD_NAME] = _MOD
+    _SPEC.loader.exec_module(_MOD)
 
-def cancel_navigation(bench):
-    if bench.stop_latched():
-        return {"ok": False, "error": "STOP 已锁存"}
-    if bench.operator_state().get("phase") != "navigating":
-        return {"ok": True, "accepted": False}
-    try:
-        return bench.operator.call({"op": "pause", "run_id": bench.run.name}, timeout=0.8)
-    except (OSError, ValueError) as error:
-        return {"ok": False, "error": str(error)}
+globals().update({k: v for k, v in vars(_MOD).items() if not (k.startswith("__") and k.endswith("__"))})

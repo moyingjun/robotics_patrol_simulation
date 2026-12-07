@@ -3,3 +3,16 @@
 *.py text eol=lf
 *.cmd text eol=crlf
 modules/ros_telemetry/workstreams/ros_telemetry/telemetry_*.py -text
+
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.tar.gz binary
+*.pgm binary
+*.png binary
+
+.gitattributes text eol=lf
+.gitignore text eol=lf

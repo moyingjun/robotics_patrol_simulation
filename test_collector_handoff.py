@@ -125,6 +125,31 @@ class CollectorHandoff(unittest.TestCase):
                 stream.write(json.dumps({'event': 'HOME_RESULT', 'result': 'HOME_UNREACHED'}) + '\n')
             self.check_report(archive, root / 'home_failed', 'FAILED')
 
+    def test_protected_archive_blocks_writes_and_redirects_fallback(self):
+        import os
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            protected = root / 'protected_archive'
+            archive = build(protected, 'complete_clean')
+            original_dest = '/mnt/c/historical/original/' + RUN
+            (archive / 'launcher_result.json').write_text(json.dumps({
+                'run_id': RUN, 'state': 'FINISHED', 'dest': original_dest, 'exit_code': 0,
+            }), encoding='utf-8')
+            out = root / 'isolated_out'
+            with patch.dict(os.environ, {'REPORT_HANDOFF_READONLY_ROOTS': str(protected)}):
+                # Output inside protected archive is refused
+                self.assertEqual(main(archive, RUN, protected / 'bad_out', expected_dest=original_dest), 1)
+                self.assertFalse((protected / 'bad_out').exists())
+                # Relocated historical run succeeds into independent output
+                self.assertEqual(main(archive, RUN, out, expected_dest=original_dest), 0)
+                self.assertTrue((out / RUN / 'report_zh.md').is_file())
+                # On Collector failure, fallback writes to independent output, NEVER into protected archive
+                fb_out = root / 'isolated_fb'
+                with patch('evidence.emit', side_effect=OSError('simulated emit failure')):
+                    self.assertEqual(main(archive, RUN, fb_out, expected_dest=original_dest), 1)
+                self.assertFalse((archive / 'collector_fallback').exists())
+                self.assertTrue((fb_out / RUN / 'collector_fallback' / 'report_zh.md').is_file())
+
 
 if __name__ == '__main__':
     unittest.main()

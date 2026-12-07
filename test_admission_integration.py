@@ -119,7 +119,7 @@ class ActualPaths(unittest.TestCase):
         self.b._manual_wait_restful = lambda *_: ({'phase': 'preview'}, None)
         self.b.operator = SimpleNamespace(call=Mock(return_value={'ok': True}))
         self.b._event = Mock()
-        return gateway.patched_backend.Workbench.manual_confirm(
+        return gateway.patrol_backend.Workbench.manual_confirm(
             self.b, {k: plan[k] for k in ('plan_id', 'plan_hash', 'map_version', 'revision')})
 
     def test_map_confirm_checks_before_operator(self):

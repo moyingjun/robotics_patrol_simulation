@@ -1,0 +1,194 @@
+{
+  "version": "W2.70.3-B",
+  "candidate": "W2682_SINGLE",
+  "source_c_win": "C:\\Users\\moyingjun\\Documents\\ChatGPT\\毕业设计\\artifacts\\w2_68_2_single",
+  "source_c_wsl": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_single",
+  "archive_d_win": "D:\\毕业设计_归档\\w2_68_2_single",
+  "archive_d_wsl": "/mnt/d/毕业设计_归档/w2_68_2_single",
+  "shared_targets_archive_d_win": "D:\\毕业设计_归档\\w2_68_2_round_lifecycle_shared",
+  "shared_targets_archive_d_wsl": "/mnt/d/毕业设计_归档/w2_68_2_round_lifecycle_shared",
+  "working_copy_d_win": "D:\\毕业设计_治理恢复点\\W2.70.1\\W2682-single-copy-restore\\working-copy",
+  "output_d_win": "D:\\毕业设计_治理恢复点\\W2.70.1\\W2682-single-copy-restore\\output",
+  "summary": {
+    "total_links_and_aliases": 12,
+    "single_links": 6,
+    "final_aliases": 6,
+    "unique_physical_targets": 6,
+    "any_loop": false,
+    "all_targets_exist": true,
+    "shared_target_files": 863,
+    "shared_target_logical_bytes": 555536961
+  },
+  "links": [
+    {
+      "source_tree": "w2_68_2_single",
+      "logical_relpath": "artifacts/w2_67_22/runs/w26717b_20261203T131914_f1f4446c",
+      "wsl_raw_target": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T131914_f1f4446c",
+      "resolved_wsl_path": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T131914_f1f4446c",
+      "relpath_in_round_lifecycle": "artifacts/w2_67_22/runs/w26717b_20261203T131914_f1f4446c",
+      "exists": true,
+      "is_loop": false
+    },
+    {
+      "source_tree": "w2_68_2_single",
+      "logical_relpath": "artifacts/w2_67_22/runs/w26717b_20261203T132455_11764ce1",
+      "wsl_raw_target": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T132455_11764ce1",
+      "resolved_wsl_path": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T132455_11764ce1",
+      "relpath_in_round_lifecycle": "artifacts/w2_67_22/runs/w26717b_20261203T132455_11764ce1",
+      "exists": true,
+      "is_loop": false
+    },
+    {
+      "source_tree": "w2_68_2_single",
+      "logical_relpath": "artifacts/w2_67_22/runs/w26717b_20261203T132928_5ac71ec4",
+      "wsl_raw_target": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T132928_5ac71ec4",
+      "resolved_wsl_path": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T132928_5ac71ec4",
+      "relpath_in_round_lifecycle": "artifacts/w2_67_22/runs/w26717b_20261203T132928_5ac71ec4",
+      "exists": true,
+      "is_loop": false
+    },
+    {
+      "source_tree": "w2_68_2_single",
+      "logical_relpath": "artifacts/w2_67_22/reports/w26717b_20261203T131914_f1f4446c",
+      "wsl_raw_target": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T131914_f1f4446c",
+      "resolved_wsl_path": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T131914_f1f4446c",
+      "relpath_in_round_lifecycle": "artifacts/w2_67_22/reports/w26717b_20261203T131914_f1f4446c",
+      "exists": true,
+      "is_loop": false
+    },
+    {
+      "source_tree": "w2_68_2_single",
+      "logical_relpath": "artifacts/w2_67_22/reports/w26717b_20261203T132455_11764ce1",
+      "wsl_raw_target": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T132455_11764ce1",
+      "resolved_wsl_path": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T132455_11764ce1",
+      "relpath_in_round_lifecycle": "artifacts/w2_67_22/reports/w26717b_20261203T132455_11764ce1",
+      "exists": true,
+      "is_loop": false
+    },
+    {
+      "source_tree": "w2_68_2_single",
+      "logical_relpath": "artifacts/w2_67_22/reports/w26717b_20261203T132928_5ac71ec4",
+      "wsl_raw_target": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T132928_5ac71ec4",
+      "resolved_wsl_path": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T132928_5ac71ec4",
+      "relpath_in_round_lifecycle": "artifacts/w2_67_22/reports/w26717b_20261203T132928_5ac71ec4",
+      "exists": true,
+      "is_loop": false
+    },
+    {
+      "source_tree": "w2_68_2_final",
+      "logical_relpath": "artifacts/w2_67_22/runs/w26717b_20261203T131914_f1f4446c",
+      "wsl_raw_target": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T131914_f1f4446c",
+      "resolved_wsl_path": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T131914_f1f4446c",
+      "relpath_in_round_lifecycle": "artifacts/w2_67_22/runs/w26717b_20261203T131914_f1f4446c",
+      "exists": true,
+      "is_loop": false
+    },
+    {
+      "source_tree": "w2_68_2_final",
+      "logical_relpath": "artifacts/w2_67_22/runs/w26717b_20261203T132455_11764ce1",
+      "wsl_raw_target": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T132455_11764ce1",
+      "resolved_wsl_path": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T132455_11764ce1",
+      "relpath_in_round_lifecycle": "artifacts/w2_67_22/runs/w26717b_20261203T132455_11764ce1",
+      "exists": true,
+      "is_loop": false
+    },
+    {
+      "source_tree": "w2_68_2_final",
+      "logical_relpath": "artifacts/w2_67_22/runs/w26717b_20261203T132928_5ac71ec4",
+      "wsl_raw_target": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T132928_5ac71ec4",
+      "resolved_wsl_path": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T132928_5ac71ec4",
+      "relpath_in_round_lifecycle": "artifacts/w2_67_22/runs/w26717b_20261203T132928_5ac71ec4",
+      "exists": true,
+      "is_loop": false
+    },
+    {
+      "source_tree": "w2_68_2_final",
+      "logical_relpath": "artifacts/w2_67_22/reports/w26717b_20261203T131914_f1f4446c",
+      "wsl_raw_target": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T131914_f1f4446c",
+      "resolved_wsl_path": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T131914_f1f4446c",
+      "relpath_in_round_lifecycle": "artifacts/w2_67_22/reports/w26717b_20261203T131914_f1f4446c",
+      "exists": true,
+      "is_loop": false
+    },
+    {
+      "source_tree": "w2_68_2_final",
+      "logical_relpath": "artifacts/w2_67_22/reports/w26717b_20261203T132455_11764ce1",
+      "wsl_raw_target": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T132455_11764ce1",
+      "resolved_wsl_path": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T132455_11764ce1",
+      "relpath_in_round_lifecycle": "artifacts/w2_67_22/reports/w26717b_20261203T132455_11764ce1",
+      "exists": true,
+      "is_loop": false
+    },
+    {
+      "source_tree": "w2_68_2_final",
+      "logical_relpath": "artifacts/w2_67_22/reports/w26717b_20261203T132928_5ac71ec4",
+      "wsl_raw_target": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T132928_5ac71ec4",
+      "resolved_wsl_path": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T132928_5ac71ec4",
+      "relpath_in_round_lifecycle": "artifacts/w2_67_22/reports/w26717b_20261203T132928_5ac71ec4",
+      "exists": true,
+      "is_loop": false
+    }
+  ],
+  "unique_targets": {
+    "artifacts/w2_67_22/runs/w26717b_20261203T131914_f1f4446c": {
+      "c_physical_wsl": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T131914_f1f4446c",
+      "c_physical_win": "C:\\Users\\moyingjun\\Documents\\ChatGPT\\毕业设计\\artifacts\\w2_68_2_round_lifecycle\\artifacts\\w2_67_22\\runs\\w26717b_20261203T131914_f1f4446c",
+      "d_archive_win": "D:\\毕业设计_归档\\w2_68_2_round_lifecycle_shared\\artifacts\\w2_67_22\\runs\\w26717b_20261203T131914_f1f4446c",
+      "d_archive_wsl": "/mnt/d/毕业设计_归档/w2_68_2_round_lifecycle_shared/artifacts/w2_67_22/runs/w26717b_20261203T131914_f1f4446c",
+      "working_copy_target_rel": "_shared_targets/artifacts/w2_67_22/runs/w26717b_20261203T131914_f1f4446c",
+      "launcher_result_original_dest": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T131914_f1f4446c",
+      "file_count": 278,
+      "logical_bytes": 223456674
+    },
+    "artifacts/w2_67_22/runs/w26717b_20261203T132455_11764ce1": {
+      "c_physical_wsl": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T132455_11764ce1",
+      "c_physical_win": "C:\\Users\\moyingjun\\Documents\\ChatGPT\\毕业设计\\artifacts\\w2_68_2_round_lifecycle\\artifacts\\w2_67_22\\runs\\w26717b_20261203T132455_11764ce1",
+      "d_archive_win": "D:\\毕业设计_归档\\w2_68_2_round_lifecycle_shared\\artifacts\\w2_67_22\\runs\\w26717b_20261203T132455_11764ce1",
+      "d_archive_wsl": "/mnt/d/毕业设计_归档/w2_68_2_round_lifecycle_shared/artifacts/w2_67_22/runs/w26717b_20261203T132455_11764ce1",
+      "working_copy_target_rel": "_shared_targets/artifacts/w2_67_22/runs/w26717b_20261203T132455_11764ce1",
+      "launcher_result_original_dest": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T132455_11764ce1",
+      "file_count": 280,
+      "logical_bytes": 184344793
+    },
+    "artifacts/w2_67_22/runs/w26717b_20261203T132928_5ac71ec4": {
+      "c_physical_wsl": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T132928_5ac71ec4",
+      "c_physical_win": "C:\\Users\\moyingjun\\Documents\\ChatGPT\\毕业设计\\artifacts\\w2_68_2_round_lifecycle\\artifacts\\w2_67_22\\runs\\w26717b_20261203T132928_5ac71ec4",
+      "d_archive_win": "D:\\毕业设计_归档\\w2_68_2_round_lifecycle_shared\\artifacts\\w2_67_22\\runs\\w26717b_20261203T132928_5ac71ec4",
+      "d_archive_wsl": "/mnt/d/毕业设计_归档/w2_68_2_round_lifecycle_shared/artifacts/w2_67_22/runs/w26717b_20261203T132928_5ac71ec4",
+      "working_copy_target_rel": "_shared_targets/artifacts/w2_67_22/runs/w26717b_20261203T132928_5ac71ec4",
+      "launcher_result_original_dest": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/runs/w26717b_20261203T132928_5ac71ec4",
+      "file_count": 267,
+      "logical_bytes": 147118100
+    },
+    "artifacts/w2_67_22/reports/w26717b_20261203T131914_f1f4446c": {
+      "c_physical_wsl": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T131914_f1f4446c",
+      "c_physical_win": "C:\\Users\\moyingjun\\Documents\\ChatGPT\\毕业设计\\artifacts\\w2_68_2_round_lifecycle\\artifacts\\w2_67_22\\reports\\w26717b_20261203T131914_f1f4446c",
+      "d_archive_win": "D:\\毕业设计_归档\\w2_68_2_round_lifecycle_shared\\artifacts\\w2_67_22\\reports\\w26717b_20261203T131914_f1f4446c",
+      "d_archive_wsl": "/mnt/d/毕业设计_归档/w2_68_2_round_lifecycle_shared/artifacts/w2_67_22/reports/w26717b_20261203T131914_f1f4446c",
+      "working_copy_target_rel": "_shared_targets/artifacts/w2_67_22/reports/w26717b_20261203T131914_f1f4446c",
+      "launcher_result_original_dest": null,
+      "file_count": 13,
+      "logical_bytes": 220766
+    },
+    "artifacts/w2_67_22/reports/w26717b_20261203T132455_11764ce1": {
+      "c_physical_wsl": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T132455_11764ce1",
+      "c_physical_win": "C:\\Users\\moyingjun\\Documents\\ChatGPT\\毕业设计\\artifacts\\w2_68_2_round_lifecycle\\artifacts\\w2_67_22\\reports\\w26717b_20261203T132455_11764ce1",
+      "d_archive_win": "D:\\毕业设计_归档\\w2_68_2_round_lifecycle_shared\\artifacts\\w2_67_22\\reports\\w26717b_20261203T132455_11764ce1",
+      "d_archive_wsl": "/mnt/d/毕业设计_归档/w2_68_2_round_lifecycle_shared/artifacts/w2_67_22/reports/w26717b_20261203T132455_11764ce1",
+      "working_copy_target_rel": "_shared_targets/artifacts/w2_67_22/reports/w26717b_20261203T132455_11764ce1",
+      "launcher_result_original_dest": null,
+      "file_count": 13,
+      "logical_bytes": 224840
+    },
+    "artifacts/w2_67_22/reports/w26717b_20261203T132928_5ac71ec4": {
+      "c_physical_wsl": "/mnt/c/Users/moyingjun/Documents/ChatGPT/毕业设计/artifacts/w2_68_2_round_lifecycle/artifacts/w2_67_22/reports/w26717b_20261203T132928_5ac71ec4",
+      "c_physical_win": "C:\\Users\\moyingjun\\Documents\\ChatGPT\\毕业设计\\artifacts\\w2_68_2_round_lifecycle\\artifacts\\w2_67_22\\reports\\w26717b_20261203T132928_5ac71ec4",
+      "d_archive_win": "D:\\毕业设计_归档\\w2_68_2_round_lifecycle_shared\\artifacts\\w2_67_22\\reports\\w26717b_20261203T132928_5ac71ec4",
+      "d_archive_wsl": "/mnt/d/毕业设计_归档/w2_68_2_round_lifecycle_shared/artifacts/w2_67_22/reports/w26717b_20261203T132928_5ac71ec4",
+      "working_copy_target_rel": "_shared_targets/artifacts/w2_67_22/reports/w26717b_20261203T132928_5ac71ec4",
+      "launcher_result_original_dest": null,
+      "file_count": 12,
+      "logical_bytes": 171788
+    }
+  }
+}

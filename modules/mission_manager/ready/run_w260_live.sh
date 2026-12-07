@@ -49,18 +49,11 @@ home_y=0.00
 resume_run=${W260_RESUME_RUN:-}
 if [ -n "$resume_run" ]; then
   run_id="$resume_run"
-  # Resume continues the original run directory.  W2.60 runs live under
-  # $w260/runs; the W2.57 path is only a compatibility fallback for old ids.
-  if [ -d "$w260/runs/$run_id" ]; then
-    out="$w260/runs/$run_id"
-  else
-    out="$w257/runs/$run_id"
-  fi
-  [ -d "$out" ] || { echo "BLOCKED: resume run dir not found: $w260/runs/$run_id"; exit 6; }
+  out=$(python3 -B "$w260/tools/history_paths.py" resume "$run_id") || exit 6
   resume_flag=--resume
 else
   run_id=${W260_RUN_ID:-"w260_$(date +%Y%m%d_%H%M%S)_$$"}
-  out="$w260/runs/$run_id"
+  out=$(python3 -B "$w260/tools/history_paths.py" new "$run_id") || exit 6
   resume_flag=
 fi
 launch_id="$(date +%Y%m%d_%H%M%S)_$$"

@@ -21,26 +21,27 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "vendor" / "gamepad"))
 sys.path.insert(0, str(HERE.parent / "vendor" / "ai_task"))
 
-from backend import Workbench, read_json, write_json      # noqa: E402
+from telemetry_backend import Workbench, read_json, write_json      # noqa: E402
 from gamepad_actions import cancel_navigation              # noqa: E402
 from usb_status import read_usb_status, usb_heartbeat      # noqa: E402
 
 PORT = 8888
 ORIGIN = f"http://127.0.0.1:{PORT}"
 WEB = HERE.parent / "web"
+SHARED_STATIC = HERE.parents[3] / "frontend/workbench/static"
 DATA = HERE.parent / "data"
 ASSETS = {
     "/": (WEB / "index.html", "text/html; charset=utf-8"),
     "/static/app.js": (WEB / "static/app.js", "text/javascript; charset=utf-8"),
     "/static/api.js": (WEB / "static/api.js", "text/javascript; charset=utf-8"),
     "/static/mapview.js": (WEB / "static/mapview.js", "text/javascript; charset=utf-8"),
-    "/static/telemetry.js": (WEB / "static/telemetry.js", "text/javascript; charset=utf-8"),
+    "/static/telemetry.js": (SHARED_STATIC / "telemetry.js", "text/javascript; charset=utf-8"),
     "/static/style.css": (WEB / "static/style.css", "text/css; charset=utf-8"),
     "/static/c6.css": (WEB / "static/c6.css", "text/css; charset=utf-8"),
-    "/static/gamepad.js": (WEB / "static/gamepad.js", "text/javascript; charset=utf-8"),
+    "/static/gamepad.js": (SHARED_STATIC / "gamepad.js", "text/javascript; charset=utf-8"),
     "/static/gamepad.css": (WEB / "static/gamepad.css", "text/css; charset=utf-8"),
     "/static/ai-task.js": (WEB / "static/ai-task.js", "text/javascript; charset=utf-8"),
-    "/static/region-selection.js": (WEB / "static/region-selection.js",
+    "/static/region-selection.js": (SHARED_STATIC / "region-selection.js",
                                     "text/javascript; charset=utf-8"),
     "/static/ai-task.css": (WEB / "static/ai-task.css", "text/css; charset=utf-8"),
 }

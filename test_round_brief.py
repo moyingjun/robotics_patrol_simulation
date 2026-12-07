@@ -7,11 +7,10 @@ import unittest
 from unittest.mock import patch
 
 ART = Path(__file__).resolve().parent / "modules"
-sys.path[:0] = [str(ART / "patrol_integration/integration/host"), str(ART / "reporting/host")]
-from acceptance_brief import brief
+from modules.patrol_integration.integration.host.acceptance_brief import brief
+from modules.warehouse_scenarios.round_scene import prepare, preview
+sys.path.insert(0, str(ART / "reporting/host"))
 from report_handoff import main
-sys.path.insert(0, str(ART / "warehouse_scenarios"))
-from round_scene import prepare, preview
 sys.path[:0] = [str(ART / "mission_manager/src"), str(ART / "mission_manager/tools")]
 from sim_driver import SimDriver, small_route, fast_policy
 from w260_manager import MissionEngine

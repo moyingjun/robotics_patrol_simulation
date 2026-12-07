@@ -41,8 +41,11 @@ nav["collision_monitor"]["ros__parameters"]["stop_pub_timeout"]=3600.0
 params.write_text(yaml.safe_dump(nav,sort_keys=False))
 entry=r/"run_w260_live.sh"
 src=entry.read_text()
-assert src.count('out="$w260/runs/$run_id"')==2
-src=src.replace('out="$w260/runs/$run_id"', f'out="{data}/$run_id"')
+fresh = 'out=$(python3 -B "$w260/tools/history_paths.py" new "$run_id") || exit 6'
+resume = 'out=$(python3 -B "$w260/tools/history_paths.py" resume "$run_id") || exit 6'
+assert src.count(fresh) == src.count(resume) == 1
+src = src.replace(fresh, f'out="{data}/$run_id"')
+src = src.replace(resume, 'echo "BLOCKED: isolated validation requires a fresh run"; exit 6')
 original='"$CLOSEOUT_DIR/arbiter.py"'
 assert src.count(original)==1
 src=src.replace(original, repr(str(r.parents[1].parent / "mission_ui" / "arbiter11.py")))

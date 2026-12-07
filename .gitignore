@@ -1,6 +1,18 @@
 __pycache__/
 *.pyc
-modules/session_launch/evidence/
-modules/session_launch/logs/
-modules/session_launch/runs/
-modules/session_launch/reports/
+
+# Local evidence, archive working areas and generated data.
+artifacts/
+runs/
+reports/
+logs/
+evidence/
+preview_runs/
+/modules/stop_evidence_tools/formal/
+.pytest_cache/
+.venv/
+*.jsonl
+*.log
+.env
+.env.*
+!.env.example

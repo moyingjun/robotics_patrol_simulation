@@ -3,8 +3,7 @@ from tempfile import TemporaryDirectory
 import unittest
 import xml.etree.ElementTree as ET
 
-from backend import round_session
-from round_stock import HERE, prepare_stock, validate_edit
+from modules.warehouse_scenarios.round_stock import HERE, prepare_stock, validate_edit
 
 
 class StockTest(unittest.TestCase):

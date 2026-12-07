@@ -1,0 +1,67 @@
+{
+  "sample": {
+    "C": {
+      "total": 320899903488,
+      "used": 311955046400,
+      "free": 8944857088
+    },
+    "D": {
+      "total": 701020237824,
+      "used": 510193340416,
+      "free": 190826897408
+    }
+  },
+  "actual_released_bytes": 0,
+  "mode": "conditional; single D copy per candidate with 15% reserve; separately staged full restore adds another copy",
+  "candidates": [
+    {
+      "candidate": "W260",
+      "source": "C:\\Users\\moyingjun\\Documents\\ChatGPT\\robotics_patrol_simulation\\artifacts\\w2_60_patrol_manager\\runs",
+      "target": "D:\\robotics_patrol_archive\\legacy_runs_20261203\\w2_60_patrol_manager\\runs",
+      "file_count": 34153,
+      "directories": 288,
+      "logical_bytes": 4403021775,
+      "allocated_bytes": 4465917024,
+      "reserve_115_percent": 5135804578,
+      "c_free_after_hypothetical_release": 13410774112,
+      "d_free_after_115_percent": 185691092830
+    },
+    {
+      "candidate": "W26717B",
+      "source": "C:\\Users\\moyingjun\\Documents\\ChatGPT\\robotics_patrol_simulation\\artifacts\\w2_67_17_b\\integration\\runs",
+      "target": "D:\\robotics_patrol_archive\\legacy_runs_20261203\\w2_67_17_b\\runs",
+      "file_count": 72922,
+      "directories": 171,
+      "logical_bytes": 7003231051,
+      "allocated_bytes": 7121714560,
+      "reserve_115_percent": 8189971744,
+      "c_free_after_hypothetical_release": 16066571648,
+      "d_free_after_115_percent": 182636925664
+    },
+    {
+      "candidate": "W2682_SINGLE",
+      "source": "C:\\Users\\moyingjun\\Documents\\ChatGPT\\毕业设计\\artifacts\\w2_68_2_single",
+      "target": "D:\\毕业设计_归档\\w2_68_2_single",
+      "file_count": 4470,
+      "directories": 663,
+      "logical_bytes": 10382923321,
+      "allocated_bytes": 10390835920,
+      "reserve_115_percent": 11949461308,
+      "c_free_after_hypothetical_release": 19335693008,
+      "d_free_after_115_percent": 178877436100
+    }
+  ],
+  "simultaneous": {
+    "full_allocated_bytes": 21978467504,
+    "reserve_115_percent": 25275237630,
+    "c_free_after_hypothetical_release": 30923324592,
+    "d_free_after_reserve": 165551659778,
+    "d_free_after_reserve_plus_one_full_work_copy": 143573192274
+  },
+  "link_targets_excluded": {
+    "files": 863,
+    "logical_bytes": 555536961,
+    "allocated_bytes": 557102016,
+    "link_payload_bytes": 945
+  }
+}

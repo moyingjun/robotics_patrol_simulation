@@ -3,7 +3,6 @@
 Control routes stay W2.67-19/17-B. The only new HTTP surface is the read-only
 readiness snapshot; region patrol is added by the next workstream.
 """
-import importlib.util
 from pathlib import Path
 import sys
 
@@ -18,10 +17,10 @@ PREVIOUS = ARTIFACTS / 'session_launch'
 sys.path.insert(0, str(PREVIOUS / 'host'))
 previous = load_module('w26722_autonomy_gateway', PREVIOUS / 'host/autonomy_gateway.py')
 base = previous.base
-patched_backend = load_module('w267_integrated_backend', ROUND / 'host/backend.py')
+import patrol_backend  # noqa: E402
 
 
-class AdmissionWorkbench(Admission, patched_backend.Workbench):
+class AdmissionWorkbench(Admission, patrol_backend.Workbench):
     """Gate the three existing entry points; STOP, pause and release stay untouched."""
 
 
@@ -30,9 +29,7 @@ class Handler(RegionRoute, ReadinessRoute, previous.Handler):
 
 
 def main(path):
-    base.Workbench = AdmissionWorkbench
-    previous.Handler = Handler
-    previous.main(path)
+    previous.main(path, handler_class=Handler, workbench_factory=AdmissionWorkbench)
 
 
 if __name__ == '__main__':

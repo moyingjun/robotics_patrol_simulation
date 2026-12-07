@@ -19,25 +19,34 @@ class Handler(CandidateRoutes, base.Handler):
         return status
 
 
-def main(path):
-    Handler.bench = base.Workbench(Path(path).resolve())
-    install(Handler)
-    Thread(target=Handler.bench.teleop_watchdog, name='teleop-watchdog', daemon=True).start()
-    Thread(target=Handler.bench.manual_watch, name='manual-nav-watch', daemon=True).start()
+def serve(path, *, handler_class, workbench_factory):
+    bench = workbench_factory(Path(path).resolve())
+
+    class RunHandler(handler_class):
+        pass
+
+    RunHandler.bench = bench
+    install(RunHandler)
+    Thread(target=bench.teleop_watchdog, name='teleop-watchdog', daemon=True).start()
+    Thread(target=bench.manual_watch, name='manual-nav-watch', daemon=True).start()
 
     def ticker():
         while True:
             try:
-                Handler.bench.snapshot()
+                bench.snapshot()
             except Exception:
                 pass  # same watchdog behaviour as the W2.67-17-B gateway
             sleep(0.25)
 
     Thread(target=ticker, name='snapshot', daemon=True).start()
-    with ThreadingHTTPServer(('127.0.0.1', base.PORT), Handler) as server:
+    with ThreadingHTTPServer(('127.0.0.1', base.PORT), RunHandler) as server:
         server.daemon_threads = True
-        print(f'W2.67-19 workbench gateway :{base.PORT} run={Handler.bench.run.name}', flush=True)
+        print(f'W2.67-19 workbench gateway :{base.PORT} run={bench.run.name}', flush=True)
         server.serve_forever()
+
+
+def main(path):
+    serve(path, handler_class=Handler, workbench_factory=base.Workbench)
 
 
 if __name__ == '__main__':

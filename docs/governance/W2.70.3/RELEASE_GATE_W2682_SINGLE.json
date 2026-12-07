@@ -1,0 +1,23 @@
+{
+  "candidate": "W2682_SINGLE",
+  "generated_at": "2026-12-07T10:17:38+00:00",
+  "source": "C:\\Users\\moyingjun\\Documents\\ChatGPT\\毕业设计\\artifacts\\w2_68_2_single",
+  "target": "D:\\毕业设计_归档\\w2_68_2_single",
+  "file_count": 4470,
+  "logical_bytes": 10382923321,
+  "allocated_single_link": 10390835920,
+  "unknown_consumer_count": 0,
+  "cto_accepted_residual_risks": [
+    "U-13:UNSUPPORTED_BY_POLICY/EXTERNAL_USAGE_UNKNOWN(CTO_ACCEPTED_2026-12-07)"
+  ],
+  "checks": {
+    "archive_verified": true,
+    "restore_verified": true,
+    "consumers_closed": true,
+    "unknown_consumers_zero": true,
+    "global_handles_verified": true
+  },
+  "decision": "RELEASE_READY",
+  "awaiting_final_delete_approval": true,
+  "note": "This tool never deletes source or archive data. UNKNOWN consumers always block release. CTO approval is required before any deletion."
+}

@@ -7,7 +7,7 @@ does NOT re-score inventory or navigation accuracy (W2.57's tools do that on
 the same run directory and remain unchanged).
 
   python tools/score_w260.py --run modules/mission_manager/runs/<id>
-  python tools/score_w260.py --run <dir> --json <dir>/manager_evaluation.json
+  python tools/score_w260.py --run-id <id> --json <output>/manager_evaluation.json
 
 Checks (each must be positively evidenced; a missing file is a FAIL, never a
 silent pass):
@@ -33,6 +33,8 @@ import json
 import sys
 from pathlib import Path
 
+from history_paths import archive_run, score_output
+
 TERMINAL = {'COMPLETED', 'INCOMPLETE', 'ABORTED_SAFE_HOME', 'STOPPED', 'FAILED'}
 
 
@@ -57,10 +59,21 @@ def load_jsonl(p):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--run', required=True)
+    inputs = ap.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('--run')
+    inputs.add_argument('--run-id')
     ap.add_argument('--json', default=None)
     a = ap.parse_args()
-    run = Path(a.run)
+    run = archive_run(a.run_id) if a.run_id else Path(a.run)
+    if run is None:
+        ap.error("历史运行不存在")
+    if a.json:
+        try:
+            a.json = score_output(run, a.json)
+            if a.json.exists():
+                raise ValueError("评分输出已存在，请使用新的文件名")
+        except (OSError, ValueError) as error:
+            ap.error(str(error))
     checks = []
 
     def ok(cid, label, cond, detail=''):
@@ -180,8 +193,8 @@ def _emit(a, run, checks):
            'checks': checks, 'summary': {'passed': passed, 'total': total,
                                          'ok': passed == total}}
     if a.json:
-        Path(a.json).write_text(json.dumps(out, ensure_ascii=False, indent=2),
-                                encoding='utf-8')
+        with Path(a.json).open('x', encoding='utf-8') as stream:
+            json.dump(out, stream, ensure_ascii=False, indent=2)
         print('json -> %s' % a.json)
 
 
