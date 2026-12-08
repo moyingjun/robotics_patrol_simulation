@@ -43,5 +43,5 @@ W2.69.1 主动观测和 W2.69.2 可靠性收尾均为待集成候选。候选、
   - P2 Gazebo 实体：`pose_confirmed=true`（`world=[-0.284, -0.662, 0.0]`），移除后 `verified_absent=true`。
   - P3 LiDAR 感知：`lidar_confirmed=true`（`scan_sequence=9810`）。
   - P4 Costmap 更新与恢复：放置前 `costmap_before=0` → 放置后 `costmap_confirmed=true`（`costmap_sequence=10102`, `lethal_cells=13`）→ 移除后 `costmap_cleared=true`（`costmap_cleared_sequence=18385`, `lethal_cells_after_remove=0`）。
-  - P5 Nav2 重规划与真实绕行：`leg_02_obs_A2.json` 触发 `route_invalidated`（`2.686 m`, `788116c5...`）→ `NAV_RECOVERY (DYNAMIC_REPLAN)` → `leg_03_obs_A2.json` 生成新绕行路径（`3.319 m`, `9b64ba84...`, `ok=true`），`obstacle_detour.json` 记为 `DETOUR_COMPLETE`。
-  - P6 巡检恢复与返航：绕行后完成 `obs_A2`（未重复 `obs_A1`，`run_id`/`task_id` 全程一致），安全返回 `HOME`（`HOME_REACHED`），终态 `COMPLETED`（F8 结论 `COMPLETE`，`8/8` 货位判定），`stack_rc=0`，收尾后 WSL 残留进程为 0。
+  - P5 Nav2 重规划与真实绕行：`leg_02_obs_A2.json` 触发 `route_invalidated`（`2.686 m`, `788116c5...`, 与障碍最近 `0.062 m`）→ `NAV_RECOVERY (DYNAMIC_REPLAN)` → `leg_03_obs_A2.json` 生成新绕行路径（`3.319 m`, `9b64ba84...`, `ok=true`），机器人真实行驶轨迹 129 点实走 `3.462 m`（经过障碍区侧偏 `y∈[0.101, 0.219] m`，与障碍实测最小净距 `0.868 m`），`obstacle_detour.json` 记为 `DETOUR_COMPLETE`。
+  - P6 巡检恢复与返航：绕行后完成 `obs_A2`（`obs_A1`/`obs_A2` 各 1 个观测窗无重复，`run_id`/`task_id` 全程一致），安全返回 `HOME`（`HOME_REACHED`），`stop_phase=STOPPED_SETTLED`（`gt_max_displacement_m=0.0`），终态 `COMPLETED`（F8 结论 `COMPLETE`，`8/8` 货位判定），正式报告已自动落盘至 `modules/session_launch/reports/w26717b_20261208T005607_916fc55f/report_zh.md`，`stack_rc=0`，收尾后 WSL 残留进程为 0。
