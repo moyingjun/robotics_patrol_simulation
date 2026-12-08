@@ -9,8 +9,14 @@ from threading import Lock
 from time import monotonic
 from urllib.parse import urlsplit
 
-from observations import Observations, PHOTO_ROUTE, public_status, selected_task
-from voice_audio import WAV_ROUTE, write_voice
+try:
+    from modules.obstacles_and_voice.host.observations import (
+        Observations, PHOTO_ROUTE, public_status, selected_task,
+    )
+    from modules.obstacles_and_voice.host.voice_audio import WAV_ROUTE, write_voice
+except ImportError:
+    from observations import Observations, PHOTO_ROUTE, public_status, selected_task
+    from voice_audio import WAV_ROUTE, write_voice
 
 ROUND = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROUND / 'workers/obstacle'))

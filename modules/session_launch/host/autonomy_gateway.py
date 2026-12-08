@@ -76,7 +76,7 @@ class Autonomy:
                     and receipt.get('active') is obstacle.get('active')):
                 obstacle.update(source='LIVE', entity=receipt['entity'])
                 obstacle['instances'] = receipt.get('instances') or []
-                for field in ('pose_confirmed', 'lidar_confirmed', 'costmap_confirmed', 'verified_absent'):
+                for field in ('pose_confirmed', 'lidar_confirmed', 'costmap_confirmed', 'verified_absent', 'costmap_cleared'):
                     obstacle[field] = receipt.get(field)
                 detour = base.read_json(self.bench.run / 'telemetry/obstacle_detour.json', {}) or {}
                 if (detour.get('run_id') == receipt['run_id'] and receipt.get('spawned_at')

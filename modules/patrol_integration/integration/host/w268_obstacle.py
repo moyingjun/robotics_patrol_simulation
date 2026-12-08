@@ -8,7 +8,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-import c6_obstacle_agent as c6
+try:
+    from modules.patrol_integration.integration.host import c6_obstacle_agent as c6
+except ImportError:
+    import c6_obstacle_agent as c6
 
 c6.MODEL = c6.ARTIFACTS / "warehouse_scenarios/assets/obstacle.sdf"
 HALF = 0.15
@@ -107,9 +110,19 @@ class Agent(c6.ObstacleAgent):
         return bool(re.search(r"(?m)^data:\s*true\s*$", data.strip()))
 
     def spawn(self, pose_map, yaw):
-        wx, wy = [p - o for p, o in zip(pose_map, c6.MAP_OFFSET)]
+        try:
+            if not (isinstance(pose_map, (list, tuple)) and len(pose_map) == 2):
+                raise ValueError("pose_map must be [x, y]")
+            px, py = float(pose_map[0]), float(pose_map[1])
+            if not (math.isfinite(px) and math.isfinite(py)):
+                raise ValueError("non-finite pose_map")
+        except (TypeError, ValueError) as error:
+            self.record("spawn_failed", entity=self.entity, error=str(error))
+            self.publish({"status": "SPAWN_FAILED", "active": False, "error": str(error)})
+            return
+        wx, wy = px - c6.MAP_OFFSET[0], py - c6.MAP_OFFSET[1]
         before = read(self.out / "costmap_global.json")
-        self.publish({"status": "SPAWNING", "pose_map": pose_map})
+        self.publish({"status": "SPAWNING", "pose_map": [px, py]})
         entity = json.dumps(self.entity)
         sdf_path = json.dumps(str(c6.MODEL), ensure_ascii=False)
         request = f"name: {entity} sdf_filename: {sdf_path} pose: {{position: {{x:{wx} y:{wy}}}}}"
@@ -126,6 +139,7 @@ class Agent(c6.ObstacleAgent):
                       "costmap_before": lethal_cells(before, actual) if confirmed else None})
 
     def remove(self, reason="operator"):
+        prev = dict(self.last or {})
         self.publish({"status": "REMOVING"})
         accepted = self.service("remove", "Entity", f"name: {json.dumps(self.entity)} type: 2")
         sampled, xyz = self.read_model()
@@ -134,35 +148,53 @@ class Agent(c6.ObstacleAgent):
         self.record("obstacle_removed" if verified else "remove_unverified",
                     service_ack=accepted, verified_absent=verified)
         self.publish({"status": "REMOVED" if verified else "REMOVE_FAILED",
-                      "verified_absent": verified})
+                      "verified_absent": verified,
+                      "removed_at": c6.wall() if verified else None,
+                      "removed_pose_map": prev.get("pose_map") if verified else None,
+                      "costmap_before": prev.get("costmap_before") if verified else None,
+                      "costmap_cleared": False if verified else None})
 
-    def fresh(self, name):
+    def fresh(self, name, since=None):
         row = read(self.out / f"{name}.json")
         try:
             received = row["receive_time"]
             timestamp = (float(received) if type(received) in (int, float)
                          else datetime.fromisoformat(received).timestamp())
-            if row.get("run_id") == self.run.name and timestamp > self.last["spawned_at"]:
+            cutoff = self.last["spawned_at"] if since is None else since
+            if row.get("run_id") == self.run.name and timestamp > cutoff:
                 return row
         except (ValueError, KeyError, TypeError):
             pass
         return {}
 
     def poll_perception(self):
-        if not self.active or not self.last.get("pose_confirmed"):
+        if self.active and self.last.get("pose_confirmed"):
+            center = self.last["pose_map"]
+            scan = self.fresh("scan")
+            cost = self.fresh("costmap_global")
+            fields = {}
+            if not self.last.get("lidar_confirmed") and near_hits(scan.get("points", []), center) >= 2:
+                fields.update(lidar_confirmed=True, scan_sequence=scan["sequence"])
+            count = lethal_cells(cost, center)
+            if not self.last.get("costmap_confirmed") and count > (self.last["costmap_before"] or 0):
+                fields.update(costmap_confirmed=True, costmap_sequence=cost["sequence"], lethal_cells=count)
+            if fields:
+                self.record("perception_confirmed", **fields)
+                self.publish({**self.last, **fields, "timeline": self.timeline[-10:]})
             return
-        center = self.last["pose_map"]
-        scan = self.fresh("scan")
-        cost = self.fresh("costmap_global")
-        fields = {}
-        if not self.last.get("lidar_confirmed") and near_hits(scan.get("points", []), center) >= 2:
-            fields.update(lidar_confirmed=True, scan_sequence=scan["sequence"])
-        count = lethal_cells(cost, center)
-        if not self.last.get("costmap_confirmed") and count > (self.last["costmap_before"] or 0):
-            fields.update(costmap_confirmed=True, costmap_sequence=cost["sequence"], lethal_cells=count)
-        if fields:
-            self.record("perception_confirmed", **fields)
-            self.publish({**self.last, **fields, "timeline": self.timeline[-10:]})
+        if (not self.active and self.last and self.last.get("verified_absent")
+                and not self.last.get("costmap_cleared")
+                and self.last.get("removed_pose_map") and self.last.get("removed_at")):
+            cost = self.fresh("costmap_global", since=self.last["removed_at"])
+            if cost:
+                count = lethal_cells(cost, self.last["removed_pose_map"])
+                baseline = self.last.get("costmap_before") or 0
+                if count <= baseline:
+                    fields = {"costmap_cleared": True,
+                              "costmap_cleared_sequence": cost.get("sequence"),
+                              "lethal_cells_after_remove": count}
+                    self.record("costmap_cleared", **fields)
+                    self.publish({**self.last, **fields, "timeline": self.timeline[-10:]})
 
 
 if __name__ == "__main__":

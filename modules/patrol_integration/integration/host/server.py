@@ -6,6 +6,7 @@ the validated loopback browser proxy exposes port 8911 in mirrored WSL.
 """
 import hashlib
 import json
+import math
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -363,11 +364,17 @@ class Handler(BaseHTTPRequestHandler):
             pose = payload.get("pose_map")
             if not (isinstance(pose, (list, tuple)) and len(pose) == 2):
                 return {"ok": False, "error": "pose_map [x, y] required"}
-            x, y = float(pose[0]), float(pose[1])
+            try:
+                x, y = float(pose[0]), float(pose[1])
+                yaw = float(payload.get("yaw") or 0.0)
+            except (TypeError, ValueError):
+                return {"ok": False, "error": "pose_map must be finite numbers"}
+            if not (math.isfinite(x) and math.isfinite(y) and math.isfinite(yaw)):
+                return {"ok": False, "error": "pose_map must be finite numbers"}
             if not (-20.0 <= x <= 20.0 and -20.0 <= y <= 20.0):
                 return {"ok": False, "error": "pose_map outside map bounds"}
             request["pose_map"] = [round(x, 3), round(y, 3)]
-            request["yaw"] = float(payload.get("yaw") or 0.0)
+            request["yaw"] = yaw
         write_json(self.bench.run / "control/c6_obstacle_cmd.json", request)
         return {"ok": True, "request": request}
 

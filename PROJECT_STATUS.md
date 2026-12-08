@@ -32,3 +32,16 @@ W2.69.1 主动观测和 W2.69.2 可靠性收尾均为待集成候选。候选、
   - **Run 2（备用观察窗 `STOP`，`w26717b_20261207T205150_9f4107a8`）— LIVE PASS**：`obs_A1` 首轮 `raw_saved=17` / `tf_miss=0`；`obs_A2` 切入 `BACKUP_OBSERVATION` 时触发 `STOP`，终态 `STOPPED`，回执 `termination_reason=STOPPED`，已得 `6/8` 货位证据无覆盖。
   - **Run 3（持续遮挡备用边界，`w26717b_20261207T205826_e2e17a47`）— LIVE PARTIAL（预算边界与 F8 分类验证通过）**：`obs_A2` 主窗 0 标记 → 4 次备用尝试有界终止（`attempts=4`，新确认 `2/4`，2 仍未决，`termination_reason=NAV_UNREACHABLE`），F8 正确判为 `EVIDENCE_INCOMPLETE`（不把 `COMPLETED` 误报为巡检完整）。
 - **主动观测最终验收判定**：**有条件通过（READY FOR RELEASE WITH 2 RESIDUAL OFFLINE-ONLY EDGE CASES）**——核心主干（A1 `raw>0`、F5 分类/证据/备用补拍、S4 锚点重定位、S6 导航恢复 PAUSE/RESUME、备用观察 STOP、F8 诚实分类）全部具备 **LIVE** 证据；仅“所有到达备用位均 0 新增的纯 `NO_GAIN` 终态”与“同站连续 2 次以上停滞触发 `NAV_RECOVERY_EXHAUSTED`”目前为 **OFFLINE_VERIFIED**（已在 `test_w2692.py` 覆盖）。
+
+
+## 2026-12-08：DEMO-DYNAMIC-OBSTACLE-01 动态障碍真实闭环验收（PASS）
+
+- **链路复用与最小化修复（零新增 `sys.path`）**：复用正式仓库 P1–P6 动态障碍实现，补齐移除后 Costmap 恢复追踪（`w268_obstacle.py` `costmap_cleared` / `lethal_cells_after_remove`、`autonomy_gateway.py` 透传）、非有限/越界坐标 fail-closed 校验（`server.py`、`w268_obstacle.py`）与包路径导入兼容（`live_routes.py`）。
+- **第一阶段（离线测试）— PASS**：[test_dynamic_obstacle.py](test_dynamic_obstacle.py) **9 / 9 PASS**；`tools/check_import_architecture.py` **PASS**（`sys_path_count=139/139`、0 循环依赖）。
+- **第二阶段（单实例 LIVE Gazebo 真实闭环，`w26717b_20261208T005607_916fc55f` / task `b8c3002f471c447788ee3f2fbef2e20d`）— PASS**：
+  - P1 地图校验与放置：`check`/`spawn` `[2.316, -0.662]` 均 `ok=true`（Web UI 拖动/选点/删除由 `frontend/session/static/obstacle-controls.js` + `obstacle-drag.mjs` 承接）。
+  - P2 Gazebo 实体：`pose_confirmed=true`（`world=[-0.284, -0.662, 0.0]`），移除后 `verified_absent=true`。
+  - P3 LiDAR 感知：`lidar_confirmed=true`（`scan_sequence=9810`）。
+  - P4 Costmap 更新与恢复：放置前 `costmap_before=0` → 放置后 `costmap_confirmed=true`（`costmap_sequence=10102`, `lethal_cells=13`）→ 移除后 `costmap_cleared=true`（`costmap_cleared_sequence=18385`, `lethal_cells_after_remove=0`）。
+  - P5 Nav2 重规划与真实绕行：`leg_02_obs_A2.json` 触发 `route_invalidated`（`2.686 m`, `788116c5...`）→ `NAV_RECOVERY (DYNAMIC_REPLAN)` → `leg_03_obs_A2.json` 生成新绕行路径（`3.319 m`, `9b64ba84...`, `ok=true`），`obstacle_detour.json` 记为 `DETOUR_COMPLETE`。
+  - P6 巡检恢复与返航：绕行后完成 `obs_A2`（未重复 `obs_A1`，`run_id`/`task_id` 全程一致），安全返回 `HOME`（`HOME_REACHED`），终态 `COMPLETED`（F8 结论 `COMPLETE`，`8/8` 货位判定），`stack_rc=0`，收尾后 WSL 残留进程为 0。
