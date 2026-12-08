@@ -97,7 +97,8 @@ class RecheckFlow:
                 if not offer or offer[0][0] != run_id or offer[3]['preview_id'] != payload['preview_id']:
                     raise ValueError('这份补检预览已失效，请重新预览')
                 self.offer = None
-                binding, intent, stations, receipt, original_text = offer
+                binding, intent, stations, receipt = offer[:4]
+                original_text = offer[4] if len(offer) > 4 else None
                 if self.bind(run_id)[2] != binding:
                     raise ValueError('观测或地图已变化，请重新预览')
                 answer = self.start(stations, receipt)
