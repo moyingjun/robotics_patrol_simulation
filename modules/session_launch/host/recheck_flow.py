@@ -61,7 +61,12 @@ class RecheckFlow:
                 if not isinstance(text, str) or not 1 <= len(text.strip()) <= 200:
                     raise ValueError('请输入 1–200 字的补检要求')
                 context, snapshot, binding = self.bind(run_id)
-                from recheck_intent import NoRecheckTargets, resolve_intent
+                try:
+                    from modules.session_launch.host.recheck_intent import (
+                        NoRecheckTargets, resolve_intent,
+                    )
+                except ImportError:
+                    from recheck_intent import NoRecheckTargets, resolve_intent
                 try:
                     intent = resolve_intent(text, context, snapshot)
                 except NoRecheckTargets as exc:

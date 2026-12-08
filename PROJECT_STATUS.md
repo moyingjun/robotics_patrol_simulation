@@ -45,3 +45,16 @@ W2.69.1 主动观测和 W2.69.2 可靠性收尾均为待集成候选。候选、
   - P4 Costmap 更新与恢复：放置前 `costmap_before=0` → 放置后 `costmap_confirmed=true`（`costmap_sequence=10102`, `lethal_cells=13`）→ 移除后 `costmap_cleared=true`（`costmap_cleared_sequence=18385`, `lethal_cells_after_remove=0`）。
   - P5 Nav2 重规划与真实绕行：`leg_02_obs_A2.json` 触发 `route_invalidated`（`2.686 m`, `788116c5...`, 与障碍最近 `0.062 m`）→ `NAV_RECOVERY (DYNAMIC_REPLAN)` → `leg_03_obs_A2.json` 生成新绕行路径（`3.319 m`, `9b64ba84...`, `ok=true`），机器人真实行驶轨迹 129 点实走 `3.462 m`（经过障碍区侧偏 `y∈[0.101, 0.219] m`，与障碍实测最小净距 `0.868 m`），`obstacle_detour.json` 记为 `DETOUR_COMPLETE`。
   - P6 巡检恢复与返航：绕行后完成 `obs_A2`（`obs_A1`/`obs_A2` 各 1 个观测窗无重复，`run_id`/`task_id` 全程一致），安全返回 `HOME`（`HOME_REACHED`），`stop_phase=STOPPED_SETTLED`（`gt_max_displacement_m=0.0`），终态 `COMPLETED`（F8 结论 `COMPLETE`，`8/8` 货位判定），正式报告已自动落盘至 `modules/session_launch/reports/w26717b_20261208T005607_916fc55f/report_zh.md`，`stack_rc=0`，收尾后 WSL 残留进程为 0。
+
+
+## 2026-12-08：DEMO-CHINESE-REINSPECTION-01 中文智能补检集成与真实仿真验收（PASS）
+
+- **复用与最小化修复（零新增 `sys.path`）**：复用正式仓库 `recheck_intent.py` / `recheck_reasons.py` / `recheck_flow.py` / `autonomy_gateway.py` / `gateway_candidate.py`（`AdmissionWorkbench` Readiness Gate）与 `recheck-panel.js`；仅在 `recheck_intent.py` 扩展中文动词/未解决词表并支持全仓范围筛选（如“检查所有尚未解决的货位”“重新检查存在遮挡的货位”“检查识别异常的货位”），并在 `recheck_flow.py` 补齐包路径导入兼容。未改动动态障碍与 W2.69.2 核心逻辑。
+- **第一阶段（离线测试）— PASS**：[test_chinese_reinspection.py](test_chinese_reinspection.py) **11 / 11 PASS**（覆盖泛化原因、精确原因、多原因合并、原因来源缺失拒绝、数量不匹配拒绝、已确认货位逐项跳过、全部跳过 `NO_ACTION` 不派发、Readiness Gate 拒绝、`STOP` 独立阻断、`run_id`/`task_id`/`preview_id` 关联与结果回读）；`tools/check_import_architecture.py` **PASS**（`sys_path_count=139/139`、0 循环依赖）。
+- **第二阶段（单实例 LIVE Gazebo 真实闭环，`w26717b_20261208T014407_fc8188a1`）— PASS**：
+  - 首轮 `obs_A1` 巡检归档（`source_task_id=1f8dbffa0daa469394554d8c54c1ef61`）后在线验证：
+    - 数量不匹配拦截（“补检 A2 货架 2 个未观察的货位”→ `ok=false`, `匹配货位数量不符`）；
+    - 全仓泛化筛选预览（“检查所有尚未解决的货位”→ `ok=true`, `targets=12`）；
+    - 全跳过拦截（“复核 A1-L1-C1”→ `ok=false`, `status=NO_ACTION`，零规划零派发）；
+    - 混合目标预览（“复核 A1-L1-C1 和 A2-L1-C1”→ `A1-L1-C1` `SKIPPED/ALREADY_CONFIRMED`，`A2-L1-C1` `PLANNED`，`preview_id=523a38ac2a6a485dbbd41ba603e98258`，`planner=NAV2`，`length_m=8.167 m`）。
+  - Readiness Gate `READY` 下确认提交（`recheck_task_id=36e51e2c558a4769867ab50cc9c61328`，持久化回执 `control/recheck/36e51e2c558a4769867ab50cc9c61328.json`），机器人真实前往 `obs_A2` 完成识别并返回 `HOME`（`COMPLETED`），`GET /api/w2/recheck` 回读 `execution.status=ACKNOWLEDGED`、`result.terminal=COMPLETED`、`A2-L1-C1` 更新为 `OCCUPIED`（`BIN-104`, `marker_id=23`, `yellow`, 实拍照片 `36e51e2c558a4769867ab50cc9c61328_obs_A2_02_016.jpg`），`stack_rc=0`，收尾后 WSL 残留进程为 0。

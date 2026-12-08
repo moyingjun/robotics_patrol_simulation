@@ -35,6 +35,8 @@ _UNSUPPORTED_ACTIONS = ("搬", "移动", "移箱", "取货", "卸货", "装货",
 
 _UNRESOLVED_WORDS = (
     "尚未确认",
+    "尚未解决",
+    "未解决",
     "未确认",
     "待确认",
     "待复核",
@@ -176,7 +178,7 @@ def _check_text_guards(text):
     for action in _UNSUPPORTED_ACTIONS:
         if action in text:
             _fail("不支持该动作")
-    if "复核" not in text and "补检" not in text:
+    if not any(word in text for word in ("复核", "补检", "重检", "检查")):
         _fail("仅支持复核或补检")
 
 
@@ -205,7 +207,7 @@ def _reason_matches(reason_filter, row):
     return bool(reason_filter & values)
 
 
-def _parse_count(text):
+def _parse_count(text, max_count=4):
     values = set()
     for match in _COUNT_RE.finditer(text):
         token = match.group(1)
@@ -219,7 +221,7 @@ def _parse_count(text):
     if len(values) > 1:
         _fail("数量不明确")
     count = values.pop()
-    if count < 1 or count > 4:
+    if count < 1 or count > max_count:
         _fail("数量不支持")
     return count
 
@@ -348,15 +350,25 @@ def resolve_intent(text, context, snapshot):
     if rack_id is not None and explicit_slots:
         _fail("请使用明确货位或单个货架筛选，不要混合两种条件")
 
-    count = _parse_count(text) if (rack_id is not None or explicit_slots) else None
+    all_scope = (not explicit_slots and rack_id is None
+                 and (_has_unresolved_filter(text) or bool(reason_filter)))
+    count = (_parse_count(text, max_count=max(4, len(catalog)) if all_scope else 4)
+             if (rack_id is not None or explicit_slots or all_scope) else None)
     if explicit_slots and rack_id is None and count is not None:
         if count != len(explicit_slots):
             _fail("匹配货位数量不符")
 
     # A negative exact match is meaningful only for slots covered by this
     # task's verified inventory.  Never treat absent data as "no anomaly".
-    scope = explicit_slots or [row['slot_id'] for row in catalog
-                               if rack_id and row['rack_id'].casefold() == rack_id.casefold()]
+    if explicit_slots:
+        scope = explicit_slots
+    elif rack_id is not None:
+        scope = [row['slot_id'] for row in catalog
+                 if row['rack_id'].casefold() == rack_id.casefold()]
+    elif all_scope:
+        scope = [row['slot_id'] for row in catalog if row['slot_id'].casefold() in snapshot_rows]
+    else:
+        scope = []
     relevant = [slot for slot in scope if slot.casefold() in snapshot_rows
                 and snapshot_rows[slot.casefold()]['status'].strip().upper() in _UNRESOLVED]
     if reason_filter and any(not snapshot_rows[slot.casefold()]['reasons'] for slot in relevant):
@@ -415,9 +427,24 @@ def resolve_intent(text, context, snapshot):
         ]
 
     if not explicit_slots and rack_id is None:
-        if "货位" in text or "货架" in text:
-            _fail("不支持的货位选择")
-        _fail("缺少货位选择")
+        if not all_scope:
+            if "货位" in text or "货架" in text:
+                _fail("不支持的货位选择")
+            _fail("缺少货位选择")
+        all_candidates = []
+        for slot_id in scope:
+            snapshot_row = snapshot_rows[slot_id.casefold()]
+            if snapshot_row["status"].strip().upper() not in _UNRESOLVED:
+                continue
+            if reason_filter and not _reason_matches(reason_filter, snapshot_row):
+                continue
+            all_candidates.append(slot_id)
+        if count is not None and len(all_candidates) != count:
+            _fail("匹配货位数量不符")
+        target_results = [
+            {"slot_id": slot_id, **snapshot_rows[slot_id.casefold()], "disposition": "PLANNED"}
+            for slot_id in all_candidates
+        ]
 
     targets = [
         {key: row[key] for key in ("slot_id", "status", "reason", "reasons")}
