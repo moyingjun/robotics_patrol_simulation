@@ -22,6 +22,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -421,6 +422,133 @@ def journey_complete(station_final, home_leg, returned):
     return bool(home_leg and _leg_ok(home_leg)) if returned else True
 
 
+def _dynamic_obstacle(run):
+    """Read-only summary of dynamic obstacle & Nav2 detour evidence for this run."""
+    demo = read(run / 'telemetry/obstacle_demo.json')
+    if not isinstance(demo, dict) or demo.get('run_id') != run.name:
+        return None
+    timeline = [row for row in (demo.get('timeline') or []) if isinstance(row, dict)]
+    if not timeline and not demo.get('pose_confirmed') and demo.get('status') in (None, 'IDLE'):
+        return None
+    spawn_ev = next((r for r in timeline if r.get('event') == 'obstacle_spawned'), {})
+    lidar_ev = next((r for r in timeline if r.get('lidar_confirmed') is True), {})
+    cost_ev = next((r for r in timeline if r.get('costmap_confirmed') is True), {})
+    rem_ev = next((r for r in timeline if r.get('event') == 'obstacle_removed'), {})
+    clr_ev = next((r for r in timeline if r.get('event') == 'costmap_cleared'), {})
+    pose_map = demo.get('pose_map') or demo.get('removed_pose_map')
+    pose_world = demo.get('pose_world')
+    if pose_world is None and isinstance(pose_map, list) and len(pose_map) == 2:
+        offset = demo.get('map_offset') or [2.6, 0.0]
+        if isinstance(offset, list) and len(offset) == 2:
+            pose_world = [round(float(pose_map[0]) - float(offset[0]), 3),
+                          round(float(pose_map[1]) - float(offset[1]), 3), 0.0]
+    info = {
+        'run_id': run.name,
+        'entity': demo.get('entity'),
+        'status': demo.get('status'),
+        'pose_map': pose_map,
+        'pose_world': pose_world,
+        'pose_confirmed': bool(demo.get('pose_confirmed') or spawn_ev.get('pose_confirmed')),
+        'lidar_confirmed': bool(demo.get('lidar_confirmed') or lidar_ev.get('lidar_confirmed')),
+        'scan_sequence': demo.get('scan_sequence') or lidar_ev.get('scan_sequence'),
+        'costmap_before': demo.get('costmap_before'),
+        'costmap_confirmed': bool(demo.get('costmap_confirmed') or cost_ev.get('costmap_confirmed')),
+        'costmap_sequence': demo.get('costmap_sequence') or cost_ev.get('costmap_sequence'),
+        'lethal_cells': demo.get('lethal_cells') or cost_ev.get('lethal_cells'),
+        'verified_absent': bool(demo.get('verified_absent') or rem_ev.get('verified_absent')),
+        'costmap_cleared': bool(demo.get('costmap_cleared') or clr_ev.get('costmap_cleared')),
+        'costmap_cleared_sequence': demo.get('costmap_cleared_sequence') or clr_ev.get('costmap_cleared_sequence'),
+        'lethal_cells_after_remove': (demo.get('lethal_cells_after_remove')
+                                      if demo.get('lethal_cells_after_remove') is not None
+                                      else clr_ev.get('lethal_cells_after_remove')),
+        'detour': None,
+    }
+    detour = read(run / 'telemetry/obstacle_detour.json')
+    if isinstance(detour, dict) and detour.get('run_id') == run.name:
+        det = {
+            'phase': detour.get('phase'),
+            'target': detour.get('target'),
+            'old_leg': detour.get('old_leg'),
+            'new_leg': detour.get('new_leg'),
+            'old_plan_hash': detour.get('old_plan_hash'),
+            'new_plan_hash': detour.get('new_plan_hash'),
+            'old_path_length_m': None,
+            'new_path_length_m': None,
+            'trajectory_length_m': None,
+            'min_dist_to_obs_m': None,
+        }
+        for leg_key, out_key in (('old_leg', 'old_path_length_m'), ('new_leg', 'new_path_length_m')):
+            fname = detour.get(leg_key)
+            if isinstance(fname, str):
+                matches = sorted((run / 'tasks').glob(f'*/patrol/{fname}')) if (run / 'tasks').is_dir() else []
+                if matches:
+                    doc = read(matches[0])
+                    plen = (doc.get('plan') or {}).get('path_length_m')
+                    if type(plen) in (int, float):
+                        det[out_key] = round(float(plen), 3)
+                    if leg_key == 'new_leg':
+                        tlen = doc.get('trajectory_length_m')
+                        if type(tlen) in (int, float):
+                            det['trajectory_length_m'] = round(float(tlen), 3)
+                        traj = doc.get('trajectory') or []
+                        if pose_map and len(pose_map) == 2 and traj:
+                            dists = [math.hypot(pt[0] - pose_map[0], pt[1] - pose_map[1])
+                                     for pt in traj if isinstance(pt, (list, tuple)) and len(pt) >= 2]
+                            if dists:
+                                det['min_dist_to_obs_m'] = round(min(dists), 3)
+        info['detour'] = det
+    return info
+
+
+def _rechecks(run, tasks):
+    """Read-only summary of Chinese reinspection receipts bound to this run."""
+    folder = run / 'control/recheck'
+    if not folder.is_dir():
+        return []
+    inv_by_task = {
+        row['task_id']: {s.get('slot_id'): s for s in (row.get('inventory') or {}).get('slots', [])
+                         if isinstance(s, dict) and s.get('slot_id')}
+        for row in tasks
+    }
+    state_by_task = {row['task_id']: row.get('state') for row in tasks}
+    rows = []
+    for path in sorted(folder.glob('*.json')):
+        rec = read(path)
+        if not isinstance(rec, dict) or rec.get('run_id') != run.name:
+            continue
+        tid = rec.get('task_id')
+        intent = rec.get('intent') or {}
+        t_results = intent.get('target_results') or []
+        skipped = [
+            {'slot_id': r.get('slot_id'), 'skip_reason': r.get('skip_reason'), 'status': r.get('status')}
+            for r in t_results if isinstance(r, dict) and r.get('disposition') == 'SKIPPED'
+        ]
+        planned = [r.get('slot_id') for r in t_results if isinstance(r, dict) and r.get('disposition') == 'PLANNED']
+        slot_map = inv_by_task.get(tid, {})
+        observed = [
+            {'slot_id': sid,
+             'state': (slot_map.get(sid) or {}).get('state'),
+             'object_id': (slot_map.get(sid) or {}).get('object_id'),
+             'marker_id': (slot_map.get(sid) or {}).get('marker_id')}
+            for sid in planned
+        ]
+        rows.append({
+            'run_id': run.name,
+            'task_id': tid,
+            'source_task_id': rec.get('source_task_id'),
+            'preview_id': rec.get('route_preview_id'),
+            'origin': rec.get('origin'),
+            'text': rec.get('text'),
+            'requested_count': intent.get('requested_count'),
+            'reason_filters': intent.get('reason_filters') or [],
+            'planned_slots': planned,
+            'skipped_slots': skipped,
+            'terminal_state': state_by_task.get(tid),
+            'observed_results': observed,
+        })
+    return rows
+
+
 def collect(run):
     run = Path(run).resolve()
     meta = read(run / 'run_meta.json')
@@ -622,9 +750,11 @@ def collect(run):
                           'assessment': row['assessment'],
                           'manager_tail': row['manager_tail'],
                           'runtime_events': row['runtime_events'],
-                          'observation_windows': row['observation_windows']} for row in tasks]}
+                          'observation_windows': row['observation_windows']} for row in tasks],
+               'rechecks': _rechecks(run, tasks)}
     navigation = {'schema': SCHEMA + '.navigation', 'run_id': run.name,
                   'tasks': [{'task_id': row['task_id'], **row['navigation']} for row in tasks],
+                  'dynamic_obstacle': _dynamic_obstacle(run),
                   'note': 'terminal_status 4 is Nav2 SUCCEEDED, not precision; '
                           'only the final attempt per station decides arrival.'}
     vision = {'schema': SCHEMA + '.vision', 'run_id': run.name,
@@ -653,6 +783,10 @@ def collect(run):
     sources = [run / 'run_meta.json', run / 'launcher_result.json', run / 'cleanup.json', run / 'control/cancel_result.json',
                run / 'c2-preflight.json', run / 'control/patrol_status.json', preview_log,
                run / 'telemetry/latest.json', run / 'vision/records.jsonl', run / 'gt.jsonl']
+    for opt in (run / 'telemetry/obstacle_demo.json', run / 'telemetry/obstacle_detour.json'):
+        if opt.is_file():
+            sources.append(opt)
+    sources += _files(run / 'control/recheck', '*.json')
     for result in reports:
         root = run / 'tasks' / result['task_id']
         sources += [root / 'report.json', root / 'inventory.json', root / 'engine_summary.json',

@@ -58,3 +58,13 @@ W2.69.1 主动观测和 W2.69.2 可靠性收尾均为待集成候选。候选、
     - 全跳过拦截（“复核 A1-L1-C1”→ `ok=false`, `status=NO_ACTION`，零规划零派发）；
     - 混合目标预览（“复核 A1-L1-C1 和 A2-L1-C1”→ `A1-L1-C1` `SKIPPED/ALREADY_CONFIRMED`，`A2-L1-C1` `PLANNED`，`preview_id=523a38ac2a6a485dbbd41ba603e98258`，`planner=NAV2`，`length_m=8.167 m`）。
   - Readiness Gate `READY` 下确认提交（`recheck_task_id=36e51e2c558a4769867ab50cc9c61328`，持久化回执 `control/recheck/36e51e2c558a4769867ab50cc9c61328.json`），机器人真实前往 `obs_A2` 完成识别并返回 `HOME`（`COMPLETED`），`GET /api/w2/recheck` 回读 `execution.status=ACKNOWLEDGED`、`result.terminal=COMPLETED`、`A2-L1-C1` 更新为 `OCCUPIED`（`BIN-104`, `marker_id=23`, `yellow`, 实拍照片 `36e51e2c558a4769867ab50cc9c61328_obs_A2_02_016.jpg`），`stack_rc=0`，收尾后 WSL 残留进程为 0。
+
+
+## 2026-12-08：W2.72-01 Evidence Collector 最终集成与完整连续 LIVE 毕业设计演示（PASS）
+
+- **Collector 集成与最小化补全（零新增 `sys.path`）**：复用正式启动器自动交接链（`run_integrated.sh` → `report_handoff.py` → `evidence.py` + `readable_report.py`），在 `evidence.py` 新增 `_dynamic_obstacle()` 与 `_rechecks()`，在 `readable_report.py` 补齐 `run_id`、10 货物身份与 16 货位识别明细表、`### 动态障碍闭环`、`### 中文智能补检` 并修复跨任务多轮合并时 `UNKNOWN` 误判 `CONFLICT` 的汇总计数缺陷；在 `recheck_flow.py` 持久化回执中记录原始中文指令 `text`。严格保留 `COMPLETE` / `PARTIAL` / `FAILED` / `INCOMPLETE_RECORDS` 四类判定口径。
+- **离线集成测试 — PASS**：`test_collector_handoff`（7/7）+ `test_chinese_reinspection`（11/11）共 **18 / 18 PASS**；`tools/check_import_architecture.py` **PASS**（`sys_path_count=139/139`、0 循环依赖）。
+- **单实例完整连续 LIVE 演示（`w26717b_20261208T020455_090b3faa`）— PASS（`COMPLETE`）**：
+  - **Task 1（`4910d3df9aed4fd7a8344b3815c41298`）**：自动巡检 `obs_A1 → obs_A2 → obs_B1 → HOME`；行进中在 `[2.316, -0.662]` 动态放置 `c6_dynamic_obstacle`（`world=[-0.284, -0.662, 0.0]`）→ Gazebo `pose_confirmed=true` → LiDAR `scan_sequence=10366` → Costmap `0 → 7` 致命格（`seq=10518`）→ Nav2 `DYNAMIC_REPLAN`（`2.686 m → 3.315 m`，实走 `3.424 m`，最小净距 `0.874 m`，`DETOUR_COMPLETE`）→ 移除障碍并确认 `verified_absent=true`、`costmap_cleared=true`（剩余 `0` 致命格，`seq=19145`）→ 返回 `HOME`（`COMPLETED`）。
+  - **Task 2（中文补检 `4726e5f2696f437c81a65d4513ff1dc2`，`preview_id=fb907030612e41a89f61470e4be8cd09`）**：指令“复核 A1-L1-C1、B2-L1-C1、B2-L1-C2、B2-L2-C1 和 B2-L2-C2” → 跳过已确认 `A1-L1-C1（ALREADY_CONFIRMED）` → Readiness Gate `READY` → 真实前往 `obs_B2` 完成识别（`B2-L1-C1=BIN-109`, `B2-L2-C2=BIN-110`, `B2-L1-C2/B2-L2-C1=EMPTY`）并返回 `HOME`（`COMPLETED`）。
+  - **最终自动报告（`modules/session_launch/reports/w26717b_20261208T020455_090b3faa/report_zh.md`）**：Collector 终态 **`COMPLETE`**（缺失项：无），汇总 **4 个观察位、16 个货位（10 有货 / 6 空置 / 0 未确认）、10 个货物身份（`BIN-101`–`BIN-110`）、动态障碍闭环明细、中文补检明细、4 张同运行实拍照片**，物理停稳确认，收栈后 WSL 残留进程为 0。

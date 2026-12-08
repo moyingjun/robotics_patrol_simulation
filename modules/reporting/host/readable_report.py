@@ -169,10 +169,10 @@ def _slots_counts(inventory_tasks):
             if not slot_id:
                 continue
             state = str(slot.get('state') or 'UNKNOWN').upper()
-            if slot_id in states and states[slot_id] != state:
-                states[slot_id] = 'CONFLICT'
-            else:
+            if slot_id not in states or states[slot_id] == 'UNKNOWN':
                 states[slot_id] = state
+            elif state != 'UNKNOWN' and states[slot_id] != state:
+                states[slot_id] = 'CONFLICT'
     counts = {'total': len(states), 'occupied': 0, 'empty': 0, 'unknown': 0}
     for state in states.values():
         if state == 'OCCUPIED':
@@ -497,6 +497,8 @@ def render_main(documents):
     result = assess(documents)
     lines = ['# 巡检报告', '']
     meta = []
+    if result['run_id']:
+        meta.append(f'运行编号：`{result["run_id"]}`')
     if result['generated_at']:
         meta.append(f'报告整理时间：{result["generated_at"]}')
     meta.append('本报告只反映这一次巡检，不代表机器人当前状态。')
@@ -584,6 +586,60 @@ def render_main(documents):
               f'**导航和到站：** {result["navigation_text"]}', '',
               f'**观察拍摄：** {result["observation_text"]}', '',
               f'**异常情况：** {result["anomaly_text"]}']
+    inv_tasks = _rows(_object(documents.get('inventory_result.json')).get('tasks'))
+    if inv_tasks:
+        merged_slots = {}
+        for inv_task in inv_tasks:
+            for slot in _rows(inv_task.get('slots')):
+                sid = slot.get('slot_id')
+                if not sid:
+                    continue
+                prev = merged_slots.get(sid)
+                if prev is None or slot.get('state') in ('OCCUPIED', 'EMPTY'):
+                    merged_slots[sid] = slot
+        identities = sorted({s['object_id'] for s in merged_slots.values() if s.get('object_id')})
+        if identities:
+            lines += ['', f'**已识别货物身份（{len(identities)} 个）：** ' + '、'.join(identities)]
+        if merged_slots:
+            slot_table = [
+                [sid, SLOT_TEXT.get(s.get('state'), s.get('state') or '未知'),
+                 s.get('object_id') or '-', s.get('marker_id') if s.get('marker_id') is not None else '-',
+                 s.get('unknown_reason') or '-']
+                for sid, s in sorted(merged_slots.items())
+            ]
+            lines += ['', '### 货位识别明细', '']
+            lines += _table(['货位', '状态', '货物身份', '标记 ID', '未确认原因'], slot_table)
+    dyn_obs = _object(documents.get('navigation_summary.json')).get('dynamic_obstacle')
+    if isinstance(dyn_obs, dict) and dyn_obs.get('entity'):
+        lines += ['', '### 动态障碍闭环', '']
+        lines.append(f'- 实体：`{_cell(dyn_obs.get("entity"))}`，地图位置：`{_cell(dyn_obs.get("pose_map"))}`，Gazebo 世界坐标：`{_cell(dyn_obs.get("pose_world"))}`')
+        lines.append(f'- Gazebo 实体确认：`{"已确认" if dyn_obs.get("pose_confirmed") else "未确认"}`；移除确认：`{"已确认删除" if dyn_obs.get("verified_absent") else "未确认/未移除"}`')
+        lines.append(f'- LiDAR 感知：`{"已确认" if dyn_obs.get("lidar_confirmed") else "未确认"}`（`scan_sequence={_cell(dyn_obs.get("scan_sequence"))}`）')
+        lines.append(f'- Costmap 更新：放置前 `{_cell(dyn_obs.get("costmap_before"))}` → 放置后 `{_cell(dyn_obs.get("lethal_cells"))}` 致命格（`seq={_cell(dyn_obs.get("costmap_sequence"))}`）→ 移除后清除：`{"已恢复" if dyn_obs.get("costmap_cleared") else "未确认"}`（剩余致命格 `{_cell(dyn_obs.get("lethal_cells_after_remove"))}`，`seq={_cell(dyn_obs.get("costmap_cleared_sequence"))}`）')
+        detour = _object(dyn_obs.get('detour'))
+        if detour:
+            lines.append(f'- Nav2 重规划：状态 `{_cell(detour.get("phase"))}`，原路径 `{_cell(detour.get("old_leg"))}`（`{_cell(detour.get("old_path_length_m"))} m`）→ 绕行路径 `{_cell(detour.get("new_leg"))}`（`{_cell(detour.get("new_path_length_m"))} m`）')
+            lines.append(f'- 机器人实际绕行轨迹：实走 `{_cell(detour.get("trajectory_length_m"))} m`，距障碍最小净距 `{_cell(detour.get("min_dist_to_obs_m"))} m`')
+    rechecks = _rows(mission.get('rechecks'))
+    if rechecks:
+        lines += ['', '### 中文智能补检', '']
+        for idx, rec in enumerate(rechecks, 1):
+            lines.append(f'- **补检 {idx}**：来源任务 `{_cell(rec.get("source_task_id"))}` → 补检任务 `{_cell(rec.get("task_id"))}`（`preview_id={_cell(rec.get("preview_id"))}`，终态 `{_cell(rec.get("terminal_state"))}`）')
+            if rec.get('text'):
+                lines.append(f'  - 原始中文指令：{rec["text"]}')
+            lines.append(f'  - 请求数量：`{_cell(rec.get("requested_count"))}`，目标货位：`{", ".join(rec.get("planned_slots") or []) or "无"}`')
+            skipped = _rows(rec.get('skipped_slots'))
+            if skipped:
+                skip_desc = '；'.join(f'{s.get("slot_id")}（{s.get("skip_reason")}）' for s in skipped)
+                lines.append(f'  - 已跳过货位：{skip_desc}')
+            observed = _rows(rec.get('observed_results'))
+            if observed:
+                obs_desc = '；'.join(
+                    f'{o.get("slot_id")}={SLOT_TEXT.get(o.get("state"), o.get("state"))}'
+                    + (f'({o.get("object_id")})' if o.get('object_id') else '')
+                    for o in observed
+                )
+                lines.append(f'  - 补检后货位状态：{obs_desc}')
     lines += ['', '## 三、证据记录', '', result['evidence_present_text'], '',
               result['evidence_missing_text'], '',
               '原始记录保存在原运行目录，本次整理只读取、没有改动。', '',

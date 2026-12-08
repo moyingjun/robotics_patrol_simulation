@@ -150,6 +150,56 @@ class CollectorHandoff(unittest.TestCase):
                 self.assertFalse((archive / 'collector_fallback').exists())
                 self.assertTrue((fb_out / RUN / 'collector_fallback' / 'report_zh.md').is_file())
 
+    def test_dynamic_obstacle_and_recheck_sections_rendered_and_bound(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            archive = build(root, 'complete_clean')
+            receipt(archive)
+            # Add dynamic obstacle + detour evidence bound to RUN
+            (archive / 'telemetry').mkdir(exist_ok=True)
+            (archive / 'telemetry/obstacle_demo.json').write_text(json.dumps({
+                'run_id': RUN, 'entity': 'c6_dynamic_obstacle', 'status': 'REMOVED',
+                'pose_map': [2.316, -0.662], 'pose_world': [-0.284, -0.662, 0.0],
+                'pose_confirmed': True, 'lidar_confirmed': True, 'scan_sequence': 9810,
+                'costmap_before': 0, 'costmap_confirmed': True, 'costmap_sequence': 10102,
+                'lethal_cells': 13, 'verified_absent': True, 'costmap_cleared': True,
+                'costmap_cleared_sequence': 18385, 'lethal_cells_after_remove': 0,
+                'timeline': [{'event': 'obstacle_spawned', 'pose_confirmed': True}],
+            }), encoding='utf-8')
+            (archive / 'telemetry/obstacle_detour.json').write_text(json.dumps({
+                'run_id': RUN, 'phase': 'DETOUR_COMPLETE', 'target': 'obs_A2',
+                'old_leg': 'leg_01_obs_A1.json', 'new_leg': 'leg_01_obs_A1.json',
+                'old_plan_hash': 'oldhash', 'new_plan_hash': 'newhash',
+            }), encoding='utf-8')
+            # Add Chinese reinspection receipt bound to RUN + TASK + preview_id
+            recheck_dir = archive / 'control/recheck'
+            recheck_dir.mkdir(parents=True, exist_ok=True)
+            (recheck_dir / f'{TASK}.json').write_text(json.dumps({
+                'run_id': RUN, 'task_id': TASK, 'source_task_id': '0' * 32,
+                'route_preview_id': 'prev_xyz_99', 'origin': 'LIVE',
+                'text': '复核 A1-L1-C1 和 A2-L1-C1',
+                'intent': {
+                    'requested_count': 2, 'reason_filters': [],
+                    'target_results': [
+                        {'slot_id': 'A1-L1-C1', 'status': 'OCCUPIED',
+                         'disposition': 'SKIPPED', 'skip_reason': 'ALREADY_CONFIRMED'},
+                        {'slot_id': 'A2-L1-C1', 'status': 'UNOBSERVED',
+                         'disposition': 'PLANNED'},
+                    ],
+                },
+            }), encoding='utf-8')
+            out = root / 'reports'
+            self.check_report(archive, out, 'COMPLETE')
+            report = (out / RUN / 'report_zh.md').read_text(encoding='utf-8')
+            self.assertIn(RUN, report)
+            self.assertIn('动态障碍闭环', report)
+            self.assertIn('DETOUR_COMPLETE', report)
+            self.assertIn('已恢复', report)
+            self.assertIn('中文智能补检', report)
+            self.assertIn('prev_xyz_99', report)
+            self.assertIn('复核 A1-L1-C1 和 A2-L1-C1', report)
+            self.assertIn('ALREADY_CONFIRMED', report)
+
 
 if __name__ == '__main__':
     unittest.main()

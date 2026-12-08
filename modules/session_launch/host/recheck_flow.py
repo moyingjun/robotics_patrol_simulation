@@ -87,7 +87,8 @@ class RecheckFlow:
                 if self.bind(run_id)[2] != binding:
                     raise ValueError('规划时观测已变化，请重新预览')
                 self.offer = (binding, intent, stations, {key: receipt[key] for key in (
-                    'run_id', 'draft_id', 'revision', 'task_id', 'preview_id', 'generation')})
+                    'run_id', 'draft_id', 'revision', 'task_id', 'preview_id', 'generation')},
+                    text.strip())
                 public = {key: receipt[key] for key in ('run_id', 'preview_id', 'legs', 'length_m', 'return_home')}
                 return {'ok': True, 'origin': self.origin, 'intent': intent, 'preview': public,
                         'planner': 'NAV2' if self.origin == 'LIVE' else 'MOCK'}
@@ -96,7 +97,7 @@ class RecheckFlow:
                 if not offer or offer[0][0] != run_id or offer[3]['preview_id'] != payload['preview_id']:
                     raise ValueError('这份补检预览已失效，请重新预览')
                 self.offer = None
-                binding, intent, stations, receipt = offer
+                binding, intent, stations, receipt, original_text = offer
                 if self.bind(run_id)[2] != binding:
                     raise ValueError('观测或地图已变化，请重新预览')
                 answer = self.start(stations, receipt)
@@ -106,7 +107,8 @@ class RecheckFlow:
                 if answer.get('task_id') != receipt['task_id']:
                     raise RuntimeError('巡检引擎返回了不同任务；请通过工作台查看任务状态，不要重复提交')
                 detail = {'run_id': run_id, 'task_id': receipt['task_id'], 'origin': self.origin,
-                          'source_task_id': binding[1], 'intent': deepcopy(intent),
+                          'source_task_id': binding[1], 'text': original_text,
+                          'intent': deepcopy(intent),
                           'route_preview_id': receipt['preview_id'], 'command_seq': answer.get('command_seq')}
                 self.last = detail
                 warning = None
