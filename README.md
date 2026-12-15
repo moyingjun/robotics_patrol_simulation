@@ -10,3 +10,7 @@
 - [开发、测试和发布流程](DEVELOPMENT_WORKFLOW.md)
 - [项目状态与路线图](PROJECT_STATUS.md)
 - [项目许可](LICENSE)、[第三方来源和许可](indoor_patrol/warehouse/THIRD_PARTY.md)
+
+## 仿真画面
+
+[查看以前留存的 Gazebo 静态巡检画面](docs/demo/static-simulation.md)

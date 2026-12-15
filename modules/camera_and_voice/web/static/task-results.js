@@ -1,7 +1,8 @@
 // Read-only observed inventory and task reports. No scene inventory assertions.
+import { describeSlot, rackLabel } from "/static/rack-labels.js";
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const publicRack = id => ({A1:"A", A2:"B", B2:"C", B1:"D"})[id] || id;
-const publicSlot = id => String(id).replace(/^(A1|A2|B1|B2)(?=-)/, publicRack);
+const publicRack = id => rackLabel(id) || "未识别";
+const publicSlot = id => describeSlot(id) || "位置未识别";
 const STATE = {OCCUPIED: "有货", EMPTY: "空置", UNOBSERVED: "未观察", PENDING: "待确认", REVIEW_REQUIRED: "需复核", UNAVAILABLE: "数据不可用"};
 const COLOR_TEXT = {red: "红色", orange: "橙色", yellow: "黄色", green: "绿色", cyan: "青色",
   blue: "蓝色", purple: "紫色", pink: "粉色", white: "白色", gray: "灰色", black: "黑色", brown: "棕色"};

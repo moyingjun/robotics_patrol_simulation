@@ -5,14 +5,14 @@
 // Zoom/pan is a CSS transform on the shared #map-viewport wrapper, so the
 // base canvas, the two fx canvases and the SVG stay registered pixel-for-pixel.
 
+import { displaySlot, rackLabel } from "./rack-labels.js";
+
+export { displaySlot };
+
 const NS = "http://www.w3.org/2000/svg";
 const STATE_TEXT = { OCCUPIED: "占用", EMPTY: "空置", UNKNOWN: "未判定" };
-const DISPLAY_RACK = { A1: "A", A2: "B", B2: "C", B1: "D" };
 export function displayRack(id) {
-  return DISPLAY_RACK[id] || id || "";
-}
-export function displaySlot(id) {
-  return String(id || "").replace(/^(A1|A2|B1|B2)(?=-)/, rack => DISPLAY_RACK[rack]);
+  return rackLabel(id) || id || "";
 }
 export function displayStation(id) {
   return displayRack(String(id || "").replace(/^view:/, "").replace(/^obs_/i, ""));
@@ -816,7 +816,7 @@ export class MapView {
         height: Math.max(0.5, bottomRight.y - topLeft.y),
         rx: 0.8,
         class: "rack-outline",
-        "data-area": rack.category_w268?.rack_id || DISPLAY_RACK[rack.rack_id] || rack.label,
+        "data-area": rack.category_w268?.rack_id || rackLabel(rack.rack_id) || rack.label,
       });
       rect.append(svgElement("title", {}, `${rack.label} 货架`));
       layer.append(rect);

@@ -1,3 +1,5 @@
+import { describeSlot, rackLabel } from "./static/rack-labels.js";
+
 document.title = "仓储巡检工作台 · 单码候选";
 const embedded = Boolean(document.getElementById("stop-button"));
 const panel = document.getElementById("round-session") || document.createElement("section");
@@ -44,7 +46,13 @@ async function updateSceneOptions() {
   let catalog;
   try { catalog = await request("/api/round/catalog"); }
   catch (error) { stockLoaded = false; throw error; }
-  for (const slot of catalog.slots) add("option", publicSlot(slot), stockSlot).value = slot;
+  const unknownSlots = [];
+  for (const slot of catalog.slots) {
+    const label = describeSlot(slot);
+    if (label) add("option", label, stockSlot).value = slot;
+    else unknownSlots.push(slot);
+  }
+  if (unknownSlots.length) technicalDetails(stockControls, [["未识别的货位编号", unknownSlots.join("、")]]);
   add("option", "移出货箱", stockBox).value = "";
   for (const [id, row] of Object.entries(catalog.bins)) {
     add("option", `移入或替换为 ${id} ${row.name}`, stockBox).value = id;
@@ -104,8 +112,13 @@ const safety = {
 };
 const taskStates = {COMPLETED: "正常完成", INCOMPLETE: "部分完成", FAILED: "失败", STOPPED: "已停止",
   ABORTED_SAFE_HOME: "中止后安全返航"};
-const publicStation = id => ({obs_A1:"A",obs_A2:"B",obs_B2:"C",obs_B1:"D"})[id] || id;
-const publicSlot = id => String(id).replace(/^(A1|A2|B1|B2)(?=-)/, rack => publicStation("obs_" + rack));
+const stationLabel = id => typeof id === "string" && id.startsWith("obs_") ? rackLabel(id.slice(4)) : null;
+const publicStation = id => stationLabel(id) || "观察站未识别";
+const publicSlot = id => describeSlot(id) || "位置未识别";
+const dateLabel = value => {
+  const date = new Date(value ?? NaN);
+  return Number.isFinite(date.getTime()) ? localTime.format(date) : "时间未记录";
+};
 function resultText(task, closed) {
   const c = task.counts;
   const skipped = Object.entries(task.skipped || {}).map(([station, reason]) => `${publicStation(station)}（${reason}）`);
@@ -133,6 +146,16 @@ function details(parent, label, populate) {
   return node;
 }
 
+function technicalDetails(parent, fields) {
+  const list = add("dl", "", details(parent, "技术详情"));
+  list.className = "defense-slot-info";
+  for (const [key, value] of fields) {
+    if (value == null || value === "") continue;
+    add("dt", key, list);
+    add("dd", String(value), list);
+  }
+}
+
 async function fillSlots(node, rid, task) {
   const prefix = `/api/round/${rid}`;
   const snapshot = await request(`${prefix}/slots/${task}`);
@@ -152,8 +175,7 @@ async function fillSlots(node, rid, task) {
       const failure = [...new Set([...(checks.flags || []), row.reason].filter(Boolean))];
       const observedColor = checks.color || row.color?.name;
       for (const [key, value] of [
-        ["货箱", checks.details?.name || row.recognition?.object_id],
-        [checks.identity_source === "ARUCO" ? "货箱身份" : "二维码", checks.identity || checks.qr_id],
+        ["货箱", checks.details?.name],
         ["实测颜色", colors[observedColor] || observedColor],
         ["预期颜色", checks.details?.expected_label],
         ["核验备注", failure.length ? failure.map(reason => reasons[reason] || reason).join("、")
@@ -165,10 +187,17 @@ async function fillSlots(node, rid, task) {
       }
       if (row.photo?.capture_id) {
         const image = add("img", "", card);
-        image.alt = `${row.slot_id} 所在观察站的现场照片`;
+        image.alt = `${publicSlot(row.slot_id)}的现场照片`;
         image.style.maxWidth = "min(520px, 100%)";
         image.src = `${prefix}/photo/${task}?${new URLSearchParams({slot: row.slot_id, capture: row.photo.capture_id})}`;
       }
+      technicalDetails(card, [
+        ["货位编号", row.slot_id],
+        ["货箱编号", row.recognition?.object_id],
+        ["货箱身份", checks.identity],
+        ["二维码", checks.qr_id],
+        ["拍摄编号", row.photo?.capture_id],
+      ]);
     });
     slot.dataset.slot = row.slot_id;
   }
@@ -183,24 +212,37 @@ function showHistory(records) {
   if (!records.length) add("p", "当前没有已保存的任务。", ledger);
   for (const round of records) {
     const prefix = `/api/round/${round.run_id}`;
-    const group = details(ledger, `${round.archived ? "历史轮次" : "当前轮次"} · ${scenes[round.scene]} · ${round.run_id}`);
+    const scene = scenes[round.scene] || "场景未识别";
+    const latestTask = round.tasks[0];
+    const group = details(ledger, [round.archived ? "历史轮次" : "当前轮次", scene,
+      latestTask ? dateLabel(latestTask.generated_at) : ""].filter(Boolean).join(" · "));
     group.dataset.key = round.run_id;
     group.open = open.has(round.run_id);
     if (round.report) link(group, "查看轮次报告", `${prefix}/report`);
-    if (round.scene_result?.edit) {
-      const {slot, identity} = round.scene_result.edit;
-      add("p", `${publicSlot(slot)}：${identity ? "放入 " + identity : "移出货箱"}`, group);
-    }
-    if (round.scene_result?.seed != null) {
-      add("p", `随机种子 ${round.scene_result.seed} · ${JSON.stringify(round.scene_result.changes || [])}`, group);
-    }
+    const sceneResult = round.scene_result;
+    const edit = sceneResult?.edit;
+    if (edit) add("p", `${publicSlot(edit.slot)} · ${edit.identity ? "放入货箱" : "移出货箱"}`, group);
+    if (sceneResult?.seed != null) add("p", `随机种子 ${sceneResult.seed}`, group);
+    technicalDetails(group, [
+      ["运行编号", round.run_id],
+      ["轮次编号", round.round_id],
+      ["编辑货位编号", edit?.slot],
+      ["移入货箱编号", edit?.identity],
+      ["随机摆放变更", sceneResult?.changes?.length ? JSON.stringify(sceneResult.changes) : null],
+    ]);
     for (const task of round.tasks) {
-      const item = details(group, `${taskStates[task.task_state] || task.task_state} · ${localTime.format(new Date(task.generated_at))} · ${task.task_id.slice(0, 8)}`,
+      const item = details(group, `${taskStates[task.task_state] || task.task_state} · ${dateLabel(task.generated_at)}`,
         node => fillSlots(node, round.run_id, task.task_id));
       item.dataset.key = task.task_id;
       item.open = open.has(task.task_id);
       add("p", resultText(task, round.clean_shutdown), item);
       link(item, "查看任务简报", `${prefix}/brief/${task.task_id}`);
+      const unknownStations = [...new Set([...task.arrived, ...Object.keys(task.skipped || {})])]
+        .filter(station => !stationLabel(station));
+      technicalDetails(item, [
+        ["任务编号", task.task_id],
+        ["未识别的观察站编号", unknownStations.join("、")],
+      ]);
     }
   }
 }
@@ -214,7 +256,7 @@ next.onclick = async () => {
     const data = {round_id: view.round_id, scene: select.value};
     if (!seed.hidden && seed.value !== "") data.seed = Number(seed.value);
     if (select.value === "stock") {
-      if (!stockLoaded || !stockSlot.value) throw new Error("请先选择要调整的货位");
+      if (!stockLoaded || !describeSlot(stockSlot.value)) throw new Error("请先选择要调整的货位");
       data.edit = {slot: stockSlot.value, identity: stockBox.value || null};
     }
     await request("/api/round/next", data);

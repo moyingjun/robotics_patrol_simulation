@@ -18,6 +18,8 @@ ASSETS = {name: WEB / name for name in (
     'app.js', 'telemetry.js', 'voice-panel.js', 'provenance.mjs', 'audition.mjs',
     'camera-view.mjs', 'patrol-summary.js', 'task-results.js', 'convergence.css',
 )}
+# Shared display-only names; keep the standalone camera workbench compatible.
+ASSETS['rack-labels.js'] = ROUND.parents[1] / 'frontend/session/static/rack-labels.js'
 SAMPLE = ROUND / 'web/audio/mandarin-audition.wav'
 SAMPLE_ROUTE = '/api/voice/sample.wav'
 RUN_ID = re.compile(r'[a-zA-Z0-9_-]{1,120}')

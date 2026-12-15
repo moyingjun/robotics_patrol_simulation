@@ -1,5 +1,6 @@
 import json
 from http.server import ThreadingHTTPServer
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -37,6 +38,16 @@ class LifecycleTest(unittest.TestCase):
                     self.assertIn(b"/round-session.js", response.read())
                 with urlopen(base + "/api/round/session", timeout=3) as response:
                     self.assertEqual(json.load(response)["state"], "STARTING")
+                with urlopen(base + "/round-session.js", timeout=3) as response:
+                    self.assertIn(b'from "./static/rack-labels.js"', response.read())
+                with urlopen(base + "/static/rack-labels.js", timeout=3) as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertEqual(response.headers.get_content_type(), "text/javascript")
+                    path = Path(__file__).parent / "frontend/session/static/rack-labels.js"
+                    self.assertEqual(response.read(), path.read_bytes())
+                with self.assertRaises(HTTPError) as denied:
+                    urlopen(base + "/static/mapview.js", timeout=3)
+                self.assertEqual(denied.exception.code, 503)
                 stop = Request(base + "/api/round/stop", data=b"{}", headers={"Origin": base})
                 with urlopen(stop, timeout=3) as response:
                     self.assertEqual(response.status, 202)

@@ -22,7 +22,7 @@ from observations import public_status  # noqa: E402
 ROUTE = '/api/w2/recheck'
 OBSTACLE_ROUTE = '/api/w2/demo/obstacle'
 FILES = {'app.js', 'mapview.js', 'recheck-panel.js', 'llm-patrol.js', 'obstacle-controls.js',
-         'obstacle-drag.mjs', 'autonomy.css'}
+         'obstacle-drag.mjs', 'autonomy.css', 'rack-labels.js'}
 
 
 class Autonomy:

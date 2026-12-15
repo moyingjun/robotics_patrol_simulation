@@ -117,6 +117,8 @@ class Handler(Proxy):
             return self.artifact(FRONTEND / path.lstrip("/"), mime)
         if path == "/round-session.js":
             return self.artifact(FRONTEND / "round-session.js", "text/javascript; charset=utf-8")
+        if path == "/static/rack-labels.js":
+            return self.artifact(FRONTEND / "session/static/rack-labels.js", "text/javascript; charset=utf-8")
         if path == "/api/round/session":
             return self.reply(state)
         if path == "/api/round/catalog":
