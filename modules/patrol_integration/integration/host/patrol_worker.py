@@ -82,6 +82,12 @@ from w260_patrol_node import RosDriver
 import driver_c2 as c2
 import driver_c5 as c4
 import patrol_engine
+# P0 候选补丁：补拍前的有界可达性守卫（纯逻辑，见 backup_route_guard.py）。
+# 正式仓库未合入；仅候选目录内可导入。
+try:
+    import backup_route_guard
+except ImportError:  # 以包方式导入时（modules....host.patrol_worker）
+    from . import backup_route_guard
 from inventory import commit
 from acceptance_brief import brief
 
@@ -501,7 +507,8 @@ class PatrolDriver(RosDriver):
             sleep(0.25)
         raise RuntimeError(f"preview unavailable: {last or 'no current stationary state'}")
 
-    def navigate(self, goal, *, watch=None, timeout_s=120.0, via_home=False, obstacle_retry=True):
+    def navigate(self, goal, *, watch=None, timeout_s=120.0, via_home=False, obstacle_retry=True,
+                 prepared_plan=None):
         if self.node.stop_requested():
             self.request_stop()
             return manager.NavOutcome(stopped=True)
@@ -534,7 +541,9 @@ class PatrolDriver(RosDriver):
         path = self.evidence_root / "patrol" / f"leg_{self.leg_number:02d}_{name}.json"
         started_sim = self.now()
         try:
-            plan = self.plan(target)
+            # P0: 补拍路径可以复用出发前那次有界探测拿到的规划回执，
+            # 避免同一目标被规划两次（规划调用数按实际 preview 次数计）。
+            plan = prepared_plan if prepared_plan is not None else self.plan(target)
         except (OSError, ValueError, RuntimeError) as exc:
             c2.write_json(path, {"to": name, "ok": False, "error": str(exc)})
             return manager.NavOutcome(rejected=True, detail={"reason": "PLANNING_FAILED",
@@ -872,6 +881,18 @@ class PatrolDriver(RosDriver):
                  "nav_timeout_s": 30, "gain": best["gain"],
                  "offset_m": best["offset_m"]} for best in rows[:5]]
 
+    def _probe_backup(self, target):
+        """补拍出发前的一次有界规划探测。
+
+        只走既有的 `plan()`（operator draft + preview，即 Nav2 规划与路径审核），
+        不确认、不派发、不移动机器人。返回规划回执或 None（不可达/未验证）。
+        失败原因由调用方记为 PLANNING_FAILED，不在这里吞掉语义。
+        """
+        try:
+            return self.plan((target["map"][0], target["map"][1], target["yaw"]))
+        except (OSError, ValueError, RuntimeError):
+            return None
+
     def _ensure_anchor(self, station):
         """W2.69.2 (S4): re-drive to the station's own pose before a window.
 
@@ -996,32 +1017,97 @@ class PatrolDriver(RosDriver):
         termination = ("ALL_CONFIRMED" if not remaining else
                        ("NO_GAIN" if not queue else None))
         gained_any = False
-        while queue and attempts < 4:
-            alternate = queue.pop(0)
-            tried.add(tuple(alternate["map"]))
-            attempts += 1
+        # P0: 探测只用于评分。operator_service 只保留最后一张预览，多探几个点
+        # 后手里的回执可能已被顶掉；选定后若回执不是当前预览，就对选中点重做
+        # 预览再走原确认链。最终预览失败、地图变化或 STOP/PAUSE 一律不派发。
+        probe_count, preview_count, dispatch_count, reroutes, skipped = 0, 0, 0, 0, []
+        replan_s = 0.0
+        while termination is None and attempts < 4:
             if self.node.stop_requested() or self.node.pause_requested() or (cancel and cancel()):
                 termination = "STOPPED" if self.node.stop_requested() else "PAUSED"
                 break
+            pick = backup_route_guard.choose_reachable(
+                queue, self._probe_backup, tried=tried,
+                max_probes=backup_route_guard.MAX_PROBES_PER_ROUND)
+            probe_count += pick["probes"]
+            preview_count += pick["probes"]
+            skipped.extend(pick["skipped"])
+            # 规划探测失败的候选记为已排除，后续轮次不再重复探测，避免浪费探测预算。
+            for item in pick["skipped"]:
+                if item["reason"] == backup_route_guard.SKIP_PLANNING_FAILED:
+                    tried.add(tuple(item["map"]))
+            alternate = pick["chosen"]
+            if alternate is None:
+                # 探测预算用完但还有候选没验证 -> 不能写成「无安全路线」。
+                if backup_route_guard.has_unprobed(pick["skipped"]):
+                    termination = backup_route_guard.PROBE_BUDGET_EXHAUSTED
+                else:
+                    termination = backup_route_guard.NO_SAFE_ROUTE
+                break
             label, yaw = alternate["alternate"], alternate["yaw"]
             target = {**alternate, "name": station["name"] + "_backup_" + label}
+            plan = pick["plan"]
+            if not pick.get("chosen_is_last_probe"):
+                # 回执已不是当前预览：对选中点重做预览（计入预览次数与耗时账）。
+                started = monotonic()
+                plan = self._probe_backup(target)
+                replan_s += monotonic() - started
+                preview_count += 1
+                if plan is None:
+                    skipped.append({"side": label, "map": list(alternate["map"]),
+                                    "reason": backup_route_guard.SKIP_REPREVIEW_FAILED})
+                    tried.add(tuple(alternate["map"]))
+                    queue = fresh_candidates()
+                    if not queue:
+                        termination = backup_route_guard.NO_SAFE_ROUTE
+                        break
+                    continue
+            if plan.get("map_version") is not None:
+                try:
+                    now_map = c2.read_state(self.run).get("map_version")
+                except Exception:
+                    now_map = None
+                if now_map != plan.get("map_version"):
+                    skipped.append({"side": label, "map": list(alternate["map"]),
+                                    "reason": backup_route_guard.SKIP_MAP_CHANGED})
+                    tried.add(tuple(alternate["map"]))
+                    queue = fresh_candidates()
+                    if not queue:
+                        termination = backup_route_guard.NO_SAFE_ROUTE
+                        break
+                    continue
+            if self.node.stop_requested() or self.node.pause_requested() or (cancel and cancel()):
+                termination = "STOPPED" if self.node.stop_requested() else "PAUSED"
+                break
+            tried.add(tuple(alternate["map"]))
+            attempts += 1
             self.set_activity("BACKUP_NAVIGATION", station=station["name"],
                               viewpoint=label, map=target["map"])
             before_leg = self.leg_number
-            nav = self.navigate(target, timeout_s=30, obstacle_retry=False)
+            nav = self.navigate(target, timeout_s=30, obstacle_retry=False,
+                                prepared_plan=plan)
             for number in range(before_leg + 1, self.leg_number + 1):
                 leg = patrol / f"leg_{number:02d}_{target['name']}.json"
                 if leg.is_file():
                     leg.replace(auxiliary / leg.name)
+            # 只有 confirm 被接受才算「已派发」；navigate() 被调用不等于派发。
+            dispatched = not (nav.stopped or nav.paused or getattr(nav, "rejected", False))
+            if dispatched:
+                dispatch_count += 1
             used.append({"side": label, "reached": bool(nav.ok), "nav_status": nav.status,
-                         "target_map": target["map"], "reason": None if nav.ok else nav.reason()})
+                         "target_map": target["map"], "reason": None if nav.ok else nav.reason(),
+                         "dispatched": bool(dispatched)})
             if nav.stopped or nav.paused:
                 result.stopped, result.paused = nav.stopped, nav.paused
                 termination = "STOPPED" if nav.stopped else "PAUSED"
                 break
             if not nav.ok:
-                termination = "NAV_UNREACHABLE"
+                # 途中路径失效/停滞：有界地重新验证并换可达点，不重复派同一个点。
+                reroutes += 1
                 queue = fresh_candidates()
+                if not backup_route_guard.reroute_allowed(reroutes) or not queue:
+                    termination = backup_route_guard.NO_SAFE_ROUTE
+                    break
                 continue
             # Let the base settle: image-time TF must be stable or the 8 s
             # backup window would reject every frame as moving.
@@ -1088,8 +1174,19 @@ class PatrolDriver(RosDriver):
                                           ("side", "reached", "nav_status", "reason")}
                                          for row in used],
                    "termination_reason": termination,
+                   # P0: 探测/派发计数与被跳过候选，供离线回放与人工复核。
+                   "probe_count": probe_count,
+                   "preview_count": preview_count,
+                   "dispatch_count": dispatch_count,
+                   "confirm_replan_s": round(replan_s, 3),
+                   "skipped": skipped,
+                   "pending_review": bool(remaining),
                    "reason": ("无需备用观察：本观察位已全部确认" if not before else
-                              ("备用视角仍未识别" if remaining else "备用视角已补充证据"))}
+                              ("无安全可达备用点，保留待复核：" + ",".join(remaining)
+                               if termination == backup_route_guard.NO_SAFE_ROUTE
+                               else ("探测预算用完，仍有候选未验证：" + ",".join(remaining)
+                                     if termination == backup_route_guard.PROBE_BUDGET_EXHAUSTED
+                                     else ("备用视角仍未识别" if remaining else "备用视角已补充证据"))))}
         write_json(receipt, payload)
         write_json(auxiliary / (station["name"] + ".json"), payload)
         result.window["backup"] = payload
