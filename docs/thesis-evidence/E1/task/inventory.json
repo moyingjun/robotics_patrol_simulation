@@ -1,0 +1,1148 @@
+{
+  "schema": "w26717.observed_inventory.v1",
+  "generated_at": "2026-12-16T11:24:54+00:00",
+  "scenario": "SCN-A",
+  "frames_used": 576,
+  "first_sim_stamp": 70.125,
+  "last_sim_stamp": 205.626,
+  "thresholds": {
+    "min_marker_side_px": 45.0,
+    "stable_min_frames": 5,
+    "stable_min_span_s": 0.8,
+    "min_visible_fraction": 0.9,
+    "max_association_range_m": 6.0
+  },
+  "counts": {
+    "OCCUPIED": 10,
+    "EMPTY": 6,
+    "UNKNOWN": 0
+  },
+  "plan_scenario": "SCN-A",
+  "anomalies": [],
+  "anomaly_counts": {},
+  "slots": [
+    {
+      "slot_id": "A1-L1-C1",
+      "state": "OCCUPIED",
+      "object_id": "BIN-101",
+      "sku_id": "SKU-A-1001",
+      "marker_id": 20,
+      "unknown_reason": null,
+      "last_seen_sim": 88.002,
+      "last_decidable_sim": 88.002,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 144,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {
+          "BIN-101": {
+            "frames": 144,
+            "span_s": 17.877,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 77.74,
+            "max_side_px": 77.74
+          }
+        },
+        "placards": {}
+      },
+      "rack_w268": {
+        "rack_id": "A",
+        "category": "日用家居",
+        "color": "blue",
+        "label": "蓝色"
+      },
+      "verification_w268": {
+        "state": "MATCHED",
+        "qr_id": null,
+        "identity": "BIN-101",
+        "identity_source": "ARUCO",
+        "color": "blue",
+        "color_confidence": 1.0,
+        "details": {
+          "name": "纸巾",
+          "home": "A1-L1-C1",
+          "batch": "A-01",
+          "storage": "干燥",
+          "category": "日用家居",
+          "rack_id": "A",
+          "expected_color": "blue",
+          "expected_label": "蓝色",
+          "received_at": "2026-12-03",
+          "current_slot": "A1-L1-C1"
+        },
+        "flags": []
+      },
+      "stations": [
+        "obs_A1"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": "MARKER_ID_CATALOG_LOOKUP"
+    },
+    {
+      "slot_id": "A1-L1-C2",
+      "state": "EMPTY",
+      "object_id": null,
+      "sku_id": null,
+      "marker_id": null,
+      "unknown_reason": null,
+      "last_seen_sim": 88.002,
+      "last_decidable_sim": 88.002,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {},
+        "placards": {
+          "1": {
+            "frames": 144,
+            "span_s": 17.877,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 76.27
+          }
+        }
+      },
+      "rack_w268": {
+        "rack_id": "A",
+        "category": "日用家居",
+        "color": "blue",
+        "label": "蓝色"
+      },
+      "stations": [
+        "obs_A1"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": null
+    },
+    {
+      "slot_id": "A1-L2-C1",
+      "state": "OCCUPIED",
+      "object_id": "BIN-102",
+      "sku_id": "SKU-A-1002",
+      "marker_id": 21,
+      "unknown_reason": null,
+      "last_seen_sim": 88.002,
+      "last_decidable_sim": 88.002,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {
+          "BIN-102": {
+            "frames": 144,
+            "span_s": 17.877,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 77.87,
+            "max_side_px": 77.87
+          }
+        },
+        "placards": {}
+      },
+      "rack_w268": {
+        "rack_id": "A",
+        "category": "日用家居",
+        "color": "blue",
+        "label": "蓝色"
+      },
+      "verification_w268": {
+        "state": "MATCHED",
+        "qr_id": null,
+        "identity": "BIN-102",
+        "identity_source": "ARUCO",
+        "color": "blue",
+        "color_confidence": 1.0,
+        "details": {
+          "name": "毛巾",
+          "home": "A1-L2-C1",
+          "batch": "A-02",
+          "storage": "干燥",
+          "category": "日用家居",
+          "rack_id": "A",
+          "expected_color": "blue",
+          "expected_label": "蓝色",
+          "received_at": "2026-12-03",
+          "current_slot": "A1-L2-C1"
+        },
+        "flags": []
+      },
+      "stations": [
+        "obs_A1"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": "MARKER_ID_CATALOG_LOOKUP"
+    },
+    {
+      "slot_id": "A1-L2-C2",
+      "state": "OCCUPIED",
+      "object_id": "BIN-103",
+      "sku_id": "SKU-B-2001",
+      "marker_id": 22,
+      "unknown_reason": null,
+      "last_seen_sim": 88.002,
+      "last_decidable_sim": 88.002,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {
+          "BIN-103": {
+            "frames": 144,
+            "span_s": 17.877,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 74.63,
+            "max_side_px": 74.63
+          }
+        },
+        "placards": {}
+      },
+      "rack_w268": {
+        "rack_id": "A",
+        "category": "日用家居",
+        "color": "blue",
+        "label": "蓝色"
+      },
+      "verification_w268": {
+        "state": "MATCHED",
+        "qr_id": null,
+        "identity": "BIN-103",
+        "identity_source": "ARUCO",
+        "color": "blue",
+        "color_confidence": 1.0,
+        "details": {
+          "name": "陶瓷杯",
+          "home": "A1-L2-C2",
+          "batch": "A-03",
+          "storage": "易碎",
+          "category": "日用家居",
+          "rack_id": "A",
+          "expected_color": "blue",
+          "expected_label": "蓝色",
+          "received_at": "2026-12-03",
+          "current_slot": "A1-L2-C2"
+        },
+        "flags": []
+      },
+      "stations": [
+        "obs_A1"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": "MARKER_ID_CATALOG_LOOKUP"
+    },
+    {
+      "slot_id": "A2-L1-C1",
+      "state": "OCCUPIED",
+      "object_id": "BIN-104",
+      "sku_id": "SKU-H-8001",
+      "marker_id": 23,
+      "unknown_reason": null,
+      "last_seen_sim": 126.501,
+      "last_decidable_sim": 126.501,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 144,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {
+          "BIN-104": {
+            "frames": 144,
+            "span_s": 17.874,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 65.13,
+            "max_side_px": 65.13
+          }
+        },
+        "placards": {}
+      },
+      "rack_w268": {
+        "rack_id": "B",
+        "category": "办公用品",
+        "color": "yellow",
+        "label": "黄色"
+      },
+      "verification_w268": {
+        "state": "MATCHED",
+        "qr_id": null,
+        "identity": "BIN-104",
+        "identity_source": "ARUCO",
+        "color": "yellow",
+        "color_confidence": 1.0,
+        "details": {
+          "name": "笔记本",
+          "home": "A2-L1-C1",
+          "batch": "C-01",
+          "storage": "防潮",
+          "category": "办公用品",
+          "rack_id": "B",
+          "expected_color": "yellow",
+          "expected_label": "黄色",
+          "received_at": "2026-12-03",
+          "current_slot": "A2-L1-C1"
+        },
+        "flags": []
+      },
+      "stations": [
+        "obs_A2"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": "MARKER_ID_CATALOG_LOOKUP"
+    },
+    {
+      "slot_id": "A2-L1-C2",
+      "state": "EMPTY",
+      "object_id": null,
+      "sku_id": null,
+      "marker_id": null,
+      "unknown_reason": null,
+      "last_seen_sim": 126.501,
+      "last_decidable_sim": 126.501,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {},
+        "placards": {
+          "5": {
+            "frames": 144,
+            "span_s": 17.874,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 77.53
+          }
+        }
+      },
+      "rack_w268": {
+        "rack_id": "B",
+        "category": "办公用品",
+        "color": "yellow",
+        "label": "黄色"
+      },
+      "stations": [
+        "obs_A2"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": null
+    },
+    {
+      "slot_id": "A2-L2-C1",
+      "state": "OCCUPIED",
+      "object_id": "BIN-105",
+      "sku_id": "SKU-A-1001",
+      "marker_id": 24,
+      "unknown_reason": null,
+      "last_seen_sim": 126.501,
+      "last_decidable_sim": 126.501,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {
+          "BIN-105": {
+            "frames": 144,
+            "span_s": 17.874,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 78.34,
+            "max_side_px": 78.34
+          }
+        },
+        "placards": {}
+      },
+      "rack_w268": {
+        "rack_id": "B",
+        "category": "办公用品",
+        "color": "yellow",
+        "label": "黄色"
+      },
+      "verification_w268": {
+        "state": "MATCHED",
+        "qr_id": null,
+        "identity": "BIN-105",
+        "identity_source": "ARUCO",
+        "color": "yellow",
+        "color_confidence": 1.0,
+        "details": {
+          "name": "办公文具",
+          "home": "A2-L2-C1",
+          "batch": "C-02",
+          "storage": "常温",
+          "category": "办公用品",
+          "rack_id": "B",
+          "expected_color": "yellow",
+          "expected_label": "黄色",
+          "received_at": "2026-12-03",
+          "current_slot": "A2-L2-C1"
+        },
+        "flags": []
+      },
+      "stations": [
+        "obs_A2"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": "MARKER_ID_CATALOG_LOOKUP"
+    },
+    {
+      "slot_id": "A2-L2-C2",
+      "state": "EMPTY",
+      "object_id": null,
+      "sku_id": null,
+      "marker_id": null,
+      "unknown_reason": null,
+      "last_seen_sim": 126.501,
+      "last_decidable_sim": 126.501,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {},
+        "placards": {
+          "7": {
+            "frames": 144,
+            "span_s": 17.874,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 77.43
+          }
+        }
+      },
+      "rack_w268": {
+        "rack_id": "B",
+        "category": "办公用品",
+        "color": "yellow",
+        "label": "黄色"
+      },
+      "stations": [
+        "obs_A2"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": null
+    },
+    {
+      "slot_id": "B1-L1-C1",
+      "state": "OCCUPIED",
+      "object_id": "BIN-106",
+      "sku_id": "SKU-A-1002",
+      "marker_id": 25,
+      "unknown_reason": null,
+      "last_seen_sim": 162.627,
+      "last_decidable_sim": 162.627,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {
+          "BIN-106": {
+            "frames": 144,
+            "span_s": 17.877,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 74.21,
+            "max_side_px": 74.21
+          }
+        },
+        "placards": {}
+      },
+      "rack_w268": {
+        "rack_id": "D",
+        "category": "常温食品",
+        "color": "green",
+        "label": "绿色"
+      },
+      "verification_w268": {
+        "state": "MATCHED",
+        "qr_id": null,
+        "identity": "BIN-106",
+        "identity_source": "ARUCO",
+        "color": "green",
+        "color_confidence": 1.0,
+        "details": {
+          "name": "大米",
+          "home": "B1-L1-C1",
+          "batch": "B-01",
+          "storage": "常温防潮",
+          "best_before": "2027-06-01",
+          "category": "常温食品",
+          "rack_id": "D",
+          "expected_color": "green",
+          "expected_label": "绿色",
+          "received_at": "2026-12-03",
+          "current_slot": "B1-L1-C1"
+        },
+        "flags": []
+      },
+      "stations": [
+        "obs_B1"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": "MARKER_ID_CATALOG_LOOKUP"
+    },
+    {
+      "slot_id": "B1-L1-C2",
+      "state": "EMPTY",
+      "object_id": null,
+      "sku_id": null,
+      "marker_id": null,
+      "unknown_reason": null,
+      "last_seen_sim": 162.627,
+      "last_decidable_sim": 162.627,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {},
+        "placards": {
+          "9": {
+            "frames": 144,
+            "span_s": 17.877,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 78.25
+          }
+        }
+      },
+      "rack_w268": {
+        "rack_id": "D",
+        "category": "常温食品",
+        "color": "green",
+        "label": "绿色"
+      },
+      "stations": [
+        "obs_B1"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": null
+    },
+    {
+      "slot_id": "B1-L2-C1",
+      "state": "OCCUPIED",
+      "object_id": "BIN-107",
+      "sku_id": "SKU-B-2001",
+      "marker_id": 26,
+      "unknown_reason": null,
+      "last_seen_sim": 162.627,
+      "last_decidable_sim": 162.627,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {
+          "BIN-107": {
+            "frames": 144,
+            "span_s": 17.877,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 74.16,
+            "max_side_px": 74.16
+          }
+        },
+        "placards": {}
+      },
+      "rack_w268": {
+        "rack_id": "D",
+        "category": "常温食品",
+        "color": "green",
+        "label": "绿色"
+      },
+      "verification_w268": {
+        "state": "MATCHED",
+        "qr_id": null,
+        "identity": "BIN-107",
+        "identity_source": "ARUCO",
+        "color": "green",
+        "color_confidence": 1.0,
+        "details": {
+          "name": "罐头",
+          "home": "B1-L2-C1",
+          "batch": "B-02",
+          "storage": "常温",
+          "best_before": "2028-06-01",
+          "category": "常温食品",
+          "rack_id": "D",
+          "expected_color": "green",
+          "expected_label": "绿色",
+          "received_at": "2026-12-03",
+          "current_slot": "B1-L2-C1"
+        },
+        "flags": []
+      },
+      "stations": [
+        "obs_B1"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": "MARKER_ID_CATALOG_LOOKUP"
+    },
+    {
+      "slot_id": "B1-L2-C2",
+      "state": "OCCUPIED",
+      "object_id": "BIN-108",
+      "sku_id": "SKU-H-8001",
+      "marker_id": 27,
+      "unknown_reason": null,
+      "last_seen_sim": 162.627,
+      "last_decidable_sim": 162.627,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 144,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {
+          "BIN-108": {
+            "frames": 144,
+            "span_s": 17.877,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 63.84,
+            "max_side_px": 63.84
+          }
+        },
+        "placards": {}
+      },
+      "rack_w268": {
+        "rack_id": "D",
+        "category": "常温食品",
+        "color": "green",
+        "label": "绿色"
+      },
+      "verification_w268": {
+        "state": "MATCHED",
+        "qr_id": null,
+        "identity": "BIN-108",
+        "identity_source": "ARUCO",
+        "color": "green",
+        "color_confidence": 1.0,
+        "details": {
+          "name": "谷物食品",
+          "home": "B1-L2-C2",
+          "batch": "B-03",
+          "storage": "常温防潮",
+          "best_before": "2027-09-01",
+          "category": "常温食品",
+          "rack_id": "D",
+          "expected_color": "green",
+          "expected_label": "绿色",
+          "received_at": "2026-12-03",
+          "current_slot": "B1-L2-C2"
+        },
+        "flags": []
+      },
+      "stations": [
+        "obs_B1"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": "MARKER_ID_CATALOG_LOOKUP"
+    },
+    {
+      "slot_id": "B2-L1-C1",
+      "state": "OCCUPIED",
+      "object_id": "BIN-109",
+      "sku_id": "SKU-A-1001",
+      "marker_id": 28,
+      "unknown_reason": null,
+      "last_seen_sim": 205.626,
+      "last_decidable_sim": 205.626,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {
+          "BIN-109": {
+            "frames": 144,
+            "span_s": 17.874,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 77.48,
+            "max_side_px": 77.48
+          }
+        },
+        "placards": {}
+      },
+      "rack_w268": {
+        "rack_id": "C",
+        "category": "工具耗材",
+        "color": "purple",
+        "label": "紫色"
+      },
+      "verification_w268": {
+        "state": "MATCHED",
+        "qr_id": null,
+        "identity": "BIN-109",
+        "identity_source": "ARUCO",
+        "color": "purple",
+        "color_confidence": 1.0,
+        "details": {
+          "name": "螺丝刀套装",
+          "home": "B2-L1-C1",
+          "batch": "D-01",
+          "storage": "防潮",
+          "category": "工具耗材",
+          "rack_id": "C",
+          "expected_color": "purple",
+          "expected_label": "紫色",
+          "received_at": "2026-12-03",
+          "current_slot": "B2-L1-C1"
+        },
+        "flags": []
+      },
+      "stations": [
+        "obs_B2"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": "MARKER_ID_CATALOG_LOOKUP"
+    },
+    {
+      "slot_id": "B2-L1-C2",
+      "state": "EMPTY",
+      "object_id": null,
+      "sku_id": null,
+      "marker_id": null,
+      "unknown_reason": null,
+      "last_seen_sim": 205.626,
+      "last_decidable_sim": 205.626,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {},
+        "placards": {
+          "13": {
+            "frames": 144,
+            "span_s": 17.874,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 76.66
+          }
+        }
+      },
+      "rack_w268": {
+        "rack_id": "C",
+        "category": "工具耗材",
+        "color": "purple",
+        "label": "紫色"
+      },
+      "stations": [
+        "obs_B2"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": null
+    },
+    {
+      "slot_id": "B2-L2-C1",
+      "state": "EMPTY",
+      "object_id": null,
+      "sku_id": null,
+      "marker_id": null,
+      "unknown_reason": null,
+      "last_seen_sim": 205.626,
+      "last_decidable_sim": 205.626,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {},
+        "placards": {
+          "14": {
+            "frames": 144,
+            "span_s": 17.874,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 79.12
+          }
+        }
+      },
+      "rack_w268": {
+        "rack_id": "C",
+        "category": "工具耗材",
+        "color": "purple",
+        "label": "紫色"
+      },
+      "stations": [
+        "obs_B2"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": null
+    },
+    {
+      "slot_id": "B2-L2-C2",
+      "state": "OCCUPIED",
+      "object_id": "BIN-110",
+      "sku_id": "SKU-A-1002",
+      "marker_id": 29,
+      "unknown_reason": null,
+      "last_seen_sim": 205.626,
+      "last_decidable_sim": 205.626,
+      "evidence": {
+        "frames_total": 576,
+        "frames_decidable": 144,
+        "roi_visible_fraction": 1.0,
+        "visible_fraction_source": "geometric",
+        "occluded_frames": 0,
+        "assignment_hits": 0,
+        "attribution": {
+          "observed": 144,
+          "table": 0
+        },
+        "unattributed_markers": 0,
+        "foreign_markers": {},
+        "bins": {
+          "BIN-110": {
+            "frames": 144,
+            "span_s": 17.874,
+            "seen": 144,
+            "weak_frames": 0,
+            "min_side_px": 75.18,
+            "max_side_px": 75.18
+          }
+        },
+        "placards": {}
+      },
+      "rack_w268": {
+        "rack_id": "C",
+        "category": "工具耗材",
+        "color": "purple",
+        "label": "紫色"
+      },
+      "verification_w268": {
+        "state": "MATCHED",
+        "qr_id": null,
+        "identity": "BIN-110",
+        "identity_source": "ARUCO",
+        "color": "purple",
+        "color_confidence": 1.0,
+        "details": {
+          "name": "扳手套装",
+          "home": "B2-L2-C2",
+          "batch": "D-02",
+          "storage": "防潮",
+          "category": "工具耗材",
+          "rack_id": "C",
+          "expected_color": "purple",
+          "expected_label": "紫色",
+          "received_at": "2026-12-03",
+          "current_slot": "B2-L2-C2"
+        },
+        "flags": []
+      },
+      "stations": [
+        "obs_B2"
+      ],
+      "confidence": null,
+      "observation_source": "LIVE_ARUCO",
+      "sku_source": "MARKER_ID_CATALOG_LOOKUP"
+    }
+  ],
+  "identities": [
+    {
+      "object_id": "BIN-101",
+      "sku_id": "SKU-A-1001",
+      "marker_id": 20,
+      "expected_slot": "A1-L1-C1",
+      "observed_slots": [
+        "A1-L1-C1"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "object_id": "BIN-102",
+      "sku_id": "SKU-A-1002",
+      "marker_id": 21,
+      "expected_slot": "A1-L2-C1",
+      "observed_slots": [
+        "A1-L2-C1"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "object_id": "BIN-103",
+      "sku_id": "SKU-B-2001",
+      "marker_id": 22,
+      "expected_slot": "A1-L2-C2",
+      "observed_slots": [
+        "A1-L2-C2"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "object_id": "BIN-104",
+      "sku_id": "SKU-H-8001",
+      "marker_id": 23,
+      "expected_slot": "A2-L1-C1",
+      "observed_slots": [
+        "A2-L1-C1"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "object_id": "BIN-105",
+      "sku_id": "SKU-A-1001",
+      "marker_id": 24,
+      "expected_slot": "A2-L2-C1",
+      "observed_slots": [
+        "A2-L2-C1"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "object_id": "BIN-106",
+      "sku_id": "SKU-A-1002",
+      "marker_id": 25,
+      "expected_slot": "B1-L1-C1",
+      "observed_slots": [
+        "B1-L1-C1"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "object_id": "BIN-107",
+      "sku_id": "SKU-B-2001",
+      "marker_id": 26,
+      "expected_slot": "B1-L2-C1",
+      "observed_slots": [
+        "B1-L2-C1"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "object_id": "BIN-108",
+      "sku_id": "SKU-H-8001",
+      "marker_id": 27,
+      "expected_slot": "B1-L2-C2",
+      "observed_slots": [
+        "B1-L2-C2"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "object_id": "BIN-109",
+      "sku_id": "SKU-A-1001",
+      "marker_id": 28,
+      "expected_slot": "B2-L1-C1",
+      "observed_slots": [
+        "B2-L1-C1"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "object_id": "BIN-110",
+      "sku_id": "SKU-A-1002",
+      "marker_id": 29,
+      "expected_slot": "B2-L2-C2",
+      "observed_slots": [
+        "B2-L2-C2"
+      ],
+      "status": "VERIFIED"
+    }
+  ],
+  "identity_counts": {
+    "VERIFIED": 10
+  },
+  "observations": [
+    {
+      "station": "obs_A1",
+      "frames": 144,
+      "first_sim": 70.125,
+      "last_sim": 88.002
+    },
+    {
+      "station": "obs_A2",
+      "frames": 144,
+      "first_sim": 108.627,
+      "last_sim": 126.501
+    },
+    {
+      "station": "obs_B1",
+      "frames": 144,
+      "first_sim": 144.75,
+      "last_sim": 162.627
+    },
+    {
+      "station": "obs_B2",
+      "frames": 144,
+      "first_sim": 187.752,
+      "last_sim": 205.626
+    }
+  ],
+  "unknown_slots": [],
+  "verification_anomalies": [],
+  "run_id": "w26717b_20261216T112110_d1ef2ae0",
+  "task_id": "735fdbc2369e47e1b5e893cacddf0c7d",
+  "mode": "PATROL",
+  "source": "LIVE_ARUCO",
+  "confidence": null,
+  "recognition_method": "ArUco markers with image-time TF and slot attribution",
+  "target_slots": [
+    "A1-L1-C1",
+    "A1-L1-C2",
+    "A1-L2-C1",
+    "A1-L2-C2",
+    "A2-L1-C1",
+    "A2-L1-C2",
+    "A2-L2-C1",
+    "A2-L2-C2",
+    "B1-L1-C1",
+    "B1-L1-C2",
+    "B1-L2-C1",
+    "B1-L2-C2",
+    "B2-L1-C1",
+    "B2-L1-C2",
+    "B2-L2-C1",
+    "B2-L2-C2"
+  ],
+  "evidence_path": "tasks/735fdbc2369e47e1b5e893cacddf0c7d/patrol/accepted_frames.jsonl",
+  "coverage": {
+    "target_slots": 16,
+    "observed_slots": 16,
+    "decided_slots": 16,
+    "unknown_slots": 0
+  }
+}

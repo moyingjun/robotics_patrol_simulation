@@ -1,0 +1,7 @@
+{"t_wall":"2026-12-10T00:33:53.512+00:00","event":"depart","station":"obs_A1","goal":[1.25,-0.6],"yaw":1.570796,"attempt":1,"strategy":"SAME_GOAL"}
+{"t_wall":"2026-12-10T00:34:04.900+00:00","event":"nav result","name":"obs_A1","status":4,"dur_sim_s":11.322,"attempt":1}
+{"t_wall":"2026-12-10T00:34:45.716+00:00","event":"observation window","station":"obs_A1","frames":129,"raw":12,"t0":333.09,"t1":351.09,"attempt":1}
+{"t_wall":"2026-12-10T00:34:46.627+00:00","event":"depart","station":"obs_A2","goal":[3.95,-0.6],"yaw":1.570796,"attempt":1,"strategy":"SAME_GOAL"}
+{"t_wall":"2026-12-10T00:35:19.097+00:00","event":"nav result","name":"obs_A2","status":4,"dur_sim_s":20.001,"attempt":1}
+{"t_wall":"2026-12-10T00:35:54.100+00:00","event":"observation window","station":"obs_A2","frames":144,"raw":17,"t0":394.626,"t1":412.626,"attempt":1}
+{"t_wall":"2026-12-10T00:36:21.991+00:00","event":"mission complete"}

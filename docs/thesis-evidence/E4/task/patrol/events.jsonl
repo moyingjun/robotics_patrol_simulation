@@ -1,0 +1,28 @@
+{"t_wall":"2026-12-11T10:11:51.030+00:00","event":"depart","station":"obs_A1","goal":[1.25,-0.6],"yaw":1.570796,"attempt":1,"strategy":"SAME_GOAL"}
+{"t_wall":"2026-12-11T10:12:23.251+00:00","event":"nav result","name":"obs_A1","status":4,"dur_sim_s":12.315,"attempt":1}
+{"t_wall":"2026-12-11T10:12:48.930+00:00","event":"observation window","station":"obs_A1","frames":142,"raw":16,"t0":418.032,"t1":436.032,"attempt":1}
+{"t_wall":"2026-12-11T10:12:49.531+00:00","event":"depart","station":"obs_A2","goal":[3.95,-0.6],"yaw":1.570796,"attempt":1,"strategy":"SAME_GOAL"}
+{"t_wall":"2026-12-11T10:13:10.103+00:00","event":"nav result","name":"obs_A2","status":6,"dur_sim_s":19.971,"attempt":1}
+{"t_wall":"2026-12-11T10:13:10.804+00:00","event":"depart","station":"obs_A2","goal":[3.95,-0.6],"yaw":1.570796,"attempt":2,"strategy":"REPLAN"}
+{"t_wall":"2026-12-11T10:13:33.513+00:00","event":"nav result","name":"obs_A2","status":5,"dur_sim_s":11.553,"attempt":2}
+{"t_wall":"2026-12-11T10:13:35.423+00:00","event":"depart","station":"obs_A2","goal":[3.95,-0.6],"yaw":1.570796,"attempt":3,"strategy":"VIA_HOME"}
+{"t_wall":"2026-12-11T10:14:03.489+00:00","event":"nav result","name":"obs_A2","status":5,"dur_sim_s":8.91,"attempt":3}
+{"t_wall":"2026-12-11T10:14:06.979+00:00","event":"depart","station":"obs_A2","goal":[3.95,-0.6],"yaw":1.570796,"attempt":4,"strategy":"VIA_HOME"}
+{"t_wall":"2026-12-11T10:14:26.845+00:00","event":"nav result","name":"obs_A2","status":4,"dur_sim_s":21.246,"attempt":4}
+{"t_wall":"2026-12-11T10:17:12.608+00:00","event":"observation window","station":"obs_A2","frames":144,"raw":18,"t0":547.413,"t1":565.413,"attempt":1}
+{"t_wall":"2026-12-11T10:17:13.098+00:00","event":"depart","station":"obs_B1","goal":[3.95,0.6],"yaw":-1.570796,"attempt":1,"strategy":"SAME_GOAL"}
+{"t_wall":"2026-12-11T10:17:13.577+00:00","event":"nav result","name":"obs_B1","status":null,"dur_sim_s":null,"attempt":1}
+{"t_wall":"2026-12-11T10:17:14.538+00:00","event":"depart","station":"obs_B1","goal":[3.95,0.6],"yaw":-1.570796,"attempt":2,"strategy":"REPLAN"}
+{"t_wall":"2026-12-11T10:17:14.799+00:00","event":"nav result","name":"obs_B1","status":null,"dur_sim_s":null,"attempt":2}
+{"t_wall":"2026-12-11T10:17:16.722+00:00","event":"depart","station":"obs_B1","goal":[3.95,0.6],"yaw":-1.570796,"attempt":3,"strategy":"VIA_HOME"}
+{"t_wall":"2026-12-11T10:17:17.830+00:00","event":"nav result","name":"obs_B1","status":null,"dur_sim_s":null,"attempt":3}
+{"t_wall":"2026-12-11T10:17:21.054+00:00","event":"depart","station":"obs_B1","goal":[3.95,0.6],"yaw":-1.570796,"attempt":4,"strategy":"VIA_HOME"}
+{"t_wall":"2026-12-11T10:17:21.427+00:00","event":"nav result","name":"obs_B1","status":null,"dur_sim_s":null,"attempt":4}
+{"t_wall":"2026-12-11T10:17:21.835+00:00","event":"depart","station":"obs_B2","goal":[1.25,0.6],"yaw":-1.570796,"attempt":1,"strategy":"SAME_GOAL"}
+{"t_wall":"2026-12-11T10:17:22.315+00:00","event":"nav result","name":"obs_B2","status":null,"dur_sim_s":null,"attempt":1}
+{"t_wall":"2026-12-11T10:17:23.109+00:00","event":"depart","station":"obs_B2","goal":[1.25,0.6],"yaw":-1.570796,"attempt":2,"strategy":"REPLAN"}
+{"t_wall":"2026-12-11T10:17:23.650+00:00","event":"nav result","name":"obs_B2","status":null,"dur_sim_s":null,"attempt":2}
+{"t_wall":"2026-12-11T10:17:25.548+00:00","event":"depart","station":"obs_B2","goal":[1.25,0.6],"yaw":-1.570796,"attempt":3,"strategy":"VIA_HOME"}
+{"t_wall":"2026-12-11T10:17:26.577+00:00","event":"nav result","name":"obs_B2","status":null,"dur_sim_s":null,"attempt":3}
+{"t_wall":"2026-12-11T10:17:29.770+00:00","event":"depart","station":"obs_B2","goal":[1.25,0.6],"yaw":-1.570796,"attempt":4,"strategy":"VIA_HOME"}
+{"t_wall":"2026-12-11T10:17:30.292+00:00","event":"nav result","name":"obs_B2","status":null,"dur_sim_s":null,"attempt":4}

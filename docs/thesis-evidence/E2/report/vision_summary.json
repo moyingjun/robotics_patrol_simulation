@@ -1,0 +1,33 @@
+{
+  "schema": "w26725.evidence.1.vision",
+  "run_id": "w26717b_20261216T101500_b3f2f8bc",
+  "vision_records": {
+    "exists": true,
+    "rows": 2360
+  },
+  "tasks": [
+    {
+      "task_id": "b3bd43246319455cb4b0f8d37e544912",
+      "attempted_windows": 1,
+      "completed_windows": 1,
+      "coverage": {
+        "target_slots": 4,
+        "observed_slots": 4,
+        "decided_slots": 4,
+        "unknown_slots": 0
+      },
+      "confidence": null
+    }
+  ],
+  "confidence": null,
+  "marker_detection_rate": null,
+  "note": "UNKNOWN / NOT_DETECTED is not a successful identification.",
+  "report_photos": [
+    {
+      "task_id": "b3bd43246319455cb4b0f8d37e544912",
+      "observation": "obs_A1",
+      "visit": 1,
+      "path": "photos/b3bd43246319455cb4b0f8d37e544912_obs_A1_01_000.jpg"
+    }
+  ]
+}

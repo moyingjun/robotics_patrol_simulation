@@ -1,0 +1,8734 @@
+[
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1048,
+    "sim_stamp": 184.125,
+    "sim_recv": 184.788,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 206.94,
+      "recv_wall": 1797338847.436
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1049,
+    "sim_stamp": 184.251,
+    "sim_recv": 184.977,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 211.61,
+      "recv_wall": 1797338847.605
+    },
+    "labels_w268": []
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1050,
+    "sim_stamp": 184.5,
+    "sim_recv": 185.196,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 190.09,
+      "recv_wall": 1797338847.882
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1051,
+    "sim_stamp": 184.626,
+    "sim_recv": 185.358,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 201.21,
+      "recv_wall": 1797338848.077
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1052,
+    "sim_stamp": 184.752,
+    "sim_recv": 185.535,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 180.9,
+      "recv_wall": 1797338848.2
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1053,
+    "sim_stamp": 185.001,
+    "sim_recv": 185.667,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 214.78,
+      "recv_wall": 1797338848.484
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1054,
+    "sim_stamp": 185.127,
+    "sim_recv": 185.877,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 215.02,
+      "recv_wall": 1797338848.615
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1055,
+    "sim_stamp": 185.376,
+    "sim_recv": 186.087,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 200.2,
+      "recv_wall": 1797338848.904
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1056,
+    "sim_stamp": 185.502,
+    "sim_recv": 186.252,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 174.41,
+      "recv_wall": 1797338849.067
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1057,
+    "sim_stamp": 185.625,
+    "sim_recv": 186.402,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 215.35,
+      "recv_wall": 1797338849.258
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1058,
+    "sim_stamp": 185.877,
+    "sim_recv": 186.621,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 205.82,
+      "recv_wall": 1797338849.541
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1059,
+    "sim_stamp": 186.126,
+    "sim_recv": 186.783,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 196.45,
+      "recv_wall": 1797338849.801
+    },
+    "labels_w268": []
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1060,
+    "sim_stamp": 186.252,
+    "sim_recv": 186.963,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 201.9,
+      "recv_wall": 1797338849.971
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1061,
+    "sim_stamp": 186.375,
+    "sim_recv": 187.17,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 201.86,
+      "recv_wall": 1797338850.1
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1062,
+    "sim_stamp": 186.627,
+    "sim_recv": 187.347,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 186.56,
+      "recv_wall": 1797338850.451
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1063,
+    "sim_stamp": 186.75,
+    "sim_recv": 187.509,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 171.03,
+      "recv_wall": 1797338850.567
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1064,
+    "sim_stamp": 187.002,
+    "sim_recv": 187.629,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 193.15,
+      "recv_wall": 1797338850.846
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1065,
+    "sim_stamp": 187.125,
+    "sim_recv": 187.821,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 199.35,
+      "recv_wall": 1797338850.98
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1066,
+    "sim_stamp": 187.377,
+    "sim_recv": 188.013,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 211.68,
+      "recv_wall": 1797338851.268
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1067,
+    "sim_stamp": 187.5,
+    "sim_recv": 188.232,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 172.68,
+      "recv_wall": 1797338851.427
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1068,
+    "sim_stamp": 187.626,
+    "sim_recv": 188.373,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 177.33,
+      "recv_wall": 1797338851.619
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1069,
+    "sim_stamp": 187.875,
+    "sim_recv": 188.523,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 151.78,
+      "recv_wall": 1797338851.899
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1070,
+    "sim_stamp": 188.001,
+    "sim_recv": 188.625,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 217.65,
+      "recv_wall": 1797338852.025
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1071,
+    "sim_stamp": 188.25,
+    "sim_recv": 188.835,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 220.75,
+      "recv_wall": 1797338852.317
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1072,
+    "sim_stamp": 188.376,
+    "sim_recv": 189.06,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 200.85,
+      "recv_wall": 1797338852.447
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1073,
+    "sim_stamp": 188.502,
+    "sim_recv": 189.252,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 195.73,
+      "recv_wall": 1797338852.612
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1074,
+    "sim_stamp": 188.625,
+    "sim_recv": 189.402,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 205.06,
+      "recv_wall": 1797338852.804
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1075,
+    "sim_stamp": 188.877,
+    "sim_recv": 189.615,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 185.24,
+      "recv_wall": 1797338853.078
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1076,
+    "sim_stamp": 189.0,
+    "sim_recv": 189.75,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 195.4,
+      "recv_wall": 1797338853.205
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1077,
+    "sim_stamp": 189.252,
+    "sim_recv": 189.93,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 207.99,
+      "recv_wall": 1797338853.49
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1078,
+    "sim_stamp": 189.375,
+    "sim_recv": 190.149,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 182.74,
+      "recv_wall": 1797338853.617
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1079,
+    "sim_stamp": 189.627,
+    "sim_recv": 190.311,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 185.47,
+      "recv_wall": 1797338853.957
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1080,
+    "sim_stamp": 189.75,
+    "sim_recv": 190.467,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 190.93,
+      "recv_wall": 1797338854.081
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1081,
+    "sim_stamp": 189.876,
+    "sim_recv": 190.626,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 193.81,
+      "recv_wall": 1797338854.239
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1082,
+    "sim_stamp": 190.125,
+    "sim_recv": 190.8,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 187.67,
+      "recv_wall": 1797338854.494
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1083,
+    "sim_stamp": 190.251,
+    "sim_recv": 190.974,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 198.95,
+      "recv_wall": 1797338854.659
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1084,
+    "sim_stamp": 190.5,
+    "sim_recv": 191.181,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 191.04,
+      "recv_wall": 1797338854.941
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1085,
+    "sim_stamp": 190.626,
+    "sim_recv": 191.343,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 196.49,
+      "recv_wall": 1797338855.137
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1086,
+    "sim_stamp": 190.752,
+    "sim_recv": 191.514,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 168.05,
+      "recv_wall": 1797338855.263
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1087,
+    "sim_stamp": 191.001,
+    "sim_recv": 191.637,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 183.46,
+      "recv_wall": 1797338855.54
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1088,
+    "sim_stamp": 191.127,
+    "sim_recv": 191.82,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 213.97,
+      "recv_wall": 1797338855.675
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1089,
+    "sim_stamp": 191.376,
+    "sim_recv": 192.033,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 203.79,
+      "recv_wall": 1797338855.965
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1090,
+    "sim_stamp": 191.502,
+    "sim_recv": 192.243,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 174.89,
+      "recv_wall": 1797338856.127
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1091,
+    "sim_stamp": 191.625,
+    "sim_recv": 192.39,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 208.96,
+      "recv_wall": 1797338856.312
+    }
+  },
+  {
+    "schema": "w257.live.frame.v1",
+    "seq": 1092,
+    "sim_stamp": 191.877,
+    "sim_recv": 192.573,
+    "tf": {
+      "ok": true,
+      "map": {
+        "x": 3.4491,
+        "y": -1.2381,
+        "yaw": 1.5478
+      },
+      "world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      }
+    },
+    "pose": {
+      "robot_world": {
+        "x": 0.8491,
+        "y": -1.2381,
+        "yaw": 1.54778
+      },
+      "camera_world": {
+        "x": 0.8405,
+        "y": -1.1524,
+        "z": 0.567,
+        "yaw": 1.55006
+      },
+      "source": "refined_aruco",
+      "refinement": {
+        "markers_used": [
+          1,
+          5,
+          7,
+          22,
+          23,
+          24
+        ],
+        "markers_rejected": [],
+        "rms_px": 1.55,
+        "max_px": 2.531,
+        "delta_xy_m": 0.0119,
+        "delta_yaw_deg": 0.131,
+        "initial_camera_world": {
+          "x": 0.851,
+          "y": -1.1581,
+          "z": 0.567,
+          "yaw": 1.54778
+        }
+      },
+      "refine_rejected": []
+    },
+    "quality": {
+      "status": "OK",
+      "reasons": [],
+      "laplacian_var": 251.05,
+      "mean_brightness": 117.9,
+      "clipped_pct": 0.0,
+      "dark_pct": 3.12
+    },
+    "markers": [
+      {
+        "marker_id": 5,
+        "side_px": 61.16,
+        "center_px": [
+          748.9,
+          268.9
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L1-C2",
+        "object_id": null,
+        "observed_slot": "A2-L1-C2",
+        "observed_score": 0.403,
+        "observed_margin": 9.497
+      },
+      {
+        "marker_id": 7,
+        "side_px": 61.19,
+        "center_px": [
+          748.7,
+          153.2
+        ],
+        "kind": "placard",
+        "slot_id": "A2-L2-C2",
+        "object_id": null,
+        "observed_slot": "A2-L2-C2",
+        "observed_score": 0.197,
+        "observed_margin": 9.703
+      }
+    ],
+    "detections": [],
+    "slot_rois": {
+      "A2-L1-C2": {
+        "slot_id": "A2-L1-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.722,
+        "poly_px": [
+          [
+            864.5,
+            299.12
+          ],
+          [
+            616.53,
+            299.32
+          ],
+          [
+            582.96,
+            292.88
+          ],
+          [
+            582.96,
+            218.58
+          ],
+          [
+            616.53,
+            204.1
+          ],
+          [
+            864.5,
+            204.53
+          ]
+        ],
+        "area_px": 26379.6,
+        "bbox_px": [
+          582.96,
+          204.1,
+          864.5,
+          299.32
+        ]
+      },
+      "A2-L2-C2": {
+        "slot_id": "A2-L2-C2",
+        "rack_id": "A2",
+        "facade_id": "A2_front",
+        "in_frame": true,
+        "distance_m": 3.758,
+        "poly_px": [
+          [
+            864.5,
+            187.11
+          ],
+          [
+            776.9,
+            205.23
+          ],
+          [
+            582.96,
+            204.89
+          ],
+          [
+            582.96,
+            130.59
+          ],
+          [
+            616.53,
+            91.34
+          ],
+          [
+            864.5,
+            92.51
+          ]
+        ],
+        "area_px": 30434.0,
+        "bbox_px": [
+          582.96,
+          91.34,
+          864.5,
+          205.23
+        ]
+      }
+    },
+    "decidable_slots": {
+      "A2-L1-C2": true,
+      "A2-L2-C2": true
+    },
+    "slot_visibility": {
+      "A2-L1-C2": 1.0,
+      "A2-L2-C2": 1.0
+    },
+    "counts": {
+      "detections": 1,
+      "assigned": 1,
+      "markers": 6,
+      "decidable": 4
+    },
+    "timing": {
+      "proc_ms": 147.78,
+      "recv_wall": 1797338856.601
+    }
+  }
+]

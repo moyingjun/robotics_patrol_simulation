@@ -1,0 +1,537 @@
+{
+  "schema": "w26725.evidence.1.mission",
+  "run_id": "w26717b_20261210T002814_a84645da",
+  "status": "COMPLETE",
+  "preview_failures": [],
+  "task_errors": [],
+  "run_state": "COMPLETED",
+  "report_states": {
+    "COMPLETED": 2
+  },
+  "failed_run": false,
+  "standstill": {
+    "status": "CONFIRMED",
+    "reason": null
+  },
+  "cleanup": {
+    "run_id": "w26717b_20261210T002814_a84645da",
+    "failure": null,
+    "stop_error": null,
+    "remaining_token_pids": []
+  },
+  "cleanup_present": true,
+  "cleanup_status": "CONFIRMED",
+  "tasks": [
+    {
+      "task_id": "ad783de8e02e4301b1abfa33d6faf401",
+      "mode": "PATROL",
+      "state": "COMPLETED",
+      "return_home": true,
+      "manager": {
+        "state": "COMPLETED",
+        "reason": null,
+        "completed": [
+          "obs_A1",
+          "obs_A2"
+        ],
+        "failed": [],
+        "home_leg": {
+          "ok": true,
+          "attempts": 1,
+          "reason": "mission_end"
+        }
+      },
+      "assessment": {
+        "verdict": "COMPLETE",
+        "state": "COMPLETED",
+        "manager_state": "COMPLETED",
+        "claimed_complete": true,
+        "failed_stations": [],
+        "inventory_ok": true,
+        "observation_complete": true,
+        "arrived": 2,
+        "expected": 2,
+        "home": "YES",
+        "mission_end": "COMPLETED",
+        "reasons": []
+      },
+      "manager_tail": [
+        {
+          "event": "HOME_ATTEMPT",
+          "state": null,
+          "reason": "mission_end"
+        },
+        {
+          "event": "HOME_RESULT",
+          "state": null,
+          "reason": null
+        },
+        {
+          "event": "PHASE",
+          "state": null,
+          "reason": null
+        },
+        {
+          "event": "MISSION_END",
+          "state": "COMPLETED",
+          "reason": null
+        }
+      ],
+      "runtime_events": [
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_A2",
+          "ok": null,
+          "reason": "route_invalidated",
+          "attempt": 2,
+          "result": null,
+          "strategy": "DYNAMIC_REPLAN"
+        },
+        {
+          "event": "HOME_RESULT",
+          "station": "HOME",
+          "ok": true,
+          "reason": null,
+          "attempt": 1,
+          "result": "HOME_REACHED",
+          "strategy": null
+        }
+      ],
+      "observation_windows": [
+        {
+          "station": "obs_A1",
+          "target_slots": [
+            "A1-L1-C1",
+            "A1-L1-C2",
+            "A1-L2-C1",
+            "A1-L2-C2"
+          ],
+          "ok": true,
+          "stopped": false,
+          "paused": false,
+          "t0_sim": 333.09,
+          "t1_sim": 351.09,
+          "attempt": 1,
+          "frames": 129,
+          "raw_saved": 12,
+          "window_file": "window_ad783de8e02e4301b1abfa33d6faf401_obs_A1_05.json",
+          "raw_files": [
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A1_05_000.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A1_05_001.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A1_05_002.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A1_05_003.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A1_05_004.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A1_05_005.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A1_05_006.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A1_05_007.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A1_05_008.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A1_05_009.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A1_05_010.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A1_05_011.jpg"
+          ],
+          "raw_diag": {
+            "no_image": 0,
+            "out_of_window": 2,
+            "duplicate_stamp": 0,
+            "tf_miss": 1,
+            "decode_err": 0,
+            "saved": 12
+          },
+          "gate": {
+            "records_in_window": 131,
+            "tf_ok_frames": 131,
+            "anchor_frames": 131,
+            "stamp_frames": 131
+          },
+          "marker_ids": [
+            1,
+            20,
+            21,
+            22
+          ],
+          "timing": {
+            "capture_sim_s": 18.0,
+            "flush_wall_s": 1.7022,
+            "window_scan_wall_s": 8.1441,
+            "commit_wall_s": 1.5499,
+            "total_wall_s": 39.839
+          },
+          "supplemental": false
+        },
+        {
+          "station": "obs_A2",
+          "target_slots": [
+            "A2-L1-C1",
+            "A2-L1-C2",
+            "A2-L2-C1",
+            "A2-L2-C2"
+          ],
+          "ok": true,
+          "stopped": false,
+          "paused": false,
+          "t0_sim": 394.626,
+          "t1_sim": 412.626,
+          "attempt": 1,
+          "frames": 144,
+          "raw_saved": 17,
+          "window_file": "window_ad783de8e02e4301b1abfa33d6faf401_obs_A2_06.json",
+          "raw_files": [
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_000.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_001.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_002.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_003.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_004.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_005.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_006.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_007.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_008.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_009.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_010.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_011.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_012.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_013.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_014.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_015.jpg",
+            "ad783de8e02e4301b1abfa33d6faf401_obs_A2_06_016.jpg"
+          ],
+          "raw_diag": {
+            "no_image": 0,
+            "out_of_window": 2,
+            "duplicate_stamp": 0,
+            "tf_miss": 0,
+            "decode_err": 0,
+            "saved": 17
+          },
+          "gate": {
+            "records_in_window": 144,
+            "tf_ok_frames": 144,
+            "anchor_frames": 144,
+            "stamp_frames": 144
+          },
+          "marker_ids": [
+            5,
+            7,
+            23,
+            24
+          ],
+          "timing": {
+            "capture_sim_s": 18.0,
+            "flush_wall_s": 0.3029,
+            "window_scan_wall_s": 6.2253,
+            "commit_wall_s": 2.445,
+            "total_wall_s": 34.5638
+          },
+          "supplemental": false
+        }
+      ]
+    },
+    {
+      "task_id": "e45d795a7799484cbe2438c655724d68",
+      "mode": "PATROL",
+      "state": "COMPLETED",
+      "return_home": true,
+      "manager": {
+        "state": "COMPLETED",
+        "reason": null,
+        "completed": [
+          "obs_A1",
+          "obs_A2",
+          "obs_B1",
+          "obs_B2"
+        ],
+        "failed": [],
+        "home_leg": {
+          "ok": true,
+          "attempts": 1,
+          "reason": "mission_end"
+        }
+      },
+      "assessment": {
+        "verdict": "COMPLETE",
+        "state": "COMPLETED",
+        "manager_state": "COMPLETED",
+        "claimed_complete": true,
+        "failed_stations": [],
+        "inventory_ok": true,
+        "observation_complete": true,
+        "arrived": 4,
+        "expected": 4,
+        "home": "YES",
+        "mission_end": "COMPLETED",
+        "reasons": []
+      },
+      "manager_tail": [
+        {
+          "event": "HOME_ATTEMPT",
+          "state": null,
+          "reason": "mission_end"
+        },
+        {
+          "event": "HOME_RESULT",
+          "state": null,
+          "reason": null
+        },
+        {
+          "event": "PHASE",
+          "state": null,
+          "reason": null
+        },
+        {
+          "event": "MISSION_END",
+          "state": "COMPLETED",
+          "reason": null
+        }
+      ],
+      "runtime_events": [
+        {
+          "event": "HOME_RESULT",
+          "station": "HOME",
+          "ok": true,
+          "reason": null,
+          "attempt": 1,
+          "result": "HOME_REACHED",
+          "strategy": null
+        }
+      ],
+      "observation_windows": [
+        {
+          "station": "obs_A1",
+          "target_slots": [
+            "A1-L1-C1",
+            "A1-L1-C2",
+            "A1-L2-C1",
+            "A1-L2-C2"
+          ],
+          "ok": true,
+          "stopped": false,
+          "paused": false,
+          "t0_sim": 107.823,
+          "t1_sim": 125.823,
+          "attempt": 1,
+          "frames": 144,
+          "raw_saved": 13,
+          "window_file": "window_e45d795a7799484cbe2438c655724d68_obs_A1_01.json",
+          "raw_files": [
+            "e45d795a7799484cbe2438c655724d68_obs_A1_01_000.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A1_01_001.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A1_01_002.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A1_01_003.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A1_01_004.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A1_01_005.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A1_01_006.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A1_01_007.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A1_01_008.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A1_01_009.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A1_01_010.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A1_01_011.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A1_01_012.jpg"
+          ],
+          "raw_diag": {
+            "no_image": 0,
+            "out_of_window": 2,
+            "duplicate_stamp": 0,
+            "tf_miss": 0,
+            "decode_err": 0,
+            "saved": 13
+          },
+          "gate": {
+            "records_in_window": 144,
+            "tf_ok_frames": 144,
+            "anchor_frames": 144,
+            "stamp_frames": 144
+          },
+          "marker_ids": [
+            1,
+            20,
+            21,
+            22
+          ],
+          "timing": {
+            "capture_sim_s": 18.0,
+            "flush_wall_s": 0.8409,
+            "window_scan_wall_s": 2.8019,
+            "commit_wall_s": 2.7797,
+            "total_wall_s": 27.1661
+          },
+          "supplemental": false
+        },
+        {
+          "station": "obs_A2",
+          "target_slots": [
+            "A2-L1-C1",
+            "A2-L1-C2",
+            "A2-L2-C1",
+            "A2-L2-C2"
+          ],
+          "ok": true,
+          "stopped": false,
+          "paused": false,
+          "t0_sim": 153.627,
+          "t1_sim": 171.627,
+          "attempt": 1,
+          "frames": 145,
+          "raw_saved": 10,
+          "window_file": "window_e45d795a7799484cbe2438c655724d68_obs_A2_02.json",
+          "raw_files": [
+            "e45d795a7799484cbe2438c655724d68_obs_A2_02_000.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A2_02_001.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A2_02_002.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A2_02_003.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A2_02_004.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A2_02_005.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A2_02_006.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A2_02_007.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A2_02_008.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_A2_02_009.jpg"
+          ],
+          "raw_diag": {
+            "no_image": 0,
+            "out_of_window": 3,
+            "duplicate_stamp": 0,
+            "tf_miss": 1,
+            "decode_err": 0,
+            "saved": 10
+          },
+          "gate": {
+            "records_in_window": 145,
+            "tf_ok_frames": 145,
+            "anchor_frames": 145,
+            "stamp_frames": 145
+          },
+          "marker_ids": [
+            5,
+            7,
+            23,
+            24
+          ],
+          "timing": {
+            "capture_sim_s": 18.0,
+            "flush_wall_s": 0.361,
+            "window_scan_wall_s": 2.3764,
+            "commit_wall_s": 3.0169,
+            "total_wall_s": 27.4899
+          },
+          "supplemental": false
+        },
+        {
+          "station": "obs_B1",
+          "target_slots": [
+            "B1-L1-C1",
+            "B1-L1-C2",
+            "B1-L2-C1",
+            "B1-L2-C2"
+          ],
+          "ok": true,
+          "stopped": false,
+          "paused": false,
+          "t0_sim": 194.625,
+          "t1_sim": 212.625,
+          "attempt": 1,
+          "frames": 145,
+          "raw_saved": 12,
+          "window_file": "window_e45d795a7799484cbe2438c655724d68_obs_B1_03.json",
+          "raw_files": [
+            "e45d795a7799484cbe2438c655724d68_obs_B1_03_000.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B1_03_001.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B1_03_002.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B1_03_003.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B1_03_004.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B1_03_005.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B1_03_006.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B1_03_007.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B1_03_008.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B1_03_009.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B1_03_010.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B1_03_011.jpg"
+          ],
+          "raw_diag": {
+            "no_image": 0,
+            "out_of_window": 1,
+            "duplicate_stamp": 0,
+            "tf_miss": 1,
+            "decode_err": 0,
+            "saved": 12
+          },
+          "gate": {
+            "records_in_window": 145,
+            "tf_ok_frames": 145,
+            "anchor_frames": 145,
+            "stamp_frames": 145
+          },
+          "marker_ids": [
+            9,
+            25,
+            26,
+            27
+          ],
+          "timing": {
+            "capture_sim_s": 18.0,
+            "flush_wall_s": 0.7623,
+            "window_scan_wall_s": 2.8587,
+            "commit_wall_s": 3.0785,
+            "total_wall_s": 30.207
+          },
+          "supplemental": false
+        },
+        {
+          "station": "obs_B2",
+          "target_slots": [
+            "B2-L1-C1",
+            "B2-L1-C2",
+            "B2-L2-C1",
+            "B2-L2-C2"
+          ],
+          "ok": true,
+          "stopped": false,
+          "paused": false,
+          "t0_sim": 242.898,
+          "t1_sim": 260.898,
+          "attempt": 1,
+          "frames": 144,
+          "raw_saved": 9,
+          "window_file": "window_e45d795a7799484cbe2438c655724d68_obs_B2_04.json",
+          "raw_files": [
+            "e45d795a7799484cbe2438c655724d68_obs_B2_04_000.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B2_04_001.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B2_04_002.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B2_04_003.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B2_04_004.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B2_04_005.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B2_04_006.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B2_04_007.jpg",
+            "e45d795a7799484cbe2438c655724d68_obs_B2_04_008.jpg"
+          ],
+          "raw_diag": {
+            "no_image": 0,
+            "out_of_window": 1,
+            "duplicate_stamp": 0,
+            "tf_miss": 1,
+            "decode_err": 0,
+            "saved": 9
+          },
+          "gate": {
+            "records_in_window": 144,
+            "tf_ok_frames": 144,
+            "anchor_frames": 144,
+            "stamp_frames": 144
+          },
+          "marker_ids": [
+            13,
+            14,
+            28,
+            29
+          ],
+          "timing": {
+            "capture_sim_s": 18.0,
+            "flush_wall_s": 0.3024,
+            "window_scan_wall_s": 3.5355,
+            "commit_wall_s": 4.1608,
+            "total_wall_s": 31.4823
+          },
+          "supplemental": false
+        }
+      ]
+    }
+  ],
+  "rechecks": []
+}

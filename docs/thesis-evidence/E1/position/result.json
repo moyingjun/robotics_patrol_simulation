@@ -1,0 +1,42 @@
+{
+  "run_id": "w26717b_20261216T112110_d1ef2ae0",
+  "task_id": "735fdbc2369e47e1b5e893cacddf0c7d",
+  "sim_start_s": 57.678,
+  "sim_end_s": 228.705,
+  "gt_count": 14218,
+  "gt_in_task_count": 9578,
+  "pose_count": 1540,
+  "pose_in_task_count": 1049,
+  "pose_deduplicated_count": 1049,
+  "paired_count": 1049,
+  "bracketing_gt_max_gap_ms": 21.000000000015007,
+  "mean_mm": 17.899014812351925,
+  "rmse_mm": 19.651611894165857,
+  "p95_mm": 31.172548070454358,
+  "max_mm": 40.12797938391728,
+  "max_at_s_since_start": 161.364,
+  "nearest_max_time_diff_ms": 9.000000000014552,
+  "nearest_rmse_mm": 19.70360679045737,
+  "windows": {
+    "obs_A1": {
+      "count": 111,
+      "rmse_mm": 15.292578470546955
+    },
+    "obs_A2": {
+      "count": 111,
+      "rmse_mm": 13.048740559211467
+    },
+    "obs_B1": {
+      "count": 110,
+      "rmse_mm": 11.692677725193077
+    },
+    "obs_B2": {
+      "count": 111,
+      "rmse_mm": 28.33460378740016
+    },
+    "outside": {
+      "count": 606,
+      "rmse_mm": 20.55720732993842
+    }
+  }
+}

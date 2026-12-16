@@ -1,0 +1,76 @@
+{
+  "schema": "w26725.evidence.1.navigation",
+  "run_id": "w26717b_20261215T124348_a3d3c3cb",
+  "tasks": [
+    {
+      "task_id": "6d19cc38a7844d7aa4857c27c13cb045",
+      "arrived_legs": 3,
+      "requested_visits": 2,
+      "recorded_legs": 3,
+      "action_succeeded": 3,
+      "already_at_station": 0,
+      "legs": [
+        {
+          "file": "leg_01_obs_A1.json",
+          "leg_number": 1,
+          "to": "obs_A1",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_02_obs_A2.json",
+          "leg_number": 2,
+          "to": "obs_A2",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_04_HOME.json",
+          "leg_number": 4,
+          "to": "HOME",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        }
+      ]
+    }
+  ],
+  "dynamic_obstacle": {
+    "run_id": "w26717b_20261215T124348_a3d3c3cb",
+    "entity": "c6_dynamic_obstacle",
+    "status": "REMOVED",
+    "pose_map": [
+      4.257,
+      -0.041
+    ],
+    "pose_world": [
+      1.657,
+      -0.041,
+      0.0
+    ],
+    "pose_confirmed": true,
+    "lidar_confirmed": true,
+    "scan_sequence": 3370,
+    "costmap_before": 0,
+    "costmap_confirmed": true,
+    "costmap_sequence": 3607,
+    "lethal_cells": 4,
+    "verified_absent": true,
+    "costmap_cleared": true,
+    "costmap_cleared_sequence": 35735,
+    "lethal_cells_after_remove": 0,
+    "detour": null
+  },
+  "note": "terminal_status 4 is Nav2 SUCCEEDED, not precision; only the final attempt per station decides arrival."
+}

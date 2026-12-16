@@ -1,0 +1,296 @@
+{
+  "schema": "w26725.evidence.1.navigation",
+  "run_id": "w26717b_20261211T100534_0f1ab947",
+  "tasks": [
+    {
+      "task_id": "846d90276ac5461b81ae02030176e4f6",
+      "arrived_legs": 4,
+      "requested_visits": 4,
+      "recorded_legs": 22,
+      "action_succeeded": 4,
+      "already_at_station": 0,
+      "legs": [
+        {
+          "file": "leg_01_obs_A1.json",
+          "leg_number": 1,
+          "to": "obs_A1",
+          "ok": false,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 5,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_02_obs_A1.json",
+          "leg_number": 2,
+          "to": "obs_A1",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_03_obs_A2.json",
+          "leg_number": 3,
+          "to": "obs_A2",
+          "ok": false,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 6,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_04_AISLE_RECOVERY.json",
+          "leg_number": 4,
+          "to": "AISLE_RECOVERY",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_05_obs_A2.json",
+          "leg_number": 5,
+          "to": "obs_A2",
+          "ok": false,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 5,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_06_HOME.json",
+          "leg_number": 6,
+          "to": "HOME",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": true
+        },
+        {
+          "file": "leg_07_obs_A2.json",
+          "leg_number": 7,
+          "to": "obs_A2",
+          "ok": false,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 5,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_08_obs_A2.json",
+          "leg_number": 8,
+          "to": "obs_A2",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_13_obs_B1.json",
+          "leg_number": 13,
+          "to": "obs_B1",
+          "ok": false,
+          "error": "preview unavailable: 路线经过障碍或未确认可通行的区域。",
+          "already_at_station": false,
+          "action_terminal_status": null,
+          "action_accepted": null,
+          "via_home": false
+        },
+        {
+          "file": "leg_14_obs_B1.json",
+          "leg_number": 14,
+          "to": "obs_B1",
+          "ok": false,
+          "error": "preview unavailable: 路线经过障碍或未确认可通行的区域。",
+          "already_at_station": false,
+          "action_terminal_status": null,
+          "action_accepted": null,
+          "via_home": false
+        },
+        {
+          "file": "leg_15_HOME.json",
+          "leg_number": 15,
+          "to": "HOME",
+          "ok": false,
+          "error": "preview unavailable: 路线经过障碍或未确认可通行的区域。",
+          "already_at_station": false,
+          "action_terminal_status": null,
+          "action_accepted": null,
+          "via_home": false
+        },
+        {
+          "file": "leg_16_obs_B1.json",
+          "leg_number": 16,
+          "to": "obs_B1",
+          "ok": false,
+          "error": "preview unavailable: 路线经过障碍或未确认可通行的区域。",
+          "already_at_station": false,
+          "action_terminal_status": null,
+          "action_accepted": null,
+          "via_home": false
+        },
+        {
+          "file": "leg_17_obs_B1.json",
+          "leg_number": 17,
+          "to": "obs_B1",
+          "ok": false,
+          "error": "preview unavailable: 路线经过障碍或未确认可通行的区域。",
+          "already_at_station": false,
+          "action_terminal_status": null,
+          "action_accepted": null,
+          "via_home": false
+        },
+        {
+          "file": "leg_18_obs_B2.json",
+          "leg_number": 18,
+          "to": "obs_B2",
+          "ok": false,
+          "error": "preview unavailable: 路线经过障碍或未确认可通行的区域。",
+          "already_at_station": false,
+          "action_terminal_status": null,
+          "action_accepted": null,
+          "via_home": false
+        },
+        {
+          "file": "leg_19_obs_B2.json",
+          "leg_number": 19,
+          "to": "obs_B2",
+          "ok": false,
+          "error": "preview unavailable: 路线经过障碍或未确认可通行的区域。",
+          "already_at_station": false,
+          "action_terminal_status": null,
+          "action_accepted": null,
+          "via_home": false
+        },
+        {
+          "file": "leg_20_HOME.json",
+          "leg_number": 20,
+          "to": "HOME",
+          "ok": false,
+          "error": "preview unavailable: 路线经过障碍或未确认可通行的区域。",
+          "already_at_station": false,
+          "action_terminal_status": null,
+          "action_accepted": null,
+          "via_home": false
+        },
+        {
+          "file": "leg_21_obs_B2.json",
+          "leg_number": 21,
+          "to": "obs_B2",
+          "ok": false,
+          "error": "preview unavailable: 路线经过障碍或未确认可通行的区域。",
+          "already_at_station": false,
+          "action_terminal_status": null,
+          "action_accepted": null,
+          "via_home": false
+        },
+        {
+          "file": "leg_22_obs_B2.json",
+          "leg_number": 22,
+          "to": "obs_B2",
+          "ok": false,
+          "error": "preview unavailable: 路线经过障碍或未确认可通行的区域。",
+          "already_at_station": false,
+          "action_terminal_status": null,
+          "action_accepted": null,
+          "via_home": false
+        },
+        {
+          "file": "leg_23_HOME.json",
+          "leg_number": 23,
+          "to": "HOME",
+          "ok": false,
+          "error": "preview unavailable: 路线经过障碍或未确认可通行的区域。",
+          "already_at_station": false,
+          "action_terminal_status": null,
+          "action_accepted": null,
+          "via_home": false
+        },
+        {
+          "file": "leg_24_HOME.json",
+          "leg_number": 24,
+          "to": "HOME",
+          "ok": false,
+          "error": "preview unavailable: 路线经过障碍或未确认可通行的区域。",
+          "already_at_station": false,
+          "action_terminal_status": null,
+          "action_accepted": null,
+          "via_home": false
+        },
+        {
+          "file": "leg_25_HOME_APPROACH.json",
+          "leg_number": 25,
+          "to": "HOME_APPROACH",
+          "ok": false,
+          "error": "preview unavailable: 路线经过障碍或未确认可通行的区域。",
+          "already_at_station": false,
+          "action_terminal_status": null,
+          "action_accepted": null,
+          "via_home": false
+        },
+        {
+          "file": "leg_26_HOME.json",
+          "leg_number": 26,
+          "to": "HOME",
+          "ok": false,
+          "error": "preview unavailable: 路线经过障碍或未确认可通行的区域。",
+          "already_at_station": false,
+          "action_terminal_status": null,
+          "action_accepted": null,
+          "via_home": false
+        }
+      ]
+    }
+  ],
+  "dynamic_obstacle": {
+    "run_id": "w26717b_20261211T100534_0f1ab947",
+    "entity": "c6_dynamic_obstacle_3",
+    "status": "ACTIVE",
+    "pose_map": [
+      4.001,
+      0.007
+    ],
+    "pose_world": [
+      1.4010000000000002,
+      0.007,
+      0.0
+    ],
+    "pose_confirmed": true,
+    "lidar_confirmed": true,
+    "scan_sequence": 52269,
+    "costmap_before": 0,
+    "costmap_confirmed": true,
+    "costmap_sequence": 52819,
+    "lethal_cells": 4,
+    "verified_absent": true,
+    "costmap_cleared": true,
+    "costmap_cleared_sequence": 50379,
+    "lethal_cells_after_remove": 0,
+    "detour": {
+      "phase": "DETOUR_COMPLETE",
+      "target": "obs_A1",
+      "old_leg": "leg_01_obs_A1.json",
+      "new_leg": "leg_02_obs_A1.json",
+      "old_plan_hash": "80d687decd0113778b0d2ffe995a796685b4fe0ac9cc4e8ecd56dc6b0f1dfb72",
+      "new_plan_hash": "c6c22daa1626bbdb4e8ad78b7ebc52e0ebd7209b7823994d4fa174e16d77a13e",
+      "old_path_length_m": 3.163,
+      "new_path_length_m": 0.628,
+      "trajectory_length_m": 0.868,
+      "min_dist_to_obs_m": 2.747
+    }
+  },
+  "note": "terminal_status 4 is Nav2 SUCCEEDED, not precision; only the final attempt per station decides arrival."
+}

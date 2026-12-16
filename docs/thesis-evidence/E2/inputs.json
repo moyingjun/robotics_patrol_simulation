@@ -1,0 +1,38 @@
+{
+  "world": {
+    "path": "[local path]/qr.sdf",
+    "sha256": "2e7d11687d5fe89ae2898945e807dee1d6b3f0a028a13aa297b565127074cd7a"
+  },
+  "map": {
+    "path": "[local path]/w257_slam_map.yaml",
+    "sha256": "9ef0d0fadcb861cee86f23251703b02a682a8f23611f4c9cb793865780b8cec2"
+  },
+  "map_image": {
+    "path": "[local path]/w257_slam_map.pgm",
+    "sha256": "e72f715ad159dda5dba4449fc70eda4e8209f5fe7328f09978f232ba14d120fd"
+  },
+  "map_png": {
+    "path": "[local path]/w257_slam_map.png",
+    "sha256": "065e3d8941bfb59bda1a6c8ce719e0ac722f0718a1d10cf2dd8265d3968c5a58"
+  },
+  "robot": {
+    "path": "[local path]/gz_waffle_rgb.sdf.xacro",
+    "sha256": "8610106b385990bba3764ec397d1a82405e4d92cbd2d06354754c72c8b661f3c"
+  },
+  "urdf": {
+    "path": "[local path]/turtlebot3_waffle.urdf",
+    "sha256": "3b50ab94eaa87163197c00bca20de35ba1b906f1e0aa2fe3d6b106488c45f261"
+  },
+  "nav": {
+    "path": "[local path]/nav2_closeout.yaml",
+    "sha256": "449f960c002f57bc9b4512c0adad0ad8b7d374fbf77b424b1332bdab06f04d7f"
+  },
+  "bridge": {
+    "path": "[local path]/turtlebot3_waffle_bridge.yaml",
+    "sha256": "50beae0738620cb972d6c4ac9864ff5344faf252a45484fb91173b4808f8f2c0"
+  },
+  "navigation_launch": {
+    "path": "[local path]/navigation_closeout.launch.py",
+    "sha256": "85ef798fd7e9a8aa4aea96929b3953b79ccf2671918bbcd4cbce5a28b4bcfb97"
+  }
+}

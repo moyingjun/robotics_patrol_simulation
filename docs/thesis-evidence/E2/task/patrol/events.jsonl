@@ -1,0 +1,4 @@
+{"t_wall":"2026-12-16T10:18:55.292+00:00","event":"depart","station":"obs_A1","goal":[1.25,-0.6],"yaw":1.570796,"attempt":1,"strategy":"SAME_GOAL"}
+{"t_wall":"2026-12-16T10:19:07.330+00:00","event":"nav result","name":"obs_A1","status":4,"dur_sim_s":11.238,"attempt":1}
+{"t_wall":"2026-12-16T10:19:35.266+00:00","event":"observation window","station":"obs_A1","frames":144,"raw":17,"t0":231.288,"t1":249.288,"attempt":1}
+{"t_wall":"2026-12-16T10:19:50.906+00:00","event":"mission complete"}

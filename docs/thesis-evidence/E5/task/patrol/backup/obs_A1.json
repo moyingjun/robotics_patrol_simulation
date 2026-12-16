@@ -1,0 +1,21 @@
+{
+  "run_id": "w26717b_20261210T002814_a84645da",
+  "task_id": "ad783de8e02e4301b1abfa33d6faf401",
+  "station": "obs_A1",
+  "station_id": "obs_A1",
+  "observation_id": "window_ad783de8e02e4301b1abfa33d6faf401_obs_A1_05.json",
+  "trigger_reason": "OK",
+  "primary_window_verdict": "OK",
+  "unresolved_slots": [],
+  "unresolved_before": [],
+  "used": [],
+  "unresolved": [],
+  "remaining_unknown_slots": [],
+  "attempts": 0,
+  "newly_confirmed_slots": [],
+  "candidate_viewpoints": [],
+  "selected_viewpoint": null,
+  "navigation_result": [],
+  "termination_reason": "ALL_CONFIRMED",
+  "reason": "无需备用观察：本观察位已全部确认"
+}

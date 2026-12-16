@@ -1,0 +1,39 @@
+{
+  "schema": "w26725.evidence.1",
+  "run_id": "w26717b_20261215T124348_a3d3c3cb",
+  "generated_at": "2026-12-15T12:48:41+00:00",
+  "run_dir": "[local path]/w26717b_20261215T124348_a3d3c3cb",
+  "source": "LIVE",
+  "status": "COMPLETE",
+  "failed_run": false,
+  "missing": [],
+  "status_reasons": [],
+  "task_ids": [
+    "6d19cc38a7844d7aa4857c27c13cb045"
+  ],
+  "counts": {
+    "tasks": 1,
+    "missing_items": 0
+  },
+  "identity_checks": [],
+  "teardown": {
+    "scope": "RUN_TOKEN_PROCESSES",
+    "system_wide_claim": "NOT_CLAIMED",
+    "note": "cleanup covers only this run-token process list; it does not prove the whole machine or ROS graph is empty"
+  },
+  "basis": [
+    "report.json state + identity",
+    "per-station final leg result",
+    "MISSION_END terminal state",
+    "identity-matched inventory",
+    "existing STOP quiet window",
+    "same-run cleanup record"
+  ],
+  "limits": [
+    "Action SUCCEEDED is not an accuracy claim.",
+    "No marker detection rate or slot accuracy is computed here.",
+    "Raw streams and GT are referenced, not copied.",
+    "File existence alone never yields COMPLETE.",
+    "Run-token teardown is not a system-wide shutdown claim."
+  ]
+}

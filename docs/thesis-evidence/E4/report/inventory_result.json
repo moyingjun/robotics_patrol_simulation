@@ -1,0 +1,272 @@
+{
+  "schema": "w26725.evidence.1.inventory",
+  "run_id": "w26717b_20261211T100534_0f1ab947",
+  "tasks": [
+    {
+      "task_id": "846d90276ac5461b81ae02030176e4f6",
+      "state": "PRESENT",
+      "source": "LIVE_ARUCO",
+      "recognition_method": "ArUco markers with image-time TF and slot attribution",
+      "confidence": null,
+      "coverage": {
+        "target_slots": 16,
+        "observed_slots": 8,
+        "decided_slots": 6,
+        "unknown_slots": 10
+      },
+      "verification_anomalies": [],
+      "states": {
+        "EMPTY": 1,
+        "OCCUPIED": 5,
+        "UNKNOWN": 10
+      },
+      "slots": [
+        {
+          "slot_id": "A1-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-101",
+          "marker_id": 20,
+          "unknown_reason": null,
+          "verification_w268": {
+            "state": "MATCHED",
+            "qr_id": null,
+            "identity": "BIN-101",
+            "identity_source": "ARUCO",
+            "color": "blue",
+            "color_confidence": 1.0,
+            "details": {
+              "name": "纸巾",
+              "home": "A1-L1-C1",
+              "batch": "A-01",
+              "storage": "干燥",
+              "category": "日用家居",
+              "rack_id": "A",
+              "expected_color": "blue",
+              "expected_label": "蓝色",
+              "received_at": "2026-12-03",
+              "current_slot": "A1-L1-C1"
+            },
+            "flags": []
+          },
+          "observation_source": "LIVE_ARUCO"
+        },
+        {
+          "slot_id": "A1-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "verification_w268": null,
+          "observation_source": "LIVE_ARUCO"
+        },
+        {
+          "slot_id": "A1-L2-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-102",
+          "marker_id": 21,
+          "unknown_reason": null,
+          "verification_w268": {
+            "state": "MATCHED",
+            "qr_id": null,
+            "identity": "BIN-102",
+            "identity_source": "ARUCO",
+            "color": "blue",
+            "color_confidence": 1.0,
+            "details": {
+              "name": "毛巾",
+              "home": "A1-L2-C1",
+              "batch": "A-02",
+              "storage": "干燥",
+              "category": "日用家居",
+              "rack_id": "A",
+              "expected_color": "blue",
+              "expected_label": "蓝色",
+              "received_at": "2026-12-03",
+              "current_slot": "A1-L2-C1"
+            },
+            "flags": []
+          },
+          "observation_source": "LIVE_ARUCO"
+        },
+        {
+          "slot_id": "A1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-103",
+          "marker_id": 22,
+          "unknown_reason": null,
+          "verification_w268": {
+            "state": "MATCHED",
+            "qr_id": null,
+            "identity": "BIN-103",
+            "identity_source": "ARUCO",
+            "color": "blue",
+            "color_confidence": 1.0,
+            "details": {
+              "name": "陶瓷杯",
+              "home": "A1-L2-C2",
+              "batch": "A-03",
+              "storage": "易碎",
+              "category": "日用家居",
+              "rack_id": "A",
+              "expected_color": "blue",
+              "expected_label": "蓝色",
+              "received_at": "2026-12-03",
+              "current_slot": "A1-L2-C2"
+            },
+            "flags": []
+          },
+          "observation_source": "LIVE_ARUCO"
+        },
+        {
+          "slot_id": "A2-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-104",
+          "marker_id": 23,
+          "unknown_reason": null,
+          "verification_w268": {
+            "state": "MATCHED",
+            "qr_id": null,
+            "identity": "BIN-104",
+            "identity_source": "ARUCO",
+            "color": "yellow",
+            "color_confidence": 1.0,
+            "details": {
+              "name": "笔记本",
+              "home": "A2-L1-C1",
+              "batch": "C-01",
+              "storage": "防潮",
+              "category": "办公用品",
+              "rack_id": "B",
+              "expected_color": "yellow",
+              "expected_label": "黄色",
+              "received_at": "2026-12-03",
+              "current_slot": "A2-L1-C1"
+            },
+            "flags": []
+          },
+          "observation_source": "LIVE_ARUCO"
+        },
+        {
+          "slot_id": "A2-L1-C2",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NO_MARKER",
+          "verification_w268": null,
+          "observation_source": "LIVE_ARUCO"
+        },
+        {
+          "slot_id": "A2-L2-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-105",
+          "marker_id": 24,
+          "unknown_reason": null,
+          "verification_w268": {
+            "state": "MATCHED",
+            "qr_id": null,
+            "identity": "BIN-105",
+            "identity_source": "ARUCO",
+            "color": "yellow",
+            "color_confidence": 1.0,
+            "details": {
+              "name": "办公文具",
+              "home": "A2-L2-C1",
+              "batch": "C-02",
+              "storage": "常温",
+              "category": "办公用品",
+              "rack_id": "B",
+              "expected_color": "yellow",
+              "expected_label": "黄色",
+              "received_at": "2026-12-03",
+              "current_slot": "A2-L2-C1"
+            },
+            "flags": []
+          },
+          "observation_source": "LIVE_ARUCO"
+        },
+        {
+          "slot_id": "A2-L2-C2",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NO_MARKER",
+          "verification_w268": null,
+          "observation_source": "LIVE_ARUCO"
+        },
+        {
+          "slot_id": "B1-L1-C1",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B1-L1-C2",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B1-L2-C1",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B1-L2-C2",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B2-L1-C1",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B2-L1-C2",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B2-L2-C1",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B2-L2-C2",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        }
+      ],
+      "note": "UNKNOWN is preserved; no accuracy is derived from these records."
+    }
+  ]
+}

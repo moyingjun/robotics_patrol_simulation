@@ -1,0 +1,156 @@
+{
+  "run_id": "w26717b_20261211T100534_0f1ab947",
+  "task_id": "846d90276ac5461b81ae02030176e4f6",
+  "station": "obs_A2",
+  "station_id": "obs_A2",
+  "observation_id": "window_846d90276ac5461b81ae02030176e4f6_obs_A2_02.json",
+  "trigger_reason": "UNRESOLVED_SLOTS",
+  "primary_window_verdict": "OK",
+  "unresolved_slots": [
+    "A2-L1-C2",
+    "A2-L2-C1",
+    "A2-L2-C2"
+  ],
+  "unresolved_before": [
+    "A2-L1-C2",
+    "A2-L2-C1",
+    "A2-L2-C2"
+  ],
+  "used": [
+    {
+      "side": "GAIN_f-0.70_l+1.00_y-15",
+      "reached": false,
+      "nav_status": 5,
+      "target_map": [
+        2.95,
+        -1.3
+      ],
+      "reason": "route_invalidated"
+    },
+    {
+      "side": "GAIN_f-0.70_l+0.00_y+0",
+      "reached": true,
+      "nav_status": 4,
+      "target_map": [
+        3.95,
+        -1.3
+      ],
+      "reason": null,
+      "window": {
+        "t0_sim": 645.645,
+        "t1_sim": 653.645,
+        "attempt": 1,
+        "frames": 64,
+        "raw_saved": 7,
+        "window_file": "window_846d90276ac5461b81ae02030176e4f6_obs_A2_03.json",
+        "raw_files": [
+          "846d90276ac5461b81ae02030176e4f6_obs_A2_03_000.jpg",
+          "846d90276ac5461b81ae02030176e4f6_obs_A2_03_001.jpg",
+          "846d90276ac5461b81ae02030176e4f6_obs_A2_03_002.jpg",
+          "846d90276ac5461b81ae02030176e4f6_obs_A2_03_003.jpg",
+          "846d90276ac5461b81ae02030176e4f6_obs_A2_03_004.jpg",
+          "846d90276ac5461b81ae02030176e4f6_obs_A2_03_005.jpg",
+          "846d90276ac5461b81ae02030176e4f6_obs_A2_03_006.jpg"
+        ],
+        "raw_diag": {
+          "no_image": 0,
+          "out_of_window": 1,
+          "duplicate_stamp": 0,
+          "tf_miss": 1,
+          "decode_err": 0,
+          "saved": 7
+        },
+        "gate": {
+          "records_in_window": 64,
+          "tf_ok_frames": 64,
+          "anchor_frames": 64,
+          "stamp_frames": 64
+        },
+        "marker_ids": [
+          24
+        ],
+        "timing": {
+          "capture_sim_s": 8.0,
+          "flush_wall_s": 0.524,
+          "window_scan_wall_s": 3.3703,
+          "commit_wall_s": 2.8239,
+          "total_wall_s": 18.0671
+        }
+      },
+      "verdict": "OK",
+      "newly_confirmed_slots": [
+        "A2-L2-C1"
+      ]
+    },
+    {
+      "side": "GAIN_f-0.70_l+0.54_y+0",
+      "reached": false,
+      "nav_status": null,
+      "target_map": [
+        3.41,
+        -1.3
+      ],
+      "reason": "PLANNING_FAILED"
+    },
+    {
+      "side": "LEFT",
+      "reached": false,
+      "nav_status": 5,
+      "target_map": [
+        3.41,
+        -0.020000000000000018
+      ],
+      "reason": "route_invalidated"
+    }
+  ],
+  "unresolved": [
+    "A2-L1-C2",
+    "A2-L2-C2"
+  ],
+  "remaining_unknown_slots": [
+    "A2-L1-C2",
+    "A2-L2-C2"
+  ],
+  "attempts": 4,
+  "newly_confirmed_slots": [
+    "A2-L2-C1"
+  ],
+  "candidate_viewpoints": [
+    "GAIN_f-0.70_l+1.00_y-15",
+    "GAIN_f-0.70_l+0.00_y+0",
+    "GAIN_f-0.70_l+0.54_y+0",
+    "LEFT"
+  ],
+  "selected_viewpoint": [
+    3.95,
+    -1.3
+  ],
+  "navigation_result": [
+    {
+      "side": "GAIN_f-0.70_l+1.00_y-15",
+      "reached": false,
+      "nav_status": 5,
+      "reason": "route_invalidated"
+    },
+    {
+      "side": "GAIN_f-0.70_l+0.00_y+0",
+      "reached": true,
+      "nav_status": 4,
+      "reason": null
+    },
+    {
+      "side": "GAIN_f-0.70_l+0.54_y+0",
+      "reached": false,
+      "nav_status": null,
+      "reason": "PLANNING_FAILED"
+    },
+    {
+      "side": "LEFT",
+      "reached": false,
+      "nav_status": 5,
+      "reason": "route_invalidated"
+    }
+  ],
+  "termination_reason": "NAV_UNREACHABLE",
+  "reason": "备用视角仍未识别"
+}

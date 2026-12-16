@@ -1,0 +1,45 @@
+{
+  "schema": "w26725.evidence.1.vision",
+  "run_id": "w26717b_20261211T100534_0f1ab947",
+  "vision_records": {
+    "exists": true,
+    "rows": 28294
+  },
+  "tasks": [
+    {
+      "task_id": "846d90276ac5461b81ae02030176e4f6",
+      "attempted_windows": 3,
+      "completed_windows": 3,
+      "coverage": {
+        "target_slots": 16,
+        "observed_slots": 8,
+        "decided_slots": 6,
+        "unknown_slots": 10
+      },
+      "confidence": null
+    }
+  ],
+  "confidence": null,
+  "marker_detection_rate": null,
+  "note": "UNKNOWN / NOT_DETECTED is not a successful identification.",
+  "report_photos": [
+    {
+      "task_id": "846d90276ac5461b81ae02030176e4f6",
+      "observation": "obs_A1",
+      "visit": 1,
+      "path": "photos/846d90276ac5461b81ae02030176e4f6_obs_A1_01_000.jpg"
+    },
+    {
+      "task_id": "846d90276ac5461b81ae02030176e4f6",
+      "observation": "obs_A2",
+      "visit": 2,
+      "path": "photos/846d90276ac5461b81ae02030176e4f6_obs_A2_02_000.jpg"
+    },
+    {
+      "task_id": "846d90276ac5461b81ae02030176e4f6",
+      "observation": "obs_A2",
+      "visit": 3,
+      "path": "photos/846d90276ac5461b81ae02030176e4f6_obs_A2_03_000.jpg"
+    }
+  ]
+}

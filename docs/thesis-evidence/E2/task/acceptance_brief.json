@@ -1,0 +1,39 @@
+{
+  "run_id": "w26717b_20261216T101500_b3f2f8bc",
+  "task_id": "b3bd43246319455cb4b0f8d37e544912",
+  "generated_at": "2026-12-16T10:19:51+00:00",
+  "task_state": "COMPLETED",
+  "report_status": "GENERATED",
+  "report_error": null,
+  "counts": {
+    "correct": 3,
+    "wrong": 0,
+    "abnormal": 0,
+    "empty": 1,
+    "unobserved": 12
+  },
+  "slots": {
+    "A1-L1-C1": "correct",
+    "A1-L1-C2": "empty",
+    "A1-L2-C1": "correct",
+    "A1-L2-C2": "correct",
+    "A2-L1-C1": "unobserved",
+    "A2-L1-C2": "unobserved",
+    "A2-L2-C1": "unobserved",
+    "A2-L2-C2": "unobserved",
+    "B1-L1-C1": "unobserved",
+    "B1-L1-C2": "unobserved",
+    "B1-L2-C1": "unobserved",
+    "B1-L2-C2": "unobserved",
+    "B2-L1-C1": "unobserved",
+    "B2-L1-C2": "unobserved",
+    "B2-L2-C1": "unobserved",
+    "B2-L2-C2": "unobserved"
+  },
+  "arrived": [
+    "obs_A1"
+  ],
+  "skipped": {},
+  "home": "HOME_REACHED",
+  "safety": "RESTFUL_WITHOUT_OWNER"
+}

@@ -1,0 +1,5 @@
+{
+  "to": "obs_A2_backup_GAIN_f-0.70_l+0.54_y+0",
+  "ok": false,
+  "error": "draft rejected: {'ok': False, 'error': '这个位置靠近障碍、未知区或地图边界，请另选。'}"
+}

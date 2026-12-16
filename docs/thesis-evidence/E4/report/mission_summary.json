@@ -1,0 +1,464 @@
+{
+  "schema": "w26725.evidence.1.mission",
+  "run_id": "w26717b_20261211T100534_0f1ab947",
+  "status": "FAILED",
+  "preview_failures": [],
+  "task_errors": [
+    {
+      "task_id": "846d90276ac5461b81ae02030176e4f6",
+      "reason": "home_failed"
+    },
+    {
+      "task_id": "846d90276ac5461b81ae02030176e4f6",
+      "reason": "无法安全结束任务"
+    }
+  ],
+  "run_state": "FAILED",
+  "report_states": {
+    "FAILED": 1
+  },
+  "failed_run": true,
+  "standstill": {
+    "status": "CONFIRMED",
+    "reason": null
+  },
+  "cleanup": {
+    "run_id": "w26717b_20261211T100534_0f1ab947",
+    "failure": "TimeoutError: W2.67-17-B acceptance time budget ended",
+    "stop_error": null,
+    "remaining_token_pids": []
+  },
+  "cleanup_present": true,
+  "cleanup_status": "FAILED",
+  "tasks": [
+    {
+      "task_id": "846d90276ac5461b81ae02030176e4f6",
+      "mode": "PATROL",
+      "state": "FAILED",
+      "return_home": true,
+      "manager": {
+        "state": "FAILED",
+        "reason": "home_failed",
+        "completed": [
+          "obs_A1",
+          "obs_A2"
+        ],
+        "failed": [
+          "obs_B1",
+          "obs_B2"
+        ],
+        "home_leg": {
+          "ok": false,
+          "attempts": 3,
+          "reason": "mission_partial"
+        }
+      },
+      "assessment": {
+        "verdict": "FAILED",
+        "state": "FAILED",
+        "manager_state": "FAILED",
+        "claimed_complete": false,
+        "failed_stations": [
+          "HOME",
+          "HOME_APPROACH",
+          "obs_B1",
+          "obs_B2"
+        ],
+        "inventory_ok": true,
+        "observation_complete": false,
+        "arrived": 3,
+        "expected": 6,
+        "home": "FAILED",
+        "mission_end": "FAILED",
+        "reasons": [
+          "task report or manager records FAILED",
+          "navigation evidence shows failed legs/stations",
+          "manager records failed stations: ['obs_B1', 'obs_B2']",
+          "MISSION_END records FAILED",
+          "launcher_result.json records a failed run",
+          "cleanup.json records a failure or stop_error",
+          "only 3 of 6 stations have a successful final leg and the mission did not end in a partial terminal state"
+        ]
+      },
+      "manager_tail": [
+        {
+          "event": "FAULT",
+          "state": null,
+          "reason": "PLANNING_FAILED"
+        },
+        {
+          "event": "HOME_RESULT",
+          "state": null,
+          "reason": "PLANNING_FAILED"
+        },
+        {
+          "event": "PHASE",
+          "state": null,
+          "reason": "home_failed"
+        },
+        {
+          "event": "MISSION_END",
+          "state": "FAILED",
+          "reason": "home_failed"
+        }
+      ],
+      "runtime_events": [
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_A1",
+          "ok": null,
+          "reason": "route_invalidated",
+          "attempt": 2,
+          "result": null,
+          "strategy": "DYNAMIC_REPLAN"
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_A2",
+          "ok": null,
+          "reason": null,
+          "attempt": 2,
+          "result": null,
+          "strategy": "NEARBY_AISLE"
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_A2",
+          "ok": null,
+          "reason": "NAV_ABORTED",
+          "attempt": 2,
+          "result": null,
+          "strategy": "REPLAN"
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_A2",
+          "ok": null,
+          "reason": null,
+          "attempt": 3,
+          "result": null,
+          "strategy": "VIA_HOME"
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_A2",
+          "ok": null,
+          "reason": "route_invalidated",
+          "attempt": 3,
+          "result": null,
+          "strategy": "REPLAN"
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_A2",
+          "ok": null,
+          "reason": "route_invalidated",
+          "attempt": 4,
+          "result": null,
+          "strategy": "RIGHT"
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_B1",
+          "ok": null,
+          "reason": "PLANNING_FAILED",
+          "attempt": 2,
+          "result": null,
+          "strategy": "REPLAN"
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_B1",
+          "ok": null,
+          "reason": null,
+          "attempt": 3,
+          "result": null,
+          "strategy": "VIA_HOME"
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_B1",
+          "ok": null,
+          "reason": "PLANNING_FAILED",
+          "attempt": 3,
+          "result": null,
+          "strategy": "AISLE_SIDE"
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_B1",
+          "ok": null,
+          "reason": "PLANNING_FAILED",
+          "attempt": 4,
+          "result": null,
+          "strategy": "RIGHT"
+        },
+        {
+          "event": "STATION_SKIPPED",
+          "station": "obs_B1",
+          "ok": null,
+          "reason": "PLANNING_FAILED",
+          "attempt": 4,
+          "result": null,
+          "strategy": null
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_B2",
+          "ok": null,
+          "reason": "PLANNING_FAILED",
+          "attempt": 2,
+          "result": null,
+          "strategy": "REPLAN"
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_B2",
+          "ok": null,
+          "reason": null,
+          "attempt": 3,
+          "result": null,
+          "strategy": "VIA_HOME"
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_B2",
+          "ok": null,
+          "reason": "PLANNING_FAILED",
+          "attempt": 3,
+          "result": null,
+          "strategy": "LEFT"
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "obs_B2",
+          "ok": null,
+          "reason": "PLANNING_FAILED",
+          "attempt": 4,
+          "result": null,
+          "strategy": "RIGHT"
+        },
+        {
+          "event": "STATION_SKIPPED",
+          "station": "obs_B2",
+          "ok": null,
+          "reason": "PLANNING_FAILED",
+          "attempt": 4,
+          "result": null,
+          "strategy": null
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "HOME",
+          "ok": null,
+          "reason": "PLANNING_FAILED",
+          "attempt": 2,
+          "result": null,
+          "strategy": "REPLAN"
+        },
+        {
+          "event": "NAV_RECOVERY",
+          "station": "HOME",
+          "ok": null,
+          "reason": "PLANNING_FAILED",
+          "attempt": 3,
+          "result": null,
+          "strategy": "APPROACH_THEN_HOME"
+        },
+        {
+          "event": "HOME_RESULT",
+          "station": "HOME",
+          "ok": false,
+          "reason": "PLANNING_FAILED",
+          "attempt": 3,
+          "result": "HOME_UNREACHED",
+          "strategy": null
+        }
+      ],
+      "observation_windows": [
+        {
+          "station": "obs_A1",
+          "target_slots": [
+            "A1-L1-C1",
+            "A1-L1-C2",
+            "A1-L2-C1",
+            "A1-L2-C2"
+          ],
+          "ok": true,
+          "stopped": false,
+          "paused": false,
+          "t0_sim": 418.032,
+          "t1_sim": 436.032,
+          "attempt": 1,
+          "frames": 142,
+          "raw_saved": 16,
+          "window_file": "window_846d90276ac5461b81ae02030176e4f6_obs_A1_01.json",
+          "raw_files": [
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_000.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_001.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_002.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_003.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_004.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_005.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_006.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_007.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_008.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_009.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_010.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_011.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_012.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_013.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_014.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A1_01_015.jpg"
+          ],
+          "raw_diag": {
+            "no_image": 0,
+            "out_of_window": 1,
+            "duplicate_stamp": 0,
+            "tf_miss": 1,
+            "decode_err": 0,
+            "saved": 16
+          },
+          "gate": {
+            "records_in_window": 142,
+            "tf_ok_frames": 142,
+            "anchor_frames": 142,
+            "stamp_frames": 142
+          },
+          "marker_ids": [
+            1,
+            20,
+            21,
+            22
+          ],
+          "timing": {
+            "capture_sim_s": 18.0,
+            "flush_wall_s": 0.4216,
+            "window_scan_wall_s": 2.4495,
+            "commit_wall_s": 1.3868,
+            "total_wall_s": 24.2326
+          },
+          "supplemental": false
+        },
+        {
+          "station": "obs_A2",
+          "target_slots": [
+            "A2-L1-C1",
+            "A2-L1-C2",
+            "A2-L2-C1",
+            "A2-L2-C2"
+          ],
+          "ok": true,
+          "stopped": false,
+          "paused": false,
+          "t0_sim": 547.413,
+          "t1_sim": 565.413,
+          "attempt": 1,
+          "frames": 144,
+          "raw_saved": 18,
+          "window_file": "window_846d90276ac5461b81ae02030176e4f6_obs_A2_02.json",
+          "raw_files": [
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_000.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_001.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_002.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_003.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_004.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_005.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_006.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_007.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_008.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_009.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_010.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_011.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_012.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_013.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_014.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_015.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_016.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_02_017.jpg"
+          ],
+          "raw_diag": {
+            "no_image": 0,
+            "out_of_window": 1,
+            "duplicate_stamp": 0,
+            "tf_miss": 0,
+            "decode_err": 0,
+            "saved": 18
+          },
+          "gate": {
+            "records_in_window": 144,
+            "tf_ok_frames": 144,
+            "anchor_frames": 144,
+            "stamp_frames": 144
+          },
+          "marker_ids": [
+            5,
+            7,
+            23,
+            24
+          ],
+          "timing": {
+            "capture_sim_s": 18.0,
+            "flush_wall_s": 0.3109,
+            "window_scan_wall_s": 2.4072,
+            "commit_wall_s": 2.1251,
+            "total_wall_s": 25.9131
+          },
+          "supplemental": false
+        },
+        {
+          "station": "obs_A2",
+          "target_slots": [
+            "A2-L1-C2",
+            "A2-L2-C1",
+            "A2-L2-C2"
+          ],
+          "ok": true,
+          "stopped": false,
+          "paused": false,
+          "t0_sim": 645.645,
+          "t1_sim": 653.645,
+          "attempt": 1,
+          "frames": 64,
+          "raw_saved": 7,
+          "window_file": "window_846d90276ac5461b81ae02030176e4f6_obs_A2_03.json",
+          "raw_files": [
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_03_000.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_03_001.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_03_002.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_03_003.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_03_004.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_03_005.jpg",
+            "846d90276ac5461b81ae02030176e4f6_obs_A2_03_006.jpg"
+          ],
+          "raw_diag": {
+            "no_image": 0,
+            "out_of_window": 1,
+            "duplicate_stamp": 0,
+            "tf_miss": 1,
+            "decode_err": 0,
+            "saved": 7
+          },
+          "gate": {
+            "records_in_window": 64,
+            "tf_ok_frames": 64,
+            "anchor_frames": 64,
+            "stamp_frames": 64
+          },
+          "marker_ids": [
+            24
+          ],
+          "timing": {
+            "capture_sim_s": 8.0,
+            "flush_wall_s": 0.524,
+            "window_scan_wall_s": 3.3703,
+            "commit_wall_s": 2.8239,
+            "total_wall_s": 18.0671
+          },
+          "supplemental": true
+        }
+      ]
+    }
+  ],
+  "rechecks": []
+}

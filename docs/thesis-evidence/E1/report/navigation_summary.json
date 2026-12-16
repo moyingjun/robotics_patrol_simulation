@@ -1,0 +1,73 @@
+{
+  "schema": "w26725.evidence.1.navigation",
+  "run_id": "w26717b_20261216T112110_d1ef2ae0",
+  "tasks": [
+    {
+      "task_id": "735fdbc2369e47e1b5e893cacddf0c7d",
+      "arrived_legs": 5,
+      "requested_visits": 4,
+      "recorded_legs": 5,
+      "action_succeeded": 5,
+      "already_at_station": 0,
+      "legs": [
+        {
+          "file": "leg_01_obs_A1.json",
+          "leg_number": 1,
+          "to": "obs_A1",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_02_obs_A2.json",
+          "leg_number": 2,
+          "to": "obs_A2",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_03_obs_B1.json",
+          "leg_number": 3,
+          "to": "obs_B1",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_04_obs_B2.json",
+          "leg_number": 4,
+          "to": "obs_B2",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_05_HOME.json",
+          "leg_number": 5,
+          "to": "HOME",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        }
+      ]
+    }
+  ],
+  "dynamic_obstacle": null,
+  "note": "terminal_status 4 is Nav2 SUCCEEDED, not precision; only the final attempt per station decides arrival."
+}

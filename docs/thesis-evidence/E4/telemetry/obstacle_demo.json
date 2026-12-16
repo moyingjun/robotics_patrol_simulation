@@ -1,0 +1,389 @@
+{
+  "schema": "w26715.c6.obstacle.1",
+  "source": "LIVE",
+  "run_id": "w26717b_20261211T100534_0f1ab947",
+  "active": true,
+  "entity": "c6_dynamic_obstacle_3",
+  "model": "[local path]/obstacle.sdf",
+  "map_offset": [
+    2.6,
+    0.0
+  ],
+  "world": "default",
+  "updated_at": 1796983842.9902174,
+  "timeline": [
+    {
+      "event": "perception_confirmed",
+      "wall": 1796983826.7011209,
+      "lidar_confirmed": true,
+      "scan_sequence": 49395,
+      "requested_at": 1796983825.7307796
+    },
+    {
+      "event": "perception_confirmed",
+      "wall": 1796983828.4559708,
+      "costmap_confirmed": true,
+      "costmap_sequence": 49680,
+      "lethal_cells": 9,
+      "requested_at": 1796983825.7307796
+    },
+    {
+      "event": "obstacle_removed",
+      "wall": 1796983831.9603684,
+      "service_ack": true,
+      "verified_absent": true,
+      "requested_at": 1796983831.1348248
+    },
+    {
+      "event": "costmap_cleared",
+      "wall": 1796983832.461613,
+      "costmap_cleared": true,
+      "costmap_cleared_sequence": 50379,
+      "lethal_cells_after_remove": 0,
+      "requested_at": 1796983831.1348248
+    },
+    {
+      "event": "obstacle_spawned",
+      "wall": 1796983837.3299377,
+      "entity": "c6_dynamic_obstacle_2",
+      "service_ack": true,
+      "pose_confirmed": true,
+      "requested_at": 1796983836.5811694
+    },
+    {
+      "event": "perception_confirmed",
+      "wall": 1796983837.581094,
+      "lidar_confirmed": true,
+      "scan_sequence": 51282,
+      "requested_at": 1796983836.5811694
+    },
+    {
+      "event": "perception_confirmed",
+      "wall": 1796983838.3330429,
+      "costmap_confirmed": true,
+      "costmap_sequence": 51421,
+      "lethal_cells": 5,
+      "requested_at": 1796983836.5811694
+    },
+    {
+      "event": "obstacle_spawned",
+      "wall": 1796983842.9901624,
+      "entity": "c6_dynamic_obstacle_3",
+      "service_ack": true,
+      "pose_confirmed": true,
+      "requested_at": 1796983842.3064203
+    },
+    {
+      "event": "perception_confirmed",
+      "wall": 1796983843.2413294,
+      "lidar_confirmed": true,
+      "scan_sequence": 52269,
+      "requested_at": 1796983842.3064203
+    },
+    {
+      "event": "perception_confirmed",
+      "wall": 1796983843.861558,
+      "costmap_confirmed": true,
+      "costmap_sequence": 52819,
+      "lethal_cells": 4,
+      "requested_at": 1796983842.3064203
+    }
+  ],
+  "status": "ACTIVE",
+  "pose_map": [
+    4.001,
+    0.007
+  ],
+  "pose_world": [
+    1.4010000000000002,
+    0.007,
+    0.0
+  ],
+  "pose_confirmed": true,
+  "spawned_at": 1796983842.9901648,
+  "costmap_before": 0,
+  "instances": [
+    {
+      "schema": "w26715.c6.obstacle.1",
+      "source": "LIVE",
+      "run_id": "w26717b_20261211T100534_0f1ab947",
+      "active": true,
+      "entity": "c6_dynamic_obstacle",
+      "model": "[local path]/obstacle.sdf",
+      "map_offset": [
+        2.6,
+        0.0
+      ],
+      "world": "default",
+      "updated_at": 1796983821.790545,
+      "timeline": [
+        {
+          "event": "obstacle_spawned",
+          "wall": 1796983821.7904797,
+          "entity": "c6_dynamic_obstacle",
+          "service_ack": true,
+          "pose_confirmed": true,
+          "requested_at": 1796983820.903266
+        },
+        {
+          "event": "perception_confirmed",
+          "wall": 1796983822.292191,
+          "lidar_confirmed": true,
+          "scan_sequence": 48581,
+          "requested_at": 1796983820.903266
+        },
+        {
+          "event": "perception_confirmed",
+          "wall": 1796983822.5433424,
+          "costmap_confirmed": true,
+          "costmap_sequence": 48640,
+          "lethal_cells": 6,
+          "requested_at": 1796983820.903266
+        }
+      ],
+      "status": "ACTIVE",
+      "pose_map": [
+        1.594,
+        -1.257
+      ],
+      "pose_world": [
+        -1.006,
+        -1.257,
+        0.0
+      ],
+      "pose_confirmed": true,
+      "spawned_at": 1796983821.7904832,
+      "costmap_before": 0,
+      "lidar_confirmed": true,
+      "scan_sequence": 48581,
+      "costmap_confirmed": true,
+      "costmap_sequence": 48640,
+      "lethal_cells": 6
+    },
+    {
+      "schema": "w26715.c6.obstacle.1",
+      "source": "LIVE",
+      "run_id": "w26717b_20261211T100534_0f1ab947",
+      "active": true,
+      "entity": "c6_dynamic_obstacle_2",
+      "model": "[local path]/obstacle.sdf",
+      "map_offset": [
+        2.6,
+        0.0
+      ],
+      "world": "default",
+      "updated_at": 1796983837.3299968,
+      "timeline": [
+        {
+          "event": "perception_confirmed",
+          "wall": 1796983822.292191,
+          "lidar_confirmed": true,
+          "scan_sequence": 48581,
+          "requested_at": 1796983820.903266
+        },
+        {
+          "event": "perception_confirmed",
+          "wall": 1796983822.5433424,
+          "costmap_confirmed": true,
+          "costmap_sequence": 48640,
+          "lethal_cells": 6,
+          "requested_at": 1796983820.903266
+        },
+        {
+          "event": "obstacle_spawned",
+          "wall": 1796983826.4499424,
+          "entity": "c6_dynamic_obstacle_2",
+          "service_ack": true,
+          "pose_confirmed": true,
+          "requested_at": 1796983825.7307796
+        },
+        {
+          "event": "perception_confirmed",
+          "wall": 1796983826.7011209,
+          "lidar_confirmed": true,
+          "scan_sequence": 49395,
+          "requested_at": 1796983825.7307796
+        },
+        {
+          "event": "perception_confirmed",
+          "wall": 1796983828.4559708,
+          "costmap_confirmed": true,
+          "costmap_sequence": 49680,
+          "lethal_cells": 9,
+          "requested_at": 1796983825.7307796
+        },
+        {
+          "event": "obstacle_removed",
+          "wall": 1796983831.9603684,
+          "service_ack": true,
+          "verified_absent": true,
+          "requested_at": 1796983831.1348248
+        },
+        {
+          "event": "costmap_cleared",
+          "wall": 1796983832.461613,
+          "costmap_cleared": true,
+          "costmap_cleared_sequence": 50379,
+          "lethal_cells_after_remove": 0,
+          "requested_at": 1796983831.1348248
+        },
+        {
+          "event": "obstacle_spawned",
+          "wall": 1796983837.3299377,
+          "entity": "c6_dynamic_obstacle_2",
+          "service_ack": true,
+          "pose_confirmed": true,
+          "requested_at": 1796983836.5811694
+        },
+        {
+          "event": "perception_confirmed",
+          "wall": 1796983837.581094,
+          "lidar_confirmed": true,
+          "scan_sequence": 51282,
+          "requested_at": 1796983836.5811694
+        },
+        {
+          "event": "perception_confirmed",
+          "wall": 1796983838.3330429,
+          "costmap_confirmed": true,
+          "costmap_sequence": 51421,
+          "lethal_cells": 5,
+          "requested_at": 1796983836.5811694
+        }
+      ],
+      "status": "ACTIVE",
+      "pose_map": [
+        3.379,
+        -0.936
+      ],
+      "pose_world": [
+        0.7789999999999999,
+        -0.936,
+        0.0
+      ],
+      "pose_confirmed": true,
+      "spawned_at": 1796983837.3299403,
+      "costmap_before": 0,
+      "lidar_confirmed": true,
+      "scan_sequence": 51282,
+      "costmap_confirmed": true,
+      "costmap_sequence": 51421,
+      "lethal_cells": 5
+    },
+    {
+      "schema": "w26715.c6.obstacle.1",
+      "source": "LIVE",
+      "run_id": "w26717b_20261211T100534_0f1ab947",
+      "active": true,
+      "entity": "c6_dynamic_obstacle_3",
+      "model": "[local path]/obstacle.sdf",
+      "map_offset": [
+        2.6,
+        0.0
+      ],
+      "world": "default",
+      "updated_at": 1796983842.9902174,
+      "timeline": [
+        {
+          "event": "perception_confirmed",
+          "wall": 1796983826.7011209,
+          "lidar_confirmed": true,
+          "scan_sequence": 49395,
+          "requested_at": 1796983825.7307796
+        },
+        {
+          "event": "perception_confirmed",
+          "wall": 1796983828.4559708,
+          "costmap_confirmed": true,
+          "costmap_sequence": 49680,
+          "lethal_cells": 9,
+          "requested_at": 1796983825.7307796
+        },
+        {
+          "event": "obstacle_removed",
+          "wall": 1796983831.9603684,
+          "service_ack": true,
+          "verified_absent": true,
+          "requested_at": 1796983831.1348248
+        },
+        {
+          "event": "costmap_cleared",
+          "wall": 1796983832.461613,
+          "costmap_cleared": true,
+          "costmap_cleared_sequence": 50379,
+          "lethal_cells_after_remove": 0,
+          "requested_at": 1796983831.1348248
+        },
+        {
+          "event": "obstacle_spawned",
+          "wall": 1796983837.3299377,
+          "entity": "c6_dynamic_obstacle_2",
+          "service_ack": true,
+          "pose_confirmed": true,
+          "requested_at": 1796983836.5811694
+        },
+        {
+          "event": "perception_confirmed",
+          "wall": 1796983837.581094,
+          "lidar_confirmed": true,
+          "scan_sequence": 51282,
+          "requested_at": 1796983836.5811694
+        },
+        {
+          "event": "perception_confirmed",
+          "wall": 1796983838.3330429,
+          "costmap_confirmed": true,
+          "costmap_sequence": 51421,
+          "lethal_cells": 5,
+          "requested_at": 1796983836.5811694
+        },
+        {
+          "event": "obstacle_spawned",
+          "wall": 1796983842.9901624,
+          "entity": "c6_dynamic_obstacle_3",
+          "service_ack": true,
+          "pose_confirmed": true,
+          "requested_at": 1796983842.3064203
+        },
+        {
+          "event": "perception_confirmed",
+          "wall": 1796983843.2413294,
+          "lidar_confirmed": true,
+          "scan_sequence": 52269,
+          "requested_at": 1796983842.3064203
+        },
+        {
+          "event": "perception_confirmed",
+          "wall": 1796983843.861558,
+          "costmap_confirmed": true,
+          "costmap_sequence": 52819,
+          "lethal_cells": 4,
+          "requested_at": 1796983842.3064203
+        }
+      ],
+      "status": "ACTIVE",
+      "pose_map": [
+        4.001,
+        0.007
+      ],
+      "pose_world": [
+        1.4010000000000002,
+        0.007,
+        0.0
+      ],
+      "pose_confirmed": true,
+      "spawned_at": 1796983842.9901648,
+      "costmap_before": 0,
+      "lidar_confirmed": true,
+      "scan_sequence": 52269,
+      "costmap_confirmed": true,
+      "costmap_sequence": 52819,
+      "lethal_cells": 4
+    }
+  ],
+  "lidar_confirmed": true,
+  "scan_sequence": 52269,
+  "costmap_confirmed": true,
+  "costmap_sequence": 52819,
+  "lethal_cells": 4
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "station": "obs_A1",
+    "target_slots": [
+      "A1-L1-C1",
+      "A1-L1-C2",
+      "A1-L2-C1",
+      "A1-L2-C2"
+    ],
+    "ok": true,
+    "stopped": false,
+    "paused": false,
+    "t0_sim": 231.288,
+    "t1_sim": 249.288,
+    "attempt": 1,
+    "frames": 144,
+    "raw_saved": 17,
+    "window_file": "window_b3bd43246319455cb4b0f8d37e544912_obs_A1_01.json",
+    "raw_files": [
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_000.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_001.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_002.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_003.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_004.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_005.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_006.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_007.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_008.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_009.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_010.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_011.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_012.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_013.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_014.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_015.jpg",
+      "b3bd43246319455cb4b0f8d37e544912_obs_A1_01_016.jpg"
+    ],
+    "raw_diag": {
+      "no_image": 0,
+      "out_of_window": 1,
+      "duplicate_stamp": 0,
+      "tf_miss": 0,
+      "decode_err": 0,
+      "saved": 17
+    },
+    "gate": {
+      "records_in_window": 144,
+      "tf_ok_frames": 144,
+      "anchor_frames": 144,
+      "stamp_frames": 144
+    },
+    "marker_ids": [
+      1,
+      20,
+      21,
+      22
+    ],
+    "timing": {
+      "capture_sim_s": 18.0,
+      "flush_wall_s": 0.9424,
+      "window_scan_wall_s": 2.4884,
+      "commit_wall_s": 1.7749,
+      "total_wall_s": 25.57
+    },
+    "supplemental": false
+  }
+]

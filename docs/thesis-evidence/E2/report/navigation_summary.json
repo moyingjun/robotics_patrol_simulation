@@ -1,0 +1,40 @@
+{
+  "schema": "w26725.evidence.1.navigation",
+  "run_id": "w26717b_20261216T101500_b3f2f8bc",
+  "tasks": [
+    {
+      "task_id": "b3bd43246319455cb4b0f8d37e544912",
+      "arrived_legs": 2,
+      "requested_visits": 1,
+      "recorded_legs": 2,
+      "action_succeeded": 2,
+      "already_at_station": 0,
+      "legs": [
+        {
+          "file": "leg_01_obs_A1.json",
+          "leg_number": 1,
+          "to": "obs_A1",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_02_HOME.json",
+          "leg_number": 2,
+          "to": "HOME",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        }
+      ]
+    }
+  ],
+  "dynamic_obstacle": null,
+  "note": "terminal_status 4 is Nav2 SUCCEEDED, not precision; only the final attempt per station decides arrival."
+}

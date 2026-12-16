@@ -1,0 +1,12 @@
+{
+  "run_id": "w26717b_20261211T100534_0f1ab947",
+  "spawned_at": 1796983842.9901648,
+  "target": "obs_A1",
+  "old_uuid": "2c845fc7dea24e649213df583f6627a6",
+  "old_plan_hash": "80d687decd0113778b0d2ffe995a796685b4fe0ac9cc4e8ecd56dc6b0f1dfb72",
+  "old_leg": "leg_01_obs_A1.json",
+  "phase": "DETOUR_COMPLETE",
+  "new_leg": "leg_02_obs_A1.json",
+  "new_plan_hash": "c6c22daa1626bbdb4e8ad78b7ebc52e0ebd7209b7823994d4fa174e16d77a13e",
+  "new_uuid": "1b61a4e21c954377aa21b6256a4cd928"
+}

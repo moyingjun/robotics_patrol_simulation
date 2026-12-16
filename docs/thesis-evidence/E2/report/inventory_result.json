@@ -1,0 +1,288 @@
+{
+  "schema": "w26725.evidence.1.inventory",
+  "run_id": "w26717b_20261216T101500_b3f2f8bc",
+  "slot_stations": {
+    "A1-L1-C1": "obs_A1",
+    "A1-L1-C2": "obs_A1",
+    "A1-L2-C1": "obs_A1",
+    "A1-L2-C2": "obs_A1",
+    "A2-L1-C1": "obs_A2",
+    "A2-L1-C2": "obs_A2",
+    "A2-L2-C1": "obs_A2",
+    "A2-L2-C2": "obs_A2",
+    "B1-L1-C1": "obs_B1",
+    "B1-L1-C2": "obs_B1",
+    "B1-L2-C1": "obs_B1",
+    "B1-L2-C2": "obs_B1",
+    "B2-L1-C1": "obs_B2",
+    "B2-L1-C2": "obs_B2",
+    "B2-L2-C1": "obs_B2",
+    "B2-L2-C2": "obs_B2"
+  },
+  "tasks": [
+    {
+      "task_id": "b3bd43246319455cb4b0f8d37e544912",
+      "state": "PRESENT",
+      "source": "LIVE_ARUCO",
+      "recognition_method": "ArUco markers with image-time TF and slot attribution",
+      "confidence": null,
+      "coverage": {
+        "target_slots": 4,
+        "observed_slots": 4,
+        "decided_slots": 4,
+        "unknown_slots": 0
+      },
+      "verification_anomalies": [],
+      "states": {
+        "EMPTY": 1,
+        "OCCUPIED": 3,
+        "UNKNOWN": 12
+      },
+      "slots": [
+        {
+          "slot_id": "A1-L1-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-101",
+          "marker_id": 20,
+          "unknown_reason": null,
+          "stations": [
+            "obs_A1"
+          ],
+          "verification_w268": {
+            "state": "MATCHED",
+            "qr_id": null,
+            "identity": "BIN-101",
+            "identity_source": "ARUCO",
+            "color": "blue",
+            "color_confidence": 1.0,
+            "details": {
+              "name": "纸巾",
+              "home": "A1-L1-C1",
+              "batch": "A-01",
+              "storage": "干燥",
+              "category": "日用家居",
+              "rack_id": "A",
+              "expected_color": "blue",
+              "expected_label": "蓝色",
+              "received_at": "2026-12-03",
+              "current_slot": "A1-L1-C1"
+            },
+            "flags": []
+          },
+          "observation_source": "LIVE_ARUCO"
+        },
+        {
+          "slot_id": "A1-L1-C2",
+          "state": "EMPTY",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": null,
+          "stations": [
+            "obs_A1"
+          ],
+          "verification_w268": null,
+          "observation_source": "LIVE_ARUCO"
+        },
+        {
+          "slot_id": "A1-L2-C1",
+          "state": "OCCUPIED",
+          "object_id": "BIN-102",
+          "marker_id": 21,
+          "unknown_reason": null,
+          "stations": [
+            "obs_A1"
+          ],
+          "verification_w268": {
+            "state": "MATCHED",
+            "qr_id": null,
+            "identity": "BIN-102",
+            "identity_source": "ARUCO",
+            "color": "blue",
+            "color_confidence": 1.0,
+            "details": {
+              "name": "毛巾",
+              "home": "A1-L2-C1",
+              "batch": "A-02",
+              "storage": "干燥",
+              "category": "日用家居",
+              "rack_id": "A",
+              "expected_color": "blue",
+              "expected_label": "蓝色",
+              "received_at": "2026-12-03",
+              "current_slot": "A1-L2-C1"
+            },
+            "flags": []
+          },
+          "observation_source": "LIVE_ARUCO"
+        },
+        {
+          "slot_id": "A1-L2-C2",
+          "state": "OCCUPIED",
+          "object_id": "BIN-103",
+          "marker_id": 22,
+          "unknown_reason": null,
+          "stations": [
+            "obs_A1"
+          ],
+          "verification_w268": {
+            "state": "MATCHED",
+            "qr_id": null,
+            "identity": "BIN-103",
+            "identity_source": "ARUCO",
+            "color": "blue",
+            "color_confidence": 1.0,
+            "details": {
+              "name": "陶瓷杯",
+              "home": "A1-L2-C2",
+              "batch": "A-03",
+              "storage": "易碎",
+              "category": "日用家居",
+              "rack_id": "A",
+              "expected_color": "blue",
+              "expected_label": "蓝色",
+              "received_at": "2026-12-03",
+              "current_slot": "A1-L2-C2"
+            },
+            "flags": []
+          },
+          "observation_source": "LIVE_ARUCO"
+        },
+        {
+          "slot_id": "A2-L1-C1",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "stations": [],
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "A2-L1-C2",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "stations": [],
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "A2-L2-C1",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "stations": [],
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "A2-L2-C2",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "stations": [],
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B1-L1-C1",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "stations": [],
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B1-L1-C2",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "stations": [],
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B1-L2-C1",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "stations": [],
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B1-L2-C2",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "stations": [],
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B2-L1-C1",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "stations": [],
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B2-L1-C2",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "stations": [],
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B2-L2-C1",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "stations": [],
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        },
+        {
+          "slot_id": "B2-L2-C2",
+          "state": "UNKNOWN",
+          "object_id": null,
+          "marker_id": null,
+          "unknown_reason": "NOT_OBSERVED",
+          "stations": [],
+          "verification_w268": null,
+          "observation_source": "NOT_OBSERVED"
+        }
+      ],
+      "note": "UNKNOWN is preserved; no accuracy is derived from these records.",
+      "scope": {
+        "source": "patrol_target_slots",
+        "planned_slots": [
+          "A1-L1-C1",
+          "A1-L1-C2",
+          "A1-L2-C1",
+          "A1-L2-C2"
+        ],
+        "arrived_stations": [
+          "obs_A1"
+        ],
+        "failed_stations": []
+      }
+    }
+  ],
+  "missing_task_scopes": false
+}

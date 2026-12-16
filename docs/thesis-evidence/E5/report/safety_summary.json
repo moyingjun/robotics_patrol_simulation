@@ -1,0 +1,54 @@
+{
+  "schema": "w26725.evidence.1.safety",
+  "run_id": "w26717b_20261210T002814_a84645da",
+  "stop": {
+    "phase": "STOPPED_SETTLED",
+    "ok": true,
+    "error": null,
+    "quiet": {
+      "window_s": 2.0869561539948336,
+      "gt_max_displacement_m": 0.0,
+      "gt_final_displacement_m": 0.0,
+      "gt_max_yaw_delta_rad": 0.0,
+      "odom_samples": 57,
+      "gt_samples": 120
+    },
+    "active_before": [],
+    "remaining_active": [],
+    "cmd_vel_publishers": [
+      "collision_monitor"
+    ],
+    "issues": []
+  },
+  "standstill": {
+    "status": "CONFIRMED",
+    "reason": null
+  },
+  "preflight": {
+    "present": true,
+    "ok": true,
+    "failed": [],
+    "costmap_unfrozen": {
+      "ok": true,
+      "detail": {
+        "success": true,
+        "message": "unfrozen"
+      },
+      "diagnostic": {
+        "service": "/planner_server/costmap_unfreeze",
+        "outcome": "SUCCESS",
+        "discovered": true,
+        "responded": true,
+        "discovery_ms": 0.2157220005756244,
+        "response_ms": 0.7238039979711175
+      }
+    }
+  },
+  "collision_monitor": {},
+  "teardown": {
+    "scope": "RUN_TOKEN_PROCESSES",
+    "system_wide_claim": "NOT_CLAIMED",
+    "note": "cleanup covers only this run-token process list; it does not prove the whole machine or ROS graph is empty"
+  },
+  "note": "STOPPED means cancellation + state commit; only a quiet window with GT samples supports physical standstill. Close-out covers this run token only, never the whole system."
+}

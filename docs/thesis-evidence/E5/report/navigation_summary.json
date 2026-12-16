@@ -1,0 +1,163 @@
+{
+  "schema": "w26725.evidence.1.navigation",
+  "run_id": "w26717b_20261210T002814_a84645da",
+  "tasks": [
+    {
+      "task_id": "ad783de8e02e4301b1abfa33d6faf401",
+      "arrived_legs": 3,
+      "requested_visits": 2,
+      "recorded_legs": 4,
+      "action_succeeded": 3,
+      "already_at_station": 0,
+      "legs": [
+        {
+          "file": "leg_06_obs_A1.json",
+          "leg_number": 6,
+          "to": "obs_A1",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_07_obs_A2.json",
+          "leg_number": 7,
+          "to": "obs_A2",
+          "ok": false,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 5,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_08_obs_A2.json",
+          "leg_number": 8,
+          "to": "obs_A2",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_09_HOME.json",
+          "leg_number": 9,
+          "to": "HOME",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        }
+      ]
+    },
+    {
+      "task_id": "e45d795a7799484cbe2438c655724d68",
+      "arrived_legs": 5,
+      "requested_visits": 4,
+      "recorded_legs": 5,
+      "action_succeeded": 5,
+      "already_at_station": 0,
+      "legs": [
+        {
+          "file": "leg_01_obs_A1.json",
+          "leg_number": 1,
+          "to": "obs_A1",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_02_obs_A2.json",
+          "leg_number": 2,
+          "to": "obs_A2",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_03_obs_B1.json",
+          "leg_number": 3,
+          "to": "obs_B1",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_04_obs_B2.json",
+          "leg_number": 4,
+          "to": "obs_B2",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        },
+        {
+          "file": "leg_05_HOME.json",
+          "leg_number": 5,
+          "to": "HOME",
+          "ok": true,
+          "error": null,
+          "already_at_station": false,
+          "action_terminal_status": 4,
+          "action_accepted": true,
+          "via_home": false
+        }
+      ]
+    }
+  ],
+  "dynamic_obstacle": {
+    "run_id": "w26717b_20261210T002814_a84645da",
+    "entity": "c6_dynamic_obstacle",
+    "status": "REMOVED",
+    "pose_map": [
+      2.775,
+      -0.593
+    ],
+    "pose_world": [
+      0.175,
+      -0.593,
+      0.0
+    ],
+    "pose_confirmed": true,
+    "lidar_confirmed": true,
+    "scan_sequence": 66717,
+    "costmap_before": 0,
+    "costmap_confirmed": true,
+    "costmap_sequence": 66823,
+    "lethal_cells": 7,
+    "verified_absent": true,
+    "costmap_cleared": true,
+    "costmap_cleared_sequence": 73204,
+    "lethal_cells_after_remove": 0,
+    "detour": {
+      "phase": "DETOUR_COMPLETE",
+      "target": "obs_A2",
+      "old_leg": "leg_07_obs_A2.json",
+      "new_leg": "leg_08_obs_A2.json",
+      "old_plan_hash": "a464491bb0c091cf748472e110f956ea2b0b0cd1f40d16be943e653b3b284315",
+      "new_plan_hash": "88c1292c1638b1622daefd75f3d133f47961a75a100f0f8741d32bffc8a3074b",
+      "old_path_length_m": 2.736,
+      "new_path_length_m": 3.023,
+      "trajectory_length_m": 3.083,
+      "min_dist_to_obs_m": 0.825
+    }
+  },
+  "note": "terminal_status 4 is Nav2 SUCCEEDED, not precision; only the final attempt per station decides arrival."
+}

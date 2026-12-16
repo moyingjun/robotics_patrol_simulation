@@ -1,0 +1,66 @@
+{
+  "schema": "w26715.c6.obstacle.1",
+  "source": "LIVE",
+  "run_id": "w26717b_20261215T124348_a3d3c3cb",
+  "active": false,
+  "entity": "c6_dynamic_obstacle",
+  "model": "[local path]/obstacle.sdf",
+  "map_offset": [
+    2.6,
+    0.0
+  ],
+  "world": "default",
+  "updated_at": 1797338870.5306585,
+  "timeline": [
+    {
+      "event": "obstacle_spawned",
+      "wall": 1797338693.3779614,
+      "entity": "c6_dynamic_obstacle",
+      "service_ack": true,
+      "pose_confirmed": true,
+      "requested_at": 1797338692.333291
+    },
+    {
+      "event": "perception_confirmed",
+      "wall": 1797338693.8809173,
+      "lidar_confirmed": true,
+      "scan_sequence": 3370,
+      "requested_at": 1797338692.333291
+    },
+    {
+      "event": "perception_confirmed",
+      "wall": 1797338695.386196,
+      "costmap_confirmed": true,
+      "costmap_sequence": 3607,
+      "lethal_cells": 4,
+      "requested_at": 1797338692.333291
+    },
+    {
+      "event": "obstacle_removed",
+      "wall": 1797338870.530646,
+      "service_ack": true,
+      "verified_absent": true,
+      "requested_at": 1797338869.3377268
+    },
+    {
+      "event": "costmap_cleared",
+      "wall": 1797338872.5883217,
+      "costmap_cleared": true,
+      "costmap_cleared_sequence": 35735,
+      "lethal_cells_after_remove": 0,
+      "requested_at": 1797338869.3377268
+    }
+  ],
+  "status": "REMOVED",
+  "verified_absent": true,
+  "removed_at": 1797338870.5306501,
+  "removed_pose_map": [
+    4.257,
+    -0.041
+  ],
+  "costmap_before": 0,
+  "costmap_cleared": true,
+  "instances": [],
+  "costmap_cleared_sequence": 35735,
+  "lethal_cells_after_remove": 0
+}

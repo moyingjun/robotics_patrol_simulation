@@ -1,0 +1,47 @@
+{
+  "schema": "w26725.evidence.1",
+  "run_id": "w26717b_20261211T100534_0f1ab947",
+  "generated_at": "2026-12-11T11:02:47+00:00",
+  "run_dir": "[local path]/w26717b_20261211T100534_0f1ab947",
+  "source": "LIVE",
+  "status": "FAILED",
+  "failed_run": true,
+  "missing": [],
+  "status_reasons": [
+    "launcher_result.json records a failed run",
+    "cleanup.json records a failure or stop_error",
+    "task report or manager records FAILED",
+    "navigation evidence shows failed legs/stations",
+    "manager records failed stations: ['obs_B1', 'obs_B2']",
+    "MISSION_END records FAILED",
+    "only 3 of 6 stations have a successful final leg and the mission did not end in a partial terminal state"
+  ],
+  "task_ids": [
+    "846d90276ac5461b81ae02030176e4f6"
+  ],
+  "counts": {
+    "tasks": 1,
+    "missing_items": 0
+  },
+  "identity_checks": [],
+  "teardown": {
+    "scope": "RUN_TOKEN_PROCESSES",
+    "system_wide_claim": "NOT_CLAIMED",
+    "note": "cleanup covers only this run-token process list; it does not prove the whole machine or ROS graph is empty"
+  },
+  "basis": [
+    "report.json state + identity",
+    "per-station final leg result",
+    "MISSION_END terminal state",
+    "identity-matched inventory",
+    "existing STOP quiet window",
+    "same-run cleanup record"
+  ],
+  "limits": [
+    "Action SUCCEEDED is not an accuracy claim.",
+    "No marker detection rate or slot accuracy is computed here.",
+    "Raw streams and GT are referenced, not copied.",
+    "File existence alone never yields COMPLETE.",
+    "Run-token teardown is not a system-wide shutdown claim."
+  ]
+}
